@@ -8,30 +8,37 @@
             "shape": "plate",
             "material": "aluminum",
             "thickness": 0.25,
-            "outline": {
-                "wall": 0.25
-            },
+            "outline": [
+                [-4.75, 0.75],
+                [-3.5, 1.05],
+                [3.5, 1.05],
+                [4.75, 0.75],
+                [4.75, -0.75],
+                [2.6, -0.95],
+                [-2.6, -0.95],
+                [-4.75, -0.75]
+            ],
             "holes": {
                 "foot": {
                     "at": [
-                        [-4.75, 0.5],
-                        [-4.75, -0.5],
-                        [4.75, 0.5],
-                        [4.75, -0.5]
+                        [-4.5, 0.5],
+                        [-4.5, -0.5],
+                        [4.5, 0.5],
+                        [4.5, -0.5]
                     ],
                     "diameter": 0.196
                 },
                 "shaft": {
                     "at": [
-                        [-1.0, 0.15],
-                        [1.0, 0.15]
+                        [-1.0, -0.12],
+                        [1.0, -0.12]
                     ],
                     "diameter": 1.125
                 },
                 "idler": {
                     "at": [
-                        [-3.4595, 0.2],
-                        [3.4595, 0.2]
+                        [-3.4217, -0.04],
+                        [3.4217, -0.04]
                     ],
                     "diameter": 0.196
                 }
@@ -46,17 +53,20 @@
             "motors": {
                 "leftMotor": {
                     "motor": "KRAKEN_X60",
-                    "at": [-2.12, 0.8124],
-                    "bore": 0.95,
-                    "screws": [150, 240, 270]
+                    "at": [-2.1153, 0.5502],
+                    "bore": 0.8,
+                    "screws": [210, 330, 270],
+                    "turn": -45
                 },
                 "rightMotor": {
                     "motor": "KRAKEN_X60",
-                    "at": [2.12, 0.8124],
-                    "bore": 0.95,
-                    "screws": [30, 300, 270]
+                    "at": [2.1153, 0.5502],
+                    "bore": 0.8,
+                    "screws": [330, 210, 270],
+                    "turn": 45
                 }
             },
+            "corner": 0.25,
             "at": [0, -1, 0],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
@@ -71,24 +81,24 @@
             "holes": {
                 "foot": {
                     "at": [
-                        [-4.75, 0.5],
-                        [-4.75, -0.5],
-                        [4.75, 0.5],
-                        [4.75, -0.5]
+                        [-4.5, 0.5],
+                        [-4.5, -0.5],
+                        [4.5, 0.5],
+                        [4.5, -0.5]
                     ],
                     "diameter": 0.196
                 },
                 "shaft": {
                     "at": [
-                        [-1.0, 0.15],
-                        [1.0, 0.15]
+                        [-1.0, -0.12],
+                        [1.0, -0.12]
                     ],
                     "diameter": 1.125
                 },
                 "idler": {
                     "at": [
-                        [-3.4595, 0.2],
-                        [3.4595, 0.2]
+                        [-3.4217, -0.04],
+                        [3.4217, -0.04]
                     ],
                     "diameter": 0.196
                 }
@@ -111,8 +121,8 @@
             "outline": [
                 [-8.3, 0.6],
                 [-8.3, -0.75],
-                [-11, -0.75],
-                [-11, 0.9],
+                [-10.75, -0.75],
+                [-10.75, 0.9],
                 [-8.25, 5.5],
                 [-7.805, 5.5],
                 [-7.805, 1]
@@ -130,10 +140,10 @@
                 },
                 "foot": {
                     "at": [
-                        [-9.25, 0.5],
-                        [-10.75, 0.5],
-                        [-8.75, -0.5],
-                        [-10.25, -0.5]
+                        [-9.5, 0.5],
+                        [-10.5, 0.5],
+                        [-9, -0.5],
+                        [-10, -0.5]
                     ],
                     "diameter": 0.191
                 }
@@ -167,8 +177,8 @@
             "outline": [
                 [-8.3, 0.6],
                 [-8.3, -0.75],
-                [-11, -0.75],
-                [-11, 0.9],
+                [-10.75, -0.75],
+                [-10.75, 0.9],
                 [-8.25, 5.5],
                 [-7.805, 5.5],
                 [-7.805, 1]
@@ -186,10 +196,10 @@
                 },
                 "foot": {
                     "at": [
-                        [-9.25, 0.5],
-                        [-10.75, 0.5],
-                        [-8.75, -0.5],
-                        [-10.25, -0.5]
+                        [-9.5, 0.5],
+                        [-10.5, 0.5],
+                        [-9, -0.5],
+                        [-10, -0.5]
                     ],
                     "diameter": 0.191
                 }
@@ -227,8 +237,8 @@
                 [7.805, 1],
                 [7.805, 5.5],
                 [8.25, 5.5],
-                [11, 0.9],
-                [11, -0.75],
+                [10.75, 0.9],
+                [10.75, -0.75],
                 [8.3, -0.75],
                 [8.3, 0.6]
             ],
@@ -245,10 +255,10 @@
                 },
                 "foot": {
                     "at": [
-                        [9.25, 0.5],
-                        [10.75, 0.5],
-                        [8.75, -0.5],
-                        [10.25, -0.5]
+                        [9.5, 0.5],
+                        [10.5, 0.5],
+                        [9, -0.5],
+                        [10, -0.5]
                     ],
                     "diameter": 0.191
                 }
@@ -283,8 +293,8 @@
                 [7.805, 1],
                 [7.805, 5.5],
                 [8.25, 5.5],
-                [11, 0.9],
-                [11, -0.75],
+                [10.75, 0.9],
+                [10.75, -0.75],
                 [8.3, -0.75],
                 [8.3, 0.6]
             ],
@@ -301,10 +311,10 @@
                 },
                 "foot": {
                     "at": [
-                        [9.25, 0.5],
-                        [10.75, 0.5],
-                        [8.75, -0.5],
-                        [10.25, -0.5]
+                        [9.5, 0.5],
+                        [10.5, 0.5],
+                        [9, -0.5],
+                        [10, -0.5]
                     ],
                     "diameter": 0.191
                 }
@@ -384,7 +394,7 @@
                 "rib": 0.3,
                 "corner": 0.125
             },
-            "at": [0, 0, 36.5],
+            "at": [0, 0, 37.5],
             "xAxis": [1, 0, 0],
             "zAxis": [0, 0, 1]
         },
@@ -395,28 +405,35 @@
             "at": [-4.25, 0, 0],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 0, 1],
-            "firstHole": 0.5,
+            "firstHole": 0.25,
             "windows": [
                 {
                     "face": "+z",
-                    "at": [[3.9499999999999993, 0]],
-                    "size": [0.4, 1.3],
+                    "at": [[4.0, 0]],
+                    "size": [0.75, 1.3],
                     "corner": 0.125
                 }
             ],
+            "holes": {
+                "idler": {
+                    "face": "+y",
+                    "at": [[3.5, -0.3]],
+                    "diameter": 0.196
+                }
+            },
             "connectors": {
                 "frontGearboxNuts": {
                     "at": [
-                        [0.5, 0.906, 0.5],
-                        [0.5, 0.906, -0.5]
+                        [0.25, 0.906, 0.5],
+                        [0.25, 0.906, -0.5]
                     ],
                     "zAxis": [0.0, -1.0, 0.0],
                     "xAxis": [-1.0, 0.0, 0.0]
                 },
                 "backGearboxNuts": {
                     "at": [
-                        [0.5, -0.906, 0.5],
-                        [0.5, -0.906, -0.5]
+                        [0.25, -0.906, 0.5],
+                        [0.25, -0.906, -0.5]
                     ],
                     "zAxis": [0.0, 1.0, 0.0],
                     "xAxis": [-1.0, 0.0, 0.0]
@@ -434,7 +451,7 @@
         },
         "Left Foot Idler": {
             "partNumber": "WCP-1472",
-            "at": [-7.75, 0, 0],
+            "at": [-7.75, 0, -0.3],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
@@ -468,7 +485,7 @@
             "bore": 0.196,
             "length": 0.875,
             "material": "steel",
-            "at": [-7.75, -0.4375, 0.0],
+            "at": [-7.75, -0.4375, -0.3],
             "zAxis": [0, 1, 0]
         },
         "Left Foot Idler Front Spacer": {
@@ -478,7 +495,7 @@
             "bore": 0.196,
             "length": 0.4675,
             "material": "aluminum",
-            "at": [-7.75, -0.905, 0.0],
+            "at": [-7.75, -0.905, -0.3],
             "zAxis": [0, 1, 0]
         },
         "Left Foot Idler Back Spacer": {
@@ -488,7 +505,7 @@
             "bore": 0.196,
             "length": 0.4675,
             "material": "aluminum",
-            "at": [-7.75, 0.4375, 0.0],
+            "at": [-7.75, 0.4375, -0.3],
             "zAxis": [0, 1, 0]
         },
         "Left Foot Idler Bolt": {
@@ -500,7 +517,7 @@
                 "finish": "BLACK",
                 "length": "IN_2_25"
             },
-            "at": [-7.75, -1, 0],
+            "at": [-7.75, -1, -0.3],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -510,13 +527,13 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [-7.75, 1, 0],
+            "at": [-7.75, 1, -0.3],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
         "Left Gearbox Idler": {
             "partNumber": "WCP-1472",
-            "at": [-3.4595, 0, 0.2],
+            "at": [-3.4217, 0, -0.04],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
@@ -550,7 +567,7 @@
             "bore": 0.196,
             "length": 0.875,
             "material": "steel",
-            "at": [-3.4595, -0.4375, 0.2],
+            "at": [-3.4217, -0.4375, -0.04],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Front Spacer": {
@@ -560,7 +577,7 @@
             "bore": 0.196,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [-3.4595, -1.0, 0.2],
+            "at": [-3.4217, -1.0, -0.04],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Back Spacer": {
@@ -570,7 +587,7 @@
             "bore": 0.196,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [-3.4595, 0.4375, 0.2],
+            "at": [-3.4217, 0.4375, -0.04],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Bolt": {
@@ -582,7 +599,7 @@
                 "finish": "BLACK",
                 "length": "IN_2_75"
             },
-            "at": [-3.4595, 1.25, 0.2],
+            "at": [-3.4217, 1.25, -0.04],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -592,7 +609,7 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [-3.4595, -1.25, 0.2],
+            "at": [-3.4217, -1.25, -0.04],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -602,7 +619,8 @@
                 "wiring": "RING_TERMINALS"
             },
             "on": "Front Gearbox Plate.leftMotor",
-            "flip": true
+            "flip": true,
+            "turn": -45
         },
         "Left Motor Screws": {
             "part": "fasteners/screw",
@@ -625,7 +643,7 @@
             "shape": "shaft",
             "stock": "WCP-0915",
             "length": 2.25,
-            "at": [-1.0, 1.125, 0.15],
+            "at": [-1.0, 1.125, -0.12],
             "zAxis": [0, -1, 0]
         },
         "Left Drive Bearings": {
@@ -642,18 +660,18 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [-1.0, -0.9214, 0.15],
+            "at": [-1.0, -0.9214, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Left Drive Gear": {
             "partNumber": "WCP-0711",
-            "at": [-1.0, -0.657, 0.15],
+            "at": [-1.0, -0.657, -0.12],
             "zAxis": [0, -1, 0],
             "fixedTo": ["Left Drive Shaft"]
         },
         "Left Drive Pulley": {
             "partNumber": "WCP-1755",
-            "at": [-1.0, 0.0295, 0.15],
+            "at": [-1.0, 0.0295, -0.12],
             "zAxis": [0, -1, 0],
             "fixedTo": ["Left Drive Shaft"],
             "connectors": {
@@ -671,7 +689,7 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_8"
             },
-            "at": [-1.0, 0.53, 0.15],
+            "at": [-1.0, 0.53, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Left Narrow Shaft Spacer": {
@@ -681,12 +699,12 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_16"
             },
-            "at": [-1.0, 0.6238, 0.15],
+            "at": [-1.0, 0.6238, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Left Shaft Collar": {
             "partNumber": "WCP-0799",
-            "at": [-1.0, 0.781, 0.15],
+            "at": [-1.0, 0.781, -0.12],
             "zAxis": [0, 1, 0],
             "fixedTo": ["Left Drive Shaft"]
         },
@@ -697,7 +715,7 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [-1.0, 0.9223, 0.15],
+            "at": [-1.0, 0.9223, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Left Front Gearbox Bolts": {
@@ -743,37 +761,20 @@
             },
             "on": "Left Foot.backGearboxNuts"
         },
-        "Left Front Rest Pad": {
+        "Left Lower Stop": {
             "shape": "plate",
             "category": "print",
             "material": "TPU",
             "color": "#333333",
-            "thickness": 0.625,
+            "thickness": 0.125,
             "outline": [
-                [-0.25, -0.25],
-                [0.25, -0.25],
-                [0.25, 0.25],
-                [-0.25, 0.25]
+                [-0.25, -0.9],
+                [0.25, -0.9],
+                [0.25, 0.9],
+                [-0.25, 0.9]
             ],
             "corner": 0.0625,
-            "at": [-6.75, -0.7, 1.0],
-            "xAxis": [1, 0, 0],
-            "fixedTo": ["Left Foot"]
-        },
-        "Left Back Rest Pad": {
-            "shape": "plate",
-            "category": "print",
-            "material": "TPU",
-            "color": "#333333",
-            "thickness": 0.625,
-            "outline": [
-                [-0.25, -0.25],
-                [0.25, -0.25],
-                [0.25, 0.25],
-                [-0.25, 0.25]
-            ],
-            "corner": 0.0625,
-            "at": [-6.75, 0.7, 1.0],
+            "at": [-6.75, 0.0, 1.0],
             "xAxis": [1, 0, 0],
             "fixedTo": ["Left Foot"]
         },
@@ -877,20 +878,9 @@
                 "spacerLength": "SHORT",
                 "tubePlug": "NO"
             },
-            "at": [-7.25, 0.0, 37.375],
+            "at": [-7.25, 0.0, 37.0],
             "zAxis": [-1.0, 0.0, 0.0],
-            "xAxis": [0.0, 0.0, 1.0],
-            "connectors": {
-                "topBearingBlockScrews": {
-                    "at": [
-                        [0.295, -0.5, 0.75],
-                        [0.295, 0.0, 0.75],
-                        [0.295, 0.5, 0.75]
-                    ],
-                    "zAxis": [1.0, 0.0, 0.0],
-                    "xAxis": [0.0, 0.0, -1.0]
-                }
-            }
+            "xAxis": [0.0, 0.0, 1.0]
         },
         "Left Top Bearing Block Screws": {
             "part": "fasteners/screw",
@@ -899,10 +889,14 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_1_5",
+                "length": "IN_1_75",
                 "fullyThreaded": "false"
             },
-            "on": "Left Top Bearing Block.topBearingBlockScrews"
+            "on": [
+                "Top U Plate.blocks#1",
+                "Top U Plate.blocks#2",
+                "Top U Plate.blocks#3"
+            ]
         },
         "Right Foot": {
             "shape": "tube",
@@ -911,28 +905,35 @@
             "at": [4.25, 0, 0],
             "xAxis": [1, 0, 0],
             "zAxis": [0, 0, 1],
-            "firstHole": 0.5,
+            "firstHole": 0.25,
             "windows": [
                 {
                     "face": "+z",
-                    "at": [[3.9499999999999993, 0]],
-                    "size": [0.4, 1.3],
+                    "at": [[4.0, 0]],
+                    "size": [0.75, 1.3],
                     "corner": 0.125
                 }
             ],
+            "holes": {
+                "idler": {
+                    "face": "+y",
+                    "at": [[3.5, -0.3]],
+                    "diameter": 0.196
+                }
+            },
             "connectors": {
                 "frontGearboxNuts": {
                     "at": [
-                        [0.5, -0.906, 0.5],
-                        [0.5, -0.906, -0.5]
+                        [0.25, -0.906, 0.5],
+                        [0.25, -0.906, -0.5]
                     ],
                     "zAxis": [0.0, 1.0, 0.0],
                     "xAxis": [1.0, 0.0, 0.0]
                 },
                 "backGearboxNuts": {
                     "at": [
-                        [0.5, 0.906, 0.5],
-                        [0.5, 0.906, -0.5]
+                        [0.25, 0.906, 0.5],
+                        [0.25, 0.906, -0.5]
                     ],
                     "zAxis": [0.0, -1.0, 0.0],
                     "xAxis": [1.0, 0.0, 0.0]
@@ -950,7 +951,7 @@
         },
         "Right Foot Idler": {
             "partNumber": "WCP-1472",
-            "at": [7.75, 0, 0],
+            "at": [7.75, 0, -0.3],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
@@ -984,7 +985,7 @@
             "bore": 0.196,
             "length": 0.875,
             "material": "steel",
-            "at": [7.75, -0.4375, 0.0],
+            "at": [7.75, -0.4375, -0.3],
             "zAxis": [0, 1, 0]
         },
         "Right Foot Idler Front Spacer": {
@@ -994,7 +995,7 @@
             "bore": 0.196,
             "length": 0.4675,
             "material": "aluminum",
-            "at": [7.75, -0.905, 0.0],
+            "at": [7.75, -0.905, -0.3],
             "zAxis": [0, 1, 0]
         },
         "Right Foot Idler Back Spacer": {
@@ -1004,7 +1005,7 @@
             "bore": 0.196,
             "length": 0.4675,
             "material": "aluminum",
-            "at": [7.75, 0.4375, 0.0],
+            "at": [7.75, 0.4375, -0.3],
             "zAxis": [0, 1, 0]
         },
         "Right Foot Idler Bolt": {
@@ -1016,7 +1017,7 @@
                 "finish": "BLACK",
                 "length": "IN_2_25"
             },
-            "at": [7.75, -1, 0],
+            "at": [7.75, -1, -0.3],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -1026,13 +1027,13 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [7.75, 1, 0],
+            "at": [7.75, 1, -0.3],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
         "Right Gearbox Idler": {
             "partNumber": "WCP-1472",
-            "at": [3.4595, 0, 0.2],
+            "at": [3.4217, 0, -0.04],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
@@ -1066,7 +1067,7 @@
             "bore": 0.196,
             "length": 0.875,
             "material": "steel",
-            "at": [3.4595, -0.4375, 0.2],
+            "at": [3.4217, -0.4375, -0.04],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Front Spacer": {
@@ -1076,7 +1077,7 @@
             "bore": 0.196,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [3.4595, -1.0, 0.2],
+            "at": [3.4217, -1.0, -0.04],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Back Spacer": {
@@ -1086,7 +1087,7 @@
             "bore": 0.196,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [3.4595, 0.4375, 0.2],
+            "at": [3.4217, 0.4375, -0.04],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Bolt": {
@@ -1098,7 +1099,7 @@
                 "finish": "BLACK",
                 "length": "IN_2_75"
             },
-            "at": [3.4595, 1.25, 0.2],
+            "at": [3.4217, 1.25, -0.04],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -1108,7 +1109,7 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [3.4595, -1.25, 0.2],
+            "at": [3.4217, -1.25, -0.04],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -1118,7 +1119,8 @@
                 "wiring": "RING_TERMINALS"
             },
             "on": "Front Gearbox Plate.rightMotor",
-            "flip": true
+            "flip": true,
+            "turn": 45
         },
         "Right Motor Screws": {
             "part": "fasteners/screw",
@@ -1141,7 +1143,7 @@
             "shape": "shaft",
             "stock": "WCP-0915",
             "length": 2.25,
-            "at": [1.0, 1.125, 0.15],
+            "at": [1.0, 1.125, -0.12],
             "zAxis": [0, -1, 0]
         },
         "Right Drive Bearings": {
@@ -1158,18 +1160,18 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [1.0, -0.9214, 0.15],
+            "at": [1.0, -0.9214, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Right Drive Gear": {
             "partNumber": "WCP-0711",
-            "at": [1.0, -0.657, 0.15],
+            "at": [1.0, -0.657, -0.12],
             "zAxis": [0, -1, 0],
             "fixedTo": ["Right Drive Shaft"]
         },
         "Right Drive Pulley": {
             "partNumber": "WCP-1755",
-            "at": [1.0, 0.0295, 0.15],
+            "at": [1.0, 0.0295, -0.12],
             "zAxis": [0, -1, 0],
             "fixedTo": ["Right Drive Shaft"],
             "connectors": {
@@ -1187,7 +1189,7 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_8"
             },
-            "at": [1.0, 0.53, 0.15],
+            "at": [1.0, 0.53, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Right Narrow Shaft Spacer": {
@@ -1197,12 +1199,12 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_16"
             },
-            "at": [1.0, 0.6238, 0.15],
+            "at": [1.0, 0.6238, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Right Shaft Collar": {
             "partNumber": "WCP-0799",
-            "at": [1.0, 0.781, 0.15],
+            "at": [1.0, 0.781, -0.12],
             "zAxis": [0, 1, 0],
             "fixedTo": ["Right Drive Shaft"]
         },
@@ -1213,7 +1215,7 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [1.0, 0.9223, 0.15],
+            "at": [1.0, 0.9223, -0.12],
             "zAxis": [0, 1, 0]
         },
         "Right Front Gearbox Bolts": {
@@ -1259,37 +1261,20 @@
             },
             "on": "Right Foot.backGearboxNuts"
         },
-        "Right Front Rest Pad": {
+        "Right Lower Stop": {
             "shape": "plate",
             "category": "print",
             "material": "TPU",
             "color": "#333333",
-            "thickness": 0.625,
+            "thickness": 0.125,
             "outline": [
-                [-0.25, -0.25],
-                [0.25, -0.25],
-                [0.25, 0.25],
-                [-0.25, 0.25]
+                [-0.25, -0.9],
+                [0.25, -0.9],
+                [0.25, 0.9],
+                [-0.25, 0.9]
             ],
             "corner": 0.0625,
-            "at": [6.75, -0.7, 1.0],
-            "xAxis": [1, 0, 0],
-            "fixedTo": ["Right Foot"]
-        },
-        "Right Back Rest Pad": {
-            "shape": "plate",
-            "category": "print",
-            "material": "TPU",
-            "color": "#333333",
-            "thickness": 0.625,
-            "outline": [
-                [-0.25, -0.25],
-                [0.25, -0.25],
-                [0.25, 0.25],
-                [-0.25, 0.25]
-            ],
-            "corner": 0.0625,
-            "at": [6.75, 0.7, 1.0],
+            "at": [6.75, 0.0, 1.0],
             "xAxis": [1, 0, 0],
             "fixedTo": ["Right Foot"]
         },
@@ -1393,20 +1378,9 @@
                 "spacerLength": "SHORT",
                 "tubePlug": "NO"
             },
-            "at": [7.25, 0.0, 37.375],
+            "at": [7.25, 0.0, 37.0],
             "zAxis": [1.0, 0.0, 0.0],
-            "xAxis": [0.0, 0.0, 1.0],
-            "connectors": {
-                "topBearingBlockScrews": {
-                    "at": [
-                        [0.295, 0.5, 0.75],
-                        [0.295, 0.0, 0.75],
-                        [0.295, -0.5, 0.75]
-                    ],
-                    "zAxis": [1.0, 0.0, 0.0],
-                    "xAxis": [0.0, 0.0, 1.0]
-                }
-            }
+            "xAxis": [0.0, 0.0, 1.0]
         },
         "Right Top Bearing Block Screws": {
             "part": "fasteners/screw",
@@ -1415,85 +1389,102 @@
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_1_5",
+                "length": "IN_1_75",
                 "fullyThreaded": "false"
             },
-            "on": "Right Top Bearing Block.topBearingBlockScrews"
+            "on": [
+                "Top U Plate.blocks#4",
+                "Top U Plate.blocks#5",
+                "Top U Plate.blocks#6"
+            ]
         }
     },
     "accept": [
         {
-            "check": "uneven-pair",
-            "parts": ["Left Motor", "Right Motor"],
-            "why": "Only the motors' wires are off center",
-            "state": "47fa05c4"
-        },
-        {
-            "check": "tube-plug",
-            "parts": ["Left Upright", "Left Foot"],
-            "why": "The belt comes up through the tube's end, so gussets hold it",
-            "state": "8c055a3a"
-        },
-        {
-            "check": "tube-plug",
-            "parts": ["Right Upright", "Right Foot"],
-            "why": "The belt comes up through the tube's end, so gussets hold it",
-            "state": "df29de97"
+            "check": "tool-access",
+            "parts": ["Left Gearbox Idler Nut", "Left Motor"],
+            "why": "It goes on before the motor"
         },
         {
             "check": "tool-access",
-            "parts": ["Left Motor Screws#3", "Left Drive Gear"],
+            "parts": ["Left Motor Screws#2", "Left Drive Gear"],
+            "why": "They come out once the gear's off"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Left Motor Screws#3", "Left Gearbox Idler"],
             "why": "They come out once the gear's off"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Left Front Gearbox Nuts#2",
+                "Left Front Gearbox Nuts#1",
                 "Left Gearbox Idler Front Spacer",
-                "Left Gearbox Idler Bolt",
-                "Left Motor",
-                "Left Motor Pinion"
-            ],
-            "why": "The plates go on before the idler"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Back Gearbox Nuts#2",
-                "Left Gearbox Idler Back Spacer",
                 "Left Gearbox Idler Bolt"
             ],
             "why": "The plates go on before the idler"
         },
         {
             "check": "tool-access",
-            "parts": ["Right Motor Screws#3", "Right Drive Gear"],
-            "why": "They come out once the gear's off"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Front Gearbox Nuts#2",
-                "Right Gearbox Idler Front Spacer",
-                "Right Gearbox Idler Bolt",
-                "Right Motor",
-                "Right Motor Pinion"
-            ],
+            "parts": ["Left Front Gearbox Nuts#2", "Left Drive Gear"],
             "why": "The plates go on before the idler"
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Right Back Gearbox Nuts#2",
-                "Right Gearbox Idler Back Spacer",
-                "Right Gearbox Idler Bolt"
-            ],
+            "parts": ["Left Back Gearbox Nuts#2", "Left Shaft Collar"],
             "why": "The plates go on before the idler"
         },
         {
             "check": "tool-access",
             "parts": ["Right Gearbox Idler Nut", "Right Motor"],
             "why": "It goes on before the motor"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Motor Screws#2", "Right Drive Gear"],
+            "why": "They come out once the gear's off"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Motor Screws#3", "Right Gearbox Idler"],
+            "why": "They come out once the gear's off"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Right Front Gearbox Nuts#1",
+                "Right Gearbox Idler Front Spacer",
+                "Right Gearbox Idler Bolt"
+            ],
+            "why": "The plates go on before the idler"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Front Gearbox Nuts#2", "Right Drive Gear"],
+            "why": "The plates go on before the idler"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Back Gearbox Nuts#2", "Right Shaft Collar"],
+            "why": "The plates go on before the idler"
+        },
+        {
+            "check": "plate-motor",
+            "parts": ["Front Gearbox Plate", "Left Motor"],
+            "why": "The second stage comes down over its top edge",
+            "state": "fc00f892"
+        },
+        {
+            "check": "plate-motor",
+            "parts": ["Front Gearbox Plate", "Right Motor"],
+            "why": "The second stage comes down over its top edge",
+            "state": "39bf150a"
+        },
+        {
+            "check": "wrong-way",
+            "parts": ["Back Gearbox Plate"],
+            "why": "The bearings show which way it goes",
+            "state": "81237b1c"
         }
     ]
 }

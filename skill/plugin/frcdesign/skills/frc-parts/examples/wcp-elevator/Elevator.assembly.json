@@ -12,7 +12,7 @@
             "moves": {
                 "type": "slide",
                 "axis": "z",
-                "range": [0, 30.875]
+                "range": [0, 27.875]
             }
         },
         "Carriage": {
@@ -21,17 +21,17 @@
             "moves": {
                 "type": "slide",
                 "axis": "z",
-                "range": [0, 22.5]
+                "range": [0, 24.625]
             }
         }
     },
     "poses": {
         "Halfway": {
-            "Carriage": 22.5
+            "Carriage": 24.625
         },
         "Up": {
-            "Second Stage": 30.875,
-            "Carriage": 22.5
+            "Second Stage": 27.875,
+            "Carriage": 24.625
         }
     },
     "runs": {
@@ -72,7 +72,6 @@
             "tensioner": "Carriage/Left Cam Slider",
             "fixedTo": [
                 "Carriage/Left Lower Belt Clamp",
-                "Carriage/Left Lower Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
                 "Carriage/Left Upper Toothed Clamp",
                 "Carriage/Left Belt Guide"
@@ -120,7 +119,6 @@
             "tensioner": "Carriage/Right Cam Slider",
             "fixedTo": [
                 "Carriage/Right Lower Belt Clamp",
-                "Carriage/Right Lower Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
                 "Carriage/Right Upper Toothed Clamp",
                 "Carriage/Right Belt Guide"
@@ -138,27 +136,23 @@
             "parts": [
                 "Carriage/Lower Crossbar",
                 "Carriage/Upper Crossbar",
+                "Carriage/Left Upper Stop",
+                "Carriage/Right Upper Stop",
                 "Carriage/Left Upright",
                 "Carriage/Left Belt Guide",
-                "Carriage/Left Lower Toothed Clamp",
-                "Carriage/Left Lower Belt Clamp",
+                "Carriage/Left Lower Clamp Spacer",
                 "Carriage/Left Cam Slider",
                 "Carriage/Left Upper Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
-                "Carriage/Left Front Lower Nut Strip",
                 "Carriage/Left Front Upper Nut Strip",
-                "Carriage/Left Back Lower Nut Strip",
                 "Carriage/Left Back Upper Nut Strip",
                 "Carriage/Right Upright",
                 "Carriage/Right Belt Guide",
-                "Carriage/Right Lower Toothed Clamp",
-                "Carriage/Right Lower Belt Clamp",
+                "Carriage/Right Lower Clamp Spacer",
                 "Carriage/Right Cam Slider",
                 "Carriage/Right Upper Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
-                "Carriage/Right Front Lower Nut Strip",
                 "Carriage/Right Front Upper Nut Strip",
-                "Carriage/Right Back Lower Nut Strip",
                 "Carriage/Right Back Upper Nut Strip"
             ],
             "why": "It rides on the bearing blocks, and the belts hold it up"
@@ -169,13 +163,28 @@
                 "Second Stage/Top Crossbar",
                 "Second Stage/Lower Crossbar",
                 "Second Stage/Left Upright",
-                "Second Stage/Left Front Rest Pad",
-                "Second Stage/Left Back Rest Pad",
+                "Second Stage/Left Front Hardstop Nut Strip",
+                "Second Stage/Left Back Hardstop Nut Strip",
+                "Second Stage/Left Lower Stop",
+                "Second Stage/Left Stop Tube",
+                "Second Stage/Left Upper Stop",
                 "Second Stage/Right Upright",
-                "Second Stage/Right Front Rest Pad",
-                "Second Stage/Right Back Rest Pad"
+                "Second Stage/Right Front Hardstop Nut Strip",
+                "Second Stage/Right Back Hardstop Nut Strip",
+                "Second Stage/Right Lower Stop",
+                "Second Stage/Right Stop Tube",
+                "Second Stage/Right Upper Stop"
             ],
             "why": "It rides on the bearing blocks, and the belts hold it up"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Left Lower Clamp Screws",
+                "Second Stage/Left Upright"
+            ],
+            "why": "They go in before the carriage does, and the cam takes up the slack",
+            "state": "751cfc4b"
         },
         {
             "check": "tool-access",
@@ -185,7 +194,16 @@
                 "Second Stage/Left Upright"
             ],
             "why": "It's snug before the carriage goes in. The clamp's screws hold the tension",
-            "state": "529bfe63"
+            "state": "c5dc5eb8"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Right Lower Clamp Screws",
+                "Second Stage/Right Upright"
+            ],
+            "why": "They go in before the carriage does, and the cam takes up the slack",
+            "state": "6dfd286e"
         },
         {
             "check": "tool-access",
@@ -195,7 +213,27 @@
                 "Second Stage/Right Upright"
             ],
             "why": "It's snug before the carriage goes in. The clamp's screws hold the tension",
-            "state": "6eb7a3f3"
+            "state": "57832fe9"
+        },
+        {
+            "check": "unused-travel",
+            "parts": [
+                "Second Stage",
+                "Second Stage/Left Front Hardstop",
+                "Base Stage/Left Top Belt Block Front Hardstop"
+            ],
+            "why": "It stops here so that both overlaps are about the same",
+            "state": "8b90f0d7"
+        },
+        {
+            "check": "unused-travel",
+            "parts": [
+                "Carriage",
+                "Carriage/Left Upper Stop",
+                "Second Stage/Left Stop Tube"
+            ],
+            "why": "Any further, its top block hits the pulleys' bolts",
+            "state": "7063a8d3"
         }
     ]
 }
