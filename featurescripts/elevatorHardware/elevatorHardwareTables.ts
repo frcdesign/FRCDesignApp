@@ -16,7 +16,7 @@ import { basename } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
-export const ElevatorHardwareVendor = vendorEnum("ElevatorHardwareVendor", ["THRIFTYBOT", "WCP"]);
+export const ElevatorHardwareVendor = vendorEnum("ElevatorHardwareVendor", ["THRIFTYBOT", "WCP", "ANDYMARK"]);
 
 const TYPES = {
     TOP_BEARING_PLATE: "Top bearing plate",
@@ -35,7 +35,14 @@ const TYPES = {
     SPRING_BRACKET: "Spring bracket",
     SPRING_SPOOL: "Spring spool",
     SPRING_RETAINER: "Spring retainer",
-    HARDSTOP: "Belt in tube hardstop"
+    SPRING_KIT: "Constant force spring kit",
+    HARDSTOP: "Belt in tube hardstop",
+    CLIMBER_WINCH_KIT_2: "Climber winch kit (2 in tube)",
+    CLIMBER_WINCH_KIT_1_5: "Climber winch kit (1.5 in tube)",
+    CLIMBER_BEARING_KIT_2: "Climber bearing kit (1.5 in into 2 in tube)",
+    CLIMBER_BEARING_KIT_1_5: "Climber bearing kit (1 in into 1.5 in tube)",
+    CLIMBER_SLIDER_BLOCK: "Climber slider block (1.5 in tube)",
+    CLIMBER_HOOK_KIT: "Climber hook kit (1 in tube)"
 };
 export const ElevatorHardwareType = new Enum("ElevatorHardwareType", Object.keys(TYPES), TYPES);
 
@@ -52,17 +59,21 @@ export interface Part {
     finish: Finish;
     /** The kit it's sold in, as its product page is named, or that page. */
     kit: string;
+    /** In pounds, for what's assembled, whose materials differ. */
+    mass?: number;
 }
 
 /** (vendor, type) */
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
-const STORES = { THRIFTYBOT: "https://www.thethriftybot.com/products/", WCP: "https://wcproducts.com/products/" };
+const STORES = { THRIFTYBOT: "https://www.thethriftybot.com/products/", WCP: "https://wcproducts.com/products/", ANDYMARK: "https://andymark.com/products/" };
 
 const DRIVE = "elevator-25h-chain-drive-kit";
 const PULLEYS = "elevator-dyneema-pulley-kit";
 const SPRING = "constant-force-spring-kit";
+const WINCHES = "climber-in-a-box-winch-kits";
+const BEARINGS = "climber-in-a-box-bearing-kits";
 const GUSSETS = "elevator-gusset-kit";
 
 const part = (
@@ -72,10 +83,11 @@ const part = (
     material: Material,
     finish: Finish,
     kit: string,
-    vendor: keyof typeof STORES = "THRIFTYBOT"
+    vendor: keyof typeof STORES = "THRIFTYBOT",
+    mass?: number
 ): [Key, Part] => [
     [vendor, type],
-    { partNumber, name, material, finish, kit }
+    { partNumber, name, material, finish, kit, mass }
 ];
 
 // The Thrifty Bot names only the chain attachment's steel and the spring bracket's aluminum. The rest are as they look in
@@ -97,7 +109,15 @@ export const PARTS = new KeyMap<Key, Part>(keyOf, [
     part("SPRING_BRACKET", "ELEV-SPRING-001", "Constant Force Spring Holder", "ALUMINUM", "BLACK", SPRING),
     part("SPRING_SPOOL", "ELEV-SPRING-003", "Constant Force Spring Spool", "PRINTED", "BLACK", SPRING),
     part("SPRING_RETAINER", "ELEV-SPRING-004", "Constant Force Spring Retainer", "PRINTED", "BLACK", SPRING),
-    part("HARDSTOP", "WCP-2169", "Elevator Belt in Tube Block Hardstop", "ALUMINUM", "BLACK", "elevator-components", "WCP")
+    part("HARDSTOP", "WCP-2169", "Elevator Belt in Tube Block Hardstop", "ALUMINUM", "BLACK", "elevator-components", "WCP"),
+    part("SPRING_KIT", "TTB-ELEV-SPRING", "Constant Force Spring Kit", "ALUMINUM", "BLACK", SPRING, "THRIFTYBOT", 0.6),
+    // Estimated: AndyMark lists the bearing kits at 3.22 and 3.34 lb, more than their size could weigh in solid steel
+    part("CLIMBER_WINCH_KIT_2", "am-4664", "Climber in a Box Winch Kit (2 x 2 in. Extrusion)", "ALUMINUM", "BARE_ALUMINUM", WINCHES, "ANDYMARK", 0.78),
+    part("CLIMBER_WINCH_KIT_1_5", "am-4663", "Climber in a Box Winch Kit (1.5 x 1.5 in. Extrusion)", "ALUMINUM", "BARE_ALUMINUM", WINCHES, "ANDYMARK", 0.72),
+    part("CLIMBER_BEARING_KIT_2", "am-4662", "Climber in a Box Bearing Kit (1.5 to 2 in. Extrusion)", "ALUMINUM", "BARE_ALUMINUM", BEARINGS, "ANDYMARK", 0.79),
+    part("CLIMBER_BEARING_KIT_1_5", "am-4661", "Climber in a Box Bearing Kit (1 to 1.5 in. Extrusion)", "ALUMINUM", "BARE_ALUMINUM", BEARINGS, "ANDYMARK", 0.7),
+    part("CLIMBER_SLIDER_BLOCK", "am-4631", "1.5 x 1.5 in. Clamp Slider Block", "PRINTED", "BLACK", BEARINGS, "ANDYMARK"),
+    part("CLIMBER_HOOK_KIT", "am-4660", "Climber in a Box Hook Kit", "ALUMINUM", "BARE_ALUMINUM", "climber-in-a-box-hook-kit", "ANDYMARK", 0.45)
 ]);
 
 export const productUrl = ([vendor]: Key, { kit }: Part): string => STORES[vendor as keyof typeof STORES] + kit;
@@ -193,7 +213,8 @@ const fields = (key: Key, each: Part): string =>
         url: string(productUrl(key, each)),
         name: string(each.name),
         vendor: string(VENDORS[key[0] as keyof typeof VENDORS].company),
-        partNumber: string(each.partNumber)
+        partNumber: string(each.partNumber),
+        ...(each.mass === undefined ? {} : { mass: `${each.mass} * pound` })
     });
 
 export const CONTENTS = [

@@ -92,8 +92,8 @@ it.each([
 }, 60_000);
 
 it.each([
-    [{ stages: "STAGES_1", ratio1: "RATIO_3", motor: "NONE" }, "UltraPlanetary (3:1)", 0.1355, 260, 3],
-    [{ stages: "STAGES_3", ratio1: "RATIO_5", ratio2: "RATIO_5", ratio3: "RATIO_4", motor: "NEO_550" }, "UltraPlanetary (100:1)", 0.2065 + 0.142, 460, 10]
+    [{ stages: "STAGES_1", ratio1: "RATIO_3", output: "HEX_5MM", motor: "NONE" }, "UltraPlanetary (3:1)", 0.1355, 260, 3],
+    [{ stages: "STAGES_3", ratio1: "RATIO_5", ratio2: "RATIO_5", ratio3: "RATIO_4", output: "HEX_5MM", motor: "NEO_550" }, "UltraPlanetary (100:1)", 0.2065 + 0.142, 460, 10]
 ])("is an UltraPlanetary %o, named by its ratio, with its cartridges' labels", async (choices, name, mass, top, decals) => {
     const model = await make("planetaries", choices, "ultraPlanetary");
     const [part, ...others] = (metadata(model) as { parts: { name: string; mass: number }[] }).parts;
@@ -103,4 +103,23 @@ it.each([
     expect(model.solids.pieces(model.parts()[0]!.shape!.solid!)).toHaveLength(1);
     expect(meshPart(model).decals!).toHaveLength(decals);
     expect(originsOf(model).map(([, , z]) => z).sort((a, b) => a! - b!)).toEqual([-60, 0, top]);
+}, 60_000);
+
+it("ends an UltraPlanetary in a 1/2 in hex shaft", async () => {
+    const model = await make("planetaries", { stages: "STAGES_1", ratio1: "RATIO_3", output: "HEX_1_2", motor: "NONE" }, "ultraPlanetary");
+    expect(model.solids.pieces(model.parts()[0]!.shape!.solid!)).toHaveLength(1);
+    expect(Math.min(...originsOf(model).map(([, , z]) => z!))).toBe(-511);
+}, 60_000);
+
+it.each([
+    ["planetaryX", { stages: "STAGES_1", ratio1: "RATIO_3", motor: "NONE" }, 0.399, [-572, -569, 0]],
+    ["thriftyCycloidal", { output: "FACE", motor: "NONE" }, 0.413, [0, 0, 254]],
+    ["thriftyCycloidal", { output: "ADAPTER", motor: "KRAKEN_X44", wiring: "RING_TERMINALS" }, 0.871, [-162, 0, 314]]
+] as const)("is one solid as a %s with %o", async (studio, choices, mass, origins) => {
+    const model = await make("planetaries", choices, studio);
+    const [part, ...others] = (metadata(model) as { parts: { mass: number }[] }).parts;
+    expect(others).toEqual([]);
+    expect(model.solids.pieces(model.parts()[0]!.shape!.solid!)).toHaveLength(1);
+    expect(part!.mass).toBeCloseTo(mass, 2);
+    expect(originsOf(model).map(([, , z]) => z).sort((a, b) => a! - b!)).toEqual(origins);
 }, 60_000);
