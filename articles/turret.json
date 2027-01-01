@@ -142,7 +142,7 @@
             "id": "wires",
             "title": "Wires that turn with the turret",
             "text": [
-                "The shooter's motors turn with the turret, so their wires have to wrap and unwrap. Stop the turret in software before the wires pull tight, and turn back the long way around when a target is past the end."
+                "The shooter's motors turn with the turret, so their wires have to wrap and unwrap. The wires are usually what limits how far a turret turns. Stop the turret in software before they pull tight, and turn back the long way around when a target is past the end."
             ],
             "ways": [
                 {
@@ -152,21 +152,25 @@
                     "costs": "Nothing guides the hose but the guides you make, so expect a few tries",
                     "examples": [
                         {
-                            "title": "FRC 359, 2026: where the hose holds on",
-                            "text": "The tray turns with the shooter, and the printed corners keep the hose from catching.",
+                            "title": "FRC 359, 2026: 200 degrees each way",
+                            "text": "The hose wraps around the outside of the tray as the turret turns. Printed corners keep the hose from catching on the shooter.",
                             "model": {
                                 "robot": "hawaiian-kids-2026",
                                 "file": "Turret.assembly.json",
                                 "parts": [
+                                    "Wire Hose",
                                     "Shooter/Wire Tray",
                                     "Shooter/Front Left Wire Guide Corner",
                                     "Shooter/Front Right Wire Guide Corner",
                                     "Shooter/Back Left Wire Guide Corner",
-                                    "Shooter/Back Right Wire Guide Corner",
-                                    "Shooter/Wire Hose Connector"
+                                    "Shooter/Back Right Wire Guide Corner"
                                 ]
                             },
                             "labels": [
+                                {
+                                    "name": "Hose",
+                                    "parts": ["Wire Hose"]
+                                },
                                 {
                                     "name": "Tray",
                                     "parts": ["Shooter/Wire Tray"]
@@ -179,16 +183,16 @@
                                         "Shooter/Back Left Wire Guide Corner",
                                         "Shooter/Back Right Wire Guide Corner"
                                     ]
-                                },
-                                {
-                                    "name": "Hose connector",
-                                    "parts": ["Shooter/Wire Hose Connector"]
                                 }
                             ],
                             "around": [
                                 "Shooter/Turntable Plate",
-                                "Shooter/80t Turret Gear"
-                            ]
+                                "Shooter/80t Turret Gear",
+                                "Shooter/Wire Hose Connector",
+                                "Base/Wire Hose Clip",
+                                "Base/Turret Plate"
+                            ],
+                            "moves": "Shooter"
                         }
                     ]
                 },

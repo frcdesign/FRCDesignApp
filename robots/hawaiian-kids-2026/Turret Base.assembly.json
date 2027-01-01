@@ -1520,6 +1520,60 @@
         6.25,
         14.125
       ]
+    },
+    "Wire Hose Clip": {
+      "shape": "plate",
+      "outline": [
+        [
+          -0.45,
+          -0.25
+        ],
+        [
+          0.45,
+          -0.25
+        ],
+        [
+          0.45,
+          0.25
+        ],
+        [
+          -0.45,
+          0.25
+        ]
+      ],
+      "corner": 0.06,
+      "thickness": 1.2,
+      "category": "print",
+      "color": "#323232",
+      "connectors": {
+        "hose": {
+          "at": [
+            0,
+            0,
+            0.863
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "at": [
+        -10.839929,
+        12.236051,
+        14.0
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.882947593,
+        -0.469471563,
+        0.0
+      ]
     }
   },
   "folders": {
@@ -1614,6 +1668,9 @@
       "Turret Pinion Shaft End Screw",
       "Turret Pinion Shaft End Screw 2",
       "Turret Pinion Bearing 2"
+    ],
+    "Wire Hose": [
+      "Wire Hose Clip"
     ]
   }
 }

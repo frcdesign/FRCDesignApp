@@ -1418,7 +1418,43 @@
         7.25,
         -6.25,
         -14.0
-      ]
+      ],
+      "connectors": {
+        "hoseBend": {
+          "at": [
+            -1.54,
+            5.9,
+            14.863
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hose": {
+          "at": [
+            -1.75,
+            6.25,
+            14.863
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
     },
     "Front Left Wire Guide Corner": {
       "step": "step/4piecemainturretplate-wiremanagementtray left side.step",
@@ -1436,7 +1472,26 @@
         7.25,
         -6.25,
         -14.0
-      ]
+      ],
+      "connectors": {
+        "hose": {
+          "at": [
+            -7.25,
+            6.25,
+            14.863
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
     },
     "Front Right Wire Guide Corner": {
       "step": "step/4piecemainturretplate-wiremanagementtray right side.step",

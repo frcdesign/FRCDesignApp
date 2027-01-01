@@ -203,6 +203,11 @@ const buy = z
     })
     .optional();
 
+const color = z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i, "a color is #rrggbb")
+    .optional();
+
 const made = {
     ...place,
     measures,
@@ -240,10 +245,7 @@ const made = {
     buy,
     modified,
     material: z.string().optional(),
-    color: z
-        .string()
-        .regex(/^#[0-9a-f]{6}$/i, "a color is #rrggbb")
-        .optional()
+    color
 };
 
 const plate = z.strictObject({
@@ -749,6 +751,8 @@ const plainRun = z.strictObject({
     breaks: z.array(z.tuple([z.string(), z.string()])).optional(),
     /** How wide a cable or elastic is. */
     diameter: positive.optional(),
+    /** A cable's or elastic's, where it isn't rope or tubing, such as a hose of wires. */
+    color,
     /**
      * From the axes of what a cable or a belt with ends goes around to its middle, or a list with each one's: 0 for a point
      * that its end starts at. Without, a cable's are cylinders it lies on.

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "name": "Wire Hose Tie",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Hose Tie": {
+      "shape": "cylinder",
+      "diameter": 0.6,
+      "length": 0.16,
+      "color": "#111111",
+      "connectors": {
+        "hose": {
+          "at": [
+            0,
+            0,
+            0.08
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "at": [
+        5.98,
+        -0.08,
+        0.863
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

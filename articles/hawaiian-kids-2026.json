@@ -176,6 +176,7 @@
             "title": "The turret",
             "text": [
                 "The turret turns on one large bearing bought whole. The team chose that for stiffness, as driving over the field's bump and hitting other robots shakes a turret hard. [Turrets](/aster/articles/turret) compares this with the other ways.",
+                "Wires to the shooter run in one fabric hose that wraps around the turret, and let the turret turn 200 degrees each way. The first robot had an energy chain there at first, which was heavy and kept catching on the shooter.",
                 "One Kraken X44 turns the turret, at 48.8:1. No sensor is on the turret itself. Before each match someone turns the turret by hand to a known place and presses a button, and the motor's own encoder counts from there. A second button lets the motor turn freely for that.",
                 "That only works if the gears have little play. The team makes the gearbox and shims the gears where they fit on their hex shafts."
             ],

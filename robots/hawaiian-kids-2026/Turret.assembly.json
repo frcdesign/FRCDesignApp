@@ -18,8 +18,8 @@
         "type": "turn",
         "axis": "z",
         "range": [
-          -180,
-          180
+          -200,
+          200
         ]
       }
     },
@@ -46,8 +46,34 @@
         "axis": "z",
         "range": [
           0,
-          30
+          28
         ]
+      }
+    },
+    "Hose Tie": {
+      "assembly": "Wire Hose Tie.assembly.json",
+      "at": [
+        -7.25,
+        6.25,
+        14.0
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -0.241921896,
+        -0.970295726,
+        0.0
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "z",
+        "follows": {
+          "part": "Shooter",
+          "ratio": 0.5
+        }
       }
     }
   },
@@ -64,6 +90,44 @@
       },
       "width": 0.3543,
       "teeth": 85
+    },
+    "Wire Hose": {
+      "type": "cable",
+      "ends": true,
+      "diameter": 0.5,
+      "color": "#1c1c1c",
+      "around": [
+        "Base/Wire Hose Clip.hose",
+        "Shooter/Wire Tray.hose",
+        "Hose Tie/Hose Tie.hose",
+        "Shooter/Wire Tray.hose",
+        "Shooter/Wire Hose Connector.hoseBend",
+        "Shooter/Wire Hose Connector.hose"
+      ],
+      "radius": [
+        0,
+        5.98,
+        0,
+        5.98,
+        0.35,
+        0
+      ],
+      "ways": [
+        "shortest",
+        "counterclockwise",
+        "counterclockwise",
+        "counterclockwise",
+        "counterclockwise",
+        "shortest"
+      ],
+      "fixedTo": [
+        "Base/Wire Hose Clip",
+        "Shooter/Wire Hose Connector"
+      ],
+      "buy": {
+        "name": "Fabric hose of wires",
+        "vendor": "Any"
+      }
     }
   }
 }
