@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "name": "Intake",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Intake Mount": {
+      "assembly": "Intake Mount.assembly.json"
+    },
+    "Intake Arm": {
+      "assembly": "Intake Arm.assembly.json",
+      "at": [
+        0,
+        -13.99,
+        12.22
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          -142,
+          0
+        ]
+      }
+    }
+  },
+  "runs": {
+    "Left Pivot Chain": {
+      "type": "chain",
+      "around": [
+        "Intake Mount/Left 14t Sprocket",
+        "Intake Arm/Left 44t Sprocket.chain"
+      ]
+    },
+    "Right Pivot Chain": {
+      "type": "chain",
+      "around": [
+        "Intake Mount/Right 14t Sprocket",
+        "Intake Arm/Right 44t Sprocket.chain"
+      ]
+    },
+    "Roller Motor Belt": {
+      "type": "belt",
+      "around": [
+        "Intake Mount/12t Motor Pulley",
+        "Intake Arm/48t Pivot Pulley"
+      ],
+      "teeth": 105,
+      "width": 0.3543,
+      "buy": {
+        "name": "105T 5mm HTD Belt, 9 mm wide",
+        "vendor": "WCP",
+        "partNumber": "WCP-0627"
+      }
+    }
+  },
+  "poses": {
+    "Stowed": {
+      "Intake Arm": -141
+    }
+  }
+}

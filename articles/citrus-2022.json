@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Margie, FRC 1678's 2022 robot",
     "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar.",
     "sections": [
@@ -389,6 +389,17 @@
                 "The arms also lean. They turn on bronze bushings at the bottom, and a gas spring pushes each one over. With one arm pulling the robot up, the other can lean out and reach for the next bar."
             ],
             "examples": [
+                {
+                    "title": "From bar to bar",
+                    "text": "Both hooks pull the robot up to the first bar. One then holds while the other leans out to the next, twice over.",
+                    "model": {
+                        "robot": "climb-lessons",
+                        "file": "Citrus 2022 On Hangar.assembly.json",
+                        "view": "sequences"
+                    },
+                    "moves": "all",
+                    "from": [0.9, -0.5, 0.4]
+                },
                 {
                     "title": "One arm at a time",
                     "text": "One tube slides in while the other holds.",

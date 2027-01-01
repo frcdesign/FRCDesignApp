@@ -141,6 +141,12 @@ const LESSONS = [
         name: "Reefscape's field and game pieces",
         file: "articles/models/reefscape-lessons/Scenes.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "climb-lessons",
+        name: "Climbs",
+        file: "fields/2022/Citrus 2022 On Hangar.assembly.json",
+        isLesson: true as const
     }
 ];
 

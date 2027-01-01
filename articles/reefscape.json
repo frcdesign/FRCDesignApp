@@ -220,7 +220,7 @@
             "id": "robots",
             "title": "The robots",
             "text": [
-                "Two of these played in 2025. The other two are examples made for learning from, and go from a simple way to play to a fuller one."
+                "Three of these played in 2025. The other two are examples made for learning from, and go from a simple way to play to a fuller one."
             ],
             "ways": [
                 {
@@ -247,6 +247,20 @@
                             "model": {
                                 "robot": "chill-out-2025",
                                 "pose": "Reaching High"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Lightning, FRC 2056",
+                    "text": "Coral comes in at the front, passes under the elevator and goes out of the back. The climber is an arm of its own. [Read about Lightning](/aster/articles/2056-2025).",
+                    "examples": [
+                        {
+                            "title": "Lightning, scoring high",
+                            "text": "The elevator picks the height, and a gripper on a short arm sets the angle.",
+                            "model": {
+                                "robot": "2056-2025",
+                                "pose": "Scoring L4"
                             }
                         }
                     ]
@@ -470,9 +484,57 @@
                 },
                 {
                     "title": "Climb with a mechanism of its own",
-                    "text": "FRC 254's robot had [a climber with its own winch](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf). Powered rollers grab the cage, a latch holds it, and the winch turns the climber to lift the robot.",
+                    "text": "FRC 2056's climber is an arm that swings out, catches the cage on two padded tubes, and is pulled back in by a rope on a spool. FRC 254's robot had [a climber with its own winch](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf) too, with powered rollers to grab the cage and a latch to hold it.",
                     "goodFor": "Can be geared only for lifting, and doesn't hold up the arm's design",
-                    "costs": "Another motor and gearbox, used once a match"
+                    "costs": "Another motor and gearbox, used once a match",
+                    "examples": [
+                        {
+                            "title": "FRC 2056, 2025: catching the cage",
+                            "text": "The cage comes in between the curved guides and onto the padded tubes. Then the rope pulls the arm up, and the robot goes up with it.",
+                            "model": {
+                                "robot": "2056-2025",
+                                "file": "Climber.assembly.json",
+                                "parts": [
+                                    "Climber Arm/Inner Cage Tube",
+                                    "Climber Arm/Outer Cage Tube",
+                                    "Climber Arm/Inner Grip Sleeve",
+                                    "Climber Arm/Outer Grip Sleeve",
+                                    "Climber Arm/Long Cage Guide",
+                                    "Climber Arm/Short Cage Guide",
+                                    "Climber Arm/Inner Cage Guide",
+                                    "Climber Arm/Long Guard Plate",
+                                    "Climber Arm/Short Guard Plate"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Padded tubes",
+                                    "parts": [
+                                        "Climber Arm/Inner Cage Tube",
+                                        "Climber Arm/Outer Cage Tube",
+                                        "Climber Arm/Inner Grip Sleeve",
+                                        "Climber Arm/Outer Grip Sleeve"
+                                    ]
+                                },
+                                {
+                                    "name": "Guides",
+                                    "parts": [
+                                        "Climber Arm/Long Cage Guide",
+                                        "Climber Arm/Short Cage Guide",
+                                        "Climber Arm/Inner Cage Guide"
+                                    ]
+                                },
+                                {
+                                    "name": "Plates",
+                                    "parts": [
+                                        "Climber Arm/Long Guard Plate",
+                                        "Climber Arm/Short Guard Plate"
+                                    ]
+                                }
+                            ],
+                            "moves": "Climber Arm"
+                        }
+                    ]
                 },
                 {
                     "title": "Leave the climber out",
