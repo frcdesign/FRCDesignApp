@@ -12,6 +12,7 @@ import {
     type Material,
     Matrix4,
     Mesh,
+    MathUtils,
     MeshBasicMaterial,
     MeshStandardMaterial,
     MOUSE,
@@ -102,7 +103,7 @@ import {
 } from "./page-renderers";
 import { passGestures } from "./pin-gestures";
 import { amountsAt, eased, partOf, uneased } from "./playback";
-import { RUNNING_SPEED } from "./running";
+import { moversOf, RUNNING_SPEED } from "./running";
 import { poseIn } from "./sequences";
 import {
     type Drawn,
@@ -161,6 +162,8 @@ const SEEN_LAYER = 2;
 const CLOCKED = Math.PI;
 /** The most of a frame spent drawing parts another way, in ms, for the view to still turn meanwhile. */
 const REDRAWING_MS = 25;
+/** That on a slow computer, whose frames would otherwise be mostly spent drawing what's there so far. */
+const REDRAWING_SLOWLY_MS = 150;
 /** How many triangles are in all that a page's viewer draws before low detail makes its parts simpler, which takes a while. */
 const HEAVY = 1_500_000;
 /** That in a page, which could be scrolling. */
@@ -649,11 +652,18 @@ export class AssemblyStage {
         this.renderer.domElement.style.visibility = "";
     }
 
+    /** When the last of it was drawn another way, while there's more to. */
+    private redrawnAt?: number;
+
     private readonly redrawSome = () => {
         this.redrawing = undefined;
         const { simplifier, detail } = this;
         const start = performance.now();
-        const most = this.isInPage ? REDRAWING_IN_PAGE_MS : REDRAWING_MS;
+        // What it took to draw what the last one left
+        const drawing = start - (this.redrawnAt ?? start);
+        const most = this.isInPage
+            ? REDRAWING_IN_PAGE_MS
+            : MathUtils.clamp(drawing, REDRAWING_MS, REDRAWING_SLOWLY_MS);
         const done = new Set<number>();
         const needed = this.needed();
         const isHeavy = !this.isInPage || this.trianglesIn(needed) > HEAVY;
@@ -670,6 +680,8 @@ export class AssemblyStage {
         }
         this.dressAll(done);
         this.redraw();
+        this.redrawnAt =
+            this.redrawing === undefined ? undefined : performance.now();
     };
 
     /** Draws every part of some models as they now are. */
@@ -772,11 +784,8 @@ export class AssemblyStage {
                         : [material, material];
                 (child as Mesh).material =
                     child instanceof LineSegments ? edge : face;
-                child.visible =
-                    child instanceof LineSegments
-                        ? this.detail !== "low"
-                        : // A see-through face would show where its decals lie
-                          !child.userData.isDecal || face === material;
+                // A see-through face would show where its decals lie
+                child.visible = !child.userData.isDecal || face === material;
                 // See-through parts are blended in one order, or they'd change color as they pass each other
                 child.renderOrder =
                     face === material || isSelected
@@ -1436,8 +1445,12 @@ export class AssemblyStage {
 
     /** How far a train's fastest part has turned, in radians. */
     private turnedIn(train: number, { amounts }: Position): number {
-        const { mover } = this.trains[train];
-        return mover ? amounts[mover.index] * mover.turns : this.turned[train];
+        const movers = moversOf(this.trains[train]);
+        if (!movers.length) return this.turned[train];
+        return movers.reduce(
+            (sum, { index, turns }) => sum + amounts[index] * turns,
+            0
+        );
     }
 
     /** Turns each train that moves nothing, until something else is shown. */

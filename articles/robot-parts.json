@@ -1,0 +1,580 @@
+{
+    "version": 1,
+    "title": "The parts of a robot",
+    "intro": "Most FRC robots are built from the same few things, whatever the game. Learn what they're called and what each one does, and you can look at any robot, or any other article here, and follow along.",
+    "picture": {
+        "model": {
+            "robot": "reefscape",
+            "pose": "Deployed"
+        }
+    },
+    "sections": [
+        {
+            "id": "whole",
+            "title": "The whole robot",
+            "text": [
+                "A robot is a drivetrain with one or more mechanisms on top. The drivetrain moves the robot around the field. Each mechanism does one job with the game piece, the object that a game is about. In 2025 that was coral, a length of white pipe.",
+                "Teams usually split a robot up this way too, with a few people designing each mechanism."
+            ],
+            "examples": [
+                {
+                    "title": "Reefscape robot: a drivetrain and three mechanisms",
+                    "text": "The intake picks coral up off the floor and hands it to the arm. The elevator lifts the arm, and the arm scores.",
+                    "model": {
+                        "robot": "reefscape",
+                        "file": "Robot.assembly.json",
+                        "parts": [
+                            "Drivetrain",
+                            "Bumpers",
+                            "Intake",
+                            "Elevator",
+                            "Arm"
+                        ],
+                        "pose": "Deployed"
+                    },
+                    "labels": [
+                        {
+                            "name": "Drivetrain",
+                            "parts": ["Drivetrain"]
+                        },
+                        {
+                            "name": "Bumpers",
+                            "parts": ["Bumpers"]
+                        },
+                        {
+                            "name": "Intake",
+                            "parts": ["Intake"]
+                        },
+                        {
+                            "name": "Elevator",
+                            "parts": ["Elevator"]
+                        },
+                        {
+                            "name": "Arm",
+                            "parts": ["Arm"]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "drivetrain",
+            "title": "Drivetrain",
+            "text": [
+                "The frame is a rectangle of aluminum tubes, and everything else bolts to it. A flat plate called the belly pan closes off the bottom. The belly pan holds the electronics and keeps the frame square.",
+                "Most teams now use swerve, with a swerve module in each corner. Each module can turn its own wheel to face any way, so the robot can drive in any direction while facing any other. Teams buy the modules and build the frame.",
+                "Bumpers go all the way around the outside. They're foam on a wooden board, covered in cloth that's red or blue for the team's alliance, with the team's number on it. They come off so that the cloth can be changed between matches."
+            ],
+            "examples": [
+                {
+                    "title": "Reefscape robot: frame and modules",
+                    "text": "Four tubes, or rails, with a module in each corner and the belly pan underneath.",
+                    "model": {
+                        "robot": "reefscape",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": [
+                            "Front Rail",
+                            "Back Rail",
+                            "Left Rail",
+                            "Right Rail",
+                            "Front Left Module",
+                            "Front Right Module",
+                            "Back Left Module",
+                            "Back Right Module",
+                            "Electronics/Belly Pan"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Rails",
+                            "parts": [
+                                "Front Rail",
+                                "Back Rail",
+                                "Left Rail",
+                                "Right Rail"
+                            ]
+                        },
+                        {
+                            "name": "Swerve modules",
+                            "names": ["module"],
+                            "parts": [
+                                "Front Left Module",
+                                "Front Right Module",
+                                "Back Left Module",
+                                "Back Right Module"
+                            ]
+                        },
+                        {
+                            "name": "Belly pan",
+                            "parts": ["Electronics/Belly Pan"]
+                        }
+                    ]
+                },
+                {
+                    "title": "Reefscape robot: bumpers",
+                    "text": "The boards bolt to the frame through brackets, and the foam takes the hits. The cloth isn't drawn.",
+                    "model": {
+                        "robot": "reefscape",
+                        "file": "Bumpers.assembly.json",
+                        "parts": [
+                            "Front Foam",
+                            "Back Foam",
+                            "Left Foam",
+                            "Right Foam",
+                            "Front Board",
+                            "Back Board",
+                            "Left Board",
+                            "Right Board",
+                            "Mount Brackets"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Foam",
+                            "parts": [
+                                "Front Foam",
+                                "Back Foam",
+                                "Left Foam",
+                                "Right Foam"
+                            ]
+                        },
+                        {
+                            "name": "Boards",
+                            "parts": [
+                                "Front Board",
+                                "Back Board",
+                                "Left Board",
+                                "Right Board"
+                            ]
+                        },
+                        {
+                            "name": "Brackets",
+                            "parts": ["Mount Brackets"]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "mechanisms",
+            "title": "Mechanisms",
+            "text": [
+                "These are the ones you'll see most. A robot rarely has them all, and the best ones often have only two or three. [Architecture and block CAD](/aster/articles/architecture) is about choosing them."
+            ],
+            "ways": [
+                {
+                    "title": "Intake",
+                    "text": "An intake picks game pieces up, with spinning wheels or rollers that pull them in. Most fold out over the bumper when they're needed. [Intakes](/aster/articles/intake) has the kinds.",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: an intake that folds out",
+                            "text": "The rollers reach the floor in front of the bumper, then lift the coral into the robot.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Intake.assembly.json",
+                                "parts": ["Arm"]
+                            },
+                            "around": ["Base"],
+                            "moves": "Arm"
+                        }
+                    ]
+                },
+                {
+                    "title": "Elevator",
+                    "text": "An elevator lifts something straight up, with tubes that slide inside each other like a ladder on a fire truck. The part that carries the load is called the carriage. [Rigging an elevator](/aster/articles/elevator) shows what pulls them up.",
+                    "examples": [
+                        {
+                            "title": "Thriftybot Elevator",
+                            "text": "The base stays still, a second stage slides up inside it, and the carriage slides up that.",
+                            "model": {
+                                "robot": "thrifty-elevator",
+                                "file": "Elevator.assembly.json",
+                                "parts": [
+                                    "Base Stage",
+                                    "Second Stage",
+                                    "Carriage"
+                                ],
+                                "pose": "Up"
+                            },
+                            "labels": [
+                                {
+                                    "name": "Base",
+                                    "parts": ["Base Stage"]
+                                },
+                                {
+                                    "name": "Second stage",
+                                    "parts": ["Second Stage"]
+                                },
+                                {
+                                    "name": "Carriage",
+                                    "parts": ["Carriage"]
+                                }
+                            ],
+                            "moves": "all"
+                        }
+                    ]
+                },
+                {
+                    "title": "Arm",
+                    "text": "An arm turns around a pivot, and some also get longer. A small joint at the end is called a wrist. [Driving an arm](/aster/articles/arm-pivot) covers how to turn one.",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: an arm that turns and extends",
+                            "text": "Two stages slide out of the arm, and the wrist at the end carries the intake.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Outer Stage",
+                                    "Middle Stage",
+                                    "Inner Stage",
+                                    "Wrist"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Outer tube",
+                                    "parts": ["Outer Stage"]
+                                },
+                                {
+                                    "name": "Stages",
+                                    "parts": ["Middle Stage", "Inner Stage"]
+                                },
+                                {
+                                    "name": "Wrist",
+                                    "parts": ["Wrist"]
+                                }
+                            ],
+                            "moves": "all"
+                        }
+                    ]
+                },
+                {
+                    "title": "Shooter",
+                    "text": "A shooter throws a game piece with fast wheels, usually on a shaft called the flywheel. A curved plate or set of rollers called the hood sets the angle. What carries game pieces from the intake to the shooter is called an indexer.",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: a flywheel and a hood",
+                            "text": "Balls come up from below, and leave between the flywheel and the hood.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Shooter.assembly.json",
+                                "parts": [
+                                    "Left Flywheel",
+                                    "Right Flywheel",
+                                    "Stealth Wheel 5",
+                                    "Stealth Wheel 6",
+                                    "Stealth Wheel 7",
+                                    "Stealth Wheel 8",
+                                    "Flywheel Shaft",
+                                    "Hood"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Flywheel",
+                                    "parts": [
+                                        "Left Flywheel",
+                                        "Right Flywheel",
+                                        "Stealth Wheel 5",
+                                        "Stealth Wheel 6",
+                                        "Stealth Wheel 7",
+                                        "Stealth Wheel 8",
+                                        "Flywheel Shaft"
+                                    ]
+                                },
+                                {
+                                    "name": "Hood",
+                                    "parts": ["Hood"]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Climber",
+                    "text": "A climber lifts the whole robot off the floor at the end of a match. The weight of the robot is on it, so a climber is slow and very strong.",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: two arms that climb",
+                            "text": "Each arm hooks a bar, and a motor winds in a rope to pull the robot up.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Climber.assembly.json",
+                                "pose": "One Arm Up"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "power",
+            "title": "From a motor to a wheel",
+            "text": [
+                "Nearly everything that moves starts at a motor. Motors spin far too fast and too weakly to use directly, so gears slow them down, and the result is stronger. [Motors and gear ratios](/aster/articles/motors) explains why.",
+                "Gears carry turning between shafts that are close together. A belt on two pulleys, or a chain on two sprockets, reaches further. The last shaft turns the wheel, the arm or whatever has to move.",
+                "Each shaft spins in bearings, which sit in holes in the plates on either side. Spacers keep everything on the shaft in place."
+            ],
+            "examples": [
+                {
+                    "title": "Simple coral robot: one motor, eight wheels",
+                    "text": "Start at the motor and follow the turning along. Small gears turn big ones, belts carry that to each shaft, and the wheels push the coral out.",
+                    "model": {
+                        "robot": "coral-robot",
+                        "file": "Outtake.assembly.json",
+                        "parts": [
+                            "Outtake Motor",
+                            "Motor Pinion",
+                            "Jackshaft Gear",
+                            "Lower Front Gear",
+                            "Upper Belt",
+                            "Lower Belt",
+                            "Drive Belt",
+                            "Upper Back Shaft",
+                            "Upper Front Shaft",
+                            "Lower Back Shaft",
+                            "Lower Front Shaft",
+                            "Jackshaft",
+                            "Upper Back Left Wheel",
+                            "Upper Back Right Wheel",
+                            "Upper Front Left Wheel",
+                            "Upper Front Right Wheel",
+                            "Lower Back Left Wheel",
+                            "Lower Back Right Wheel",
+                            "Lower Front Left Wheel",
+                            "Lower Front Right Wheel"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Outtake Motor"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Motor Pinion",
+                                "Jackshaft Gear",
+                                "Lower Front Gear"
+                            ]
+                        },
+                        {
+                            "name": "Belts",
+                            "parts": ["Upper Belt", "Lower Belt", "Drive Belt"]
+                        },
+                        {
+                            "name": "Shafts",
+                            "parts": [
+                                "Upper Back Shaft",
+                                "Upper Front Shaft",
+                                "Lower Back Shaft",
+                                "Lower Front Shaft",
+                                "Jackshaft"
+                            ]
+                        },
+                        {
+                            "name": "Wheels",
+                            "parts": [
+                                "Upper Back Left Wheel",
+                                "Upper Back Right Wheel",
+                                "Upper Front Left Wheel",
+                                "Upper Front Right Wheel",
+                                "Lower Back Left Wheel",
+                                "Lower Back Right Wheel",
+                                "Lower Front Left Wheel",
+                                "Lower Front Right Wheel"
+                            ]
+                        }
+                    ],
+                    "around": [
+                        "Upper Back Pulley",
+                        "Upper Front Pulley",
+                        "Lower Back Pulley",
+                        "Lower Front Pulley",
+                        "Upper Front Drive Pulley",
+                        "Jackshaft Pulley",
+                        "Shaft Bearings"
+                    ],
+                    "faint": ["Left Side Plate", "Right Side Plate"],
+                    "moves": "all"
+                }
+            ]
+        },
+        {
+            "id": "structure",
+            "title": "What holds it together",
+            "text": [
+                "Long parts are tubes, and flat parts are plates, cut from a sheet of aluminum or plastic. Where two tubes meet, a small plate called a gusset holds the corner. [Frames and structure](/aster/articles/frames) goes further.",
+                "A gearbox is usually two plates with the gears between them. Standoffs or spacers hold the plates apart, and screws go through it all.",
+                "Most of the screws on a robot are the same size, a 10-32, with a lock nut on the end so that they don't shake loose. Rivets hold what never has to come apart."
+            ],
+            "examples": [
+                {
+                    "title": "Simple coral robot: tubes and gussets",
+                    "text": "The bottom of an elevator. Gussets on both sides of each corner keep the uprights straight, held by rivets and a screw.",
+                    "model": {
+                        "robot": "coral-robot",
+                        "file": "Base Stage.assembly.json",
+                        "parts": [
+                            "Left Upright",
+                            "Right Upright",
+                            "Bottom Rail",
+                            "Left Bottom Front Gusset",
+                            "Left Bottom Back Gusset",
+                            "Right Bottom Front Gusset",
+                            "Right Bottom Back Gusset",
+                            "Left Bottom Front Gusset Rivets",
+                            "Left Bottom Back Gusset Rivets",
+                            "Right Bottom Front Gusset Rivets",
+                            "Right Bottom Back Gusset Rivets",
+                            "Left Bottom Front Gusset Screw",
+                            "Left Bottom Back Gusset Screw",
+                            "Right Bottom Front Gusset Screw",
+                            "Right Bottom Back Gusset Screw"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Tubes",
+                            "names": ["upright"],
+                            "parts": [
+                                "Left Upright",
+                                "Right Upright",
+                                "Bottom Rail"
+                            ]
+                        },
+                        {
+                            "name": "Gussets",
+                            "parts": [
+                                "Left Bottom Front Gusset",
+                                "Left Bottom Back Gusset",
+                                "Right Bottom Front Gusset",
+                                "Right Bottom Back Gusset"
+                            ]
+                        },
+                        {
+                            "name": "Rivets",
+                            "parts": [
+                                "Left Bottom Front Gusset Rivets",
+                                "Left Bottom Back Gusset Rivets",
+                                "Right Bottom Front Gusset Rivets",
+                                "Right Bottom Back Gusset Rivets"
+                            ]
+                        },
+                        {
+                            "name": "Screws",
+                            "parts": [
+                                "Left Bottom Front Gusset Screw",
+                                "Left Bottom Back Gusset Screw",
+                                "Right Bottom Front Gusset Screw",
+                                "Right Bottom Back Gusset Screw"
+                            ]
+                        }
+                    ],
+                    "around": []
+                },
+                {
+                    "title": "FRC 2910, 2025: a gearbox between plates",
+                    "text": "Two plates hold every shaft at both ends, so the gears stay lined up.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Left Inner Gearbox Plate",
+                            "Left Outer Gearbox Plate",
+                            "60t Gear 1",
+                            "60t Gear 2",
+                            "16t Gear",
+                            "Left 36t Gear"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Plates",
+                            "parts": [
+                                "Left Inner Gearbox Plate",
+                                "Left Outer Gearbox Plate"
+                            ]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "60t Gear 1",
+                                "60t Gear 2",
+                                "16t Gear",
+                                "Left 36t Gear"
+                            ]
+                        }
+                    ],
+                    "around": ["Pivot Output Shaft"]
+                }
+            ]
+        },
+        {
+            "id": "electronics",
+            "title": "Electronics",
+            "text": [
+                "Power starts at one 12 volt battery and goes through the main breaker, which is the robot's on and off switch. From there the power distribution board splits the power up, with a wire and a smaller breaker for each motor.",
+                "The robot controller is the computer that runs the team's code. The radio connects that computer to the drivers. A pair of thin wires called CAN, which goes from one device to the next, connects it to the motors and sensors. Sensors tell the code what the robot can't see for itself, such as how far an arm has turned or whether a game piece is in.",
+                "Everything sits low and flat, where people can reach it. The battery is the heaviest single part, so where it goes matters to how the robot balances."
+            ],
+            "examples": [
+                {
+                    "title": "Reefscape robot: on the belly pan",
+                    "text": "Only the signal light is somewhere else. That's up on the elevator, where everyone can see whether the robot is on.",
+                    "model": {
+                        "robot": "reefscape",
+                        "file": "Electronics.assembly.json",
+                        "parts": [
+                            "Battery",
+                            "Main Breaker",
+                            "Power Distribution Hub",
+                            "SystemCore",
+                            "Robot Radio",
+                            "Pigeon"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Battery",
+                            "parts": ["Battery"]
+                        },
+                        {
+                            "name": "Main breaker",
+                            "parts": ["Main Breaker"]
+                        },
+                        {
+                            "name": "Power distribution board",
+                            "parts": ["Power Distribution Hub"]
+                        },
+                        {
+                            "name": "Robot controller",
+                            "parts": ["SystemCore"]
+                        },
+                        {
+                            "name": "Radio",
+                            "parts": ["Robot Radio"]
+                        },
+                        {
+                            "name": "Gyro",
+                            "parts": ["Pigeon"]
+                        }
+                    ],
+                    "from": [0.6, -1, 1.4],
+                    "around": ["Belly Pan", "Battery Tray", "Battery Strap"]
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "WPILib: Every part of the control system",
+            "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html"
+        },
+        {
+            "title": "REV: FRC robot basics guide",
+            "url": "https://www.revrobotics.com/content/docs/FRC-Robot-Basics-Guide.pdf"
+        }
+    ]
+}

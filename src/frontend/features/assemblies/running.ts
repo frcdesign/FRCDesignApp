@@ -4,7 +4,8 @@ import {
 } from "../../../../skill/src/assembly/motion.ts";
 import type {
     AssemblyScene,
-    ScenePart
+    ScenePart,
+    SceneTrain
 } from "../../../../skill/src/assembly/scene.ts";
 import type { Moved, Playing } from "./assembly-stage";
 
@@ -18,6 +19,10 @@ const WHOLE = 2 * Math.PI;
 const UNLIMITED_TURNS = 12;
 
 export const RUNNING_SPEED = TURNS_A_SECOND * WHOLE;
+
+/** What a train moves, each adding to how far it turns. */
+export const moversOf = ({ mover, also = [] }: SceneTrain) =>
+    mover ? [mover, ...also] : [];
 
 /** Whether there's anything to see once an assembly's motors run. */
 export function canRun(scene: AssemblyScene): boolean {
@@ -34,11 +39,16 @@ export function playRunning(scene: AssemblyScene): Playing | undefined {
     const seconds = stops.slice(1).map((stop, i) =>
         Math.max(
             0,
-            ...trains.flatMap(({ mover }) => {
-                if (!mover) return [];
-                const { id } = motion.movers[mover.index];
-                const by = (stop[id] ?? 0) - (stops[i][id] ?? 0);
-                return [Math.abs(by * mover.turns) / RUNNING_SPEED];
+            ...trains.map((train) => {
+                const turned = moversOf(train).reduce(
+                    (sum, { index, turns }) => {
+                        const { id } = motion.movers[index];
+                        const by = (stop[id] ?? 0) - (stops[i][id] ?? 0);
+                        return sum + by * turns;
+                    },
+                    0
+                );
+                return Math.abs(turned) / RUNNING_SPEED;
             })
         )
     );
@@ -127,8 +137,8 @@ function stopsOf({ trains = [], motion, parts }: AssemblyScene): Moved[] {
     const ends = movers.flatMap(({ id, range, follows }, i) => {
         if (follows || solved.has(i) || idlers.has(i)) return [];
         if (range) return [{ id, from: range[0], to: range[1] }];
-        const train = trains.find(({ mover }) => mover?.index === i);
-        const { turns } = train?.mover ?? {};
+        const { turns } =
+            trains.flatMap(moversOf).find(({ index }) => index === i) ?? {};
         if (!turns) return [];
         return [{ id, from: 0, to: (UNLIMITED_TURNS * WHOLE) / turns }];
     });
