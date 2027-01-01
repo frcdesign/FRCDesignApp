@@ -71,36 +71,21 @@
       "gauge": 10,
       "from": "Drivetrain/Power Distribution Panel.channel21",
       "to": "Pivot/Pivot Kraken 1.powerLead",
-      "through": [
-        "Drivetrain/Wire Grommet 2.bore",
-        "Drivetrain/Wire Grommet 1.bore",
-        "Drivetrain/Belly Pan.leftTurn",
-        "Drivetrain/Belly Pan.leftRear",
-        "Drivetrain/Belly Pan.leftFront"
-      ]
+      "through": ["Drivetrain/Wire Grommet 2.bore", "Drivetrain/Wire Grommet 1.bore", "Drivetrain/Belly Pan.leftRear", "Drivetrain/Belly Pan.leftFront"]
     },
     "Pivot 2 Power": {
       "wire": "power",
       "gauge": 10,
       "from": "Drivetrain/Power Distribution Panel.channel22",
       "to": "Pivot/Pivot Kraken 2.powerLead",
-      "through": [
-        "Drivetrain/Wire Grommet 2.bore",
-        "Drivetrain/Wire Grommet 1.bore",
-        "Drivetrain/Belly Pan.leftTurn",
-        "Drivetrain/Belly Pan.leftRear"
-      ]
+      "through": ["Drivetrain/Wire Grommet 2.bore", "Drivetrain/Wire Grommet 1.bore", "Drivetrain/Belly Pan.leftRear"]
     },
     "Pivot 3 Power": {
       "wire": "power",
       "gauge": 10,
       "from": "Drivetrain/Power Distribution Panel.channel23",
       "to": "Pivot/Pivot Kraken 3.powerLead",
-      "through": [
-        "Drivetrain/Wire Grommet 2.bore",
-        "Drivetrain/Wire Grommet 1.bore",
-        "Drivetrain/Belly Pan.leftTurn"
-      ]
+      "through": ["Drivetrain/Wire Grommet 2.bore", "Drivetrain/Wire Grommet 1.bore"]
     },
     "Extension 1 Power": {
       "wire": "power",
@@ -341,16 +326,7 @@
       "gauge": 22,
       "from": "Drivetrain/Pigeon.wires",
       "to": "Drivetrain/Front Left Swerve.encoderWire",
-      "through": [
-        "Drivetrain/Belly Pan.crossLeft",
-        "Drivetrain/Wire Grommet 2.bore",
-        "Drivetrain/Wire Grommet 1.bore",
-        "Drivetrain/Belly Pan.leftTurn",
-        "Drivetrain/Belly Pan.leftRear",
-        "Drivetrain/Belly Pan.leftFront",
-        "Drivetrain/Belly Pan.leftCorridor",
-        "Drivetrain/Front Left Swerve.drop"
-      ]
+      "through": ["Drivetrain/Belly Pan.crossLeft", "Drivetrain/Wire Grommet 2.bore", "Drivetrain/Wire Grommet 1.bore", "Drivetrain/Belly Pan.leftRear", "Drivetrain/Belly Pan.leftFront", "Drivetrain/Belly Pan.leftCorridor", "Drivetrain/Front Left Swerve.drop"]
     },
     "Back Left Encoder Power": {
       "wire": "power",
@@ -522,11 +498,7 @@
       "gauge": 22,
       "from": "Drivetrain/RoboRIO.signalLight",
       "to": "Pivot/Signal Light.wires",
-      "through": [
-        "Drivetrain/Belly Pan.canFront",
-        "Drivetrain/Belly Pan.canOuter",
-        "Drivetrain/Belly Pan.canRear"
-      ]
+      "through": ["Drivetrain/Belly Pan.canOuter", "Drivetrain/Belly Pan.canRear"]
     },
     "Left Wheel Power": {
       "wire": "power",

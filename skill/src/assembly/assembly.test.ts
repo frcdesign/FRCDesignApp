@@ -8588,9 +8588,15 @@ describe("a routed wire", () => {
     });
 
     it("says where it has no room to bend", () => {
-        expect(about(wired({ at: [[2.2, 3, 90]] }))[0]).toMatch(
+        expect(about(wired({ at: [[1.3, 4.5, 90]] }))[0]).toMatch(
             /^wire-route Wire Wire has (no room to bend|to loop around) between Start and Pan\.$/
         );
+    });
+
+    it("lies the way it's going in a tie, whichever way the tie was turned", () => {
+        const lineAt = (turn: number) =>
+            wired({ at: [[10, 4, turn]] }).parts.find(isCable)!.cable.length;
+        expect(lineAt(20)).toBeCloseTo(lineAt(0), 1);
     });
 
     it("mustn't pass through what it's tied to", () => {

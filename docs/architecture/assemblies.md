@@ -187,6 +187,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   an arm isn't drawn.
 - **A wire is routed by its own FeatureScript router** (`featurescripts/wiring/wireRoute.fs`),
   which bends it no tighter than its gauge allows. A wire may bend over the edge of what it's tied to, but never passes through it.
+- **A tie holds a wire, but doesn't point it.** Between ties a wire lies in the widest
+  bends there's room for, as a real one does, so `cables.ts` works out which way it runs
+  through each tie from where it comes from and goes. In a tie through two holes it leans
+  only as far as they leave room. Only holes, ties on walls, and ties
+  beside moving parts keep the way they're given.
 - **A wire is cut where it goes from one moving part to another.** Each stretch is
   routed once, at the start, and moves with what it's tied to. Between two it's a
   loop of one length, the longest it needs in any pose or at any limit, drawn as a
