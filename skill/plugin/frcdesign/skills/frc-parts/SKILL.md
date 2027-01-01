@@ -34,45 +34,50 @@ person's project, by its full path, since `get` writes to the folder it's run fr
 node "<this skill's folder>/scripts/parts.mjs" <command>
 ```
 
-| Command                            | Gives                                                             |
-| ---------------------------------- | ----------------------------------------------------------------- |
-| `list`                             | Every kind of part                                                |
-| `find <words>`                     | Parts matching every word, and each vendor's part number for them |
-| `options <part> [INPUT=OPTION...]` | What's left to choose, given the choices so far                   |
-| `stock [words]`                    | Tube, shaft, nut strip and energy chain, by part number           |
-| `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
-| `get <part number>`                | The same, for a vendor's part number                              |
-| `gearing <gears, belt or chain>`   | Pairs sold for a ratio, and how far apart they go                 |
-| `fit <width or screw>`             | How big to make the hole for a shaft, bearing or screw            |
-| `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
-| `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
-| `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD               |
-| `assembly drives <file>`           | How each motor is geared, what it has to hold up, and its speed   |
-| `assembly ratio <file> [part]`     | How fast it moves at each ratio, and sold gears for a good one    |
-| `assembly sweep <file>`            | What hits on the way from one pose to another                     |
-| `assembly shafts <file>`           | What's on each shaft in order. `--stack` places it, end to end    |
-| `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it          |
-| `assembly energy-chains <file>`    | Imported solids that are energy chains, and how to make them move |
-| `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |
-| `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one       |
-| `assembly show <file>`             | A picture of it, and where each part is                           |
-| `assembly bom <file>`              | What to order, cut, print and make, counted                       |
-| `assembly view <file>`             | A 3D web page of it for the person, which follows each save       |
-| `assembly export <file>`           | One STEP file of it, which Onshape opens as an assembly           |
-| `assembly import <STEP file>`      | Assembly files from another CAD program's export                  |
-| `assembly swaps <file>`            | Which parts of an import the library has. `--apply` swaps them    |
-| `assembly publish <file>`          | Shows it on the team's page in Aster                              |
-| `assembly comments <file>`         | What people asked in `view`, with any screenshots                 |
-| `assembly listen <file>`           | Waits for the next comment there, for you to answer               |
-| `articles [topic or robot]`        | Aster's wiki: ways to build part of a robot, and what each costs  |
-| `login`                            | Signs in to FRCDesignApp. `--wait` ends once the person connects  |
-| `robots`                           | Those robots, and how many comments are open on each              |
-| `robot pull <robot>`               | The files one is designed in, to change and publish               |
-| `robot propose <robot> <title>`    | A copy of one to model an idea in, for the team to decide on      |
-| `robot comments <robot>`           | What the team asked on one, with any screenshots                  |
-| `robot comment <robot> <text>`     | Points something out on one, for the team to look at              |
-| `robot listen <robot>`             | Waits for the team's next comment on it, for you to answer        |
-| `robot diff <robot>`               | What changed between two of its versions                          |
+| Command                            | Gives                                                               |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| `list`                             | Every kind of part                                                  |
+| `find <words>`                     | Parts matching every word, and each vendor's part number for them   |
+| `options <part> [INPUT=OPTION...]` | What's left to choose, given the choices so far                     |
+| `stock [words]`                    | Tube, shaft, nut strip and energy chain, by part number             |
+| `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files        |
+| `get <part number>`                | The same, for a vendor's part number                                |
+| `gearing <gears, belt or chain>`   | Pairs sold for a ratio, and how far apart they go                   |
+| `fit <width or screw>`             | How big to make the hole for a shaft, bearing or screw              |
+| `assembly check <file>`            | Problems in an assembly, and guidance on what lasts                 |
+| `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again    |
+| `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD                 |
+| `assembly drives <file>`           | How each motor is geared, what it has to hold up, and its speed     |
+| `assembly ratio <file> [part]`     | How fast it moves at each ratio, and sold gears for a good one      |
+| `assembly sweep <file>`            | What hits on the way from one pose to another                       |
+| `assembly path <file>`             | How a game piece goes through the robot, and what squeezes it       |
+| `assembly shafts <file>`           | What's on each shaft in order. `--stack` places it, end to end      |
+| `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it            |
+| `assembly energy-chains <file>`    | Imported solids that are energy chains, and how to make them move   |
+| `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in       |
+| `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one         |
+| `assembly show <file>`             | A picture of it, and where each part is                             |
+| `assembly bom <file>`              | What to order, cut, print and make, counted                         |
+| `assembly view <file>`             | A 3D web page of it for the person, which follows each save         |
+| `assembly export <file>`           | One STEP file of it, which Onshape opens as an assembly             |
+| `assembly import <STEP file>`      | Assembly files from another CAD program's export                    |
+| `assembly swaps <file>`            | Which parts of an import the library has. `--apply` swaps them      |
+| `assembly publish <file>`          | Shows it on the team's page in Aster                                |
+| `assembly comments <file>`         | What people asked in `view`, with any screenshots                   |
+| `assembly listen <file>`           | Waits for the next comment there, for you to answer                 |
+| `articles [topic or robot]`        | Aster's wiki: ways to build part of a robot, and what each costs    |
+| `team`                             | How the person's teams build, and their own reference material      |
+| `team set <what>=<text>...`        | Keeps some of that, for every robot and teammate                    |
+| `team add <title>`                 | Keeps a link (`--url`) or notes (`--note`, `--text`) to design from |
+| `team reference <id>`              | Downloads one of their references, to read                          |
+| `login`                            | Signs in to FRCDesignApp. `--wait` ends once the person connects    |
+| `robots`                           | Those robots, and how many comments are open on each                |
+| `robot pull <robot>`               | The files one is designed in, to change and publish                 |
+| `robot propose <robot> <title>`    | A copy of one to model an idea in, for the team to decide on        |
+| `robot comments <robot>`           | What the team asked on one, with any screenshots                    |
+| `robot comment <robot> <text>`     | Points something out on one, for the team to look at                |
+| `robot listen <robot>`             | Waits for the team's next comment on it, for you to answer          |
+| `robot diff <robot>`               | What changed between two of its versions                            |
 
 `list` and `find` cover FRC parts; add `--ftc` for FTC's instead. `find` also takes `--vendor NAME` and `--limit N`.
 `get` writes to `./parts`, or `--out DIR`. Its picture is from `--view iso`, or `front`, `back`, `left`, `right`, `top`,
@@ -99,7 +104,8 @@ number. Don't quote a size, mass or part number from memory for a part the libra
 
 To put parts together, write an assembly file, `NAME.assembly.json`, in the person's project, and `check` it after every
 change. Divide a robot into its mechanisms, such as a drivetrain, bumpers, intake, elevator and arm, with everything on it in one
-of them. A new design starts as block CAD: every wheel, roller and tube, rough plates, block swerves and bumpers, with no motors or gears. Mark it with `"stage": "block"`, and only its layout is checked until the team settles it. [references/block-cad.md](references/block-cad.md) says how to go round quickly: read it before you start a robot or a mechanism. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
+of them. **Before a new robot or mechanism, read [references/brief.md](references/brief.md)**: agree what it's for, ask only what the team hasn't said already, and start each mechanism from one that's been built, saying what you changed.
+A new design starts as block CAD: every wheel, roller and tube, rough plates, block swerves and bumpers, with no motors or gears. Mark it with `"stage": "block"`, and only its layout is checked until the team settles it. [references/block-cad.md](references/block-cad.md) says how to go round quickly: read it before you start a robot or a mechanism. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
 other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
 `comments` if `check` counts any as open. Always answer a question someone left there.
 

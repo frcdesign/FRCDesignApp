@@ -58,6 +58,31 @@ export async function apiPut<T>(
     return handleResponse<T>(response, "PUT", path);
 }
 
+/** {@link apiPost} for a file, sent as it is. */
+export async function apiPostFile<T>(
+    path: string,
+    file: Blob,
+    options?: QueryOptions
+): Promise<T> {
+    const response = await fetch(getUrl(path, options?.query), {
+        method: "POST",
+        headers: { ...baseHeaders(), "Content-Type": file.type },
+        body: file,
+        signal: options?.signal
+    });
+    return handleResponse<T>(response, "POST", path);
+}
+
+/** {@link apiPut} for plain text. */
+export async function apiPutText(path: string, text: string): Promise<void> {
+    const response = await fetch(getUrl(path), {
+        method: "PUT",
+        headers: { ...baseHeaders(), "Content-Type": "text/plain" },
+        body: text
+    });
+    await handleResponse(response, "PUT", path);
+}
+
 interface QueryOptionsWithCacheId extends QueryOptions {
     cacheId?: string | number;
 }

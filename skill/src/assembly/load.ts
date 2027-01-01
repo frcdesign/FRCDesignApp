@@ -58,6 +58,7 @@ import {
 import { namedSprings, type Spring, springRuns } from "./springs.ts";
 import { piecesOf } from "./rope-path.ts";
 import { readSettings, type Settings } from "./settings.ts";
+import { type Sequence, sequencesIn } from "./sequences.ts";
 import { type Stage, stageAt } from "./stage.ts";
 import { aroundNamed, eachFile } from "./names.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
@@ -216,6 +217,8 @@ export interface Assembly {
     assemblies: SubAssembly[];
     /** `start` first. */
     poses: string[];
+    /** What it does one pose after another. */
+    sequences: Sequence[];
     /** Where each of `parts` is in a pose. */
     placed: (pose: string) => Frame[];
     /** Whether a pose leaves a game piece out. */
@@ -352,6 +355,11 @@ export class Loader {
                 `startingPose is ${file.startingPose}, which isn't one of its poses`
             );
         }
+        if (file.shownPose && !poses.includes(file.shownPose)) {
+            throw new PartsError(
+                `shownPose is ${file.shownPose}, which isn't one of its poses`
+            );
+        }
         const made: Part[] = [];
         const { held, joints, movers, heldBy } = placements(file, entries);
         for (const entry of entries.values()) {
@@ -453,8 +461,18 @@ export class Loader {
             return found;
         };
         poses.forEach(positionIn);
+        const connectorAt = (reference: string) =>
+            heldBy("The robot", "", reference);
         return {
             file,
+            sequences: sequencesIn({
+                file,
+                parts,
+                places,
+                poses,
+                connectorAt,
+                positionIn
+            }),
             stage: stageAt(start, file),
             settings,
             checks: this.library.checks,
@@ -488,7 +506,7 @@ export class Loader {
             motion,
             places,
             positionIn,
-            connectorAt: (reference) => heldBy("The robot", "", reference),
+            connectorAt,
             placedAssemblies: (pose) =>
                 assemblies.map(
                     ({ id }) => framesOf(held.get(id)![0], positionIn(pose))[0]

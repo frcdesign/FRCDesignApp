@@ -275,7 +275,9 @@
         },
         "Pivot Motor": {
             "part": "motors/krakenX60",
-            "choices": { "wiring": "RING_TERMINALS" },
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
             "on": "Motor Plate.motor.back",
             "flip": true
         },
@@ -344,10 +346,10 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.7675,
+            "length": 0.7375,
             "material": "PLA",
             "on": "Middle Shaft",
-            "at": [0, 0, 1.41],
+            "at": [0, 0, 1.44],
             "fixedTo": ["Middle Shaft"]
         },
         "Output Shaft": {
@@ -364,7 +366,7 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.56,
+            "length": 0.59,
             "material": "PLA",
             "on": "Output Shaft",
             "at": [0, 0, 0.3225],
@@ -375,10 +377,10 @@
             "profile": "round",
             "across": 0.75,
             "bore": 0.64,
-            "length": 0.3775,
+            "length": 0.3625,
             "material": "PLA",
             "on": "Output Shaft",
-            "at": [0, 0, 1.8],
+            "at": [0, 0, 1.815],
             "fixedTo": ["Output Shaft"]
         },
         "Shaft Washers": {
@@ -440,7 +442,7 @@
                 "teeth": "T18_STEEL"
             },
             "on": "Middle Shaft",
-            "at": [0, 0, 1.15],
+            "at": [0, 0, 1.18],
             "fixedTo": ["Middle Shaft"]
         },
         "Second Gear": {
@@ -452,13 +454,13 @@
                 "teeth": "T54_ALUMINUM"
             },
             "on": "Output Shaft",
-            "at": [0, 0, 1.15],
+            "at": [0, 0, 1.18],
             "fixedTo": ["Output Shaft"]
         },
         "Output Sprocket": {
             "partNumber": "WCP-0558",
             "on": "Output Shaft",
-            "at": [0, 0, 1.605],
+            "at": [0, 0, 1.62],
             "fixedTo": ["Output Shaft"]
         },
         "Chain Idler": {
@@ -551,23 +553,6 @@
             "shape": "shaft",
             "stock": "WCP-2022",
             "length": 28.618,
-            "connectors": {
-                "half": {
-                    "at": [
-                        [0, 0, 14.1045],
-                        [0, 0, 13.6045],
-                        [0, 0, 13.1045],
-                        [0, 0, 14.768],
-                        [0, 0, 15.268]
-                    ]
-                },
-                "quarter": {
-                    "at": [[0, 0, 12.7295]]
-                },
-                "eighth": {
-                    "at": [[0, 0, 15.5805]]
-                }
-            },
             "at": [-11.75, 7.6, -12.809],
             "xAxis": [0.2171, -0.9761, 0],
             "moves": {
@@ -584,7 +569,7 @@
                 "bore": "HXL",
                 "teeth": "T36_ALUMINUM"
             },
-            "at": [0, 0, 14.414]
+            "at": [0, 0, 14.429]
         },
         "Pivot Encoder": {
             "partNumber": "REV-11-1271",
@@ -651,13 +636,13 @@
         {
             "check": "shaft-slide",
             "parts": ["Pivot Shaft"],
-            "why": "The collars on it hold it, in Intake",
+            "why": "The collar on it holds it, in Intake",
             "alone": true
         },
         {
             "check": "arm-drive",
             "parts": ["Pivot Shaft", "Pivot Sprocket"],
-            "why": "The shaft is clamped to the intake's arms, in Intake",
+            "why": "The shaft turns the intake's arms through hubs, in Intake",
             "alone": true
         }
     ]

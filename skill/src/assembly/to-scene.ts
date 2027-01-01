@@ -13,8 +13,11 @@ import type {
     AssemblyDocument,
     AssemblyScene,
     SceneLimits,
-    SceneModel
+    SceneModel,
+    SceneSequence
 } from "./scene.ts";
+import { piecePaths, touchingOn } from "./piece-path.ts";
+import { playedStops, sequenceMover, withSequences } from "./sequences.ts";
 import { MM_IN } from "./shapes.ts";
 import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
@@ -48,15 +51,34 @@ export function toScene(
     fileOf: (path: string) => string
 ): AssemblyScene {
     const { file, parts, poses, placed, isLeftOut } = assembly;
-    const { motion, places, slides } = withSlides(assembly);
+    const slid = withSlides(assembly);
+    const { slides } = slid;
+    const { motion, places } = withSequences(assembly, slid);
     const models: SceneModel[] = [];
     const indices = new Map<string, number>();
     const { trains, spins, loops } = spinsOf(assembly, slides);
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
+    const paths = new Map(
+        piecePaths(assembly).map((path) => [path.sequence, path])
+    );
+    const sequences = assembly.sequences.map(
+        (sequence): SceneSequence => ({
+            name: sequence.name,
+            mover: sequenceMover(sequence.name),
+            steps: sequence.steps.map(({ pose }) => pose),
+            stops: playedStops(assembly, sequence),
+            piece: sequence.piece && {
+                part: sequence.piece.part.id,
+                shownBy: sequence.piece.shownBy,
+                touching: touchingOn(paths.get(sequence.name)!)
+            }
+        })
+    );
     return {
         name: file.name,
         units: file.units,
         poses,
+        ...(sequences.length && { sequences }),
         models,
         motion: {
             ...motion,
@@ -135,6 +157,7 @@ export function toScene(
             }))
         ),
         startingPose: assembly.file.startingPose,
+        shownPose: assembly.file.shownPose,
         limits: limitsOf(assembly),
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,

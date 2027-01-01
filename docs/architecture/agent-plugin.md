@@ -14,7 +14,7 @@ part modeled by hand needs Onshape to export it, so it isn't there: for an admin
 
 ## Invariants
 
-- The plugin runs offline, but for `assembly publish`, `login`, `logout`, `robots`,
+- The plugin runs offline, but for `assembly publish`, `login`, `logout`, `team`, `robots`,
   `robot`, which reach the app's hosted robots ([aster.md](./aster.md)), and `library`, which reaches
   its libraries, when someone asks for it. It never calls Onshape itself, and needs nothing installed but
   Node.

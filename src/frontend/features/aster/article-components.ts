@@ -171,7 +171,8 @@ export const ARTICLE_COMPONENTS: readonly ArticleComponent[] = [
     ),
     component(
         "Hub",
-        "Joins a wheel, sprocket or arm to a shaft, usually with a ring of screws."
+        "Joins a wheel, sprocket or arm to a shaft, usually with a ring of screws.",
+        ["motionx hub", "hub"]
     ),
     component(
         "Tube",
