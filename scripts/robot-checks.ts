@@ -34,8 +34,8 @@ export function countsOf(found: readonly [string, Finding[]][]): Counts {
 /** Two parts that overlap, as `A | B`, and by how much when someone looked, in inches. */
 type Pairs = Record<string, number>;
 
-/** Deeper than it was by this much is worth another look, in inches. */
-const DEEPER = 0.01;
+/** Deeper than it was by this much is worth another look, in inches. Less can be how finely a part is drawn. */
+const DEEPER = 0.03;
 
 /** A library robot's `overlaps.json`: each of its overlaps, in one of these. */
 export interface Overlaps {

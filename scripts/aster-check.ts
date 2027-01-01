@@ -38,7 +38,8 @@ if (!robots.length) {
 await Promise.all([loadGeometryKernel(), loadSandbox()]);
 const library = await partLibrary(root, "examples");
 for (const { id, name, file } of robots) {
-    const loader = new Loader(library, { isDrawn: false });
+    // Drawn as the build draws them, so that both measure the same
+    const loader = new Loader(library);
     const found = foundOn(loader.load(`${root}/robots/${id}/${file}`));
     console.log(`\n${name}`);
     for (const [kind, findings] of found) {

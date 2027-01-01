@@ -267,7 +267,7 @@
         "Drivetrain/Brake Switch 1 | Drivetrain/Button Mount": 0.019,
         "Drivetrain/CANdle | Drivetrain/Electronics Plate": 0.077,
         "Drivetrain/Color Sensor Cover 1 | Drivetrain/Color Sensor Light Pipe": 0.007,
-        "Drivetrain/Main Breaker | Drivetrain/Main Breaker Shield": 0.017,
+        "Drivetrain/Main Breaker | Drivetrain/Main Breaker Shield": 0.066,
         "Drivetrain/RoboRIO | Drivetrain/RoboRIO Cover": 0.004,
         "Kickstand/Left Kickstand Arm | Pivot/Left Bushing": 0.011,
         "Kickstand/Right Kickstand Arm | Pivot/Right Bushing": 0.01,
