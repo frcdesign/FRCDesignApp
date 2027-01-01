@@ -56,7 +56,7 @@
     "Starting": {
       "Intake/Intake Arm": -141,
       "Elevator/Elevator Stage": 0,
-      "Elevator/Elevator Carriage": 0,
+      "Elevator/Elevator Carriage": 1,
       "Elevator/Gripper Arm": -81,
       "Climber/Climber Arm": 117
     },

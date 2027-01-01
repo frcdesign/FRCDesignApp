@@ -371,7 +371,7 @@
             "title": "The elevator",
             "text": [
                 "The elevator is continuous, driven by belt that runs inside the tubes. Two Kraken X60s drive it at 5:1, and it goes from bottom to top in about 0.6 seconds.",
-                "The gearbox lies in line with the elevator and bolts to the frame, so the motors are as low as they can go. Each motor drives the belt on one side.",
+                "The gearbox lies in line with the elevator and bolts to the frame, so the motors sit low. Each motor drives the belt on one side.",
                 "Printed idlers turn the belt where there's room. Where a printed one would be too thin, inside the smaller tubes, they're aluminum. The bearings sit right under the belt, so the print carries less of the load.",
                 "The braces at the back are plain 1x1 tube, bolted at both ends. That only works as each one leans in one direction. A brace that leans two ways is easier with ball joints."
             ],
@@ -606,7 +606,7 @@
                 "The climber is an arm with two padded tubes that catch the cage. A rope winds onto a spool and pulls the arm up, at 18:1, and the robot goes up with it. Surgical tubing swings the arm out.",
                 "The long curved guides make the cage easy to hit, and leave nothing for it to catch on. Collars stop the cage sliding off the tubes.",
                 "A ratchet keeps the robot up after the power goes off, but a ratchet turns only one way. They wind the rope onto the spool backwards to start with. The spool turns the one way the ratchet allows, lets the rope out until there's none left, and then winds it back in from the other side.",
-                "Most of the climber ties into the elevator's upright, which is already the stiffest part of the robot."
+                "The climber's plates bolt to the elevator's upright, so the lift goes straight into the 2x2 tube."
             ],
             "examples": [
                 {
