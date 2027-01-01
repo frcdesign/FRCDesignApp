@@ -194,9 +194,11 @@ a robot or a proposal for one a design.
   oldest, is so that no design goes without someone deciding it.
 - **Agents publish without asking, and people review after.** A comment shows the version made for
   it, with what changed and a way to undo it. Waiting for a yes left finished fixes where nobody
-  could see them. A redesign is still a proposal, since undoing one wastes more than it teaches.
-- **What a comment is after says how far an agent goes.** `auto` leaves it to the agent, `change` asks
-  for the fix outright, `proposal` never touches the robot, and `note` asks for nothing.
+  could see them. A redesign nobody asked for is still a proposal, since undoing one wastes more than it teaches.
+- **What a comment is after says how far an agent goes.** `auto` leaves it to the agent, `change` is a
+  small fix, `update` a large one on the robot itself, `proposal` never touches the robot, and `note` asks for nothing.
+- **A small fix never grows by itself.** Where it needs more, an agent changes nothing and says so, since a mechanism
+  redesigned for the sake of one screw is a decision taken from the team. Going larger is their choice.
 - **The command works out what was renamed**, since the server opens no files: only the same shape,
   in the same place or the only one like it. An agent says the rest.
 - **Someone who was away is told once they're back**, by the newest version their browser has seen.

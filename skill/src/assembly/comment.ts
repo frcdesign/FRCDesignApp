@@ -3,12 +3,13 @@
 export type Author = "team" | "ai";
 
 /**
- * What a comment is after: whatever suits it, a change to the design, an answer, a decision nobody has made yet, an idea
- * modeled to look at, or nothing.
+ * What a comment is after: whatever suits it, a small fix, a large update, an answer, ways to go, an experiment modeled in a
+ * copy, or nothing. Saved comments and agents name these, so an id stays as it is when its name in the app changes.
  */
 export const COMMENT_TYPES = [
     "auto",
     "change",
+    "update",
     "question",
     "idea",
     "proposal",
@@ -134,10 +135,10 @@ export function workingSince(): Date {
 
 export const NOT_OPEN = "That comment is resolved.";
 
-/** Whether only the team can resolve it, since whoever asked decides if they understand, or what to do. */
+/** Whether only the team can resolve it, since whoever asked decides if they understand, what to do, or if a large update is right. */
 export function isTeamsToResolve(type: CommentType, askedBy: Author): boolean {
     return type !== "auto" && type !== "change" && askedBy === "team";
 }
 
 export const TEAMS_TO_RESOLVE =
-    "Only the team resolves its own questions, ideas, proposals and notes. Reply, and leave it open.";
+    "Only the team resolves its own large updates, questions, ideas, proposals and notes. Reply, and leave it open.";

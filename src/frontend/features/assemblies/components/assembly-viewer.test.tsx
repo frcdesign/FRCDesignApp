@@ -746,10 +746,12 @@ it("moves the view as each program does", () => {
     );
 });
 
-/** Picks what a new comment's response is to be. */
-const respondWith = async (name: string) => {
-    fireEvent.click(screen.getByRole("combobox", { name: "Response" }));
-    fireEvent.click(await screen.findByRole("option", { name }));
+/** Picks what a new comment is after. */
+const pickType = async (name: string) => {
+    fireEvent.click(screen.getByRole("combobox", { name: "Type" }));
+    fireEvent.click(
+        await screen.findByRole("option", { name: new RegExp(`^${name}`) })
+    );
 };
 
 it("comments on what's picked, with no screenshot", async () => {
@@ -764,7 +766,7 @@ it("comments on what's picked, with no screenshot", async () => {
     expand("Arm");
     await choose("Screws", "Comment");
     screen.getByPlaceholderText("What do you want to change or ask?");
-    await respondWith("Answer");
+    await pickType("Question");
     fireEvent.change(
         screen.getByPlaceholderText("What do you want to understand?"),
         { target: { value: "Use longer ones" } }
@@ -1402,7 +1404,7 @@ it("starts a reply with the option picked, for a person to say why", async () =>
         canPropose: true
     });
     fireEvent.click(rail("Comments"));
-    screen.getByText("Idea");
+    screen.getByText("Options");
     fireEvent.click(screen.getByText("Lighter?"));
     fireEvent.click(screen.getByRole("button", { name: "Screws" }));
     screen.getByText("WCP-0253");
@@ -1595,12 +1597,11 @@ it.each(["blocks", "full"])("asks for a proposal in %s", async (detail) => {
         canPropose: true
     });
     await choose("Drivetrain", "Comment");
-    await respondWith("Propose");
+    await pickType("Experiment");
     if (detail === "full") fireEvent.click(screen.getByText("Detailed"));
-    fireEvent.change(
-        screen.getByPlaceholderText("What should your AI agent model?"),
-        { target: { value: "A climber" } }
-    );
+    fireEvent.change(screen.getByPlaceholderText("What do you want to try?"), {
+        target: { value: "A climber" }
+    });
     fireEvent.click(screen.getByRole("button", { name: "Comment" }));
     await waitFor(() =>
         expect(add).toHaveBeenCalledWith(
@@ -1618,8 +1619,8 @@ it("asks for no proposal where none can be made", async () => {
         canPropose: false
     });
     await choose("Drivetrain", "Comment");
-    await respondWith("Answer");
-    expect(screen.queryByText("Propose")).toBeNull();
+    await pickType("Question");
+    expect(screen.queryByText("Experiment")).toBeNull();
 });
 
 it("closes a part's card on a phone when it's swiped down", () => {

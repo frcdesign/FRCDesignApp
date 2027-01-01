@@ -9014,6 +9014,23 @@ describe("comments", () => {
         expect(answered.howToAnswer).toBeUndefined();
     });
 
+    it("leave a large update to the team to resolve, and not a small fix", async () => {
+        const text = "Make it a four-bar";
+        for (const type of ["update", "change"]) {
+            await post("comments", { text, parts: [], type });
+        }
+        const idOf = async (type: string) =>
+            (await comments()).find((each) => each.type === type)!.id;
+        const resolve = async (type: string) =>
+            run("reply", robot, await idOf(type), "Done", "--resolve");
+        await expect(resolve("update")).rejects.toThrow("Only the team");
+        await resolve("change");
+        expect(await run("comments", robot)).toMatchObject({
+            needReply: 1,
+            howToAnswer: { update: expect.any(String) }
+        });
+    });
+
     it("show which one an agent is on, until it answers", async () => {
         const grip = "comments?file=grip.assembly.json";
         await post(grip, { text: "Wider", parts: ["Base"] });

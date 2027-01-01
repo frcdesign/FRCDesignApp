@@ -135,6 +135,7 @@ gains and costs, and stop there. Change the design only once a person approves i
 
 - **The robot is at an early stage**: mostly blocks, or a mechanism that isn't there yet, so there's little to undo. Still stop
   at each decision.
+- **A comment of type `update` asks for it**: they've chosen a large update, so do it on the robot itself.
 - **They've said clearly what to build**, such as "swap the arm's chain for a 5:1 gearbox on the pivot", or they've told you to
   just do it. "Make the intake better" or "could we fit a climber?" isn't that: it leaves the big choices open, so propose.
 
