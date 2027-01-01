@@ -21,8 +21,9 @@ also sends the open robot to Aster.
   gives it to them alone, and deletes it once they have it, or in a day.
 - An add-in takes messages only from the app, and opens any other site in the
   person's browser.
-- A `fileKey` names one configuration of one part in every release. Files in
-  people's folders are named by it.
+- A `fileKey` names one configuration of one part in every release. SOLIDWORKS
+  parts hold theirs in a property, and in their file name where another part has
+  the plain one.
 - An insert is recorded once the add-in says the part is in, with the part, its
   selection, the program and the add-in's random id, and nothing about the
   person, their files or their designs. `/solidworks` and `/fusion` say so:

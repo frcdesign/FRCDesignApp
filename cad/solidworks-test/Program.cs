@@ -115,11 +115,11 @@ namespace FRCDesignApp.SolidWorks
             );
             passed &= Check(
                 "each configuration has one file, whose name Windows takes",
-                files.SequenceEqual(new[] { "Bearing 1 2 hex abc.SLDPRT", "Bearing 1 2 hex def.SLDPRT" })
+                files.SequenceEqual(new[] { "Bearing 1 2 hex def.SLDPRT", "Bearing 1 2 hex.SLDPRT" })
             );
             passed &= Check(
                 "each file holds the whole STEP file",
-                File.ReadAllText(Path.Combine(folder, "FRCDesignApp", "Bearing 1 2 hex abc.SLDPRT")) == "ISO-10303-21;abc"
+                File.ReadAllText(Path.Combine(folder, "FRCDesignApp", "Bearing 1 2 hex.SLDPRT")) == "ISO-10303-21;abc"
             );
             passed &= Check(
                 "each part has the decal with a face to go on, with its image beside it",
@@ -135,7 +135,12 @@ namespace FRCDesignApp.SolidWorks
                     )
                 )
             );
-            passed &= Check("the assembly has all three", solidworks.Placed.Count == 3);
+            passed &= Check(
+                "the assembly has the first twice, and the second",
+                solidworks.Placed.SequenceEqual(
+                    new[] { "Bearing 1 2 hex.SLDPRT", "Bearing 1 2 hex.SLDPRT", "Bearing 1 2 hex def.SLDPRT" }
+                )
+            );
             passed &= Check("no part's window is left open", solidworks.OpenParts == 0);
             passed &= Check("3D Interconnect is on again", solidworks.HasInterconnect);
             passed &= Check("the part weighs what it should", Math.Abs(solidworks.Density - 6000) < 1);
@@ -172,6 +177,8 @@ namespace FRCDesignApp.SolidWorks
         private sealed class FakeSolidWorks
         {
             private readonly IModelDoc2 _assembly;
+            private readonly Dictionary<string, string> _keys = new();
+            private bool _isHidden;
             private string _file = "";
 
             public ISldWorks App { get; }
@@ -239,15 +246,16 @@ namespace FRCDesignApp.SolidWorks
                                 if (HasInterconnect) throw new InvalidOperationException("Linked to the STEP file");
                                 _file = File.ReadAllText((string)args[0]);
                                 OpenParts++;
-                                return Part();
+                                return Part("");
                             case "OpenDoc6":
                                 OpenParts++;
-                                return Part();
+                                return Part((string)args[0]);
                             case "CloseDoc":
                                 OpenParts--;
                                 return null;
                             case "DocumentVisible":
-                                throw new InvalidOperationException("Decals don't take while a part is hidden");
+                                _isHidden = !(bool)args[0];
+                                return null;
                             default:
                                 return null;
                         }
@@ -262,13 +270,21 @@ namespace FRCDesignApp.SolidWorks
             }
 
             /// <summary>A part of 2 cm^3.</summary>
-            private IModelDoc2 Part()
+            private IModelDoc2 Part(string file)
             {
                 const double volume = 2e-6;
                 var mass = Fake<MassProperty>(
                     (method, _) => method == "get_Volume" ? volume : volume * Density
                 );
-                var properties = Fake<CustomPropertyManager>((_, _) => 0);
+                var properties = Fake<CustomPropertyManager>(
+                    (method, args) =>
+                    {
+                        bool isKey = (string)args[0] == "FRCDesignApp";
+                        if (method == "Get") return isKey && _keys.TryGetValue(file, out string key) ? key : "";
+                        if (isKey) _keys[file] = (string)args[2];
+                        return 0;
+                    }
+                );
                 var configuration = Fake<Configuration>((_, _) => null);
                 var faces = new[] { Face(0), Face(0.01), Face(0.02) };
                 var body = Fake<Body2>((_, _) => faces);
@@ -322,6 +338,8 @@ namespace FRCDesignApp.SolidWorks
                                 return properties;
                             case "CreateDecal":
                                 return decal;
+                            case "AddDecal" when _isHidden:
+                                return true;
                             case "AddDecal":
                                 double[] on = ((IFace2)decalFace!).GetClosestPointOn(0, 0, 0) as double[] ?? [];
                                 Decals.Add(
