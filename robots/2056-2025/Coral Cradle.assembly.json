@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "name": "Coral Cradle",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Front Coral Cradle": {
+      "step": "step/Coral Cradle Front (OPR25-P200-R1).step",
+      "color": "#242528",
+      "at": [
+        0,
+        9.6,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Coral Cradle": {
+      "step": "step/Coral Cradle Back (OPR25-P201-R1).step",
+      "color": "#242528",
+      "at": [
+        0,
+        9.6,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

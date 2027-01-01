@@ -1,0 +1,620 @@
+{
+  "format": 1,
+  "name": "Bumpers",
+  "units": "in",
+  "kind": "bumpers",
+  "folders": {
+    "Front Bumper": [
+      "Front Bumper Fabric",
+      "Front Plywood",
+      "Front Numbers",
+      "Front Bumper Stud 1",
+      "Front Bumper Stud 2"
+    ],
+    "Back Bumper": [
+      "Back Bumper Fabric",
+      "Back Plywood",
+      "Back Numbers",
+      "Back Bumper Stud 1",
+      "Back Bumper Stud 2"
+    ],
+    "Left Bumper": [
+      "Left Bumper Fabric",
+      "Left Plywood",
+      "Left Numbers",
+      "Left Bumper Stud 1",
+      "Left Bumper Stud 2"
+    ],
+    "Right Bumper": [
+      "Right Bumper Fabric",
+      "Right Plywood",
+      "Right Numbers",
+      "Right Bumper Stud 1",
+      "Right Bumper Stud 2"
+    ],
+    "Shields": [
+      "Back Left Shield",
+      "Back Right Shield",
+      "Left Side Shield",
+      "Right Side Shield"
+    ]
+  },
+  "parts": {
+    "Front Bumper Fabric": {
+      "step": "step/Front and Back Bumper Fabric.step",
+      "color": "#1c4fb0",
+      "at": [
+        0,
+        -16.02,
+        3.37
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Front Plywood": {
+      "shape": "plate",
+      "material": "plywood",
+      "thickness": 0.75,
+      "outline": [
+        [
+          -14.75,
+          -2.5
+        ],
+        [
+          14.75,
+          -2.5
+        ],
+        [
+          14.75,
+          2.5
+        ],
+        [
+          -14.75,
+          2.5
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              6.25,
+              1.0
+            ],
+            [
+              -6.25,
+              1.0
+            ]
+          ],
+          "diameter": 0.375
+        }
+      },
+      "at": [
+        0,
+        -16.02,
+        3.37
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Front Numbers": {
+      "step": "step/Bumper Numbers.step",
+      "color": "#f2f2f2",
+      "at": [
+        0,
+        -19.366,
+        3.37
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Front Bumper Stud 1": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        6.25,
+        -16.62,
+        4.37
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Front Bumper Stud 2": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        -6.25,
+        -16.62,
+        4.37
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Bumper Fabric": {
+      "step": "step/Front and Back Bumper Fabric.step",
+      "color": "#1c4fb0",
+      "at": [
+        0,
+        16.02,
+        3.37
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Plywood": {
+      "shape": "plate",
+      "material": "plywood",
+      "thickness": 0.75,
+      "outline": [
+        [
+          -14.75,
+          -2.5
+        ],
+        [
+          14.75,
+          -2.5
+        ],
+        [
+          14.75,
+          2.5
+        ],
+        [
+          -14.75,
+          2.5
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              6.25,
+              1.0
+            ],
+            [
+              -6.25,
+              1.0
+            ]
+          ],
+          "diameter": 0.375
+        }
+      },
+      "at": [
+        0,
+        16.02,
+        3.37
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Numbers": {
+      "step": "step/Bumper Numbers.step",
+      "color": "#f2f2f2",
+      "at": [
+        0,
+        19.366,
+        3.37
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Bumper Stud 1": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        -6.25,
+        16.62,
+        4.37
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Back Bumper Stud 2": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        6.25,
+        16.62,
+        4.37
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Bumper Fabric": {
+      "step": "step/Side Bumper Fabric.step",
+      "color": "#1c4fb0",
+      "at": [
+        -14.2,
+        0,
+        3.37
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Plywood": {
+      "shape": "plate",
+      "material": "plywood",
+      "thickness": 0.75,
+      "outline": [
+        [
+          -15.625,
+          -2.5
+        ],
+        [
+          15.625,
+          -2.5
+        ],
+        [
+          15.625,
+          2.5
+        ],
+        [
+          -15.625,
+          2.5
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              -4.9350000000000005,
+              1.0
+            ],
+            [
+              8.315000000000001,
+              1.0
+            ]
+          ],
+          "diameter": 0.375
+        }
+      },
+      "at": [
+        -14.2,
+        0,
+        3.37
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Numbers": {
+      "step": "step/Bumper Numbers.step",
+      "color": "#f2f2f2",
+      "at": [
+        -17.546,
+        0,
+        3.37
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Bumper Stud 1": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        -14.8,
+        4.935,
+        4.37
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Bumper Stud 2": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        -14.8,
+        -8.315,
+        4.37
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Bumper Fabric": {
+      "step": "step/Side Bumper Fabric.step",
+      "color": "#1c4fb0",
+      "at": [
+        14.2,
+        0,
+        3.37
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Plywood": {
+      "shape": "plate",
+      "material": "plywood",
+      "thickness": 0.75,
+      "outline": [
+        [
+          -15.625,
+          -2.5
+        ],
+        [
+          15.625,
+          -2.5
+        ],
+        [
+          15.625,
+          2.5
+        ],
+        [
+          -15.625,
+          2.5
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              4.9350000000000005,
+              1.0
+            ],
+            [
+              -8.315000000000001,
+              1.0
+            ]
+          ],
+          "diameter": 0.375
+        }
+      },
+      "at": [
+        14.2,
+        0,
+        3.37
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Numbers": {
+      "step": "step/Bumper Numbers.step",
+      "color": "#f2f2f2",
+      "at": [
+        17.546,
+        0,
+        3.37
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Bumper Stud 1": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        14.8,
+        4.935,
+        4.37
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Bumper Stud 2": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.3125,
+      "length": 1.5,
+      "material": "steel",
+      "at": [
+        14.8,
+        -8.315,
+        4.37
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Left Shield": {
+      "step": "step/Back Bumper Shield (OPR25-P820-M).step",
+      "color": "#eef1f3",
+      "at": [
+        -9.2,
+        16.13,
+        5.52
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Right Shield": {
+      "step": "step/Back Bumper Shield (OPR25-P820).step",
+      "color": "#eef1f3",
+      "at": [
+        9.2,
+        16.13,
+        5.52
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Side Shield": {
+      "step": "step/Side Bumper Shield (OPR25-P821).step",
+      "color": "#eef1f3",
+      "at": [
+        -14.07,
+        6,
+        5.52
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Side Shield": {
+      "step": "step/Side Bumper Shield (OPR25-P821).step",
+      "color": "#eef1f3",
+      "at": [
+        14.07,
+        6,
+        5.52
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "name": "2056 2025",
+  "units": "in",
+  "kind": "robot",
+  "parts": {
+    "Drivetrain": {
+      "assembly": "Drivetrain.assembly.json"
+    },
+    "Bumpers": {
+      "assembly": "Bumpers.assembly.json"
+    },
+    "Elevator": {
+      "assembly": "Elevator.assembly.json",
+      "at": [
+        0,
+        2,
+        0.7495
+      ]
+    },
+    "Intake": {
+      "assembly": "Intake.assembly.json"
+    },
+    "Straightenator": {
+      "assembly": "Straightenator.assembly.json",
+      "at": [
+        0,
+        0.32,
+        5.03
+      ],
+      "zAxis": [
+        0,
+        0.17365,
+        0.98481
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Coral Cradle": {
+      "assembly": "Coral Cradle.assembly.json"
+    },
+    "Climber": {
+      "assembly": "Climber.assembly.json",
+      "at": [
+        -12.175,
+        0.625,
+        19.733
+      ]
+    }
+  },
+  "startingPose": "Starting",
+  "poses": {
+    "Starting": {
+      "Intake/Intake Arm": -141,
+      "Elevator/Elevator Stage": 0,
+      "Elevator/Elevator Carriage": 0,
+      "Elevator/Gripper Arm": -81,
+      "Climber/Climber Arm": 117
+    },
+    "Ground Intake": {
+      "Intake/Intake Arm": 0,
+      "Elevator/Elevator Stage": 0,
+      "Elevator/Elevator Carriage": 5,
+      "Elevator/Gripper Arm": -81,
+      "Climber/Climber Arm": 117
+    },
+    "Handoff": {
+      "Intake/Intake Arm": 0,
+      "Elevator/Elevator Stage": 0,
+      "Elevator/Elevator Carriage": 0,
+      "Elevator/Gripper Arm": -81,
+      "Climber/Climber Arm": 117
+    },
+    "Scoring L4": {
+      "Intake/Intake Arm": -141,
+      "Elevator/Elevator Stage": 24,
+      "Elevator/Elevator Carriage": 18,
+      "Elevator/Gripper Arm": 35,
+      "Climber/Climber Arm": 117
+    },
+    "Scoring Net": {
+      "Intake/Intake Arm": -141,
+      "Elevator/Elevator Stage": 24,
+      "Elevator/Elevator Carriage": 20.9,
+      "Elevator/Gripper Arm": 70,
+      "Climber/Climber Arm": 117
+    },
+    "Climber Out": {
+      "Intake/Intake Arm": 0,
+      "Elevator/Elevator Stage": 0,
+      "Elevator/Elevator Carriage": 0,
+      "Elevator/Gripper Arm": -81,
+      "Climber/Climber Arm": 0
+    },
+    "Climbed": {
+      "Intake/Intake Arm": 0,
+      "Elevator/Elevator Stage": 0,
+      "Elevator/Elevator Carriage": 0,
+      "Elevator/Gripper Arm": -81,
+      "Climber/Climber Arm": 142
+    }
+  }
+}

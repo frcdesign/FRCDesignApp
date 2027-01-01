@@ -1,0 +1,800 @@
+{
+    "version": 1,
+    "title": "Lightning, FRC 2056's 2025 robot",
+    "intro": "Lightning takes coral in at the front, passes each one under the elevator, and scores out of the back with a gripper on an arm.",
+    "sections": [
+        {
+            "id": "layout",
+            "title": "In the front, out of the back",
+            "text": [
+                "The intake, the elevator and the gripper each do one job. The intake picks coral up at the front, rollers straighten each coral and push it under the elevator, and the gripper picks the coral up behind and scores it.",
+                "So the robot never has to turn a game piece around, and the next coral can be on its way in while the arm is still up.",
+                "2056 usually settle on a layout by the end of the first week. This was more robot than they wanted to build, but nothing simpler would have met their goals. Weight was the price, and the climber had to wait until after their first event."
+            ],
+            "examples": [
+                {
+                    "title": "The whole robot",
+                    "text": "At the start of a match. Play it to see the intake come down, the elevator go up and the climber swing out.",
+                    "model": {
+                        "robot": "2056-2025"
+                    },
+                    "moves": "all"
+                }
+            ]
+        },
+        {
+            "id": "intake",
+            "title": "The intake",
+            "text": [
+                "The intake swings down over the bumper on one pivot. They chose that over a four bar because it's simpler and takes a hit from the side better, and they knew the intake would change a lot. The downside is a coral right against the bumper, as the intake comes down on top of that one.",
+                "The roller motor sits inside the frame and drives the pivot's own shaft, so a crash never reaches the motor. Belts carry the power on from there to each roller, at 4:1.",
+                "The kicker roller at the bottom has to turn the other way from the rollers above, so a pair of equal gears reverses it.",
+                "Polycarbonate side plates bend in a hit and come back. Aluminum plates clamp them where they meet the pivot, and hold the bearings in as the sides flex."
+            ],
+            "examples": [
+                {
+                    "title": "Rollers above the coral",
+                    "text": "The floating roller rides up over a coral, so the wheels keep hold of one that comes in at any angle.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Intake Arm/Star Wheel 1",
+                            "Intake Arm/Star Wheel 2",
+                            "Intake Arm/Star Wheel 3",
+                            "Intake Arm/Star Wheel 4",
+                            "Intake Arm/Star Wheel 5",
+                            "Intake Arm/Star Wheel 6",
+                            "Intake Arm/Star Wheel 7",
+                            "Intake Arm/Star Wheel 8",
+                            "Intake Arm/Floating Roller Tube",
+                            "Intake Arm/Floating Star Wheel 1",
+                            "Intake Arm/Floating Star Wheel 2",
+                            "Intake Arm/Floating Star Wheel 3",
+                            "Intake Arm/Floating Star Wheel 4",
+                            "Intake Arm/Floating Star Wheel 5",
+                            "Intake Arm/Floating Star Wheel 6",
+                            "Intake Arm/Floating Star Wheel 7",
+                            "Intake Arm/Floating Star Wheel 8"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Star roller",
+                            "parts": [
+                                "Intake Arm/Star Wheel 1",
+                                "Intake Arm/Star Wheel 2",
+                                "Intake Arm/Star Wheel 3",
+                                "Intake Arm/Star Wheel 4",
+                                "Intake Arm/Star Wheel 5",
+                                "Intake Arm/Star Wheel 6",
+                                "Intake Arm/Star Wheel 7",
+                                "Intake Arm/Star Wheel 8"
+                            ]
+                        },
+                        {
+                            "name": "Floating roller",
+                            "parts": [
+                                "Intake Arm/Floating Roller Tube",
+                                "Intake Arm/Floating Star Wheel 1",
+                                "Intake Arm/Floating Star Wheel 2",
+                                "Intake Arm/Floating Star Wheel 3",
+                                "Intake Arm/Floating Star Wheel 4",
+                                "Intake Arm/Floating Star Wheel 5",
+                                "Intake Arm/Floating Star Wheel 6",
+                                "Intake Arm/Floating Star Wheel 7",
+                                "Intake Arm/Floating Star Wheel 8"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Roller and ramp below",
+                    "text": "The kicker lifts the coral onto the ramp, and the star wheels on the pivot pull it in from there.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Intake Arm/Kicker Wheel 1",
+                            "Intake Arm/Kicker Wheel 2",
+                            "Intake Arm/Kicker Wheel 3",
+                            "Intake Arm/Kicker Wheel 4",
+                            "Intake Arm/Kicker Wheel 5",
+                            "Intake Arm/Kicker Wheel 6",
+                            "Intake Arm/Kicker Wheel 7",
+                            "Intake Arm/Kicker Wheel 8",
+                            "Intake Arm/Kicker Wheel 9",
+                            "Intake Arm/Kicker Wheel 10",
+                            "Intake Arm/Kicker Wheel 11",
+                            "Intake Arm/Kicker Wheel 12",
+                            "Intake Arm/Kicker Wheel 13",
+                            "Intake Arm/Kicker Wheel 14",
+                            "Intake Arm/Coral Ramp",
+                            "Intake Arm/Pivot Star Wheel 1",
+                            "Intake Arm/Pivot Star Wheel 2",
+                            "Intake Arm/Pivot Star Wheel 3"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Kicker roller",
+                            "parts": [
+                                "Intake Arm/Kicker Wheel 1",
+                                "Intake Arm/Kicker Wheel 2",
+                                "Intake Arm/Kicker Wheel 3",
+                                "Intake Arm/Kicker Wheel 4",
+                                "Intake Arm/Kicker Wheel 5",
+                                "Intake Arm/Kicker Wheel 6",
+                                "Intake Arm/Kicker Wheel 7",
+                                "Intake Arm/Kicker Wheel 8",
+                                "Intake Arm/Kicker Wheel 9",
+                                "Intake Arm/Kicker Wheel 10",
+                                "Intake Arm/Kicker Wheel 11",
+                                "Intake Arm/Kicker Wheel 12",
+                                "Intake Arm/Kicker Wheel 13",
+                                "Intake Arm/Kicker Wheel 14"
+                            ]
+                        },
+                        {
+                            "name": "Ramp",
+                            "parts": ["Intake Arm/Coral Ramp"]
+                        },
+                        {
+                            "name": "Pivot star wheels",
+                            "parts": [
+                                "Intake Arm/Pivot Star Wheel 1",
+                                "Intake Arm/Pivot Star Wheel 2",
+                                "Intake Arm/Pivot Star Wheel 3"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Turning the intake",
+                    "text": "One motor turns a shaft across the robot, and chain on each side turns the intake. Both sides are driven, so the intake doesn't twist.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Intake Mount/Pivot Motor",
+                            "Intake Mount/12t Pinion",
+                            "Intake Mount/50t Gear",
+                            "Intake Mount/14t Gear",
+                            "Intake Mount/60t Gear",
+                            "Intake Mount/Jackshaft",
+                            "Intake Mount/Left 14t Sprocket",
+                            "Intake Mount/Right 14t Sprocket",
+                            "Intake Arm/Left 44t Sprocket",
+                            "Intake Arm/Right 44t Sprocket",
+                            "Left Pivot Chain",
+                            "Right Pivot Chain"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Intake Mount/Pivot Motor"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Intake Mount/12t Pinion",
+                                "Intake Mount/50t Gear",
+                                "Intake Mount/14t Gear",
+                                "Intake Mount/60t Gear"
+                            ]
+                        },
+                        {
+                            "name": "Shaft across",
+                            "parts": ["Intake Mount/Jackshaft"]
+                        },
+                        {
+                            "name": "Chains and sprockets",
+                            "parts": [
+                                "Intake Mount/Left 14t Sprocket",
+                                "Intake Mount/Right 14t Sprocket",
+                                "Intake Arm/Left 44t Sprocket",
+                                "Intake Arm/Right 44t Sprocket",
+                                "Left Pivot Chain",
+                                "Right Pivot Chain"
+                            ]
+                        }
+                    ],
+                    "moves": "Intake Arm"
+                },
+                {
+                    "title": "Power through the pivot",
+                    "text": "The roller motor turns the shaft the intake pivots on, so its belt stays the same length as the intake swings.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Intake Mount/Roller Motor",
+                            "Roller Motor Belt",
+                            "Intake Mount/12t Motor Pulley",
+                            "Intake Arm/48t Pivot Pulley",
+                            "Intake Arm/Pivot Shaft",
+                            "Intake Arm/Star Roller Belt",
+                            "Intake Arm/Floating Roller Belt",
+                            "Intake Arm/Kicker Belt"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Intake Mount/Roller Motor"]
+                        },
+                        {
+                            "name": "Belt and pulleys",
+                            "parts": [
+                                "Roller Motor Belt",
+                                "Intake Mount/12t Motor Pulley",
+                                "Intake Arm/48t Pivot Pulley"
+                            ]
+                        },
+                        {
+                            "name": "Pivot shaft",
+                            "parts": ["Intake Arm/Pivot Shaft"]
+                        },
+                        {
+                            "name": "Belts to the rollers",
+                            "parts": [
+                                "Intake Arm/Star Roller Belt",
+                                "Intake Arm/Floating Roller Belt",
+                                "Intake Arm/Kicker Belt"
+                            ]
+                        }
+                    ],
+                    "moves": "Intake Arm"
+                }
+            ]
+        },
+        {
+            "id": "straightener",
+            "title": "Straightening each coral",
+            "text": [
+                "2056 call this part the Straightenator. Coral comes off the intake at any angle, and two rows of upright wheels turn each coral straight on the way under the elevator.",
+                "Each side has a motor of its own, at 3:1. The two sides can slip past each other, so a coral at an angle turns instead of jamming. When the motors' current shows a jam, both sides turn opposite ways for a moment to free the coral.",
+                "The coral then slides into a printed cradle, always at the same spot, so the gripper always reaches for the same place. One sensor slows the coral down there, and a second starts the handoff."
+            ],
+            "examples": [
+                {
+                    "title": "Two rows of wheels",
+                    "text": "Each row has a motor of its own, and belts join the rollers in a row.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Straightenator.assembly.json",
+                        "parts": [
+                            "Left Roller Motor",
+                            "Left Drive Wheel 1",
+                            "Left Drive Wheel 2",
+                            "Left Drive Wheel 3",
+                            "Left Drive Wheel 4",
+                            "Left Star Wheel",
+                            "Left Middle Wheel",
+                            "Left End Wheel",
+                            "Right Roller Motor",
+                            "Right Drive Wheel 1",
+                            "Right Drive Wheel 2",
+                            "Right Drive Wheel 3",
+                            "Right Drive Wheel 4",
+                            "Right Star Wheel",
+                            "Right Middle Wheel",
+                            "Right End Wheel",
+                            "Left Motor Belt",
+                            "Right Motor Belt",
+                            "Left First Roller Belt",
+                            "Right First Roller Belt",
+                            "Left Second Roller Belt",
+                            "Right Second Roller Belt",
+                            "Left Third Roller Belt",
+                            "Right Third Roller Belt"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Left side",
+                            "parts": [
+                                "Left Roller Motor",
+                                "Left Drive Wheel 1",
+                                "Left Drive Wheel 2",
+                                "Left Drive Wheel 3",
+                                "Left Drive Wheel 4",
+                                "Left Star Wheel",
+                                "Left Middle Wheel",
+                                "Left End Wheel"
+                            ]
+                        },
+                        {
+                            "name": "Right side",
+                            "parts": [
+                                "Right Roller Motor",
+                                "Right Drive Wheel 1",
+                                "Right Drive Wheel 2",
+                                "Right Drive Wheel 3",
+                                "Right Drive Wheel 4",
+                                "Right Star Wheel",
+                                "Right Middle Wheel",
+                                "Right End Wheel"
+                            ]
+                        },
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Left Motor Belt",
+                                "Right Motor Belt",
+                                "Left First Roller Belt",
+                                "Right First Roller Belt",
+                                "Left Second Roller Belt",
+                                "Right Second Roller Belt",
+                                "Left Third Roller Belt",
+                                "Right Third Roller Belt"
+                            ]
+                        }
+                    ],
+                    "faint": ["Left Top Plate", "Right Top Plate", "Top Panel"]
+                },
+                {
+                    "title": "Into the cradle",
+                    "text": "The cutouts in the cradle's sides leave room for the gripper's wheels. The cradle is two prints glued together, as one wouldn't fit in their printer.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "2056 2025.assembly.json",
+                        "parts": [
+                            "Coral Cradle/Front Coral Cradle",
+                            "Coral Cradle/Back Coral Cradle",
+                            "Elevator/Gripper Arm/Upper Gripper Plate",
+                            "Elevator/Gripper Arm/Lower Gripper Plate"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Cradle",
+                            "parts": [
+                                "Coral Cradle/Front Coral Cradle",
+                                "Coral Cradle/Back Coral Cradle"
+                            ]
+                        },
+                        {
+                            "name": "Gripper",
+                            "parts": [
+                                "Elevator/Gripper Arm/Upper Gripper Plate",
+                                "Elevator/Gripper Arm/Lower Gripper Plate"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "elevator",
+            "title": "The elevator",
+            "text": [
+                "The elevator is continuous, driven by belt that runs inside the tubes. Two Kraken X60s drive it at 5:1, and it goes from bottom to top in about 0.6 seconds.",
+                "The gearbox lies in line with the elevator and bolts to the frame, so the motors are as low as they can go. Each motor drives the belt on one side.",
+                "Printed idlers turn the belt where there's room. Where a printed one would be too thin, inside the smaller tubes, they're aluminum. The bearings sit right under the belt, so the print carries less of the load.",
+                "The braces at the back are plain 1x1 tube, bolted at both ends. That only works as each one leans in one direction. A brace that leans two ways is easier with ball joints."
+            ],
+            "examples": [
+                {
+                    "title": "One belt on each side",
+                    "text": "Each belt goes down the frame, around the drive pulley and up through the moving stage, and ends at the carriage.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Left Elevator Belt",
+                            "Right Elevator Belt",
+                            "Elevator Frame/Elevator Gearbox/Left Drive Pulley",
+                            "Elevator Frame/Elevator Gearbox/Right Drive Pulley",
+                            "Elevator Frame/Elevator Gearbox/Left Toothed Lower Idler",
+                            "Elevator Frame/Elevator Gearbox/Right Toothed Lower Idler",
+                            "Elevator Frame/Elevator Gearbox/Left Smooth Lower Idler",
+                            "Elevator Frame/Elevator Gearbox/Right Smooth Lower Idler",
+                            "Elevator Frame/Left Upright Idler",
+                            "Elevator Frame/Right Upright Idler",
+                            "Elevator Stage/Left Upper Idler",
+                            "Elevator Stage/Right Upper Idler",
+                            "Elevator Stage/Left Lower Idler",
+                            "Elevator Stage/Right Lower Idler",
+                            "Elevator Frame/Elevator Gearbox/Left Elevator Motor",
+                            "Elevator Frame/Elevator Gearbox/Right Elevator Motor"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Left Elevator Belt",
+                                "Right Elevator Belt"
+                            ]
+                        },
+                        {
+                            "name": "Drive pulleys",
+                            "parts": [
+                                "Elevator Frame/Elevator Gearbox/Left Drive Pulley",
+                                "Elevator Frame/Elevator Gearbox/Right Drive Pulley"
+                            ]
+                        },
+                        {
+                            "name": "Idlers",
+                            "parts": [
+                                "Elevator Frame/Elevator Gearbox/Left Toothed Lower Idler",
+                                "Elevator Frame/Elevator Gearbox/Right Toothed Lower Idler",
+                                "Elevator Frame/Elevator Gearbox/Left Smooth Lower Idler",
+                                "Elevator Frame/Elevator Gearbox/Right Smooth Lower Idler",
+                                "Elevator Frame/Left Upright Idler",
+                                "Elevator Frame/Right Upright Idler",
+                                "Elevator Stage/Left Upper Idler",
+                                "Elevator Stage/Right Upper Idler",
+                                "Elevator Stage/Left Lower Idler",
+                                "Elevator Stage/Right Lower Idler"
+                            ]
+                        },
+                        {
+                            "name": "Motors",
+                            "parts": [
+                                "Elevator Frame/Elevator Gearbox/Left Elevator Motor",
+                                "Elevator Frame/Elevator Gearbox/Right Elevator Motor"
+                            ]
+                        }
+                    ],
+                    "moves": "Elevator Stage"
+                },
+                {
+                    "title": "Keeping the tops together",
+                    "text": "A thick plate with a U shape joins the tops of the uprights behind the moving parts, so they can't spread. The braces stop the elevator rocking.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Elevator Frame/Elevator Cross Plate",
+                            "Elevator Frame/Left Knee Brace",
+                            "Elevator Frame/Right Knee Brace",
+                            "Elevator Frame/Left Knee Brace Bracket",
+                            "Elevator Frame/Right Knee Brace Bracket"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Top plate",
+                            "parts": ["Elevator Frame/Elevator Cross Plate"]
+                        },
+                        {
+                            "name": "Braces",
+                            "parts": [
+                                "Elevator Frame/Left Knee Brace",
+                                "Elevator Frame/Right Knee Brace"
+                            ]
+                        },
+                        {
+                            "name": "Brackets",
+                            "parts": [
+                                "Elevator Frame/Left Knee Brace Bracket",
+                                "Elevator Frame/Right Knee Brace Bracket"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "arm",
+            "title": "The arm and gripper",
+            "text": [
+                "A Kraken X44 on the carriage turns the arm by chain, at 59:1. The arm turns on a fixed tube held in slots. A small screw behind each end pushes the tube along to tighten the chain, and then the tube is clamped.",
+                "They always use a large aluminum sprocket and chain for a pivot, not belt. A chain that's tight is far less likely to skip when the arm takes a knock.",
+                "The arm is folded from thin sheet and riveted. Their first was made of tube, and the change saved half a pound with no loss of stiffness. They needed that weight for the climber.",
+                "Four wheels hold both game pieces. The motor sits back near the pivot, where it's safe and easier for the arm to swing, and one belt runs up the arm to the gripper. Algae takes a strong pinch, so the gripper is geared to 19.5:1.",
+                "As the robot backs away from the reef, the wheels let the coral out at the same speed as the robot drives. So the coral stays still, and the gripper never has to tear itself off."
+            ],
+            "examples": [
+                {
+                    "title": "Turning the arm",
+                    "text": "The gearbox is part of the carriage, and the large sprocket is bolted to the arm.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Elevator Carriage/Wrist Motor",
+                            "Elevator Carriage/12t Pinion",
+                            "Elevator Carriage/50t Gear",
+                            "Elevator Carriage/14t Gear",
+                            "Elevator Carriage/60t Gear",
+                            "Elevator Carriage/18t Sprocket",
+                            "Gripper Arm/Arm Sprocket",
+                            "Wrist Chain",
+                            "Elevator Carriage/Arm Pivot Tube"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Elevator Carriage/Wrist Motor"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Elevator Carriage/12t Pinion",
+                                "Elevator Carriage/50t Gear",
+                                "Elevator Carriage/14t Gear",
+                                "Elevator Carriage/60t Gear"
+                            ]
+                        },
+                        {
+                            "name": "Chain and sprockets",
+                            "parts": [
+                                "Elevator Carriage/18t Sprocket",
+                                "Gripper Arm/Arm Sprocket",
+                                "Wrist Chain"
+                            ]
+                        },
+                        {
+                            "name": "Fixed tube",
+                            "parts": ["Elevator Carriage/Arm Pivot Tube"]
+                        }
+                    ],
+                    "moves": "Gripper Arm"
+                },
+                {
+                    "title": "Driving the wheels",
+                    "text": "Each side of the gripper is a chain of belts. Two gears that mesh make one side turn against the other. The prints are gear and pulley in one piece, and spin on fixed axles that also hold the plates apart.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Gripper Arm.assembly.json",
+                        "parts": [
+                            "Roller Motor",
+                            "Motor Belt",
+                            "Left Gear Belt",
+                            "Right Gear Belt",
+                            "Left Roller Belt",
+                            "Right Roller Belt",
+                            "First Gear Pulley",
+                            "Left Gear Pulley",
+                            "Right Gear Pulley",
+                            "Left Pulley Cluster",
+                            "Right Pulley Cluster",
+                            "Left Upper Roller Wheel",
+                            "Right Upper Roller Wheel",
+                            "Left Lower Roller Wheel",
+                            "Right Lower Roller Wheel"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Roller Motor"]
+                        },
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Motor Belt",
+                                "Left Gear Belt",
+                                "Right Gear Belt",
+                                "Left Roller Belt",
+                                "Right Roller Belt"
+                            ]
+                        },
+                        {
+                            "name": "Gears and pulleys",
+                            "parts": [
+                                "First Gear Pulley",
+                                "Left Gear Pulley",
+                                "Right Gear Pulley",
+                                "Left Pulley Cluster",
+                                "Right Pulley Cluster"
+                            ]
+                        },
+                        {
+                            "name": "Wheels",
+                            "parts": [
+                                "Left Upper Roller Wheel",
+                                "Right Upper Roller Wheel",
+                                "Left Lower Roller Wheel",
+                                "Right Lower Roller Wheel"
+                            ]
+                        }
+                    ],
+                    "faint": ["Upper Gripper Plate", "Upper Arm Plate"]
+                }
+            ]
+        },
+        {
+            "id": "climber",
+            "title": "The climber",
+            "text": [
+                "The climber is an arm with two padded tubes that catch the cage. A rope winds onto a spool and pulls the arm up, at 18:1, and the robot goes up with it. Surgical tubing swings the arm out.",
+                "The long curved guides make the cage easy to hit, and leave nothing for it to catch on. Collars stop the cage sliding off the tubes.",
+                "A ratchet keeps the robot up after the power goes off, but a ratchet turns only one way. They wind the rope onto the spool backwards to start with. The spool turns the one way the ratchet allows, lets the rope out until there's none left, and then winds it back in from the other side.",
+                "Most of the climber ties into the elevator's upright, which is already the stiffest part of the robot."
+            ],
+            "examples": [
+                {
+                    "title": "Catching the cage",
+                    "text": "The cage comes in between the curved guides. The plate behind stops the cage turning into the elevator.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Climber.assembly.json",
+                        "parts": [
+                            "Climber Arm/Inner Cage Tube",
+                            "Climber Arm/Outer Cage Tube",
+                            "Climber Arm/Inner Grip Sleeve",
+                            "Climber Arm/Outer Grip Sleeve",
+                            "Climber Arm/Long Cage Guide",
+                            "Climber Arm/Short Cage Guide",
+                            "Climber Arm/Inner Cage Guide",
+                            "Climber Arm/Long Guard Plate",
+                            "Climber Arm/Short Guard Plate"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Padded tubes",
+                            "parts": [
+                                "Climber Arm/Inner Cage Tube",
+                                "Climber Arm/Outer Cage Tube",
+                                "Climber Arm/Inner Grip Sleeve",
+                                "Climber Arm/Outer Grip Sleeve"
+                            ]
+                        },
+                        {
+                            "name": "Guides",
+                            "parts": [
+                                "Climber Arm/Long Cage Guide",
+                                "Climber Arm/Short Cage Guide",
+                                "Climber Arm/Inner Cage Guide"
+                            ]
+                        },
+                        {
+                            "name": "Plates",
+                            "parts": [
+                                "Climber Arm/Long Guard Plate",
+                                "Climber Arm/Short Guard Plate"
+                            ]
+                        }
+                    ],
+                    "moves": "Climber Arm"
+                },
+                {
+                    "title": "Winch and ratchet",
+                    "text": "The ratchet is an ordinary wrench with its handle cut short, on the same shaft as the spool.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Climber.assembly.json",
+                        "parts": [
+                            "Climber Winch/Winch Motor",
+                            "Climber Winch/12t Pinion",
+                            "Climber Winch/50t Gear",
+                            "Climber Winch/14t Gear",
+                            "Climber Winch/60t Gear",
+                            "Climber Winch/Winch Spool",
+                            "Climber Winch/Rope Idler",
+                            "Winch Rope",
+                            "Climber Winch/Ratcheting Wrench"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Climber Winch/Winch Motor"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Climber Winch/12t Pinion",
+                                "Climber Winch/50t Gear",
+                                "Climber Winch/14t Gear",
+                                "Climber Winch/60t Gear"
+                            ]
+                        },
+                        {
+                            "name": "Spool and rope",
+                            "parts": [
+                                "Climber Winch/Winch Spool",
+                                "Climber Winch/Rope Idler",
+                                "Winch Rope"
+                            ]
+                        },
+                        {
+                            "name": "Ratchet",
+                            "parts": ["Climber Winch/Ratcheting Wrench"]
+                        }
+                    ],
+                    "moves": "Climber Arm"
+                }
+            ]
+        },
+        {
+            "id": "weight",
+            "title": "Finding the weight",
+            "text": [
+                "2056 say they fit 150 lb of robot into a 115 lb box, and looked for weight all season. Finding enough for the climber was as hard as designing it.",
+                "The biggest single savings were smaller motors. Each Kraken X44 in place of an X60 saves half a pound, so the steering, the arm, the gripper, the straightener and the climber all use one.",
+                "Nearly every plate and tube is pocketed, but not the one under the robot. That plate is thin and solid, which weighs the same as a thick one full of holes and keeps carpet dust out of the electronics. A thin plate sags, so an angle by the battery and the elevator's gearbox hold it flat.",
+                "Where they could buy it, they'd use thin tube with no pockets over thick tube with them. Thin tube is lighter, and there's much less to machine."
+            ],
+            "examples": [
+                {
+                    "title": "A thin plate and a stiffener",
+                    "text": "The plate is solid, and the angle beside the battery stops it sagging.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": ["Base Plate", "Base Plate Stiffener"]
+                    },
+                    "labels": [
+                        {
+                            "name": "Base plate",
+                            "parts": ["Base Plate"]
+                        },
+                        {
+                            "name": "Stiffener",
+                            "parts": ["Base Plate Stiffener"]
+                        }
+                    ],
+                    "around": [
+                        "Left Side Rail",
+                        "Right Side Rail",
+                        "Front Rail",
+                        "Back Rail"
+                    ],
+                    "from": [0.4, -1, 0.8]
+                },
+                {
+                    "title": "Pockets on every face",
+                    "text": "The uprights are cut on a tube laser, which does all four sides in one go.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Elevator Frame/Left Upright",
+                            "Elevator Frame/Right Upright",
+                            "Elevator Stage/Left Stage Upright",
+                            "Elevator Stage/Right Stage Upright",
+                            "Elevator Stage/Top Cross Member",
+                            "Elevator Stage/Lower Cross Member"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Uprights",
+                            "parts": [
+                                "Elevator Frame/Left Upright",
+                                "Elevator Frame/Right Upright"
+                            ]
+                        },
+                        {
+                            "name": "Moving stage",
+                            "parts": [
+                                "Elevator Stage/Left Stage Upright",
+                                "Elevator Stage/Right Stage Upright",
+                                "Elevator Stage/Top Cross Member",
+                                "Elevator Stage/Lower Cross Member"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "lessons",
+            "title": "What the team learned",
+            "text": [
+                "Build two robots if you can. 2056 find what breaks on the practice robot, and fix it before it ever breaks on the other one.",
+                "Use large washers, or a whole aluminum plate, under bolts that go through polycarbonate, and leave plenty of material around the holes.",
+                "Put large flanges on a pulley that might get hit, so the belt can't come off.",
+                "Turn down the ends of a shaft to hold both the shaft and its bearings in place. There's no collar or bolt to come loose, but the shaft only comes out with a plate."
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "2056's 2025 technical binder",
+            "url": "https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Technical-Binder.pdf"
+        },
+        {
+            "title": "2056's 2025 drawings",
+            "url": "https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Drawing-Package-comp.pdf"
+        }
+    ]
+}

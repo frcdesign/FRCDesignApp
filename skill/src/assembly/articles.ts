@@ -8,6 +8,7 @@ import type { ViewId } from "./view-ids.ts";
 /** A topic, or a library robot. */
 export type ArticleId =
     | TopicId
+    | "2056-2025"
     | "2910-2025"
     | "chill-out-2025"
     | "citrus-2022"

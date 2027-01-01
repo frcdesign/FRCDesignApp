@@ -1,0 +1,1357 @@
+{
+  "format": 1,
+  "name": "Drivetrain",
+  "units": "in",
+  "kind": "drivetrain",
+  "folders": {
+    "Swerves": [
+      "Front Left Swerve",
+      "Front Left Steer Motor",
+      "Front Left Steer Pinion",
+      "Front Left Steer Motor Adapter",
+      "Front Left CANcoder",
+      "Front Right Swerve",
+      "Front Right Steer Motor",
+      "Front Right Steer Pinion",
+      "Front Right Steer Motor Adapter",
+      "Front Right CANcoder",
+      "Back Left Swerve",
+      "Back Left Steer Motor",
+      "Back Left Steer Pinion",
+      "Back Left Steer Motor Adapter",
+      "Back Left CANcoder",
+      "Back Right Swerve",
+      "Back Right Steer Motor",
+      "Back Right Steer Pinion",
+      "Back Right Steer Motor Adapter",
+      "Back Right CANcoder"
+    ],
+    "Frame": [
+      "Left Side Rail",
+      "Right Side Rail",
+      "Front Rail",
+      "Back Rail",
+      "Base Plate",
+      "Base Plate Stiffener",
+      "Battery Bracket",
+      "Battery Bracket Screws"
+    ],
+    "Bumper Mounts": [
+      "Front Left Bumper Mount",
+      "Front Right Bumper Mount",
+      "Back Left Bumper Mount",
+      "Back Right Bumper Mount",
+      "Left Front Bumper Mount",
+      "Left Back Bumper Mount",
+      "Right Front Bumper Mount",
+      "Right Back Bumper Mount"
+    ],
+    "Electronics": [
+      "Power Distribution Panel",
+      "Power Panel Standoff 1",
+      "Power Panel Standoff 2",
+      "Power Panel Standoff 3",
+      "Power Panel Standoff 4",
+      "RoboRIO",
+      "Main Breaker",
+      "Pigeon",
+      "CANivore",
+      "Voltage Regulator",
+      "Terminal Strip",
+      "Battery"
+    ]
+  },
+  "parts": {
+    "Front Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "driveWiring": "RING_TERMINALS",
+        "steerMotor": "NONE",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3.0625 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -13.75,
+        -15.75,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Left Steer Motor": {
+      "part": "motors/krakenX44",
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "at": [
+        -7.5,
+        -13.57,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "fixedTo": [
+        "Front Left Steer Motor Adapter"
+      ]
+    },
+    "Front Left Steer Pinion": {
+      "partNumber": "WCP-1010",
+      "at": [
+        -7.5,
+        -13.57,
+        5.042
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "fixedTo": [
+        "Front Left Steer Motor"
+      ]
+    },
+    "Front Left Steer Motor Adapter": {
+      "step": "step/Steer Motor Adapter (OPR25-P010).step",
+      "color": "#b9bec4",
+      "at": [
+        -7.5,
+        -13.57,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Left CANcoder": {
+      "part": "sensors/canCoder",
+      "at": [
+        -11.125,
+        -13.125,
+        6.137
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "driveWiring": "RING_TERMINALS",
+        "steerMotor": "NONE",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3.0625 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        13.75,
+        -15.75,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Front Right Steer Motor": {
+      "part": "motors/krakenX44",
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "at": [
+        11.57,
+        -9.5,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "fixedTo": [
+        "Front Right Steer Motor Adapter"
+      ]
+    },
+    "Front Right Steer Pinion": {
+      "partNumber": "WCP-1010",
+      "at": [
+        11.57,
+        -9.5,
+        5.042
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "fixedTo": [
+        "Front Right Steer Motor"
+      ]
+    },
+    "Front Right Steer Motor Adapter": {
+      "step": "step/Steer Motor Adapter (OPR25-P010).step",
+      "color": "#b9bec4",
+      "at": [
+        11.57,
+        -9.5,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Front Right CANcoder": {
+      "part": "sensors/canCoder",
+      "at": [
+        11.125,
+        -13.125,
+        6.137
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Back Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "driveWiring": "RING_TERMINALS",
+        "steerMotor": "NONE",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3.0625 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -13.75,
+        15.75,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Left Steer Motor": {
+      "part": "motors/krakenX44",
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "at": [
+        -11.57,
+        9.5,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "fixedTo": [
+        "Back Left Steer Motor Adapter"
+      ]
+    },
+    "Back Left Steer Pinion": {
+      "partNumber": "WCP-1010",
+      "at": [
+        -11.57,
+        9.5,
+        5.042
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "fixedTo": [
+        "Back Left Steer Motor"
+      ]
+    },
+    "Back Left Steer Motor Adapter": {
+      "step": "step/Steer Motor Adapter (OPR25-P010).step",
+      "color": "#b9bec4",
+      "at": [
+        -11.57,
+        9.5,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Left CANcoder": {
+      "part": "sensors/canCoder",
+      "at": [
+        -11.125,
+        13.125,
+        6.137
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "driveWiring": "RING_TERMINALS",
+        "steerMotor": "NONE",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3.0625 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        13.75,
+        15.75,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Right Steer Motor": {
+      "part": "motors/krakenX44",
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "at": [
+        7.5,
+        13.57,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "fixedTo": [
+        "Back Right Steer Motor Adapter"
+      ]
+    },
+    "Back Right Steer Pinion": {
+      "partNumber": "WCP-1010",
+      "at": [
+        7.5,
+        13.57,
+        5.042
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "fixedTo": [
+        "Back Right Steer Motor"
+      ]
+    },
+    "Back Right Steer Motor Adapter": {
+      "step": "step/Steer Motor Adapter (OPR25-P010).step",
+      "color": "#b9bec4",
+      "at": [
+        7.5,
+        13.57,
+        4.422
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Right CANcoder": {
+      "part": "sensors/canCoder",
+      "at": [
+        11.125,
+        13.125,
+        6.137
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Left Side Rail": {
+      "step": "step/Side Frame Rail (OPR25-P003).step",
+      "color": "#b9bec4",
+      "at": [
+        -13.25,
+        0,
+        2.2495
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Side Rail": {
+      "step": "step/Side Frame Rail Mirrored (OPR25-P003-M).step",
+      "color": "#b9bec4",
+      "at": [
+        13.25,
+        0,
+        2.2495
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Front Rail": {
+      "step": "step/Front and Back Rail (OPR25-P004).step",
+      "color": "#b9bec4",
+      "at": [
+        0,
+        -15.25,
+        2.2495
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Back Rail": {
+      "step": "step/Front and Back Rail (OPR25-P004).step",
+      "color": "#b9bec4",
+      "at": [
+        0,
+        15.25,
+        2.2495
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Base Plate": {
+      "shape": "plate",
+      "material": "aluminum",
+      "thickness": 0.0625,
+      "outline": [
+        [
+          6.92,
+          -15.75
+        ],
+        [
+          6.92,
+          -14.73
+        ],
+        [
+          9.46,
+          -11.43
+        ],
+        [
+          12.7,
+          -8.85
+        ],
+        [
+          13.75,
+          -8.85
+        ],
+        [
+          13.75,
+          8.9
+        ],
+        [
+          12.7,
+          8.9
+        ],
+        [
+          9.46,
+          11.43
+        ],
+        [
+          6.92,
+          14.7
+        ],
+        [
+          6.92,
+          15.75
+        ],
+        [
+          -6.92,
+          15.75
+        ],
+        [
+          -6.92,
+          14.7
+        ],
+        [
+          -9.46,
+          11.43
+        ],
+        [
+          -12.7,
+          8.9
+        ],
+        [
+          -13.75,
+          8.9
+        ],
+        [
+          -13.75,
+          -8.85
+        ],
+        [
+          -12.7,
+          -8.85
+        ],
+        [
+          -9.46,
+          -11.43
+        ],
+        [
+          -6.92,
+          -14.73
+        ],
+        [
+          -6.92,
+          -15.75
+        ]
+      ],
+      "holes": {
+        "elevatorBolts": {
+          "at": [
+            [
+              8.25,
+              1.375
+            ],
+            [
+              8.25,
+              2.625
+            ],
+            [
+              9.375,
+              1.375
+            ],
+            [
+              9.375,
+              2.625
+            ],
+            [
+              10.5,
+              1.375
+            ],
+            [
+              10.5,
+              2.625
+            ],
+            [
+              11.625,
+              1.375
+            ],
+            [
+              11.625,
+              2.625
+            ],
+            [
+              -8.25,
+              1.375
+            ],
+            [
+              -8.25,
+              2.625
+            ],
+            [
+              -9.375,
+              1.375
+            ],
+            [
+              -9.375,
+              2.625
+            ],
+            [
+              -10.5,
+              1.375
+            ],
+            [
+              -10.5,
+              2.625
+            ],
+            [
+              -11.625,
+              1.375
+            ],
+            [
+              -11.625,
+              2.625
+            ]
+          ],
+          "diameter": 0.257
+        },
+        "batteryBracket": {
+          "at": [
+            [
+              -2.94,
+              -7.44
+            ],
+            [
+              2.94,
+              -7.44
+            ]
+          ],
+          "diameter": 0.201
+        },
+        "mounts": {
+          "at": [
+            [
+              3.701,
+              -10.347
+            ],
+            [
+              9.135,
+              -10.137
+            ],
+            [
+              -9.133,
+              -10.136
+            ],
+            [
+              4.185,
+              -9.972
+            ],
+            [
+              -4.192,
+              -9.971
+            ],
+            [
+              6.193,
+              -9.307
+            ],
+            [
+              -6.187,
+              -9.308
+            ],
+            [
+              5.439,
+              -9.306
+            ],
+            [
+              -5.442,
+              -9.305
+            ],
+            [
+              4.629,
+              -8.491
+            ],
+            [
+              4.628,
+              -7.238
+            ],
+            [
+              -4.626,
+              -7.234
+            ],
+            [
+              9.755,
+              -5.901
+            ],
+            [
+              -3.25,
+              -5.901
+            ],
+            [
+              -9.756,
+              -5.897
+            ],
+            [
+              4.373,
+              -4.904
+            ],
+            [
+              -4.378,
+              -4.903
+            ],
+            [
+              11.63,
+              -4.408
+            ],
+            [
+              -11.631,
+              -4.405
+            ],
+            [
+              11.63,
+              -1.406
+            ],
+            [
+              -11.628,
+              -1.402
+            ],
+            [
+              8.253,
+              -1.375
+            ],
+            [
+              4.376,
+              -1.277
+            ],
+            [
+              10.505,
+              -0.278
+            ],
+            [
+              0.747,
+              1.221
+            ],
+            [
+              -0.755,
+              1.221
+            ],
+            [
+              -12.257,
+              1.467
+            ],
+            [
+              0.746,
+              2.216
+            ],
+            [
+              -0.752,
+              2.216
+            ],
+            [
+              12.008,
+              4.092
+            ],
+            [
+              4.003,
+              4.094
+            ],
+            [
+              -4.001,
+              4.092
+            ],
+            [
+              -8.004,
+              4.094
+            ],
+            [
+              -12.005,
+              4.094
+            ],
+            [
+              0,
+              4.094
+            ],
+            [
+              11.631,
+              4.596
+            ],
+            [
+              -11.631,
+              4.598
+            ],
+            [
+              1,
+              5.967
+            ],
+            [
+              -1,
+              5.97
+            ],
+            [
+              -10.379,
+              7.343
+            ],
+            [
+              -8.055,
+              7.87
+            ],
+            [
+              -1.002,
+              9.094
+            ],
+            [
+              1.002,
+              9.095
+            ],
+            [
+              9.135,
+              10.065
+            ],
+            [
+              -9.133,
+              10.064
+            ],
+            [
+              1.003,
+              10.09
+            ],
+            [
+              -0.999,
+              10.093
+            ],
+            [
+              4.005,
+              12.596
+            ],
+            [
+              -4.001,
+              12.6
+            ],
+            [
+              1.004,
+              14.098
+            ]
+          ],
+          "diameter": 0.16
+        }
+      },
+      "at": [
+        0,
+        0,
+        0.687
+      ]
+    },
+    "Base Plate Stiffener": {
+      "step": "step/Base Plate Stiffener (OPR25-P008).step",
+      "color": "#b9bec4",
+      "at": [
+        0,
+        -6.95,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Battery Bracket": {
+      "step": "step/Battery Bracket (OPR25-P007).step",
+      "color": "#5c6168",
+      "at": [
+        0,
+        -7.95,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Battery Bracket Screws": {
+      "part": "fasteners/screw",
+      "choices": {
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "on": "Base Plate.batteryBracket",
+      "at": [
+        0,
+        0,
+        0.125
+      ]
+    },
+    "Front Left Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        -6.25,
+        -15.75,
+        0.7995
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Front Right Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        6.25,
+        -15.75,
+        0.7995
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Back Left Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        -6.25,
+        15.75,
+        0.7995
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Back Right Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        6.25,
+        15.75,
+        0.7995
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Left Front Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        -13.75,
+        -5,
+        0.7995
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Left Back Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        -13.75,
+        8.25,
+        0.7995
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Right Front Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        13.75,
+        -5,
+        0.7995
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Right Back Bumper Mount": {
+      "step": "step/Bumper Mount (OPR25-P006).step",
+      "color": "#b9bec4",
+      "at": [
+        13.75,
+        8.25,
+        0.7995
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Power Distribution Panel": {
+      "part": "electronics/powerDistributionPanel",
+      "at": [
+        0,
+        -3.1,
+        1.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Power Panel Standoff 1": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        -4.38,
+        -1.28,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Power Panel Standoff 2": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        -4.38,
+        -4.9,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Power Panel Standoff 3": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        4.38,
+        -4.9,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Power Panel Standoff 4": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        4.38,
+        -1.28,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RoboRIO": {
+      "part": "electronics/roboRio",
+      "at": [
+        -8.7,
+        -3.06,
+        0.8495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Main Breaker": {
+      "part": "electronics/mainBreaker",
+      "at": [
+        9.45,
+        -0.95,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Pigeon": {
+      "part": "sensors/pigeon",
+      "at": [
+        0,
+        -0.1,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "CANivore": {
+      "part": "electronics/canivore",
+      "at": [
+        -7.3,
+        6,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Voltage Regulator": {
+      "shape": "box",
+      "size": [
+        2.91,
+        1.02,
+        0.7
+      ],
+      "material": "abs",
+      "at": [
+        -7.7,
+        7.45,
+        0.7495
+      ],
+      "color": "#1d1e20"
+    },
+    "Terminal Strip": {
+      "step": "step/Terminal Strip (OPRSTD-A01).step",
+      "color": "#2f8f46",
+      "at": [
+        7.1,
+        6.3,
+        0.7495
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Battery": {
+      "part": "electronics/battery",
+      "at": [
+        0,
+        -8.25,
+        2.2695
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

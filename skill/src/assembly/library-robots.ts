@@ -4,6 +4,7 @@ import chillOut2025 from "../../../robots/chill-out-2025/robot.json" with { type
 import citrus2022 from "../../../robots/citrus-2022/robot.json" with { type: "json" };
 import citrus2023 from "../../../robots/citrus-2023/robot.json" with { type: "json" };
 import jackInTheBot2025 from "../../../robots/2910-2025/robot.json" with { type: "json" };
+import opRobotics2025 from "../../../robots/2056-2025/robot.json" with { type: "json" };
 
 /** `robots/ID/robot.json`, whose `id` is in urls, so it never changes. */
 export interface LibraryRobot {
@@ -23,6 +24,7 @@ export interface LibraryRobot {
 
 export const LIBRARY_ROBOTS = [
     jackInTheBot2025,
+    opRobotics2025,
     citrus2023,
     citrus2022,
     chillOut2025
