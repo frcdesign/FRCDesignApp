@@ -11,9 +11,8 @@ import type { Moved, Playing } from "./assembly-stage";
 
 /** How fast the fastest part of a train turns, in turns a second: slow enough to follow. */
 const TURNS_A_SECOND = 1.5;
-/** The least and most time from one stop to the next, in seconds. */
-const LEAST_SECONDS = 2.5;
-const MOST_SECONDS = 9;
+/** From one stop to the next. */
+const STOP_SECONDS = 2.5;
 const WHOLE = 2 * Math.PI;
 /** How many turns of a motor something with no limits is moved by. */
 const UNLIMITED_TURNS = 12;
@@ -33,30 +32,9 @@ export function canRun(scene: AssemblyScene): boolean {
 
 /** What its motors move it through, over and over: its poses, or as far as it goes. Nothing where they only turn. */
 export function playRunning(scene: AssemblyScene): Playing | undefined {
-    const { trains, motion } = scene;
     const stops = stopsOf(scene);
-    if (!trains || !motion || stops.length < 2) return undefined;
-    const seconds = stops.slice(1).map((stop, i) =>
-        Math.max(
-            0,
-            ...trains.map((train) => {
-                const turned = moversOf(train).reduce(
-                    (sum, { index, turns }) => {
-                        const { id } = motion.movers[index];
-                        const by = (stop[id] ?? 0) - (stops[i][id] ?? 0);
-                        return sum + by * turns;
-                    },
-                    0
-                );
-                return Math.abs(turned) / RUNNING_SPEED;
-            })
-        )
-    );
-    const most = Math.max(LEAST_SECONDS, ...seconds);
-    return {
-        stops,
-        seconds: Math.min(most, MOST_SECONDS) * (stops.length - 1)
-    };
+    if (!scene.trains || stops.length < 2) return undefined;
+    return { stops, seconds: STOP_SECONDS * (stops.length - 1) };
 }
 
 /** What moves with a part of its own name, such as an idler that slides, and stops somewhere each way. */
@@ -83,7 +61,7 @@ export function playTravel(
                 ...amounts,
                 [part]: amount
             })),
-            seconds: LEAST_SECONDS
+            seconds: STOP_SECONDS
         }
     );
 }

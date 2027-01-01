@@ -36,7 +36,9 @@ export function pulled(pull: Pull): number {
         if (!here) return amount;
         const off = distance(here, to);
         if (off < CLOSE) return amount;
-        const by = seenAt(amount + nudge) ? nudge : -nudge;
+        // Past its end it may stand still, which would say it can't be dragged
+        const isRoom = kept(amount + nudge) === amount + nudge;
+        const by = isRoom && seenAt(amount + nudge) ? nudge : -nudge;
         const next = seenAt(amount + by);
         if (!next) return amount;
         const slope = [(next[0] - here[0]) / by, (next[1] - here[1]) / by];

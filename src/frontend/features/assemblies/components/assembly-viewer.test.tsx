@@ -74,7 +74,7 @@ import { poseIn } from "../sequences";
 import { liftsIn } from "../lifts";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
-import { playRunning, RUNNING_SPEED } from "../running";
+import { playRunning } from "../running";
 import { DrawingEditor } from "./drawing-editor";
 import type { Span } from "../shape-distance";
 import { MeasureWindow } from "./measure-window";
@@ -1488,6 +1488,18 @@ it("drags a part as near the pointer as it goes", () => {
     expect(slide([200, 400])).toBe(50);
     expect(slide([-10, -10])).toBe(0);
 
+    // Nothing goes past where its stages stop
+    const atTop = pulled({
+        amount: 50,
+        range: [0, 50],
+        seenAt: (amount) => [0, Math.min(amount, 50)],
+        to: [0, 30],
+        nudge: 0.01,
+        most: 100,
+        least: 0.1
+    });
+    expect(atTop).toBeCloseTo(30, 1);
+
     const turn = (to: [number, number], from = 0, tilt = 1) =>
         pulled({
             amount: from,
@@ -2397,18 +2409,26 @@ describe("a view of some of it", () => {
             ).toBeCloseTo(0.4);
         });
 
-        it("is one movement, as far as its carriage goes", () => {
+        it("highlights each stage by itself, and plays them together", () => {
             show([], undefined, lifted);
             openView("Mechanisms");
             expect(screen.getByText("15.00 in")).toBeDefined();
-            expect(screen.queryByText("10.00 in")).toBeNull();
-            expect(screen.getByText(/usually need magnets/)).toBeDefined();
-            const focus = focusOn(lifted, "mechanisms", String, "Stage")!;
-            expect(focus.moving!.movement.id).toBe("Carriage");
-            // All of it moves
-            expect(
-                [...focus.tints!.values()].some((each) => each.isFaint)
-            ).toBe(false);
+            expect(screen.getByText("10.00 in")).toBeDefined();
+            expect(screen.getAllByText(/usually need magnets/)).toHaveLength(1);
+            const highlighted = (stage: string) => {
+                const focus = focusOn(lifted, "mechanisms", String, stage)!;
+                expect(playFocus(lifted, focus, {})?.stops).toEqual([
+                    { Stage: 0, Carriage: 0 },
+                    { Stage: 10, Carriage: 5 }
+                ]);
+                return [...focus.tints!].flatMap(([id, { isFaint }]) =>
+                    isFaint ? [] : [id]
+                );
+            };
+            const stage = highlighted("Stage");
+            const carriage = highlighted("Carriage");
+            expect(stage).toEqual(["Pulley"]);
+            expect(carriage).toEqual(["Clamp"]);
         });
     });
 
@@ -2485,32 +2505,6 @@ describe("what a motor turns", () => {
             ["Arm"],
             ["Arm"]
         ]);
-    });
-
-    it("runs as long as a belt's pulley takes to turn for all that slides on it", () => {
-        const lift = (by: number) => {
-            const slides = { type: "slide", units: "in", range: [0, 10] };
-            const scene = {
-                trains: [
-                    {
-                        mover: { index: 0, turns: 3 },
-                        also: [{ index: 1, turns: by }]
-                    }
-                ],
-                motion: {
-                    movers: [
-                        { id: "Stage", ...slides },
-                        { id: "Carriage", ...slides }
-                    ],
-                    linkages: [],
-                    poses: {}
-                },
-                parts: []
-            };
-            return playRunning(scene as unknown as AssemblyScene)!.seconds;
-        };
-        expect(lift(3)).toBeCloseTo(60 / RUNNING_SPEED);
-        expect(lift(1)).toBeCloseTo(40 / RUNNING_SPEED);
     });
 
     it("draws a part simply in low detail, and still hits its own triangles", async () => {

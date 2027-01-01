@@ -1746,7 +1746,12 @@ export class AssemblyStage {
     private pull(event: PointerEvent): void {
         const { drag, motion, mechanism, pressed } = this;
         if (!drag || !motion) return;
-        const to: [number, number] = [event.offsetX, event.offsetY];
+        const { clientWidth, clientHeight } = this.box;
+        // What's let go of out of view couldn't be taken hold of again
+        const to: [number, number] = [
+            MathUtils.clamp(event.offsetX, 0, clientWidth),
+            MathUtils.clamp(event.offsetY, 0, clientHeight)
+        ];
         if (!drag.isMoving) {
             const at = new Vector2(...to);
             if (pressed && pressed.at.distanceTo(at) < pressed.slop) return;
@@ -1776,7 +1781,6 @@ export class AssemblyStage {
                     ...pointFrom(joints[driver.joint], home)
                 ).divideScalar(1000)
             );
-        const { clientHeight } = this.box;
         const pixelsPerMm =
             (clientHeight * this.camera.zoom) / this.span / 1000;
         const amount = pulled({
