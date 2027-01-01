@@ -168,6 +168,8 @@ const PART_LOOK: Look = { rest: "hidden", isHighlighted: false };
 interface PartModelProps {
     robot: string;
     parts: string[];
+    /** Shown until the model has come, and if it can't. */
+    fallback: ReactNode;
     className?: string;
 }
 
@@ -176,21 +178,25 @@ export function PartModel(props: PartModelProps): ReactNode {
     const { className, ...shown } = props;
     return (
         <Box bg={RENDER_BACKGROUND} className={className}>
-            <LoadedModel {...shown} look={PART_LOOK} />
+            <LoadedModel {...shown} look={PART_LOOK} isBare />
         </Box>
     );
 }
 
 interface LoadedModelProps extends ExampleModelProps {
     look: Look;
+    fallback?: ReactNode;
+    /** Without anything to press. */
+    isBare?: boolean;
 }
 
 function LoadedModel(props: LoadedModelProps): ReactNode {
-    const { robot, file } = props;
+    const { robot, file, fallback } = props;
     const { data: document, error } = useExampleDocumentQuery(robot, file);
     const sceneQuery = useSceneQuery(robot, undefined, document);
     const scene = sceneQuery.data?.scene;
     if (scene) return <Model {...props} scene={scene} />;
+    if (fallback) return fallback;
     const failure = error ?? sceneQuery.error;
     return (
         <Center h="100%">
@@ -210,14 +216,16 @@ interface ModelProps extends LoadedModelProps {
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, labels, around: near, faint, scene } = props;
     const { held, heldHidden, view, pose, from: side, moves, look } = props;
-    const { pointed, onPoint } = props;
+    const { pointed, onPoint, isBare } = props;
     const { rest, isHighlighted } = look;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
     // A whole robot can reach far past where it rests, which it's framed for until it's played
-    const [hasPlayed, setHasPlayed] = useState(Boolean(parts?.length || view));
-    const [isPlaying, setIsPlaying] = useState(hasPlayed);
+    const isFramedForAll = Boolean(parts?.length || view);
+    // Everything holds still until then, since models that move as they're scrolled to are hard to follow
+    const [hasPlayed, setHasPlayed] = useState(false);
+    const [isPlaying, setIsPlaying] = useState(false);
     const [picked, setPicked] = useState<string>();
     /** What was hidden by hand. */
     const [putAway, setPutAway] = useState<ReadonlySet<string>>(NONE);
@@ -263,6 +271,7 @@ function Model(props: ModelProps): ReactNode {
         return {
             ...focus.shown,
             playing: hasPlayed ? focus.shown.playing : undefined,
+            reaches: isFramedForAll ? focus.shown.playing?.stops : undefined,
             selected: new Set(picked ? [picked] : []),
             hidden: new Set([
                 ...focus.shown.hidden,
@@ -270,7 +279,7 @@ function Model(props: ModelProps): ReactNode {
                 ...putAway
             ])
         };
-    }, [scene, focus, hasPlayed, heldHidden, picked, putAway]);
+    }, [scene, focus, isFramedForAll, hasPlayed, heldHidden, picked, putAway]);
     const tags = useMemo(() => {
         const tints = [...(close.shown.tints ?? [])];
         return close.legend.map(
@@ -301,8 +310,8 @@ function Model(props: ModelProps): ReactNode {
     const { packs } = usePackQueries(robot, undefined, scene, drawn);
     useEffect(() => canvasRef.current?.fit(around, from), [around, from]);
     useEffect(() => {
-        if (hasPlayed) canvasRef.current?.fit(around);
-    }, [hasPlayed, around]);
+        if (hasPlayed && !isFramedForAll) canvasRef.current?.fit(around);
+    }, [hasPlayed, isFramedForAll, around]);
     const { playing } = focus.shown;
     const slide = (moved: Parameters<CanvasHandle["slideTo"]>[0]) => {
         setHasPlayed(true);
@@ -321,16 +330,18 @@ function Model(props: ModelProps): ReactNode {
                     guides={NO_GUIDES}
                     pins={NO_PINS}
                     isInPage
-                    onPick={setPicked}
+                    onPick={isBare ? ignore : setPicked}
                     onDoubleTap={ignore}
                     onMenu={ignore}
                     onMove={ignore}
                     onPlaced={(moved) => playBarRef.current?.follow(moved)}
                 />
-                <ZoomButtons
-                    onZoom={(times) => canvasRef.current?.zoomBy(times)}
-                    onFit={() => canvasRef.current?.fit(around, from)}
-                />
+                {!isBare && (
+                    <ZoomButtons
+                        onZoom={(times) => canvasRef.current?.zoomBy(times)}
+                        onFit={() => canvasRef.current?.fit(around, from)}
+                    />
+                )}
             </Box>
             {(picked || putAway.size > 0) && (
                 <Group gap="xs" p="sm" pb={0} wrap="wrap">

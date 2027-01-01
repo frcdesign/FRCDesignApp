@@ -1,7 +1,13 @@
 {
-    "version": 4,
+    "version": 6,
     "title": "Choosing a material",
     "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether the part has to be stiff, survive hits or be light, and one part can rarely be all three.",
+    "picture": {
+        "model": {
+            "robot": "citrus-2023",
+            "file": "Wrist.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "needs",
@@ -12,12 +18,14 @@
             "ways": [
                 {
                     "title": "Aluminum plate",
-                    "goodFor": "Anything that has to stay in line: gearboxes, pivots, gussets",
+                    "text": "For anything that has to stay in line, such as gearboxes, pivots and gussets.",
+                    "goodFor": "Stiff for its weight",
                     "costs": "Stays bent after a hard hit"
                 },
                 {
                     "title": "Polycarbonate",
-                    "goodFor": "What gets hit, and covers that you need to see through",
+                    "text": "For what gets hit, and covers that you need to see through.",
+                    "goodFor": "Takes a hit and springs back",
                     "costs": "Bends about 30 times as easily as aluminum of the same thickness",
                     "examples": [
                         {
@@ -46,22 +54,25 @@
                 },
                 {
                     "title": "SRPP",
-                    "goodFor": "What gets hit, but lighter and stiffer than polycarbonate",
+                    "text": "A plastic sheet made from woven fibers, for what gets hit.",
+                    "goodFor": "Lighter and stiffer than polycarbonate",
                     "costs": "About three times the price, and harder to cut cleanly"
                 },
                 {
                     "title": "3D printed plastic",
-                    "goodFor": "Odd shapes with light loads",
+                    "text": "For odd shapes with light loads.",
                     "costs": "Splits along the layers"
                 },
                 {
                     "title": "Steel",
-                    "goodFor": "Small parts with big loads, such as shafts, and weight down low",
+                    "text": "For small parts with big loads, such as shafts, and weight down low.",
+                    "goodFor": "The strongest and stiffest",
                     "costs": "Three times as heavy as aluminum, and hard to cut"
                 },
                 {
                     "title": "Wood",
-                    "goodFor": "Trying ideas out. Cheap and quick",
+                    "text": "For trying ideas out.",
+                    "goodFor": "Cheap and quick",
                     "costs": "Splits, so hardly ever belongs on the finished robot"
                 }
             ]
@@ -70,13 +81,13 @@
             "id": "thickness",
             "title": "Shape matters more than material",
             "text": [
-                "How far a plate bends depends most on its thickness: twice as thick bends an eighth as much. So a better shape is often lighter than a better material.",
+                "How far a plate bends depends most on its thickness. One that's twice as thick bends an eighth as much, so a better shape is often lighter than a better material.",
                 "Use tube rather than plate for anything long. A tube has most of the material on the outside, where material does the most."
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: three rods to get it right",
-                    "text": "One rod across the front of their intake takes the hit when the intake runs into a wall. A 1/4 in bolt bent, then a 3/8 in steel rod did too. A 1/2 in one lasted. By our numbers, that's about three times as stiff as the 3/8 in.",
+                    "title": "FRC 2910, 2025: a thicker rod",
+                    "text": "One rod across the front of their intake takes the hit when the intake runs into a wall. Two thinner ones bent, one of them steel. The 1/2 in steel rod is about three times as stiff as the 3/8 in one, and lasted.",
                     "links": [
                         {
                             "title": "2910's answers in their release thread",
@@ -90,22 +101,24 @@
             "id": "aluminum",
             "title": "Aluminum",
             "text": [
-                "6061 is the usual choice: strong, cheap and easy to cut. 7075 is nearly twice as strong but no stiffer, so 7075 helps a part that would stay bent, not one that flexes too much."
+                "6061 is the usual choice, as it's strong, cheap and easy to cut. 7075 is nearly twice as strong but no stiffer, so it helps a part that would stay bent, not one that flexes too much."
             ],
             "ways": [
                 {
                     "title": "1/16 to 3/32 in",
-                    "goodFor": "Gussets, belly pans and covers",
-                    "costs": "Dents, and holds no thread"
+                    "text": "For gussets, belly pans and covers.",
+                    "goodFor": "Light",
+                    "costs": "Dents, and too thin to tap"
                 },
                 {
                     "title": "1/8 in",
-                    "goodFor": "Most plates, and the tubes of the drivetrain's frame",
+                    "text": "For most plates, and the tubes of the drivetrain's frame.",
                     "costs": "Thin for a gearbox that carries a lot"
                 },
                 {
                     "title": "1/4 in",
-                    "goodFor": "Gearboxes, pivots, and plates that hold bearings",
+                    "text": "For gearboxes, pivots, and plates that hold bearings.",
+                    "goodFor": "Stiff, and thick enough to hold a bearing",
                     "costs": "Twice the weight of 1/8 in, until you cut pockets"
                 }
             ],
@@ -169,7 +182,7 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: a rail made of brass",
-                    "text": "The front rail of the drivetrain is solid brass, about 10 lb, to balance the arm. The brass is far heavier than tube, and that's the point.",
+                    "text": "The front rail of the drivetrain is solid brass, which is far heavier than tube, to balance the arm.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",

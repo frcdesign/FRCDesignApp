@@ -371,6 +371,22 @@ it("has what each article points to, and an article for each check that names on
     for (const part of parts) expect(excerptOf(part)).toBeDefined();
 });
 
+it("has every small model in the one that's built for its folder", () => {
+    for (const id of LESSON_IDS) {
+        const folder = OURS[id]!;
+        const files = readdirSync(folder).filter((file) =>
+            file.endsWith(".assembly.json")
+        );
+        const inside = files.map((file) =>
+            readFileSync(join(folder, file), "utf8")
+        );
+        const alone = files.filter(
+            (file) => !inside.some((text) => text.includes(`"${file}"`))
+        );
+        expect({ id, alone }).toEqual({ id, alone: [expect.any(String)] });
+    }
+});
+
 describe("looking at one part", () => {
     it("says what holds it and what it's against, however it's named", () => {
         save(
@@ -6341,6 +6357,9 @@ describe("what's outside the frame", () => {
         ).toMatchObject([{ parts: ["Arm", "Bearing"], pose: "Out" }]);
         expect(() => starts({}, { startingPose: "Gone" })).toThrow(
             "startingPose is Gone, which isn't one of its poses"
+        );
+        expect(() => starts({}, { shownPose: "Gone" })).toThrow(
+            "shownPose is Gone, which isn't one of its poses"
         );
         // A plate bolted flat on the frame is part of what's measured, and so is what barely sticks out of it
         const side = { zAxis: [0, 1, 0], xAxis: [1, 0, 0] };

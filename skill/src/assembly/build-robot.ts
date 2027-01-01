@@ -19,7 +19,7 @@ import { packMeshes } from "./mesh-pack.ts";
 import { posedMesh } from "./posed-mesh.ts";
 import type { NamedDocument } from "./relink.ts";
 import type { Report } from "./report.ts";
-import type { AssemblyScene } from "./scene.ts";
+import { type AssemblyScene, firstPoseOf } from "./scene.ts";
 import { massOf } from "./scene-mass.ts";
 import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
 
@@ -97,7 +97,7 @@ export function buildRobot(
             report: addJson(report)
         })),
         packs: packs.map(({ file }) => file),
-        picture: add(pictureOf(posedMesh(whole, whole.poses[0]), "iso")),
+        picture: add(pictureOf(posedMesh(whole, firstPoseOf(scene)), "iso")),
         parts: count,
         mockups: scene.parts.filter(({ category }) => category === "mockup")
             .length,

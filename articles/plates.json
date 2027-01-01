@@ -1,7 +1,14 @@
 {
-    "version": 2,
+    "version": 4,
     "title": "Lightening plates",
     "intro": "Pockets take weight out of a plate where the plate isn't doing much. Most of a good plate is decided before that, by the holes and the outline. Here's how, then plates from real robots by kind.",
+    "picture": {
+        "model": {
+            "robot": "2910-2025",
+            "file": "Wrist.assembly.json",
+            "parts": ["Left Side Plate"]
+        }
+    },
     "sections": [
         {
             "id": "outline",
@@ -86,7 +93,7 @@
                     "around": []
                 },
                 {
-                    "title": "The same on both sides",
+                    "title": "Symmetric",
                     "text": "The holes match from side to side, and so do the ribs.",
                     "verdict": "do",
                     "model": {
@@ -149,16 +156,6 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 1778, 2025: the elevator's carriage",
-                    "text": "A web of ribs joins bearings of several sizes, and reaches out to the screws along the edges.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator Carriage.assembly.json",
-                        "parts": ["Back Plate"]
-                    },
-                    "around": []
-                },
-                {
                     "title": "FRC 2910, 2025: a row of motors",
                     "text": "Each large hole in the row is tied to the next, and to screws on both sides.",
                     "model": {
@@ -194,16 +191,6 @@
                         "robot": "2910-2025",
                         "file": "Pivot.assembly.json",
                         "parts": ["Right Rear Foot Plate 1"]
-                    },
-                    "around": []
-                },
-                {
-                    "title": "FRC 1778, 2025: a cross tube's plate",
-                    "text": "It joins a cross tube to an upright. Triangles run down the middle, with a four-sided pocket between four screws at the end.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator Base.assembly.json",
-                        "parts": ["Left Top Cross Tube Plate"]
                     },
                     "around": []
                 }
@@ -289,20 +276,23 @@
         },
         {
             "id": "solid",
-            "title": "Plates to leave whole",
+            "title": "Partial depth pocketing",
             "text": [
-                "Small plates and plastic ones are usually better solid. Pockets save little there, and plastic bends a lot more with them."
+                "Pockets don't have to go all the way through. Leaving a thin floor in each one keeps the plate a lot stronger and stiffer than cutting it out, as the floor ties the ribs together.",
+                "The plate takes longer to machine. Most of the metal becomes chips, and the depth has to be held, so this needs a mill or a router that's good at aluminum.",
+                "Small plates are usually fine left solid, as pockets save little there. So are plastic ones, which bend a lot more with pockets."
             ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: the end of the arm",
-                    "text": "This plate is short, and mostly screwed to the end of a tube. The outline does the lightening.",
+                    "text": "The pockets stop partway through, and a floor joins the ribs.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm Inner Stage.assembly.json",
                         "parts": ["Left Wrist Side Plate"]
                     },
-                    "around": []
+                    "around": [],
+                    "from": [1, -0.7, 0.6]
                 }
             ]
         }

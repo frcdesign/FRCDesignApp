@@ -224,8 +224,8 @@ function addHighlights(
     }
 }
 
-/** A part as three.js draws it, in meters. */
-export function buildPart(mesh: DrawnMesh): Group {
+/** A part as three.js draws it, in meters. Reading its decals' images takes a while. */
+export function buildPart(mesh: DrawnMesh, hasDecals = true): Group {
     const part = new Group();
     for (const primitive of mesh.primitives) {
         const [r = 0.7, g = 0.7, b = 0.7, opacity = 1] = primitive.color;
@@ -243,7 +243,7 @@ export function buildPart(mesh: DrawnMesh): Group {
         }
         part.add(new Mesh(faceGeometry(primitive), material));
     }
-    mesh.decals?.forEach((decal) => part.add(decalMesh(decal)));
+    if (hasDecals) mesh.decals?.forEach((decal) => part.add(decalMesh(decal)));
     if (mesh.edges) {
         part.add(
             new LineSegments(

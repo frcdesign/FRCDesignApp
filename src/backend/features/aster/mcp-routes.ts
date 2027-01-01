@@ -4,6 +4,7 @@ import z from "zod";
 import ASSEMBLIES from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/assemblies.md?raw";
 import CHECKS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/checks.md?raw";
 import BLOCK_CAD from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/block-cad.md?raw";
+import BRIEF from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/brief.md?raw";
 import COMMENTS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/comments.md?raw";
 import PUBLISHING from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/publishing.md?raw";
 import QUERYING from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/querying.md?raw";
@@ -30,6 +31,7 @@ import { ARTICLE_TOOLS } from "./mcp-articles";
 import { COMMENT_TOOLS } from "./mcp-comments";
 import INSTRUCTIONS from "./mcp-guide.md?raw";
 import { robotId as robot } from "./mcp-input";
+import { TEAM_SETUP_TOOLS } from "./mcp-team-setup";
 import {
     type DesignAccess,
     type DesignRow,
@@ -80,6 +82,7 @@ const lookOnly = z
 const MANUAL = {
     assemblies: ASSEMBLIES,
     "block-cad": BLOCK_CAD,
+    brief: BRIEF,
     checks: CHECKS,
     comments: COMMENTS,
     publishing: PUBLISHING,
@@ -100,7 +103,7 @@ const TOOLS = {
     }),
     guide: mcpTool({
         description:
-            "How to write a robot's files (assemblies), lay out a new robot or mechanism (block-cad), write a team's own checks (checks), answer comments (comments), make versions and proposals (publishing), or advice on one subject.",
+            "How to write a robot's files (assemblies), agree what a new robot or mechanism is for before you model it (brief), lay one out (block-cad), write a team's own checks (checks), answer comments (comments), make versions and proposals (publishing), or advice on one subject.",
         input: z.object({ topic: guideTopic }),
         isReadOnly: true,
         run: (_, { topic }) =>
@@ -241,6 +244,7 @@ const TOOLS = {
         run: async (c, { robot, job }, call) =>
             answerOf(c, await requireRobot(c, robot), job, call)
     }),
+    ...TEAM_SETUP_TOOLS,
     ...ARTICLE_TOOLS,
     ...COMMENT_TOOLS
 };

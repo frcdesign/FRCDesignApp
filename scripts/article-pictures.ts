@@ -16,7 +16,6 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { DEFAULT_THEME } from "@mantine/core";
 import type {
     Color,
     Highlights,
@@ -31,13 +30,15 @@ import {
     pointFrom,
     type Vec3
 } from "../skill/src/assembly/frames.ts";
-import { ARTICLES } from "../skill/src/assembly/articles.ts";
+import {
+    type ArticlePicture,
+    ARTICLES
+} from "../skill/src/assembly/articles.ts";
 import {
     type PackedMesh,
     unpackMeshes
 } from "../skill/src/assembly/mesh-pack.ts";
 import {
-    type PicturedExample,
     picturedIn,
     pictureKey,
     heldIn
@@ -52,15 +53,17 @@ import {
     exampleFilePath,
     EXAMPLES_PATH
 } from "../src/backend/features/aster/contract.ts";
-import { ARTICLE_COMPONENTS } from "../src/frontend/features/aster/article-components.ts";
+import {
+    ARTICLE_COMPONENTS,
+    type ArticleComponent
+} from "../src/frontend/features/aster/article-components.ts";
 import { focusOnExample } from "../src/frontend/features/assemblies/example-focus.ts";
-import { FILLED_SHADE } from "../src/frontend/lib/style-constants.ts";
 import { hashOfCode } from "./aster-kept.ts";
 
 const WIDTH = 720;
 const HEIGHT = 320;
-/** More than on the page, to be seen this small. */
-const FAINT_OPACITY = 0.5;
+/** What's in front of what the example is about is see-through. */
+const FAINT_OPACITY = 0.35;
 
 const root = resolve(import.meta.dirname, "..");
 const inPublic = (path: string) => join(root, "public", path);
@@ -90,31 +93,27 @@ const readMeshes = once((hash) =>
     unpackMeshes(new Uint8Array(readExampleFile(hash)).buffer)
 );
 
-/** An example as the page shows it before it's turned. */
+/** An example in its real colors, without what the page picks out, and with nothing cut off. */
 function draw(
     scene: AssemblyScene,
-    { model, around, held }: PicturedExample,
+    example: ArticlePicture,
     width = WIDTH,
-    height = HEIGHT,
-    isHighlighted = true
+    height = HEIGHT
 ): Uint8Array {
-    const {
-        shown,
-        around: fitted,
-        from
-    } = focusOnExample(
+    const { model } = example;
+    const { shown, from } = focusOnExample(
         scene,
         {
             parts: model.parts,
-            view: model.view,
             pose: model.pose,
-            around,
-            held: heldIn({ held })[0]?.parts
+            around: example.around,
+            faint: example.faint,
+            from: example.from,
+            held: heldIn(example)[0]?.parts
         },
         (name) => name
     );
     const whole = emptyMesh();
-    const fit = emptyMesh();
     const clear: Highlights = { primitives: [], lines: [], occluded: true };
     for (const part of scene.parts) {
         const at = part.placed[shown.pose];
@@ -122,46 +121,25 @@ function draw(
         const { packed } = scene.models[part.model];
         if (!packed) continue;
         const mesh = readMeshes(scene.packs![packed[0]])[packed[1]];
-        const tint = isHighlighted ? shown.tints?.get(part.id) : undefined;
-        const color = tint && colorNamed(tint.color);
-        const placed = placeMesh(mesh, frameOf(at), color);
-        if (tint?.isFaint) {
-            const faint = colorNamed(tint.color);
-            faint[3] = FAINT_OPACITY;
+        const placed = placeMesh(mesh, frameOf(at));
+        if (shown.tints?.get(part.id)?.isFaint) {
             clear.primitives.push(
-                ...placed.primitives.map((each) => ({ ...each, color: faint }))
+                ...placed.primitives.map((each) => ({
+                    ...each,
+                    color: [
+                        ...each.color.slice(0, 3),
+                        FAINT_OPACITY
+                    ] as unknown as Color
+                }))
             );
             continue;
         }
         addTo(whole, placed);
-        if (fitted.has(part.id)) addTo(fit, placed);
     }
     const drawn = clear.primitives.length
         ? { ...whole, highlights: clear }
         : whole;
-    return png(render(drawn, from ?? "iso", width, height, 2, 0, fit));
-}
-
-/** One of Mantine's, which are in OKLCH, in sRGB. */
-function colorNamed(name: string): Color {
-    const [lightness, chroma, hue] =
-        DEFAULT_THEME.colors[name][FILLED_SHADE].match(/[\d.]+/g)!.map(Number);
-    const angle = (hue * Math.PI) / 180;
-    const [a, b] = [chroma * Math.cos(angle), chroma * Math.sin(angle)];
-    const long = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-    const medium = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-    const short = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
-    const [red, green, blue] = [
-        4.0767416621 * long - 3.3077115913 * medium + 0.2309699292 * short,
-        -1.2684380046 * long + 2.6097574011 * medium - 0.3413193965 * short,
-        -0.0041960863 * long - 0.7034186147 * medium + 1.707614701 * short
-    ].map((linear) => {
-        const value = Math.min(Math.max(linear, 0), 1);
-        return value <= 0.0031308
-            ? 12.92 * value
-            : 1.055 * value ** (1 / 2.4) - 0.055;
-    });
-    return [red, green, blue, 1];
+    return png(render(drawn, from ?? "iso", width, height, 2));
 }
 
 function emptyMesh(): PartMesh & { decals: MeshDecal[] } {
@@ -192,8 +170,7 @@ function frameOf(at: number[]): Frame {
 
 function placeMesh(
     { primitives, decals, edges }: PackedMesh,
-    frame: Frame,
-    color: Color | undefined
+    frame: Frame
 ): PartMesh {
     const point = (p: Vec3) => pointFrom(frame, p);
     const normal = (p: Vec3) => directionFrom(frame, p);
@@ -204,7 +181,7 @@ function placeMesh(
         ...emptyMesh(),
         primitives: primitives.map(
             (each): Primitive => ({
-                color: color ?? (each.color as Color),
+                color: each.color as Color,
                 positions: vectorsIn(each.positions).flatMap(point),
                 normals: vectorsIn(each.normals).flatMap(normal),
                 indices: [...each.indices]
@@ -249,17 +226,17 @@ const used = new Set<string>();
 /** Draws it, unless the last run drew the same. */
 function picture(
     scene: string,
-    example: PicturedExample,
-    ...rest: [width?: number, height?: number, isHighlighted?: boolean]
+    example: ArticlePicture,
+    ...size: [width?: number, height?: number]
 ): string {
     const key = createHash("sha256")
         .update(ownCode)
-        .update(JSON.stringify([code, scene, example, rest]))
+        .update(JSON.stringify([code, scene, example, size]))
         .digest("hex");
     used.add(key);
     const kept = join(keptFolder, key);
     if (!existsSync(kept)) {
-        writeFileSync(kept, draw(readScene(scene), example, ...rest));
+        writeFileSync(kept, draw(readScene(scene), example, ...size));
     }
     const drawn = readFileSync(kept);
     const hash = createHash("sha256").update(drawn).digest("hex");
@@ -290,12 +267,14 @@ const COMPONENTS = "component-lessons";
 const [components] = examples.find(({ id }) => id === COMPONENTS)!.manifest
     .documents;
 const scene = readScene(components.scene);
-const drawnOf = ({ id }: { id: string }) => {
-    if (!scene.parts.some((part) => part.id === id)) {
-        throw new Error(`${COMPONENTS} has no ${id}`);
+const drawnOf = ({ id, parts = [id] }: ArticleComponent) => {
+    for (const name of parts) {
+        if (!scene.parts.some((part) => part.id === name)) {
+            throw new Error(`${COMPONENTS} has no ${name}`);
+        }
     }
-    const model = { robot: COMPONENTS, parts: [id] };
-    return picture(components.scene, { model, around: [] }, 480, 280, false);
+    const model = { robot: COMPONENTS, parts };
+    return picture(components.scene, { model, around: [] }, 480, 280);
 };
 writeFileSync(
     inPublic(COMPONENT_PICTURES_PATH),

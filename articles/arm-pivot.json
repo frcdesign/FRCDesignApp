@@ -1,87 +1,111 @@
 {
-    "version": 5,
+    "version": 7,
     "title": "Driving an arm",
-    "intro": "An arm is a long lever, so a small force at the end is a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without anything bending, slipping or winding up.",
+    "intro": "An arm is a long lever, so a small force at the end becomes a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without parts bending, twisting or slipping.",
+    "picture": {
+        "model": {
+            "robot": "2910-2025",
+            "file": "2910 2025.assembly.json",
+            "parts": ["Pivot", "Arm/Outer Stage"],
+            "pose": "Ground Intake"
+        }
+    },
     "sections": [
         {
             "id": "ways",
-            "title": "Ways to drive an arm",
+            "title": "How to drive an arm",
             "text": [
+                "Bolt a sprocket to the arm itself, or fix the arm to a wide shaft such as HXL or MAXSpline and turn the shaft. Either way, no thin shaft has to carry the arm's full twist.",
                 "Put the biggest reduction last, right at the arm. Everything before that reduction then carries less load, and slop there moves the arm less."
             ],
             "ways": [
                 {
-                    "title": "Chain to a sprocket on the arm",
-                    "goodFor": "A big last reduction, with the motors and gearbox lower down",
-                    "costs": "Slack, which moves the whole arm. Leave a way to tighten the chain",
+                    "title": "Bolt a sprocket to the arm",
+                    "text": "The last sprocket is screwed to the arm's own plates, and the arm turns on bearings around a shaft that stays still. No shaft carries the arm's twist, and the motors can sit low on the robot. Leave a way to [tighten the chain](/aster/articles/arm-pivot#slack).",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: motors low on the frame",
-                            "text": "Three Kraken X60s on one low gearbox turn the arm through #35 chain, for 120.83:1 in all. The big sprocket is held by four 1/4-20 screws through both of the arm's plates. They say two motors would have worked, and that the third would have gone first if they needed the weight. Three more beside them extend the arm, through a sprocket that spins on the arm's pivot. That keeps the motors' weight low, but turning the arm also extends it a little, so the code has to allow for that.",
+                            "title": "FRC 2910, 2025: a sprocket on the arm's plate",
+                            "text": "Three Kraken X60s and a low gearbox turn the arm through #35 chain. The sprocket is held off the plate by standoffs, and four 1/4-20 screws go through the sprocket and both of the arm's plates.",
                             "model": {
                                 "robot": "2910-2025",
-                                "file": "Pivot.assembly.json",
+                                "file": "2910 2025.assembly.json",
                                 "parts": [
-                                    "Pivot Kraken 1",
-                                    "Pivot Kraken 2",
-                                    "Pivot Kraken 3",
-                                    "Pivot Chain"
+                                    "Pivot/Pivot Kraken 1",
+                                    "Pivot/Pivot Kraken 2",
+                                    "Pivot/Pivot Kraken 3",
+                                    "Pivot/Pivot Chain",
+                                    "Arm/Outer Stage/Pivot Sprocket",
+                                    "Pivot/9t Sprocket",
+                                    "Arm/Outer Stage/Socket Head Screw 19",
+                                    "Arm/Outer Stage/Socket Head Screw 20",
+                                    "Arm/Outer Stage/Socket Head Screw 25",
+                                    "Arm/Outer Stage/Socket Head Screw 26",
+                                    "Arm/Outer Stage/Left Side Plate",
+                                    "Arm/Outer Stage/Right Side Plate"
                                 ]
                             },
                             "labels": [
                                 {
                                     "name": "Motors",
                                     "parts": [
-                                        "Pivot Kraken 1",
-                                        "Pivot Kraken 2",
-                                        "Pivot Kraken 3"
-                                    ]
+                                        "Pivot/Pivot Kraken 1",
+                                        "Pivot/Pivot Kraken 2",
+                                        "Pivot/Pivot Kraken 3"
+                                    ],
+                                    "names": ["Kraken X60"]
                                 },
                                 {
                                     "name": "Chain",
-                                    "parts": ["Pivot Chain"]
+                                    "parts": ["Pivot/Pivot Chain"]
+                                },
+                                {
+                                    "name": "Sprocket",
+                                    "parts": [
+                                        "Arm/Outer Stage/Pivot Sprocket",
+                                        "Pivot/9t Sprocket"
+                                    ]
+                                },
+                                {
+                                    "name": "Screws",
+                                    "parts": [
+                                        "Arm/Outer Stage/Socket Head Screw 19",
+                                        "Arm/Outer Stage/Socket Head Screw 20",
+                                        "Arm/Outer Stage/Socket Head Screw 25",
+                                        "Arm/Outer Stage/Socket Head Screw 26"
+                                    ]
+                                },
+                                {
+                                    "name": "Plates",
+                                    "parts": [
+                                        "Arm/Outer Stage/Left Side Plate",
+                                        "Arm/Outer Stage/Right Side Plate"
+                                    ]
                                 }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    "title": "Gears at the pivot, the last one on the arm",
-                    "goodFor": "Little slop, and nothing to tension",
-                    "costs": "The gearbox and motors sit up at the pivot, and the gears have to be spaced right"
-                },
-                {
-                    "title": "A gearbox on each side",
-                    "goodFor": "A wide or heavy arm",
-                    "costs": "Two of every part, and the sides still need a shaft between them",
-                    "examples": [
+                            ],
+                            "around": ["Pivot", "Kickstand", "Arm/Outer Stage"],
+                            "from": [-1, -0.9, 0.5]
+                        },
                         {
-                            "title": "FRC 1678, 2023: a gearbox and chain on each side",
-                            "text": "Each side has one Falcon 500, a MAXPlanetary, a pair of gears and a #35 chain from 12 teeth to 54. The big sprocket is between a hub and a plate, and the plate goes on the arm's 2x1 tube, with a plug inside the tube. A hex shaft ties the sides together.",
+                            "title": "FRC 1678, 2023: a sprocket on each side",
+                            "text": "A wide arm can have a gearbox, chain and sprocket on each side. Here each side has one Falcon 500, a MAXPlanetary, a pair of gears and a #35 chain from 12 teeth to 54. Each large sprocket is bolted to a plate, and the plate to the arm's 2x1 tube.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
                                 "parts": [
                                     "Base/Left Motor",
                                     "Base/Right Motor",
-                                    "Base/Left MAXPlanetary Input Block",
-                                    "Base/Right MAXPlanetary Input Block",
-                                    "Base/Left MAXPlanetary Coupler",
-                                    "Base/Right MAXPlanetary Coupler",
-                                    "Base/Left MAXPlanetary Output Block",
-                                    "Base/Right MAXPlanetary Output Block",
                                     "Base/Left 30t Gear",
                                     "Base/Right 30t Gear",
                                     "Base/Left 64t Gear",
                                     "Base/Right 64t Gear",
+                                    "Left Arm Chain",
+                                    "Right Arm Chain",
                                     "Base/Left 12t Sprocket",
                                     "Base/Right 12t Sprocket",
                                     "Outer Stage/Left 54t Sprocket",
                                     "Outer Stage/Right 54t Sprocket",
-                                    "Base/MAXPlanetary Stage",
-                                    "Base/MAXPlanetary Stage 2",
-                                    "Base/MAXPlanetary Stage 3",
-                                    "Base/MAXPlanetary Stage 4"
+                                    "Outer Stage/Left Pivot Tube Plate",
+                                    "Outer Stage/Right Pivot Tube Plate"
                                 ]
                             },
                             "labels": [
@@ -90,22 +114,8 @@
                                     "parts": [
                                         "Base/Left Motor",
                                         "Base/Right Motor"
-                                    ]
-                                },
-                                {
-                                    "name": "Planetaries",
-                                    "parts": [
-                                        "Base/Left MAXPlanetary Input Block",
-                                        "Base/Right MAXPlanetary Input Block",
-                                        "Base/Left MAXPlanetary Coupler",
-                                        "Base/Right MAXPlanetary Coupler",
-                                        "Base/Left MAXPlanetary Output Block",
-                                        "Base/Right MAXPlanetary Output Block",
-                                        "Base/MAXPlanetary Stage",
-                                        "Base/MAXPlanetary Stage 2",
-                                        "Base/MAXPlanetary Stage 3",
-                                        "Base/MAXPlanetary Stage 4"
-                                    ]
+                                    ],
+                                    "names": ["Falcon 500"]
                                 },
                                 {
                                     "name": "Gears",
@@ -117,6 +127,13 @@
                                     ]
                                 },
                                 {
+                                    "name": "Chain",
+                                    "parts": [
+                                        "Left Arm Chain",
+                                        "Right Arm Chain"
+                                    ]
+                                },
+                                {
                                     "name": "Sprockets",
                                     "parts": [
                                         "Base/Left 12t Sprocket",
@@ -124,123 +141,205 @@
                                         "Outer Stage/Left 54t Sprocket",
                                         "Outer Stage/Right 54t Sprocket"
                                     ]
+                                },
+                                {
+                                    "name": "Plates",
+                                    "parts": [
+                                        "Outer Stage/Left Pivot Tube Plate",
+                                        "Outer Stage/Right Pivot Tube Plate"
+                                    ]
                                 }
                             ],
-                            "around": [
-                                "Base/Cross Shaft",
-                                "Base/Left Output Shaft",
-                                "Base/Right Output Shaft",
-                                "Base/Left Hex Standoff",
-                                "Base/Right Hex Standoff",
-                                "Outer Stage/Left Outer Tube",
-                                "Outer Stage/Right Outer Tube",
-                                "Outer Stage/Left Side Plate",
-                                "Outer Stage/Right Side Plate",
-                                "Outer Stage/Left Pivot Tube Plate",
-                                "Outer Stage/Right Pivot Tube Plate",
-                                "Outer Stage/Left Pivot Tube Plug",
-                                "Outer Stage/Right Pivot Tube Plug",
-                                "Outer Stage/Left Pivot Hub",
-                                "Outer Stage/Right Pivot Hub",
-                                "Outer Stage/Left Pivot Axle",
-                                "Outer Stage/Right Pivot Axle",
-                                "Left Arm Chain",
-                                "Right Arm Chain"
-                            ],
+                            "around": ["Base", "Outer Stage", "Middle Stage"],
                             "faint": [
-                                "Base/Left Inner Gearbox Plate",
-                                "Base/Right Inner Gearbox Plate",
                                 "Base/Left Outer Gearbox Plate",
                                 "Base/Right Outer Gearbox Plate"
-                            ]
+                            ],
+                            "from": [1, -1, 0.5]
                         }
                     ]
                 },
                 {
-                    "title": "One gearbox, with a large tube across to both sides",
-                    "goodFor": "A wide arm with room for only one gearbox",
-                    "costs": "The tube has to be stiff, and needs bigger hubs and bearings",
+                    "title": "Turn HXL, MAXSpline or another large tube",
+                    "text": "The arm is clamped to a wide shaft, and the last sprocket turns the shaft. This is the way to turn both sides of a wide arm from one place. Clamp the sprocket and the arm to the shaft, as parts that only slide on leave slop.",
                     "examples": [
                         {
-                            "title": "FRC 6328, 2023: one low gearbox, tube across",
-                            "text": "Two NEOs in the belly pan turn a MAXSpline tube that goes across the robot, with chain from it up to the arm. The tube ties both sides together and leaves the middle of the robot open.",
-                            "links": [
-                                {
-                                    "title": "6328's build thread",
-                                    "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2023-build-thread/420691"
-                                },
-                                {
-                                    "title": "FRCDesign.org's writeup",
-                                    "url": "https://www.frcdesign.org/mechanism-examples/pivots/6328_2023_pivot/"
-                                }
-                            ]
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "across",
-            "title": "Getting the load across",
-            "text": [
-                "A shaft winds up like a spring before the arm moves. How far depends on the shaft's length, and most of all on how wide the shaft is: twice as wide is 16 times as stiff.",
-                "So a long 1/2 in hex shaft can be strong enough and still let one end of the arm lag the other.",
-                "At the arm, bolt the last gear or sprocket to its plate, or clamp both to one large tube. A thin shaft between them winds up too."
-            ],
-            "ways": [
-                {
-                    "title": "HXL or another large tube",
-                    "goodFor": "A long way across. HXL with 1/16 in walls is about 9 times as hard to twist as 1/2 in hex",
-                    "costs": "Bigger bearings and hubs, and bigger holes in the plates",
-                    "examples": [
-                        {
-                            "title": "One HXL shaft between two arms",
-                            "text": "The sprocket turns the shaft, and the shaft turns both arms.",
+                            "title": "HXL between two sides",
+                            "text": "The sprocket is screwed to a clamp on the HXL. Each side of the arm is a 2x1 tube on a hub with an HXL hole.",
                             "model": {
                                 "robot": "pivot-lessons",
                                 "file": "Driven HXL Pivot.assembly.json",
-                                "parts": ["Turning Arm/Shaft"]
+                                "parts": [
+                                    "Turning Arm/Shaft",
+                                    "Turning Arm/Arm Sprocket",
+                                    "Turning Arm/Sprocket Clamp",
+                                    "Turning Arm/Left Arm Hub",
+                                    "Turning Arm/Right Arm Hub"
+                                ]
                             },
+                            "labels": [
+                                {
+                                    "name": "HXL",
+                                    "parts": ["Turning Arm/Shaft"]
+                                },
+                                {
+                                    "name": "Sprocket",
+                                    "parts": ["Turning Arm/Arm Sprocket"]
+                                },
+                                {
+                                    "name": "Clamp",
+                                    "parts": ["Turning Arm/Sprocket Clamp"]
+                                },
+                                {
+                                    "name": "Hubs",
+                                    "parts": [
+                                        "Turning Arm/Left Arm Hub",
+                                        "Turning Arm/Right Arm Hub"
+                                    ],
+                                    "names": ["hub"]
+                                }
+                            ],
                             "around": [
                                 "Turning Arm",
                                 "Left Bearing",
                                 "Right Bearing",
                                 "Left Bearing Plate",
-                                "Right Bearing Plate"
+                                "Right Bearing Plate",
+                                "Base Rail",
+                                "Left Upright",
+                                "Right Upright"
                             ]
-                        }
-                    ]
-                },
-                {
-                    "title": "A shorter way",
-                    "goodFor": "Any shaft. Half the length winds up half as much",
-                    "costs": "The parts the shaft joins have to move closer together"
-                },
-                {
-                    "title": "More of the reduction after the shaft",
-                    "goodFor": "A shaft you can't make bigger. The shaft carries less twist",
-                    "costs": "The last gear or sprocket gets bigger",
-                    "examples": [
+                        },
                         {
-                            "title": "FRC 2910, 2023: one shaft between two gearboxes",
-                            "text": "The second stage's shaft runs across the robot and joins the two gearboxes, so that neither side can get ahead and twist the arm.",
-                            "links": [
+                            "title": "MAXSpline between two sides",
+                            "text": "The MAXSpline goes right through each 2x1 tube, and a clamp on the outside holds each one. The same four screws hold the sprocket, the clamp and the tube.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven MAXSpline Pivot.assembly.json",
+                                "parts": [
+                                    "Turning Arm/Shaft",
+                                    "Turning Arm/Arm Sprocket",
+                                    "Turning Arm/Left Clamp",
+                                    "Turning Arm/Right Clamp",
+                                    "Turning Arm/Sprocket Screws",
+                                    "Turning Arm/Left Clamp Screws"
+                                ]
+                            },
+                            "labels": [
                                 {
-                                    "title": "2910's 2023 CAD and tech binder",
-                                    "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2023/436653"
+                                    "name": "MAXSpline",
+                                    "parts": ["Turning Arm/Shaft"]
                                 },
                                 {
-                                    "title": "FRCDesign.org's writeup",
-                                    "url": "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
+                                    "name": "Sprocket",
+                                    "parts": ["Turning Arm/Arm Sprocket"]
+                                },
+                                {
+                                    "name": "Clamps",
+                                    "parts": [
+                                        "Turning Arm/Left Clamp",
+                                        "Turning Arm/Right Clamp"
+                                    ]
+                                },
+                                {
+                                    "name": "Screws",
+                                    "parts": [
+                                        "Turning Arm/Sprocket Screws",
+                                        "Turning Arm/Left Clamp Screws"
+                                    ]
                                 }
+                            ],
+                            "around": [
+                                "Turning Arm",
+                                "Left Bearing",
+                                "Right Bearing",
+                                "Left Bearing Plate",
+                                "Right Bearing Plate",
+                                "Base Rail",
+                                "Left Upright",
+                                "Right Upright"
                             ]
                         }
                     ]
+                }
+            ],
+            "alerts": [
+                {
+                    "severity": "warning",
+                    "title": "Hex shaft can twist",
+                    "text": "A 20 lb arm with its weight 2 ft from the pivot twists 2 ft of 1/2 in aluminum hex by about 23 degrees. The same length of HXL twists by less than 3."
                 },
                 {
-                    "title": "A steel shaft",
-                    "goodFor": "Keeping the same parts. Steel is about three times as stiff as aluminum",
-                    "costs": "About three times the weight"
+                    "severity": "warning",
+                    "title": "Gears at the pivot can shear teeth",
+                    "text": "Only a tooth or two touch at a time, so they take the arm's whole load, and any hit to the arm. A chain spreads the load over many teeth. If the last step has to be gears, use wide steel ones."
+                }
+            ]
+        },
+        {
+            "id": "across",
+            "title": "When to use hex shaft",
+            "text": [
+                "How far a shaft twists depends on its length, and most of all on how wide the shaft is. Half the length twists half as much, and a shaft twice as wide is 16 times as hard to twist. Steel hex twists about a third as much as aluminum, and weighs about three times as much.",
+                "1/2 in hex shaft is easy to buy parts for, and fine where the twist is small. That means a short shaft, or one early in the gearbox with most of the reduction still to come.",
+                "If a hex shaft has to carry the arm's whole load across the robot, use [HXL, MAXSpline or a large tube](/aster/articles/arm-pivot#ways) there."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1678, 2023: hex before the last reduction",
+                    "text": "A 1/2 in hex shaft joins the two gearboxes, so neither side gets ahead of the other. The gears and chain after the shaft are another 9.6:1, so the shaft carries only a small part of the arm's twist.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Base/Cross Shaft",
+                            "Base/Left 30t Gear",
+                            "Base/Right 30t Gear",
+                            "Base/Left 64t Gear",
+                            "Base/Right 64t Gear",
+                            "Base/Left 12t Sprocket",
+                            "Base/Right 12t Sprocket",
+                            "Outer Stage/Left 54t Sprocket",
+                            "Outer Stage/Right 54t Sprocket",
+                            "Left Arm Chain",
+                            "Right Arm Chain"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Hex shaft",
+                            "parts": ["Base/Cross Shaft"],
+                            "names": ["shaft"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Base/Left 30t Gear",
+                                "Base/Right 30t Gear",
+                                "Base/Left 64t Gear",
+                                "Base/Right 64t Gear"
+                            ]
+                        },
+                        {
+                            "name": "Sprockets",
+                            "parts": [
+                                "Base/Left 12t Sprocket",
+                                "Base/Right 12t Sprocket",
+                                "Outer Stage/Left 54t Sprocket",
+                                "Outer Stage/Right 54t Sprocket"
+                            ]
+                        },
+                        {
+                            "name": "Chain",
+                            "parts": ["Left Arm Chain", "Right Arm Chain"]
+                        }
+                    ],
+                    "around": ["Base", "Outer Stage"],
+                    "faint": [
+                        "Base/Left Outer Gearbox Plate",
+                        "Base/Right Outer Gearbox Plate"
+                    ],
+                    "from": [1, -1, 0.5]
                 }
             ]
         },
@@ -248,7 +347,7 @@
             "id": "pivot",
             "title": "What the arm turns on",
             "text": [
-                "Let the pivot hold the arm up, and something else turn it. An axle that stays still can be large and stiff, as no gear or sprocket has to fit on it.",
+                "With the sprocket bolted to the arm, the pivot only has to hold the arm up. An axle that stays still can be large and stiff, as no gear or sprocket has to fit on it.",
                 "[Pivot hubs](/aster/articles/pivot-hubs) covers what to make the axle from, and how to hold the axle and the arm.",
                 "Clamp a pivot tube and its spacers with one long bolt down the middle. The tube takes the load, the bolt only squeezes, and one nut lets the arm off."
             ],
@@ -288,17 +387,17 @@
                                 "Pivot/Pivot Axle Washer 1",
                                 "Pivot/Pivot Axle Washer 2",
                                 "Pivot/Locknut 9"
-                            ]
+                            ],
+                            "names": ["bolt"]
                         }
                     ],
-                    "around": ["Pivot/Left Inner Tower Plate"],
+                    "around": ["Pivot", "Kickstand", "Arm/Outer Stage"],
                     "faint": [
                         "Pivot/Right Inner Tower Plate",
-                        "Arm/Outer Stage/Outer Tube",
-                        "Pivot/Left Outer Tower Plate",
-                        "Pivot/Right Outer Tower Plate"
+                        "Pivot/Right Outer Tower Plate",
+                        "Arm/Outer Stage/Right Side Plate"
                     ],
-                    "from": [1, -0.35, 0.3]
+                    "from": [1, -0.7, 0.4]
                 },
                 {
                     "title": "FRC 1778, 2025: a large tube to turn on",
@@ -330,26 +429,156 @@
                             "parts": ["Arm/54t Sprocket"]
                         }
                     ],
-                    "around": ["Carriage"]
+                    "around": ["Carriage", "Arm", "Arm Chain"],
+                    "from": [1, -1, 0.5]
+                }
+            ]
+        },
+        {
+            "id": "ratio",
+            "title": "Choosing a gear ratio",
+            "text": [
+                "Start from how long the move should take. Too little gearing can't lift the arm, too much is slow, and between them is a range where the time hardly changes.",
+                "Then check how hard the motors work to hold the arm straight out, where gravity pulls the most. A motor that holds an arm still turns all of its power into heat, so aim for under 20 A a motor. If no ratio is both fast enough and under that, add a motor or [take weight off the motors](/aster/articles/arm-pivot#holding).",
+                "Once you have a ratio, [split it into stages](/aster/articles/gearbox#stages). For an arm that's modeled in Aster, your AI agent can work out the time and current of each ratio with `assembly ratio`."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: 120.83:1 in three steps",
+                    "text": "The motors' 12 tooth pinions turn a 60 tooth gear, through a 36 tooth one. Then 16 teeth turn 60, and the chain goes from 9 teeth to 58, the biggest step, right at the arm. The arm moves 90 degrees in 0.32 seconds at 14 A a motor. They aim for under 20 A, and 0.25 to 0.5 seconds for each joint's move.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "2910 2025.assembly.json",
+                        "parts": [
+                            "Pivot/Pivot Kraken 1",
+                            "Pivot/Pivot Kraken 2",
+                            "Pivot/Pivot Kraken 3",
+                            "Pivot/Motor Pinion 2",
+                            "Pivot/Motor Pinion 4",
+                            "Pivot/Motor Pinion 5",
+                            "Pivot/60t Gear 1",
+                            "Pivot/16t Gear",
+                            "Pivot/60t Gear 2",
+                            "Pivot/Left 36t Gear",
+                            "Pivot/9t Sprocket",
+                            "Arm/Outer Stage/Pivot Sprocket",
+                            "Pivot/Pivot Chain"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motors",
+                            "parts": [
+                                "Pivot/Pivot Kraken 1",
+                                "Pivot/Pivot Kraken 2",
+                                "Pivot/Pivot Kraken 3"
+                            ]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Pivot/Motor Pinion 2",
+                                "Pivot/Motor Pinion 4",
+                                "Pivot/Motor Pinion 5",
+                                "Pivot/60t Gear 1",
+                                "Pivot/16t Gear",
+                                "Pivot/60t Gear 2",
+                                "Pivot/Left 36t Gear"
+                            ],
+                            "names": ["pinion"]
+                        },
+                        {
+                            "name": "Sprockets",
+                            "parts": [
+                                "Pivot/9t Sprocket",
+                                "Arm/Outer Stage/Pivot Sprocket"
+                            ]
+                        },
+                        {
+                            "name": "Chain",
+                            "parts": ["Pivot/Pivot Chain"]
+                        }
+                    ],
+                    "around": ["Pivot", "Kickstand", "Arm/Outer Stage"],
+                    "faint": [
+                        "Pivot/Left Outer Gearbox Plate",
+                        "Pivot/Left Motor Plate"
+                    ],
+                    "from": [-1, -0.9, 0.5]
                 }
             ]
         },
         {
             "id": "holding",
-            "title": "Holding the arm up",
+            "title": "Taking weight off the motors",
             "text": [
-                "A motor that holds an arm still turns all of its power into heat. The harder the motor has to push, the sooner it gets too hot to work."
+                "With a good ratio, the motors can hold the arm up alone. Balancing some of the weight lets the same motors run cooler, or a faster ratio hold the same arm."
             ],
             "ways": [
                 {
-                    "title": "Gear it down more",
-                    "goodFor": "An arm that's fast enough already",
-                    "costs": "Less speed, and the arm is harder to push back when something hits it"
+                    "title": "Constant force springs",
+                    "text": "The spring is a coiled steel strip that pulls just as hard however far it's unrolled. Pulling down on a tail behind the pivot, or up on the arm, the spring cancels gravity through the whole swing.",
+                    "costs": "Room. The coil and the strip are often hard to fit",
+                    "examples": [
+                        {
+                            "title": "A spring on the arm's tail",
+                            "text": "The spring pulls the tail down with 16.5 lb, 5 1/2 in behind the pivot. That balances a 7 1/2 lb arm with its weight 12 in in front. Gravity and the spring both pull straight down, so they stay balanced as the arm turns.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Spring Balanced Arm.assembly.json",
+                                "parts": [
+                                    "Spring",
+                                    "Spring Strap",
+                                    "Arm/Tail Tube",
+                                    "Arm/Left Plate",
+                                    "Arm/Right Plate"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Spring",
+                                    "parts": ["Spring", "Spring Strap"]
+                                },
+                                {
+                                    "name": "Tail",
+                                    "parts": [
+                                        "Arm/Tail Tube",
+                                        "Arm/Left Plate",
+                                        "Arm/Right Plate"
+                                    ]
+                                }
+                            ],
+                            "around": [
+                                "Base Rail",
+                                "Rear Rail",
+                                "Top Gusset",
+                                "Bottom Gusset",
+                                "Left Upright",
+                                "Right Upright",
+                                "Shaft",
+                                "Left Clamp",
+                                "Right Clamp",
+                                "Arm",
+                                "Spring Hub",
+                                "Left Hub Side",
+                                "Right Hub Side",
+                                "Left Spring Plate",
+                                "Right Spring Plate",
+                                "Spring Axle",
+                                "Spring Axle Nut",
+                                "Left Spacer",
+                                "Right Spacer",
+                                "Left Bearing",
+                                "Right Bearing",
+                                "Middle Spacer"
+                            ],
+                            "from": [0.8, -1, 0.4]
+                        }
+                    ]
                 },
                 {
-                    "title": "Add a spring or counterweight",
-                    "goodFor": "Keeping the arm's speed, as the spring cancels most of the weight",
-                    "costs": "Room, which is often hard to find. A counterweight is also more for the arm to swing",
+                    "title": "Gas springs",
+                    "text": "A gas spring is a sealed cylinder that always pushes out, like the ones that hold up a car's trunk. How much of the arm's weight that cancels changes as the arm turns, so draw both ends of the swing before choosing where the spring goes.",
                     "examples": [
                         {
                             "title": "FRC 1678, 2022: gas springs on the climber",
@@ -364,20 +593,14 @@
                                     "Base/Right Gas Spring Rod"
                                 ]
                             },
-                            "around": [
-                                "Base",
-                                "Left Arm/Gas Spring Mount",
-                                "Right Arm/Gas Spring Mount",
-                                "Left Arm/Outer Tube",
-                                "Right Arm/Outer Tube"
-                            ]
+                            "around": ["Base", "Left Arm", "Right Arm"],
+                            "from": [1, -0.35, 0.3]
                         }
                     ]
                 },
                 {
-                    "title": "Make the arm's end lighter",
-                    "goodFor": "Speed and holding both. Weight at the end counts the most",
-                    "costs": "Usually the most redesign",
+                    "title": "A lighter end",
+                    "text": "Weight at the end counts the most, for holding the arm up and for how fast it moves. Put motors near the pivot and run chain or belt out to what they turn, and lighten what has to be at the end.",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: the wrist's motor, 19 in back",
@@ -418,32 +641,9 @@
                                     "parts": ["Wrist Chain"]
                                 }
                             ],
-                            "around": ["Inner Stage", "Wrist"]
-                        }
-                    ]
-                },
-                {
-                    "title": "Another motor",
-                    "goodFor": "Speed and holding both",
-                    "costs": "Weight, room, and power the rest of the robot may need"
-                }
-            ]
-        },
-        {
-            "id": "ratio",
-            "title": "Choosing a ratio",
-            "text": [
-                "Start from how long the move should take, not from a ratio. Too little gearing can't lift the arm, too much is slow, and there's a range between them where the time hardly changes.",
-                "Once you have a ratio, [split it into stages](/aster/articles/gearbox#stages). For an arm that's modeled in Aster, your AI agent can work out the time and current of each ratio with `assembly ratio`."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2025: a rule for sizing",
-                    "text": "They aim for under 20 A a motor, and 0.25 to 0.5 seconds for each joint's move. Climbing can take 40 to 50 A, as that happens once. By their numbers, the pivot takes 0.32 seconds for 90 degrees at 14 A.",
-                    "links": [
-                        {
-                            "title": "2910's CAD and tech binder",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
+                            "around": ["Inner Stage", "Wrist", "Base"],
+                            "faint": ["Middle Stage", "Outer Stage"],
+                            "from": [1, -0.35, 0.3]
                         }
                     ]
                 }
@@ -454,7 +654,7 @@
             "title": "Taking up slack",
             "text": [
                 "Slack in the last chain moves the end of the arm the most. Each 1/16 in of slack at a 6 in sprocket is over 1/2 in at the end of a 30 in arm.",
-                "[Belts and chain](/aster/articles/belts-and-chain#slack) compares the ways to tighten a chain. On an arm, pick one that still holds when the load changes sides: an idler that's clamped down, a cam, or a shaft that moves. A spring gives way."
+                "[Belts and chain](/aster/articles/belts-and-chain#slack) compares the ways to tighten a chain. On an arm, pick one that still holds when the load changes sides, such as an idler that's clamped down, a cam, or a shaft that moves."
             ],
             "examples": [
                 {
@@ -462,41 +662,42 @@
                     "text": "The shaft with the chain's small sprocket is on plates that swing around the shaft before it. That tightens the chain and leaves the gears' spacing alone.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Pivot.assembly.json",
+                        "file": "2910 2025.assembly.json",
                         "parts": [
-                            "Left Outer Swing Plate",
-                            "Left Inner Swing Plate",
-                            "Left Swing Block",
-                            "Left Chain Tension Block",
-                            "Right Outer Swing Plate",
-                            "Right Inner Swing Plate",
-                            "Right Swing Block",
-                            "Right Chain Tension Block",
-                            "9t Sprocket"
+                            "Pivot/Left Outer Swing Plate",
+                            "Pivot/Left Inner Swing Plate",
+                            "Pivot/Left Swing Block",
+                            "Pivot/Left Chain Tension Block",
+                            "Pivot/Right Outer Swing Plate",
+                            "Pivot/Right Inner Swing Plate",
+                            "Pivot/Right Swing Block",
+                            "Pivot/Right Chain Tension Block",
+                            "Pivot/9t Sprocket"
                         ]
                     },
                     "labels": [
                         {
                             "name": "Plates that swing",
                             "parts": [
-                                "Left Outer Swing Plate",
-                                "Left Inner Swing Plate",
-                                "Left Swing Block",
-                                "Right Outer Swing Plate",
-                                "Right Inner Swing Plate",
-                                "Right Swing Block"
-                            ]
+                                "Pivot/Left Outer Swing Plate",
+                                "Pivot/Left Inner Swing Plate",
+                                "Pivot/Left Swing Block",
+                                "Pivot/Right Outer Swing Plate",
+                                "Pivot/Right Inner Swing Plate",
+                                "Pivot/Right Swing Block"
+                            ],
+                            "names": ["plate"]
                         },
                         {
                             "name": "Blocks that push them",
                             "parts": [
-                                "Left Chain Tension Block",
-                                "Right Chain Tension Block"
+                                "Pivot/Left Chain Tension Block",
+                                "Pivot/Right Chain Tension Block"
                             ]
                         },
                         {
                             "name": "Sprocket",
-                            "parts": ["9t Sprocket"]
+                            "parts": ["Pivot/9t Sprocket"]
                         }
                     ],
                     "links": [
@@ -509,29 +710,9 @@
                             "url": "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
                         }
                     ],
-                    "around": [
-                        "Pivot Chain",
-                        "60t Gear 2",
-                        "60t Gear 1",
-                        "16t Gear",
-                        "Pivot Output Shaft",
-                        "Swing Shaft",
-                        "Front Cross Shaft",
-                        "Socket Head Screw 3",
-                        "Socket Head Screw 4",
-                        "Socket Head Screw 5",
-                        "Socket Head Screw 6",
-                        "Locknut 1",
-                        "Locknut 2",
-                        "Locknut 3",
-                        "Locknut 4",
-                        "Button Head Screw 25",
-                        "Button Head Screw 26",
-                        "Button Head Screw 31",
-                        "Button Head Screw 32",
-                        "Swing Plate Spacer 1",
-                        "Swing Plate Spacer 2"
-                    ]
+                    "around": ["Pivot", "Kickstand"],
+                    "faint": ["Pivot/Front Brace"],
+                    "from": [1, -1, 0.5]
                 }
             ]
         },
@@ -546,7 +727,6 @@
                 {
                     "title": "An absolute encoder",
                     "goodFor": "Knowing where the arm is as soon as the robot is on",
-                    "costs": "A sensor to mount, wire and set up",
                     "examples": [
                         {
                             "title": "FRC 1778, 2025: an encoder geared down",
@@ -588,28 +768,13 @@
                                     ]
                                 }
                             ],
-                            "around": [
-                                "Carriage/Encoder Pulley Shaft",
-                                "Carriage/Encoder Gear Shaft",
-                                "Carriage/Encoder Gear Shaft 2",
-                                "Carriage/Pivot Sprocket Shaft",
-                                "Carriage/Pivot Gear Shaft",
-                                "Carriage/12t Motor Gear",
-                                "Carriage/20t Gear",
-                                "Carriage/Front 60t Gear",
-                                "Carriage/Back 60t Gear",
-                                "Carriage/Motor",
-                                "Carriage/12t Sprocket",
-                                "Arm Chain",
-                                "Arm/54t Sprocket",
-                                "Carriage/Pivot Tube",
-                                "Carriage/Left Side Tube",
+                            "around": ["Carriage", "Arm Chain"],
+                            "faint": [
+                                "Arm",
+                                "Carriage/Front Plate",
                                 "Carriage/Right Side Tube"
                             ],
-                            "faint": [
-                                "Carriage/Front Plate",
-                                "Carriage/Back Plate"
-                            ]
+                            "from": [1, -1, 0.3]
                         }
                     ]
                 },

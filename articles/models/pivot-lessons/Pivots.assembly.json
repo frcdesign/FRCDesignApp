@@ -14,6 +14,14 @@
         "Driven HXL Pivot": {
             "assembly": "Driven HXL Pivot.assembly.json",
             "at": [18, 0, 0]
+        },
+        "Driven MAXSpline Pivot": {
+            "assembly": "Driven MAXSpline Pivot.assembly.json",
+            "at": [36, 0, 0]
+        },
+        "Spring Balanced Arm": {
+            "assembly": "Spring Balanced Arm.assembly.json",
+            "at": [54, 0, 0]
         }
     },
     "accept": [
@@ -43,6 +51,40 @@
                 "HXL Pivot/Right Upright",
                 "HXL Pivot/Right Back Gusset",
                 "HXL Pivot/Right Front Gusset"
+            ],
+            "why": "Each pivot stands on its own"
+        },
+        {
+            "check": "loose-part",
+            "parts": [
+                "Driven MAXSpline Pivot/Base Rail",
+                "Driven MAXSpline Pivot/Left Upright",
+                "Driven MAXSpline Pivot/Left Back Gusset",
+                "Driven MAXSpline Pivot/Left Front Gusset",
+                "Driven MAXSpline Pivot/Right Upright",
+                "Driven MAXSpline Pivot/Right Back Gusset",
+                "Driven MAXSpline Pivot/Right Front Gusset",
+                "Driven MAXSpline Pivot/Left Bearing Plate",
+                "Driven MAXSpline Pivot/Right Bearing Plate",
+                "Driven MAXSpline Pivot/Turning Arm/Left Arm Tube",
+                "Driven MAXSpline Pivot/Turning Arm/Right Arm Tube"
+            ],
+            "why": "Each pivot stands on its own"
+        },
+        {
+            "check": "loose-part",
+            "parts": [
+                "Driven HXL Pivot/Base Rail",
+                "Driven HXL Pivot/Left Upright",
+                "Driven HXL Pivot/Left Back Gusset",
+                "Driven HXL Pivot/Left Front Gusset",
+                "Driven HXL Pivot/Right Upright",
+                "Driven HXL Pivot/Right Back Gusset",
+                "Driven HXL Pivot/Right Front Gusset",
+                "Driven HXL Pivot/Left Bearing Plate",
+                "Driven HXL Pivot/Right Bearing Plate",
+                "Driven HXL Pivot/Turning Arm/Left Arm Tube",
+                "Driven HXL Pivot/Turning Arm/Right Arm Tube"
             ],
             "why": "Each pivot stands on its own"
         }

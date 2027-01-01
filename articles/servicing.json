@@ -1,7 +1,13 @@
 {
-    "version": 4,
+    "version": 6,
     "title": "Putting the robot together and fixing it",
     "intro": "Everything on a robot gets put together once, and much of it is taken apart again, sometimes with a match in ten minutes. Both are decided while you're still in CAD.",
+    "picture": {
+        "model": {
+            "robot": "2910-2025",
+            "file": "Drivetrain.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "order",
@@ -42,7 +48,7 @@
             "id": "reach",
             "title": "Room for tools",
             "text": [
-                "Every screw needs a tool on the head and usually another on the nut, and a hand on each. A screw that you can see isn't always one that you can turn.",
+                "Every screw needs a tool on the head and usually another on the nut, and a hand on each.",
                 "Put heads outside and nuts inside. A driver fits where a wrench doesn't. Where something is in front of a screw, put a hole for the driver through it. If the part in front moves, find a position where they line up."
             ]
         },
@@ -55,12 +61,11 @@
             "ways": [
                 {
                     "title": "Screw and lock nut",
-                    "goodFor": "Nearly everything. Doesn't shake loose, and a stripped nut is simply replaced",
-                    "costs": "A tool on both sides",
+                    "text": "Use these for most joints. They're strong, and easy to take apart. A lock nut has a nylon ring inside that grips the screw. Robots vibrate enough to shake a plain nut off, so use lock nuts everywhere.",
                     "examples": [
                         {
                             "title": "Screws all the way through",
-                            "text": "A tool on the head, and another on the nut.",
+                            "text": "A tool goes on the head of the screw, and another on the nut.",
                             "model": {
                                 "robot": "way-lessons",
                                 "file": "Bolted Joint.assembly.json",
@@ -73,8 +78,7 @@
                 },
                 {
                     "title": "Screw into a tapped hole",
-                    "goodFor": "Where no nut fits. Aim for five threads: about 5/32 in of aluminum for a 10-32",
-                    "costs": "Stripping the thread ruins the part, and the screw needs threadlocker or a patch to stay tight",
+                    "text": "The part itself has the threads, for places where no nut fits. Aim for five or more threads in aluminum, which is about 5/32 in for a 10-32 screw. Tapping takes some time. Nothing grips the screw as a lock nut would, so add threadlocker.",
                     "examples": [
                         {
                             "title": "Threads in a thick block",
@@ -91,8 +95,7 @@
                 },
                 {
                     "title": "Rivet",
-                    "goodFor": "Gussets on tube that stays together, and places with only one side. Quick and light",
-                    "costs": "Has to be drilled out, and can work loose over a season. Put at least one screw beside them",
+                    "text": "Rivets are quick and light, and go in from one side. That suits gussets on tube that stays together, as a rivet has to be drilled out. Some teams like to include a screw alongside rivets.",
                     "examples": [
                         {
                             "title": "Rivets from one side",
@@ -109,8 +112,7 @@
                 },
                 {
                     "title": "Rivet nut",
-                    "goodFor": "Threads in a thin plate or tube",
-                    "costs": "A special tool, and the nut can spin in the hole",
+                    "text": "A rivet nut squeezes into a hole and gives a thin plate or tube its own threads, from one side. Requires a special tool.",
                     "examples": [
                         {
                             "title": "Rivet nuts in a thin wall",
@@ -127,8 +129,7 @@
                 },
                 {
                     "title": "Weld",
-                    "goodFor": "A light, stiff frame that never changes",
-                    "costs": "Warps, takes skill, and can't be undone"
+                    "text": "Welding is light and stiff. The heat warps the parts, so they have to be held while they cool, and nothing comes apart again."
                 }
             ]
         },
@@ -136,10 +137,56 @@
             "id": "fewer",
             "title": "Fewer screws, fewer sizes",
             "text": [
-                "Every size of screw is another tool to find and another bin to fill. Most robots can be nearly all 10-32, with 1/4-20 where the load is high.",
-                "Use one kind of head, so that one driver does most of the robot. Run one long screw through a whole stack, rather than a short one from each side into a standoff."
+                "Every size of screw is another tool to find and another bin to fill. Most robots can be nearly all 10-32, with 1/4-20 where the load is high. Use one kind of head, so that one driver does most of the robot.",
+                "To hold two plates apart, run one long screw through both, with a spacer between them. That's fewer parts, and a lock nut keeps the screw in. A standoff has a screw in each end, and either one can come out. Standoffs make sense when no screw is long enough."
             ],
             "examples": [
+                {
+                    "title": "One long screw through both plates",
+                    "text": "Each screw goes through both plates and a spacer, into a lock nut.",
+                    "verdict": "do",
+                    "model": {
+                        "robot": "way-lessons",
+                        "file": "One Long Screw.assembly.json",
+                        "parts": ["Screws", "Nuts", "Spacers"]
+                    },
+                    "around": ["Bottom Plate", "Top Plate"],
+                    "labels": [
+                        {
+                            "name": "Screws",
+                            "parts": ["Screws"]
+                        },
+                        {
+                            "name": "Lock nuts",
+                            "parts": ["Nuts"]
+                        },
+                        {
+                            "name": "Spacers",
+                            "parts": ["Spacers"]
+                        }
+                    ]
+                },
+                {
+                    "title": "A standoff with a screw in each end",
+                    "text": "The same two plates take twice as many screws, and no lock nut holds any of them.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "way-lessons",
+                        "file": "Standoffs.assembly.json",
+                        "parts": ["Top Screws", "Bottom Screws", "Standoffs"]
+                    },
+                    "around": ["Bottom Plate", "Top Plate"],
+                    "labels": [
+                        {
+                            "name": "Screws",
+                            "parts": ["Top Screws", "Bottom Screws"]
+                        },
+                        {
+                            "name": "Standoffs",
+                            "parts": ["Standoffs"]
+                        }
+                    ]
+                },
                 {
                     "title": "FRC 2910, 2025: four screws in place of nine",
                     "text": "Four 1/4-20 screws go through the arm's big sprocket and both of the arm's plates. In 2023, nine 10-32 screws held the sprocket to one plate, and one of them sheared.",
@@ -179,117 +226,112 @@
         },
         {
             "id": "wrong-way",
-            "title": "Only one way in",
+            "title": "Parts that can't go in wrong",
             "text": [
-                "If a part can go on backwards, someone will put it on backwards. That happens most at the end of a long day."
+                "If a part can go on backwards, someone will put it on backwards. Make a part symmetric when you can, so that every way is right. When left and right have to differ, mark them. This comes up most with 3D prints, where adding an L and an R to the model takes no time."
             ],
-            "ways": [
+            "examples": [
                 {
-                    "title": "Make the part the same both ways",
-                    "goodFor": "Plates, blocks and spacers. There's no wrong way left",
-                    "costs": "Sometimes a few extra holes",
-                    "examples": [
+                    "title": "FRC 1678, 2023: symmetric tube plugs",
+                    "text": "A plug fills the end of each rail, so that screws don't crush the tube. The holes are in the same places from every side, so the plug can go in any way around.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": ["Rail Plug 2", "Rail Plug 4"]
+                    },
+                    "labels": [
                         {
-                            "title": "The same from both sides",
-                            "text": "Turn this plate over or end for end, and every hole is still in the right place.",
-                            "model": {
-                                "robot": "way-lessons",
-                                "file": "Same Both Ways.assembly.json"
-                            }
+                            "name": "Plugs",
+                            "parts": ["Rail Plug 2", "Rail Plug 4"]
                         }
-                    ]
+                    ],
+                    "faint": ["Left Rail", "Front Rail"],
+                    "from": [-1, -1, 0.8]
                 },
                 {
-                    "title": "Make the part fit only one way",
-                    "goodFor": "A part that has to be different at each end",
-                    "costs": "One hole or edge moved far enough to notice",
-                    "examples": [
+                    "title": "FRC 2910, 2025: left and right camera mounts",
+                    "text": "Each side's mounts are the mirror image of the other's. Side by side on a bench they look nearly the same, and an L or an R on each tells them apart.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Left Front Limelight Mount",
+                            "Left Rear Limelight Mount",
+                            "Right Front Limelight Mount",
+                            "Right Rear Limelight Mount"
+                        ]
+                    },
+                    "labels": [
                         {
-                            "title": "One hole moved",
-                            "text": "The top right hole is half an inch in from the corner, so the plate goes on only one way.",
-                            "model": {
-                                "robot": "way-lessons",
-                                "file": "Fits One Way.assembly.json"
-                            }
+                            "name": "Left mounts",
+                            "parts": [
+                                "Left Front Limelight Mount",
+                                "Left Rear Limelight Mount"
+                            ]
+                        },
+                        {
+                            "name": "Right mounts",
+                            "parts": [
+                                "Right Front Limelight Mount",
+                                "Right Rear Limelight Mount"
+                            ]
                         }
                     ]
-                },
-                {
-                    "title": "Mark the part",
-                    "goodFor": "A part that's already made",
-                    "costs": "Somebody has to read the mark"
                 }
             ]
         },
         {
             "id": "repair",
-            "title": "Fixing the robot at an event",
+            "title": "Designing for repairs",
             "text": [
-                "Think about what will break, and how long the change takes. What's outside the frame comes first, then anything that moves.",
-                "Give each mechanism one connector for power and one for signals, so that the whole thing unplugs."
+                "Things break at events, and there may be ten minutes until the next match. While you design, think about what's likely to break and how you'd swap it. Whatever sticks out past the frame gets hit most.",
+                "A mechanism that comes off whole can be replaced with a spare, and fixed after the match. Hold it on with a few screws that are easy to reach, and give it one connector for power and one for signals, so that everything unplugs."
             ],
-            "ways": [
+            "examples": [
                 {
-                    "title": "Swap the whole thing",
-                    "goodFor": "A mechanism that gets hit, or takes long to repair. You fix the broken one after the match",
-                    "costs": "A complete spare, with its motors",
-                    "examples": [
+                    "title": "FRC 2910, 2025: an arm that comes off with one bolt",
+                    "text": "The arm turns on a fixed axle, with a plug in each end and one bolt through it. They kept a complete spare, and could swap arms in under 10 minutes.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "2910 2025.assembly.json",
+                        "parts": [
+                            "Pivot/Pivot Axle Screw",
+                            "Pivot/Left Pivot Axle Plug",
+                            "Pivot/Right Pivot Axle Plug",
+                            "Pivot/Pivot Axle Washer 1",
+                            "Pivot/Pivot Axle Washer 2",
+                            "Pivot/Locknut 9"
+                        ]
+                    },
+                    "labels": [
                         {
-                            "title": "FRC 2910, 2025: an arm that comes off with one bolt",
-                            "text": "The arm turns on a fixed axle, with a plug in each end and one bolt through it. They kept a complete spare, as some repairs take long, and could swap arms in under 10 minutes. They'd set out to be able to replace anything past the bumpers in 8.",
-                            "model": {
-                                "robot": "2910-2025",
-                                "file": "2910 2025.assembly.json",
-                                "parts": [
-                                    "Pivot/Pivot Axle Screw",
-                                    "Pivot/Left Pivot Axle Plug",
-                                    "Pivot/Right Pivot Axle Plug",
-                                    "Pivot/Pivot Axle Washer 1",
-                                    "Pivot/Pivot Axle Washer 2",
-                                    "Pivot/Locknut 9"
-                                ]
-                            },
-                            "labels": [
-                                {
-                                    "name": "Plugs",
-                                    "parts": [
-                                        "Pivot/Left Pivot Axle Plug",
-                                        "Pivot/Right Pivot Axle Plug"
-                                    ]
-                                },
-                                {
-                                    "name": "Bolt, washers and nut",
-                                    "parts": [
-                                        "Pivot/Pivot Axle Screw",
-                                        "Pivot/Pivot Axle Washer 1",
-                                        "Pivot/Pivot Axle Washer 2",
-                                        "Pivot/Locknut 9"
-                                    ]
-                                }
-                            ],
-                            "around": [
-                                "Pivot/Left Inner Tower Plate",
-                                "Pivot/Right Inner Tower Plate",
-                                "Arm/Outer Stage/Pivot Sprocket"
-                            ],
-                            "faint": [
-                                "Arm/Outer Stage/Pivot Axle",
-                                "Arm/Outer Stage/Outer Tube",
-                                "Pivot/Left Outer Tower Plate",
-                                "Pivot/Right Outer Tower Plate"
+                            "name": "Plugs",
+                            "parts": [
+                                "Pivot/Left Pivot Axle Plug",
+                                "Pivot/Right Pivot Axle Plug"
+                            ]
+                        },
+                        {
+                            "name": "Bolt, washers and nut",
+                            "parts": [
+                                "Pivot/Pivot Axle Screw",
+                                "Pivot/Pivot Axle Washer 1",
+                                "Pivot/Pivot Axle Washer 2",
+                                "Pivot/Locknut 9"
                             ]
                         }
+                    ],
+                    "around": [
+                        "Pivot/Left Inner Tower Plate",
+                        "Pivot/Right Inner Tower Plate",
+                        "Arm/Outer Stage/Pivot Sprocket"
+                    ],
+                    "faint": [
+                        "Arm/Outer Stage/Pivot Axle",
+                        "Arm/Outer Stage/Outer Tube",
+                        "Pivot/Left Outer Tower Plate",
+                        "Pivot/Right Outer Tower Plate"
                     ]
-                },
-                {
-                    "title": "Swap one part",
-                    "goodFor": "Rollers, belts, wheels and plates",
-                    "costs": "The part has to come out without taking everything else apart"
-                },
-                {
-                    "title": "Repair the part in place",
-                    "goodFor": "What hardly ever breaks",
-                    "costs": "Time you may not have"
                 }
             ]
         },

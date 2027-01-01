@@ -1,6 +1,6 @@
 {
-    "loose-part": 283,
-    "overlap": 251,
+    "loose-part": 281,
+    "overlap": 247,
     "print-bore": 64,
     "shaft-slide": 26,
     "bearing-retention": 24,
@@ -19,5 +19,6 @@
     "arm-drive": 1,
     "electronics": 1,
     "battery": 1,
-    "thin-jackshaft": 1
+    "thin-jackshaft": 1,
+    "shaft-strength": 1
 }

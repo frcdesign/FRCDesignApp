@@ -1,25 +1,33 @@
 {
-    "version": 3,
+    "version": 5,
     "title": "Designing a gearbox",
     "intro": "A gearbox trades a motor's speed for strength. The gears are easy to choose. To make a gearbox last, hold the gears the right distance apart, on shafts that don't bend.",
+    "picture": {
+        "model": {
+            "robot": "chill-out-2025",
+            "file": "Elevator Carriage.assembly.json"
+        },
+        "from": [1, 1, 1]
+    },
     "sections": [
         {
             "id": "stages",
             "title": "Splitting up the ratio",
             "text": [
-                "Each pair of gears is a stage, and stages multiply: 12 teeth driving 60 is 5:1, and two of those are 25:1. To choose the ratio itself, start from [how fast it should move](/aster/articles/arm-pivot#ratio).",
+                "Each pair of gears is a stage, and stages multiply. 12 teeth driving 60 is 5:1, and two of those are 25:1. To choose the ratio itself, start from [how fast it should move](/aster/articles/arm-pivot#ratio).",
                 "Keep a stage under about 7:1. Past that the big gear gets huge, and few of the small one's teeth do all the work.",
                 "Put the biggest reduction last. Everything before that stage then turns faster and carries less. Each stage adds slop, friction and parts, so three is plenty."
             ],
             "ways": [
                 {
                     "title": "Gears between two plates",
-                    "goodFor": "Most mechanisms. Any ratio, thin, and easy to repair",
+                    "text": "The usual way to build one.",
+                    "goodFor": "Any ratio, thin, and easy to repair",
                     "costs": "Plates to cut accurately, and shafts, bearings and spacers to make",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: 120.83:1 in three stages",
-                            "text": "Gears of 12 to 60 teeth and 16 to 60, then chain from 9 to 58. That's 5:1, 3.75:1 and 6.44:1, with the biggest last.",
+                            "title": "FRC 2910, 2025: 121:1 in three stages",
+                            "text": "Two pairs of gears, then chain. The chain has the biggest reduction of the three.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "2910 2025.assembly.json",
@@ -66,12 +74,13 @@
                 },
                 {
                     "title": "A planetary on the motor",
-                    "goodFor": "A lot of ratio in little room, already built. Change the stages to change the ratio",
-                    "costs": "Long, with more slop, and a load limit that depends on the ratio. Look the limit up",
+                    "text": "A planetary is a gearbox you buy. Its gears turn inside a ring, and stages stack to change the ratio.",
+                    "goodFor": "A lot of ratio in little room, already built",
+                    "costs": "Long, with more slop, and a load limit that depends on the ratio",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: planetary first, then gears and chain",
-                            "text": "A two stage MAXPlanetary on the motor takes care of the fast part. After that, gears of 30 to 64 teeth and a chain from 12 to 54 add 9.6:1.",
+                            "text": "A MAXPlanetary on the motor takes care of the fast part. Gears and a chain after it add 9.6:1.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
@@ -121,8 +130,9 @@
                 },
                 {
                     "title": "Chain or belt for the last stage",
-                    "goodFor": "Keeping the motors low, and the biggest reduction at the end",
-                    "costs": "Room, and slack to take up. See [Belts and chain](/aster/articles/belts-and-chain)"
+                    "text": "[Belts and chain](/aster/articles/belts-and-chain) covers how to size and tighten them.",
+                    "goodFor": "Keeps the motors low, with the biggest reduction at the end",
+                    "costs": "Takes room, and has slack to take up"
                 }
             ]
         },
@@ -144,7 +154,7 @@
             "examples": [
                 {
                     "title": "FRC 1678, 2022: 0.003 in extra",
-                    "text": "The climber's gears of 20 and 48 teeth are 1.703 in apart, where the teeth alone say 1.700. The first pair is 8 and 40 teeth, but spaced for 10 and 40, as that pinion is made to be.",
+                    "text": "The climber's gears have 0.003 in more between them than their teeth need, which leaves room for plates that are cut slightly off.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Climber Left Arm.assembly.json",
@@ -174,7 +184,7 @@
                 },
                 {
                     "title": "FRC 1778 and 2910, 2025: little or none",
-                    "text": "1778's arm gears, shown here, have 0.001 in extra. 2910's have none at all. Both teams did well with them, so accurate holes matter more than which number you pick.",
+                    "text": "1778's arm gears, shown here, have 0.001 in extra, and 2910's have none. Both worked well, as their plates were cut accurately.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
@@ -277,7 +287,7 @@
                 },
                 {
                     "title": "FRC 1778, 2025: smaller bearings, closer gears",
-                    "text": "They turned the ends of 1/2 in hex shafts down round, to fit bearings 7/8 in across. The gears could then sit closer, and the step where the hex ends holds the shaft in place. That took a week on the lathe.",
+                    "text": "They turned the ends of hex shafts down round, to fit smaller bearings. The gears sit closer, and the step where the hex ends holds the shaft in place.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator Carriage.assembly.json",
@@ -321,7 +331,8 @@
             "ways": [
                 {
                     "title": "Steel",
-                    "goodFor": "Pinions, and the last stages of arms and climbers",
+                    "text": "For pinions, and the last stages of arms and climbers.",
+                    "goodFor": "The strongest, and wears the slowest",
                     "costs": "About three times the weight of aluminum. Pocketed ones win some back",
                     "examples": [
                         {
@@ -348,13 +359,14 @@
                 },
                 {
                     "title": "Aluminum",
-                    "goodFor": "Larger gears in most mechanisms",
+                    "text": "For larger gears in most mechanisms.",
+                    "goodFor": "Light",
                     "costs": "Wears faster, most of all when badly spaced or lined up"
                 },
                 {
                     "title": "Printed",
-                    "goodFor": "Encoders, and light work while you try things",
-                    "costs": "The teeth break under a real load. See [Shafts, pulleys and gears](/aster/articles/prints#shafts)"
+                    "text": "For encoders, and light work while you try things. [Shafts, pulleys and gears](/aster/articles/prints#shafts) has more.",
+                    "costs": "The teeth break under a real load"
                 }
             ]
         },
@@ -380,7 +392,7 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: three motors and an idler",
-                    "text": "Two Krakens turn the first 60 tooth gear directly. The third reaches that gear through a 36 tooth idler and the pinion beside it, so all three have the same ratio. They say two motors would have worked.",
+                    "text": "Two Krakens turn the first large gear directly. The third reaches that gear through an idler and the pinion beside it, so all three have the same ratio.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Pivot.assembly.json",
@@ -430,8 +442,8 @@
             "title": "Before the gearbox goes on the robot",
             "text": [
                 "Put the gearbox together without the motors and turn it by hand. The gears should spin freely and keep going a little. A gearbox that's tight now is still tight on the robot, only harder to reach.",
-                "Tight in one place each turn: a bent shaft, or a damaged tooth. Tight everywhere: gears too close, or spacers squeezing the bearings. Loosen the standoffs, and if the gears free up, a spacer is too long.",
-                "Loose and noisy: gears too far apart, or a bearing that moves in the plate. Then run the gearbox for a few minutes with no load, and feel the motors and bearings for heat."
+                "If the gearbox is tight in one place each turn, look for a bent shaft or a damaged tooth. If it's tight everywhere, the gears are too close, or spacers are squeezing the bearings. Loosen the standoffs, and if the gears free up, a spacer is too long.",
+                "Loose and noisy means the gears are too far apart, or a bearing moves in the plate. Then run the gearbox for a few minutes with no load, and feel the motors and bearings for heat."
             ]
         }
     ],

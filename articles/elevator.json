@@ -1,20 +1,28 @@
 {
-    "version": 4,
+    "version": 6,
     "title": "Rigging an elevator",
     "intro": "An elevator's rigging is how one motor lifts every stage. Cascade and continuous are the two ways to route the lines, and either works with rope, belt or chain.",
+    "picture": {
+        "model": {
+            "robot": "chill-out-2025",
+            "file": "Elevator.assembly.json"
+        },
+        "from": [1, -2, 0.6]
+    },
     "sections": [
         {
             "id": "ways",
             "title": "Cascade or continuous",
             "text": [
                 "In a cascade, each stage pulls up the next, so they all move at once. In a continuous one, a single line goes back and forth through every stage. The lightest goes first, so the carriage usually rises before the stages do.",
-                "With two stages that move, a cascade's motor pulls the first one with twice the load, but only half as far. The work is the same either way, so what differs is the gearing and the parts.",
-                "Both work well. An elevator has to be stiff enough all the way up whichever you pick, so a cascade's extra stiffness on the way counts for less, and continuous is generally preferred a bit more."
+                "With two stages that move, a cascade's motor pulls the first one with twice the load, but only half as far. The work is the same either way, and only the gearing differs.",
+                "Both work well. An elevator has to be stiff all the way up whichever you pick, so a cascade's extra stiffness on the way counts for less, and continuous is generally preferred a bit more."
             ],
             "ways": [
                 {
                     "title": "Cascade",
-                    "goodFor": "Stiffness partway up, as the stages overlap more. The elevator's height also says where every stage is",
+                    "text": "Each stage pulls up the next, so the stages all rise together.",
+                    "goodFor": "Stiffer partway up, as the stages overlap more. The height also says where every stage is",
                     "costs": "The stages go up with the carriage, which raises the center of gravity. Needs a line for each stage, and the first carries the most",
                     "examples": [
                         {
@@ -36,12 +44,13 @@
                 },
                 {
                     "title": "Continuous",
-                    "goodFor": "A lower center of gravity until the elevator is all the way up, if the stages stay down. Usually easier to fit, and to pass a game piece through",
-                    "costs": "A longer line around more pulleys. Friction can make a stage go up early",
+                    "text": "One line goes through every stage, and the carriage usually rises first.",
+                    "goodFor": "A lower center of gravity until the elevator is all the way up. Easier to fit, and to pass a game piece through",
+                    "costs": "A longer line around more pulleys, and friction can make a stage go up early",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: continuous, rope",
-                            "text": "On each side, one cord goes over a pulley on the outer tube and around two on the middle one, then under the inner one. For each inch of cord wound in, the arm goes out an inch.",
+                            "text": "On each side, one cord goes over a pulley on the outer tube and around two on the middle one, then under the inner one.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
@@ -51,7 +60,7 @@
                         },
                         {
                             "title": "FRC 1778, 2025: continuous, belt",
-                            "text": "A 15 mm wide belt on each side, about 13.5 ft long, goes through both stages. Both ends of the belt are on the carriage, so the motors pull the carriage down as well as up.",
+                            "text": "A belt on each side goes through both stages. Both ends of the belt are on the carriage, so the motors pull the carriage down as well as up.",
                             "model": {
                                 "robot": "chill-out-2025",
                                 "file": "Elevator.assembly.json",
@@ -75,21 +84,23 @@
                 {
                     "title": "Rope, such as Dyneema",
                     "goodFor": "Small pulleys that can face any way, and very little weight",
-                    "costs": "A spool, or something else to pull the rope. Only pulls one way"
+                    "costs": "Needs a spool, and only pulls one way"
                 },
                 {
                     "title": "Belt",
-                    "goodFor": "A continuous elevator that's driven up and down by one pulley",
+                    "text": "This suits a continuous elevator, where one pulley drives it up and down.",
+                    "goodFor": "No spool, and pulls both ways",
                     "costs": "Bigger pulleys, all facing the same way, and a clamp that fits the belt's teeth"
                 },
                 {
                     "title": "Chain",
-                    "goodFor": "A cascade's first stage, which carries the most. Attachments bolt straight on",
-                    "costs": "Weight, and a way to take up slack",
+                    "text": "This suits a cascade's first stage, which carries the most.",
+                    "goodFor": "Strong, and attachments bolt straight on",
+                    "costs": "Heavy, and needs a way to take up slack",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: chain, then rope",
-                            "text": "Their arm extends as a cascade, with two #25 chains for the first stage and 3 mm rope for the second: one rope pulls out and one pulls in.",
+                            "text": "Their arm extends as a cascade, with chain for the first stage and rope for the second. One rope pulls out and one pulls in.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "Arm.assembly.json",
@@ -132,13 +143,13 @@
             "ways": [
                 {
                     "title": "The elevator's own weight",
-                    "goodFor": "The fewest parts",
-                    "costs": "Nothing pulls down a jammed elevator, and the rope goes slack. The elevator can't lift the robot, either"
+                    "goodFor": "Fewest parts",
+                    "costs": "Nothing pulls down a jammed elevator, and the elevator can't lift the robot"
                 },
                 {
                     "title": "A second rope the other way",
-                    "goodFor": "Going down as fast as up, and an arm that extends at an angle",
-                    "costs": "Another rope to route and tighten. The second rope has to let out as the other winds in"
+                    "goodFor": "Goes down as fast as up, and works at an angle",
+                    "costs": "Another rope to route and tighten"
                 }
             ]
         },
@@ -147,13 +158,13 @@
             "title": "Keeping the elevator straight",
             "text": [
                 "A stage that's pulled on one side only tips, and jams in the bearings. Pull both sides, and join them so that neither gets ahead.",
-                "One shaft across turns both sides together. Make the shaft wide enough that it doesn't wind up: see [Getting the load across](/aster/articles/arm-pivot#across). A motor on each side works too, with their controllers set to follow each other.",
+                "One shaft across turns both sides together. Make the shaft wide enough that it doesn't twist. [Driving an arm](/aster/articles/arm-pivot#across) covers hex shaft against HXL and MAXSpline. A motor on each side works too, with their controllers set to follow each other.",
                 "Space each stage's bearings well apart, up and down. The further out the load hangs, the more that matters. Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides. Keep the plates that join them small, since a long flat plate bends."
             ],
             "examples": [
                 {
                     "title": "FRC 1778, 2025: large plates that let the elevator wobble",
-                    "text": "1778 had issues with their elevator wobbling. The braces were connected with these large plates, which let the elevator sway under load. The team would run the braces to the frame's corners instead.",
+                    "text": "The braces join the elevator through these large plates, which bent and let the elevator sway under load. Smaller plates, with the braces right against the elevator, are much stiffer.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
@@ -170,23 +181,22 @@
             "id": "holding",
             "title": "Holding the elevator up",
             "text": [
-                "A motor that holds an elevator still turns all of its power into heat. The harder the motor has to push, the sooner it gets too hot to work."
+                "Pick a gear ratio that holds the elevator up without working the motor hard, as a motor that holds still turns all of its power into heat. Springs and a lighter carriage make that easier, and leave more of the motor for speed."
             ],
             "ways": [
                 {
-                    "title": "Gear it down more, or use a smaller spool or pulley",
-                    "goodFor": "An elevator that's fast enough already",
-                    "costs": "Speed"
+                    "title": "A good gear ratio",
+                    "text": "More reduction, or a smaller spool or pulley, makes the load easier to hold. Pick the ratio for how long the whole travel should take, then see how hard the motor works to hold still."
                 },
                 {
-                    "title": "Add constant force springs",
-                    "goodFor": "Keeping the elevator's speed. They pull the same all the way up, so they cancel out the elevator's weight",
-                    "costs": "Room, which is usually hard to find"
+                    "title": "Constant force springs",
+                    "text": "These pull the same all the way up, so they cancel out the elevator's weight.",
+                    "goodFor": "No loss of speed",
+                    "costs": "Hard to find room for"
                 },
                 {
-                    "title": "Make the load lighter",
-                    "goodFor": "Speed and holding both",
-                    "costs": "Usually the most redesign"
+                    "title": "A lighter load",
+                    "text": "A lighter carriage and mechanism are quicker to move and easier to hold."
                 }
             ]
         },

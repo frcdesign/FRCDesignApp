@@ -93,7 +93,13 @@ function show(
     rest?: Partial<
         Pick<
             AssemblyScene,
-            "limits" | "poses" | "motion" | "startingPose" | "parts" | "trains"
+            | "limits"
+            | "poses"
+            | "motion"
+            | "startingPose"
+            | "shownPose"
+            | "parts"
+            | "trains"
         >
     >,
     team?: Pick<Report, "off" | "guides" | "blockCad">,
@@ -248,10 +254,10 @@ it("quotes the article a finding is about, and links to the rest of it", () => {
     ]);
     fireEvent.click(rail("Guidance"));
     fireEvent.click(screen.getByText("Plate could twist."));
-    screen.getByText(/A shaft winds up like a spring/);
+    screen.getByText(/How far a shaft twists/);
     expect(
         screen
-            .getByText("Driving an arm: Getting the load across")
+            .getByText("Driving an arm: When to use hex shaft")
             .closest("a")!
             .getAttribute("href")
     ).toBe("/aster/articles/arm-pivot#across");
@@ -610,7 +616,7 @@ it("leaves out of its menu what there's nothing to do with", async () => {
     expect(screen.queryByRole("menuitem", { name: "Expand" })).toBeNull();
 });
 
-it("opens on the starting configuration, and says which pose it is", () => {
+it("opens on the starting configuration or the pose chosen for it, and says which pose it is", () => {
     show([], undefined, {
         poses: ["start", "Stowed", "Up"],
         startingPose: "Stowed"
@@ -622,6 +628,14 @@ it("opens on the starting configuration, and says which pose it is", () => {
 
     show([], undefined, { poses: ["start", "Up"] });
     expect(screen.getByDisplayValue("Start")).toBeDefined();
+    cleanup();
+
+    show([], undefined, {
+        poses: ["start", "Stowed", "Deployed"],
+        startingPose: "Stowed",
+        shownPose: "Deployed"
+    });
+    expect(screen.getAllByDisplayValue("Deployed")).not.toEqual([]);
 });
 
 it("offers the extension limits only where the assembly has them", async () => {
