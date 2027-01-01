@@ -203,6 +203,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   says so, on what it's mounted on, so where it goes is worked out directly, and
   a drag can't pull anything apart. A drag moves the nearest joint, and a picked
   part has a handle for each.
+- **A continuous elevator's stages take turns**, up from the inside out and down the other way, whichever is dragged, played or
+  looked at on the way to a pose. What one is comes from its cord (`liftsOf`): stacked slides it goes through, with nothing
+  that ties them. A pose can still be out of order, as friction can put a real one there.
 - **A loop is one linkage, with two parts solved for.** That's enough for a four
   bar or a slider crank. It's followed from the start in small steps and stops
   where it lines up, since past there it could go either way.

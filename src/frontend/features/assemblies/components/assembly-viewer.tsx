@@ -64,6 +64,7 @@ import { focusOn, lookAtFocus, playFocus, tintsOf, viewsOf } from "../focus";
 import { poseIn } from "../sequences";
 import { formatMass } from "../format-mass";
 import { HoverContext, Hovering, useHover } from "../hovering";
+import { liftsIn } from "../lifts";
 import {
     folderValue,
     type Instance,
@@ -358,6 +359,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const sequence = focus?.sequence;
     const moved = scene.motion && (draggedTo ?? sequence?.stops[0]);
     const running = useMemo(() => playRunning(scene), [scene]);
+    const lifts = useMemo(() => liftsIn(scene), [scene]);
     const amountsNow = useMemo(
         () => moved ?? scene.motion?.poses[pose] ?? {},
         [moved, scene, pose]
@@ -1283,6 +1285,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                             ref={playBarRef}
                                             at={amountsNow}
                                             stops={playback?.stops}
+                                            lifts={lifts}
                                             isPlaying={isPlaying}
                                             onPlay={(isOn) =>
                                                 isOn ? play() : pause()
