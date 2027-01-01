@@ -1,7 +1,9 @@
 import {
+    cross,
     dot,
     type Frame,
     pointFrom,
+    scale,
     sub,
     type Vec3
 } from "../../../../skill/src/assembly/frames.ts";
@@ -10,29 +12,53 @@ import type {
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 
-/** How far around each picked part to look, as a share of its size. */
-const REACH = 0.35;
+/** How far past each picked part its mechanism goes, as a share of its size. */
+const REACH = 0.15;
 /** At least that far, in meters, for a part that's small. */
-const LEAST_REACH = 0.12;
+const LEAST_REACH = 0.05;
+/** How far apart two boxes may be and still touch, in meters. */
+const TOUCHING = 0.0005;
+/** Across a screw, standoff or shaft at most, in meters. */
+const THIN = 0.0225;
+/** As long as a bearing, spacer or collar gets, in meters. */
+const SMALL = 0.045;
+/** How far a round part's two sides may differ, as a share of them. */
+const ALIKE = 0.2;
+/** From a gear to its pinion, then to the motor and to what fastens that. */
+const MOST_STEPS = 3;
 /** How much of what's picked may be behind something else. */
-const MOST_COVERED = 0.12;
+const MOST_COVERED = 0.25;
 /** How many points to look at along each side of a part's box. */
 const SAMPLES = 4;
 const MAX_POINTS = 600;
 
+const MOTOR = /kraken|falcon|\bneo\b|vortex|minion|motor|planetary|gearbox/i;
+const LOOP = /(belt|chain)( \d+)?$|htd belt\b/i;
+const TURNING = /gear|pinion|sprocket|pulley|spool|coupler/i;
+const STRUCTURAL = /nut ?strip|tube|block|mount|limelight|camera|sensor/i;
+const NOT_TURNING = /plate|guard|mount|cover/i;
+
+/** What a part does, as far as its shape and name say. */
+type Role = "motor" | "turning" | "hardware" | "structure" | "other";
+
 interface Placed {
     id: string;
+    role: Role;
     frame: Frame;
     low: Vec3;
     high: Vec3;
     /** How much of its outline is open to see through. */
     open: number;
+    /** Whether it's a belt, chain or cord, whose box is mostly empty. */
+    isLoop: boolean;
+    /** What it goes around, where that's known. */
+    around: string[];
 }
 
 /**
- * The parts around some others that can be drawn as they are without covering
- * much of them, seen from a direction: the plates, bearings and hardware that
- * show what they do. It goes by what's `shown` with them already.
+ * The rest of the mechanism some parts are in, to draw as it is: what turns with
+ * them, its motors, and the shafts, bearings and screws that touch them. What
+ * would cover too much of them is left out, seen from a direction.
  */
 export function nearbyParts(
     scene: AssemblyScene,
@@ -43,30 +69,56 @@ export function nearbyParts(
 ): Set<string> {
     const boxes = scene.parts.flatMap((part) => placedIn(scene, part, pose));
     const subject = boxes.filter(({ id }) => picked.has(id));
-    const around = subject.map((box) => {
-        const { low, high } = boundsOf([box]);
-        const size = Math.hypot(...high.map((to, i) => to - low[i]));
-        const reach = Math.max(size * REACH, LEAST_REACH);
-        return {
-            low: low.map((at) => at - reach),
-            high: high.map((at) => at + reach)
-        };
+    const regions = subject.map((box) => {
+        const size = Math.hypot(...box.high.map((to, i) => to - box.low[i]));
+        return grown(box, Math.max(size * REACH, LEAST_REACH));
     });
-    const isNear = (box: Placed) => {
-        const { low, high } = boundsOf([box]);
-        return around.some((each) =>
-            low.every((at, i) => at < each.high[i] && high[i] > each.low[i])
+    const isInReach = (box: Placed) => {
+        const points = pointsIn(box);
+        const inside = points.filter((point) =>
+            regions.some((region) => isIn(point, region))
         );
+        return inside.length * 2 >= points.length;
     };
+    const isThrough = (box: Placed) =>
+        box.role === "hardware" &&
+        subject.some((part) => !part.isLoop && goesThrough(box, part));
+    const members = boxes.filter(
+        (box) =>
+            !picked.has(box.id) &&
+            box.role !== "other" &&
+            !box.isLoop &&
+            (box.role === "motor" || isInReach(box) || isThrough(box))
+    );
+    const homes = new Set([...picked].map(homeOf));
+    const found = new Set<string>();
+    let edge = subject;
+    for (let step = 0; step < MOST_STEPS && edge.length; step++) {
+        const next = members.filter(
+            (box) =>
+                !found.has(box.id) &&
+                edge.some(
+                    (part) =>
+                        (homes.has(homeOf(box.id)) ||
+                            (step === 0 && isOnBoth(part, box))) &&
+                        isJoined(part, box, step)
+                )
+        );
+        for (const { id } of next) found.add(id);
+        edge = next;
+    }
     const points = subject.flatMap(pointsIn);
     const every = Math.ceil(points.length / MAX_POINTS);
     const seen = points.filter((_, i) => i % every === 0);
-    const candidates = boxes
-        .filter((box) => !shown.has(box.id) && isNear(box))
+    const candidates = members
+        .filter(({ id }) => found.has(id) && !shown.has(id))
         .map((box) => {
-            const covered = seen.flatMap((point, i) =>
-                isBehind(point, from, box) ? [i] : []
-            );
+            const covered =
+                box.role === "hardware"
+                    ? []
+                    : seen.flatMap((point, i) =>
+                          isBehind(point, from, box) ? [i] : []
+                      );
             return { box, covered, weight: covered.length * (1 - box.open) };
         })
         .sort((a, b) => a.weight - b.weight);
@@ -90,41 +142,174 @@ export function nearbyParts(
     return near;
 }
 
+/** The sub-assembly a part is in, which its id starts with. */
+function homeOf(id: string): string {
+    return id.slice(0, id.lastIndexOf("/") + 1);
+}
+
+/** Whether two parts may be one mechanism in separate sub-assemblies, such as two gears. */
+function isOnBoth(from: Placed, to: Placed): boolean {
+    return from.role === "turning" || to.role === "hardware";
+}
+
+/** Whether the mechanism goes on from one part to another. */
+function isJoined(from: Placed, to: Placed, step: number): boolean {
+    if (from.isLoop) {
+        return from.around.length
+            ? from.around.includes(to.id)
+            : to.role === "turning" && isTouching(from, to);
+    }
+    // Else it goes on along the frame, to all that's fastened there
+    if (to.role === "structure" && from.role !== "hardware") return false;
+    if (from.role === "structure" && step > 0) return false;
+    if (from.role === "turning") return isTouching(from, to);
+    if (to.role === "turning" && from.role === "hardware") {
+        return goesThrough(from, to);
+    }
+    const isDriven = to.role === "turning" || to.role === "motor";
+    const isBolted = to.role === "motor" && from.role === "structure";
+    if (isDriven && !isBolted && (from.role !== "motor" || step > 0)) {
+        return false;
+    }
+    return isTouching(from, to);
+}
+
+function roleOf({ category }: ScenePart, name: string, sides: number[]): Role {
+    const [thin, across, along] = [...sides].sort((a, b) => a - b);
+    if (category === "game-piece" || category === "mockup") return "other";
+    if (category === "cots" && MOTOR.test(name) && across > THIN) {
+        return "motor";
+    }
+    if (TURNING.test(name) && !NOT_TURNING.test(name)) return "turning";
+    const isRound = along - across <= ALIKE * along;
+    const isRod = across <= THIN && across - thin <= ALIKE * across;
+    if (!STRUCTURAL.test(name) && (isRod || (isRound && along <= SMALL))) {
+        return "hardware";
+    }
+    return category === "plate" ? "structure" : "other";
+}
+
 function placedIn(
     { models }: AssemblyScene,
-    { id, model, placed }: ScenePart,
+    part: ScenePart,
     pose: string
 ): Placed[] {
+    const { id, model, placed, run } = part;
     const at = placed[pose];
     if (!at) return [];
-    const { bounds, plate } = models[model];
+    const { name, bounds, plate } = models[model];
+    const sides = bounds[1].map((to, i) => to - bounds[0][i]);
     const axis = (i: number) => at.slice(i, i + 3) as Vec3;
     return [
         {
             id,
+            role: roleOf(part, `${id} ${name}`, sides),
             frame: { x: axis(0), y: axis(3), z: axis(6), origin: axis(9) },
             low: [...bounds[0]] as Vec3,
             high: [...bounds[1]] as Vec3,
-            open: plate?.cutAway ?? 0
+            open: plate?.cutAway ?? 0,
+            isLoop: !!run || LOOP.test(id) || LOOP.test(name),
+            around: run?.around ?? []
         }
     ];
 }
 
-function boundsOf(boxes: Placed[]): { low: Vec3; high: Vec3 } {
-    const low: Vec3 = [Infinity, Infinity, Infinity];
-    const high: Vec3 = [-Infinity, -Infinity, -Infinity];
-    for (const box of boxes) {
-        for (let corner = 0; corner < 8; corner++) {
-            const own = [0, 1, 2].map((i) =>
-                corner & (1 << i) ? box.high[i] : box.low[i]
-            ) as Vec3;
-            pointFrom(box.frame, own).forEach((at, i) => {
-                low[i] = Math.min(low[i], at);
-                high[i] = Math.max(high[i], at);
-            });
-        }
+function grown(box: Placed, by: number): Placed {
+    return {
+        ...box,
+        low: box.low.map((at) => at - by) as Vec3,
+        high: box.high.map((at) => at + by) as Vec3
+    };
+}
+
+/** Where a point is along a box's own sides. */
+function seenFrom({ x, y, z, origin }: Frame, point: Vec3): Vec3 {
+    const way = sub(point, origin);
+    return [dot(x, way), dot(y, way), dot(z, way)];
+}
+
+function isIn(point: Vec3, { frame, low, high }: Placed): boolean {
+    return seenFrom(frame, point).every(
+        (at, i) => at >= low[i] && at <= high[i]
+    );
+}
+
+/** Whether a long part's middle line is inside another for half its thickness. */
+function goesThrough({ frame, low, high }: Placed, part: Placed): boolean {
+    const sides = high.map((to, i) => to - low[i]);
+    const long = sides.indexOf(Math.max(...sides));
+    const middle = low.map((at, i) => (at + high[i]) / 2) as Vec3;
+    const steps = Math.ceil(sides[long] / 0.001);
+    let inside = 0;
+    for (let step = 0; step <= steps; step++) {
+        const at = [...middle] as Vec3;
+        at[long] = low[long] + (sides[long] * step) / steps;
+        if (isIn(pointFrom(frame, at), part)) inside++;
     }
-    return { low, high };
+    const thickness = Math.min(...part.high.map((to, i) => to - part.low[i]));
+    return inside * 0.001 * 2 >= thickness;
+}
+
+/** Which of its sides a round part's axis is along, if it's round. */
+function axisOf(sides: number[]): number | undefined {
+    const isLike = (a: number, b: number) =>
+        Math.abs(a - b) <= ALIKE * Math.max(a, b);
+    return [0, 1, 2].find((i) => {
+        const [one, other] = sides.filter((_, side) => side !== i);
+        return isLike(one, other) && !isLike(one, sides[i]);
+    });
+}
+
+/** Whether two parts touch, as boxes, or as cylinders where they're round: no line separates them. */
+function isTouching(a: Placed, b: Placed): boolean {
+    const [one, other] = [a, b].map(({ frame, low, high }) => {
+        const axes = [frame.x, frame.y, frame.z];
+        const half = high.map((to, i) => (to - low[i]) / 2);
+        const middle = low.map((at, i) => (at + high[i]) / 2) as Vec3;
+        const long = axisOf(half);
+        return {
+            axes,
+            half,
+            middle: pointFrom(frame, middle),
+            round: long === undefined ? undefined : axes[long],
+            length: long === undefined ? 0 : half[long],
+            radius: Math.max(...half.filter((_, i) => i !== long))
+        };
+    });
+    const between = sub(other.middle, one.middle);
+    const reachOf = (
+        { axes, half, round, length, radius }: typeof one,
+        way: Vec3
+    ) => {
+        if (!round) {
+            return axes.reduce(
+                (sum, axis, i) => sum + half[i] * Math.abs(dot(axis, way)),
+                0
+            );
+        }
+        const along = Math.abs(dot(round, way));
+        const across = Math.sqrt(Math.max(dot(way, way) - along * along, 0));
+        return length * along + radius * across;
+    };
+    const ways = [
+        ...one.axes,
+        ...other.axes,
+        ...one.axes.flatMap((first) =>
+            other.axes.map((second) => cross(first, second))
+        ),
+        ...[one.round, other.round].flatMap((axis) =>
+            axis ? [sub(between, scale(axis, dot(axis, between)))] : []
+        )
+    ];
+    return ways.every((way) => {
+        const length = Math.hypot(...way);
+        if (length < 1e-6) return true;
+        const gap =
+            Math.abs(dot(between, way)) -
+            reachOf(one, way) -
+            reachOf(other, way);
+        return gap <= TOUCHING * length;
+    });
 }
 
 function pointsIn({ frame, low, high }: Placed): Vec3[] {
@@ -140,13 +325,13 @@ function pointsIn({ frame, low, high }: Placed): Vec3[] {
     );
 }
 
-/** Whether a line from a point toward the viewer goes through a box. */
+/** Whether a line from a point toward the viewer goes into a box, which it isn't in already. */
 function isBehind(point: Vec3, toward: Vec3, box: Placed): boolean {
     const { x, y, z, origin } = box.frame;
     const axes = [x, y, z];
     const start = axes.map((axis) => dot(axis, sub(point, origin)));
     const way = axes.map((axis) => dot(axis, toward));
-    let near = 0;
+    let near = -Infinity;
     let far = Infinity;
     for (let i = 0; i < 3; i++) {
         if (Math.abs(way[i]) < 1e-9) {
@@ -159,5 +344,5 @@ function isBehind(point: Vec3, toward: Vec3, box: Placed): boolean {
         near = Math.max(near, Math.min(...ends));
         far = Math.min(far, Math.max(...ends));
     }
-    return near < far;
+    return near > 0 && near < far;
 }
