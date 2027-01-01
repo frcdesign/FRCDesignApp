@@ -1,5 +1,13 @@
 import { env } from "cloudflare:workers";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    onTestFinished,
+    vi
+} from "vitest";
 import {
     createTestApp,
     jsonRequest,
@@ -209,6 +217,21 @@ describe("edit parts routes", () => {
             parts: [pick("a")]
         });
         expect(await other.json()).not.toHaveProperty("fastener");
+
+        // Placed before the screw was cut to a new tab
+        location.formerElementIds = [location.elementId];
+        location.elementId = "new-tab";
+        onTestFinished(() => {
+            [location.elementId] = location.formerElementIds!;
+            delete location.formerElementIds;
+        });
+        const old = await post("/api/edit-parts/check", {
+            assembly: ASSEMBLY,
+            parts: [pick("screw")]
+        });
+        expect(await old.json()).toMatchObject({
+            fastener: FastenerKind.SCREW
+        });
     });
 
     it("inserts each matching copy again where it sits, then deletes the old ones", async () => {

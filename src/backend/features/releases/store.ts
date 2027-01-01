@@ -1,6 +1,7 @@
 /** The release records this environment was sent, and the part sets they place. */
 import { and, eq, inArray, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
+import { chunkForInArray } from "../../db/chunk";
 import { type Db } from "../../db/client";
 import { groups, releases, releaseStudios } from "../../db/schema";
 import { renderSourceKey } from "../generated-parts/render-contract";
@@ -229,6 +230,10 @@ export async function releasedStudio(
 const studioField = (path: string) =>
     sql<string | null>`json_extract(${releaseStudios.studio}, ${path})`;
 
+/** A `studioField` holding a list of tabs, which a record may leave out. */
+const tabList = (field: string | null): string[] =>
+    field === null ? [] : (JSON.parse(field) as string[]);
+
 /** A released studio: its set and key, and its tab in its source, feature and mate connectors. */
 export interface ReleasedFeature {
     set: string;
@@ -287,7 +292,7 @@ export async function releasedStudioFeatures(
 /** The sets released for a document, and every tab their studios name there or in their source. */
 export interface ReleasedTabs {
     sets: string[];
-    /** Each studio's `frontendElementId` and `elementId`. */
+    /** Each studio's `frontendElementId` and `elementId`, and the tabs it was in before. */
     tabs: string[];
     /** Each studio's tabs, and the subject its renders are served under. */
     studios: ReleasedStudioTab[];
@@ -307,6 +312,7 @@ export async function releasedTabsOf(
         .select({
             set: releaseStudios.set,
             frontendElementId: studioField("$.frontendElementId"),
+            formerElementIds: studioField("$.formerElementIds"),
             elementId: studioField("$.elementId"),
             microversionId: studioField("$.microversionId")
         })
@@ -330,9 +336,11 @@ export async function releasedTabsOf(
         tabs: [
             ...new Set(
                 rows.flatMap((row) =>
-                    [row.frontendElementId, row.elementId].filter(
-                        (tab): tab is string => tab !== null
-                    )
+                    [
+                        row.frontendElementId,
+                        row.elementId,
+                        ...tabList(row.formerElementIds)
+                    ].filter((tab): tab is string => tab !== null)
                 )
             )
         ],
@@ -343,6 +351,47 @@ export async function releasedTabsOf(
                     : []
         )
     };
+}
+
+/**
+ * Each tab a studio of `documentIds` was in before it was cut to a new one, and
+ * the tab it's in now: a part in someone's document may be from either.
+ */
+export async function currentTabs(
+    db: Db,
+    documentIds: string[]
+): Promise<Map<string, string>> {
+    const current = new Map<string, string>();
+    for (const chunk of chunkForInArray([...new Set(documentIds)])) {
+        const rows = await db
+            .select({
+                frontendElementId: studioField("$.frontendElementId"),
+                formerElementIds: studioField("$.formerElementIds")
+            })
+            .from(releases)
+            .innerJoin(
+                releaseStudios,
+                and(
+                    eq(releaseStudios.set, releases.name),
+                    eq(releaseStudios.track, releases.track)
+                )
+            )
+            .where(
+                and(
+                    eq(releases.kind, "parts"),
+                    eq(releases.track, "released"),
+                    inArray(releases.frontend, chunk)
+                )
+            );
+        for (const row of rows) {
+            for (const former of tabList(row.formerElementIds)) {
+                if (row.frontendElementId !== null) {
+                    current.set(former, row.frontendElementId);
+                }
+            }
+        }
+    }
+    return current;
 }
 
 /** Each studio key of a released set, by the tab it is in the set's frontend. */

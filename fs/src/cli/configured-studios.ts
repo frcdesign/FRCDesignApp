@@ -1083,6 +1083,15 @@ export interface Locations {
 interface LocationsFile extends Locations {
     /** Where a release built them in the backend, which staging inserts from. */
     backend?: Locations;
+    /** The set's edition they were released at, and the tabs of its earlier ones in the frontend, by name. */
+    edition?: number;
+    former?: Record<string, string[]>;
+}
+
+/** A definition's released edition, and each studio's tabs of its earlier ones. */
+export interface Editions {
+    edition: number;
+    former: Record<string, string[]>;
 }
 
 function readLocationsFile(files: Files, definition: string): LocationsFile | undefined {
@@ -1108,10 +1117,17 @@ export function readBackendLocations(files: Files, definition: string): Record<s
     return byName(readLocationsFile(files, definition)?.backend);
 }
 
+export function readEditions(files: Files, definition: string): Editions {
+    const file = readLocationsFile(files, definition);
+    return { edition: file?.edition ?? 1, former: file?.former ?? {} };
+}
+
 /** The text of a definition's locations file: the frontend's document and each studio's tab, then the backend's. */
-export function locationsText(frontend: Locations, backend?: Locations): string {
+export function locationsText(frontend: Locations, backend?: Locations, editions?: Editions): string {
     const file: LocationsFile = { documentId: frontend.documentId, elements: { ...frontend.elements } };
     if (backend !== undefined) file.backend = { documentId: backend.documentId, elements: { ...backend.elements } };
+    if (editions !== undefined && editions.edition > 1) file.edition = editions.edition;
+    if (editions !== undefined && Object.keys(editions.former).length) file.former = editions.former;
     return dumpJson(file, 2) + "\n";
 }
 

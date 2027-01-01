@@ -31,6 +31,8 @@ import {
     releasedStudio
 } from "../../../__test_utils__/release-fixtures";
 import { NUT_TAB } from "../../../__test_utils__/generated-fixtures";
+import { insertableStats } from "../analytics/schema";
+import { currentTabs, releasedTabsOf } from "./store";
 import { createLimiter } from "../../lib/limiter";
 import { LibraryId } from "../library/library-id";
 import { MateLocation } from "../library/insertables/fasten";
@@ -290,6 +292,50 @@ describe("POST /api/releases", () => {
             versionId: "bv-2",
             microversionId: "mv-nut-2"
         });
+    });
+
+    it("moves a studio's row and usage to the tab it's cut to, and knows its old one", async () => {
+        await postAndPlace();
+        const nutRow = async () =>
+            (await placedRows()).find((row) => row.studioKey === "nut")!;
+        const before = await nutRow();
+        const used = new Date(RELEASED_AT);
+        await db.insert(insertableStats).values({
+            libraryId: before.libraryId,
+            elementId: before.elementId,
+            useCount: 7,
+            firstUsedAt: used,
+            lastUsedAt: used
+        });
+
+        await postAndPlace(
+            partSetRecord({
+                version: "2.0.0",
+                studios: {
+                    nut: releasedStudio({
+                        frontendElementId: "NEW_TAB",
+                        formerElementIds: [NUT_TAB],
+                        elementId: "backend-nut-2"
+                    })
+                }
+            })
+        );
+
+        const after = await nutRow();
+        expect(after).toMatchObject({
+            id: before.id,
+            elementId: "backend-nut-2"
+        });
+        expect(await db.select().from(insertableStats)).toMatchObject([
+            { elementId: "backend-nut-2", useCount: 7 }
+        ]);
+        expect(await currentTabs(db, [RELEASE_FRONTEND])).toEqual(
+            new Map([[NUT_TAB, "NEW_TAB"]])
+        );
+        // So a load doesn't take the old tab for a part made by hand
+        expect((await releasedTabsOf(db, RELEASE_FRONTEND)).tabs).toContain(
+            NUT_TAB
+        );
     });
 
     it("keeps the id of a row of the same set and studio", async () => {

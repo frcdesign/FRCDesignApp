@@ -85,7 +85,9 @@ export class PartSet {
         /** The document its releases go to; null until it has one. */
         public frontend: Document | null = null,
         /** The file in `folder` configuring its Part Studios, where the folder holds another set's too. */
-        public definition: string | null = null
+        public definition: string | null = null,
+        /** Raised to release it into new tabs, the old ones kept as they are (see `cutTabs`). */
+        public edition = 1
     ) {}
 
     /** Whether the file at `path` (relative to the code folder) is the set's. */
@@ -351,10 +353,10 @@ function parseBackend(data: Table, documents: Document[]): Document {
 function parsePartSet(config: Config, name: string, entry: unknown): PartSet {
     const where = `[parts.${name}]`;
     if (!isTable(entry)) throw new ConfigError(`${where} must be a table.`);
-    const unknown = Object.keys(entry).filter((key) => !["title", "folder", "definition", "frontend"].includes(key));
+    const unknown = Object.keys(entry).filter((key) => !["title", "folder", "definition", "frontend", "edition"].includes(key));
     if (unknown.length) {
         throw new ConfigError(
-            `${where} has unknown keys: ${unknown.sort().join(", ")} (it takes title, folder, definition, and frontend).`
+            `${where} has unknown keys: ${unknown.sort().join(", ")} (it takes title, folder, definition, frontend, and edition).`
         );
     }
     const folder = entry.folder;
@@ -374,7 +376,11 @@ function parsePartSet(config: Config, name: string, entry: unknown): PartSet {
     if (frontend !== null && frontend.equals(config.frontend)) {
         throw new ConfigError(`${where} frontend is FeatureScripts' frontend; a part set's releases go to a document of their own.`);
     }
-    return new PartSet(name, title, folder.replace(/^\/+|\/+$/g, ""), frontend, (definition as string | undefined) ?? null);
+    const edition = entry.edition ?? 1;
+    if (typeof edition !== "number" || !Number.isInteger(edition) || edition < 1) {
+        throw new ConfigError(`${where} edition must be a whole number, from 1.`);
+    }
+    return new PartSet(name, title, folder.replace(/^\/+|\/+$/g, ""), frontend, (definition as string | undefined) ?? null, edition);
 }
 
 function read(files: Files, path: string): Table {
