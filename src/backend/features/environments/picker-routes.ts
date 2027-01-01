@@ -63,11 +63,11 @@ async function writeFeatureScriptDocument(
 ): Promise<PreviewSettings> {
     if (isPreview(c)) {
         const sessionId = getSessionId(c);
-        const session = await getSession(c.env.KV, sessionId);
-        if (!session.stagingHandle) throw notFound();
-        await saveSettingsOnStaging(session.stagingHandle, documentId);
+        const { stagingHandle } = await getSession(c.env.KV, sessionId);
+        if (!stagingHandle) throw notFound();
+        await saveSettingsOnStaging(stagingHandle, documentId);
         await saveSession(c.env.KV, sessionId, {
-            ...session,
+            ...(await getSession(c.env.KV, sessionId)),
             featureScriptDocumentId: documentId
         });
         return { featureScriptDocumentId: documentId };

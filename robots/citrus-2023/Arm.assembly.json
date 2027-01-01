@@ -14,7 +14,7 @@
       "Wrist": 35
     },
     "Climbing": {
-      "Outer Stage": -45,
+      "Outer Stage": -40,
       "Inner Stage": 6,
       "Wrist": -20
     },
@@ -40,7 +40,7 @@
         "type": "turn",
         "axis": "x",
         "range": [
-          -45,
+          -40,
           60
         ]
       }

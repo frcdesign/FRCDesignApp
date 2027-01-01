@@ -2,10 +2,13 @@
 import { stepString } from "../../../fs/src/cli/part-step.ts";
 import { PartsError } from "../library.ts";
 import {
+    add,
+    cross,
     dot,
     type Frame,
     frame,
     inverse,
+    scale,
     sub,
     type Vec3,
     within,
@@ -101,11 +104,52 @@ function withoutOffsets(text: string): string {
 }
 
 /**
+ * Without tori that cross themselves, which brepkit can't read. One that keeps its outside is drawn as any other. One
+ * that keeps its inside, as around a rod end's ball, is the arc of its circle beyond its axis, turned around it.
+ */
+function withoutDegenerateTori(text: string): string {
+    if (!text.includes("=DEGENERATE_TOROIDAL_SURFACE(")) return text;
+    let last = 0;
+    for (const [, id] of text.matchAll(/#(\d+)=/g)) {
+        last = Math.max(last, Number(id));
+    }
+    const named = (id: string) =>
+        new RegExp(`#${id}=\\w+\\(([^;]*)\\);`).exec(text)?.[1] ?? "";
+    const vectorOf = (id: string) =>
+        /\(([^()]*)\)/.exec(named(id))![1].split(",").map(Number) as Vec3;
+    return text.replace(
+        /=DEGENERATE_TOROIDAL_SURFACE\((.*?),#(\d+),([^,]+),([^,]+),\.([TF])\.\);/g,
+        (_, name: string, at: string, major: string, minor: string, outer) => {
+            const torus = `(${name},#${at},${major},${minor})`;
+            const [point, axis, out] = [...named(at).matchAll(/#(\d+)/g)];
+            if (outer === "T" || !out) return `=TOROIDAL_SURFACE${torus};`;
+            const [middle, z, x] = [point, axis, out].map(([, id]) =>
+                vectorOf(id)
+            );
+            const center = add(middle, scale(x, -Number(major)));
+            const entity = (content: string) => `#${++last}=${content};`;
+            const list = (vector: Vec3) =>
+                vector.map((each) => each.toFixed(9)).join(",");
+            const made = [
+                entity(`CARTESIAN_POINT('',(${list(center)}))`),
+                entity(`DIRECTION('',(${list(cross(z, x))}))`),
+                entity(
+                    `AXIS2_PLACEMENT_3D('',#${last - 1},#${last},#${out[1]})`
+                ),
+                entity(`CIRCLE('',#${last},${minor})`),
+                entity(`AXIS1_PLACEMENT('',#${point[1]},#${axis[1]})`)
+            ];
+            return `=SURFACE_OF_REVOLUTION('',#${last - 1},#${last});${made.join("")}`;
+        }
+    );
+}
+
+/**
  * The file as brepkit can read it. It takes a `#` in a name for a reference, misses numbers with a space after them, as
  * SolidWorks writes, and takes every angle for radians, where Onshape writes degrees.
  */
 export function readable(text: string): string {
-    const tidied = withoutOffsets(tidy(text));
+    const tidied = withoutDegenerateTori(withoutOffsets(tidy(text)));
     const isDegrees = tidied.includes("CONVERSION_BASED_UNIT('DEGREE'");
     return tidied
         .replace(
@@ -114,10 +158,6 @@ export function readable(text: string): string {
                 isDegrees
                     ? `${start}${(Number(angle) * Math.PI) / 180})`
                     : whole
-        )
-        .replace(
-            /=DEGENERATE_TOROIDAL_SURFACE\((.*?),\.[TF]\.\)/g,
-            "=TOROIDAL_SURFACE($1)"
         )
         .replace(
             /'(?:[^']|'')*'/g,
