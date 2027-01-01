@@ -341,6 +341,14 @@ describe("copyableDump", () => {
         ).toBeDefined();
     });
 
+    it("leaves what people reported on staging", () => {
+        const reports = `CREATE TABLE reports (id text PRIMARY KEY, title text);
+            INSERT INTO reports VALUES('r','It broke');`;
+        const copied = [...copyableDump(DUMP + reports)].join("\n");
+        expect(copied).toContain("CREATE TABLE reports");
+        expect(copied).not.toContain("It broke");
+    });
+
     it("refuses a row whose reference is missing", () => {
         const dump = DUMP.replace(
             "VALUES('b',NULL,NULL)",

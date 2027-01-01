@@ -10,8 +10,10 @@ outside Onshape. Each report is posted to the topic's Discord
 channel with enough about the page and the launch to act on it, and counted for
 the dashboard.
 
-It is not a support desk: nothing is kept about a report beyond its counts
-and a week in the Worker's logs, and replies happen only in the report's
+Admins read reports back on the dashboard, beside the Worker's own warnings and
+errors (`features/server-logs/`), and so do their AI agents.
+
+It is not a support desk: replies happen only in the report's
 Discord thread, which the app points the reporter to once it is sent. So it asks no questions it can't answer: there
 is no "question" type. It says whether the reporter was signed in, but never
 who they are beyond what they typed, nor anything about their own documents.
@@ -36,14 +38,27 @@ who they are beyond what they typed, nor anything about their own documents.
   all. The part a part report names is the library's, not theirs.
 - A post names the reporter only by what they typed. Their Onshape user id
   goes to the rate limit, the record and the log, never to Discord.
+- A kept report never holds the reporter's user id either. Keeping it never fails
+  the report.
+- A library's reports are read by its own admins alone, and the app's topics'
+  by the main library's. The log is for the main library's admins.
+- A report is deleted after a year and a log line after 30 days, by the nightly
+  cron. Neither is copied to a Preview.
+- A kept log line never holds a failed query's values, which Drizzle quotes in
+  its error.
+- Keeping a log line never logs through the console it wraps, or D1 being down
+  would log that without end.
 - The route works signed out, since signing in is one of the things that breaks.
 - Every message stays within Discord's limits (`buildReportMessage` trims what
   the reporter typed to fit).
 
 ## Decisions
 
-- **Discord webhooks, not a bot or our own store.** The team already works in
-  the FRCDesign Discord; a webhook needs no bot process and no stored reports.
+- **Discord webhooks, not a bot.** The team already works in
+  the FRCDesign Discord; a webhook needs no bot process.
+- **Kept in D1 as well as Discord.** Discord can't be searched by an error's id,
+  nor read by an agent. A repeat of a posted error counts on the first one's row,
+  as it has no thread of its own.
 - **Every utility tab is a topic.** Each is its own area of the form, so a
   report says which tab it is about. The Version Manager's and Auto
   Assembly's run errors report under their topic.
@@ -82,11 +97,16 @@ who they are beyond what they typed, nor anything about their own documents.
   team, and a user id in it says nothing a reader can act on. Whether the
   reporter was signed in is what matters for a sign-in problem; a reporter who
   wants an answer gives a Discord username. The dashboard still counts by user
-  id, which stays in D1. Somebody's own documents are theirs, and the team
+  id, in its own tables. Somebody's own documents are theirs, and the team
   needs the problem, not the files it happened in.
-- **A week in Workers Logs, not a store of our own.** Each report and each
-  server error is already in the Worker's logs, which keep 7 days and are
-  queried by id from the dashboard or the Workers Observability API, so a
-  report can be read back without Discord. A report quotes the failed
-  request's Ray ID rather than carrying the server's stack: the stack stays
+- **Warnings and errors in D1, the rest in Workers Logs.** Reading Cloudflare's
+  logs takes an account there or a token that reads every Worker's. `keepLogs`
+  wraps the console, so each place that logs is kept without asking for it. The
+  rest, each request and report included, is in Workers Logs for 7 days.
+- **No endpoint that runs SQL.** D1 holds email addresses, invite links and
+  webhooks' tokens, which no admin page shows.
+- **A report quotes the failed
+  request's Ray ID** rather than carrying the server's stack: the stack stays
   out of the user's browser, and the logs have it under that id.
+- **An agent's tools for these are listed for admins alone.** Everybody else's
+  agent would spend tokens on tools that refuse it.

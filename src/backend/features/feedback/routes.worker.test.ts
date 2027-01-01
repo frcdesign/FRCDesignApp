@@ -32,6 +32,10 @@ import {
     FeedbackTopic
 } from "./contract";
 import * as Discord from "./discord";
+import { deleteOldReports } from "./kept-reports";
+import { REPORT_KEPT_DAYS, type ReportsOut } from "./report";
+import { reports } from "./schema";
+import { AccessLevel } from "../auth/access-level";
 import { REPORT_LIMIT } from "./rate-limit";
 import {
     featureScripts,
@@ -540,5 +544,116 @@ describe("POST /api/feedback about a FeatureScript", () => {
         );
         expect(res.status).toBe(404);
         expect(post).not.toHaveBeenCalled();
+    });
+});
+
+describe("GET /api/reports", () => {
+    beforeEach(async () => {
+        await resetDb(db);
+        await db.delete(reports);
+        post = vi.spyOn(Discord, "postToDiscord").mockResolvedValue();
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    async function list(
+        query = "",
+        accessLevel:
+            | AccessLevel
+            | ((id: LibraryId) => AccessLevel) = AccessLevel.ADMIN
+    ): Promise<ReportsOut> {
+        const app = createTestApp({ accessLevel });
+        const res = await app.request(`/api/reports${query}`, {}, env);
+        expect(res.status).toBe(200);
+        return res.json<ReportsOut>();
+    }
+
+    const titles = ({ reports }: ReportsOut) =>
+        reports.map(({ title }) => title);
+
+    it("has what was sent, newest first, and never who sent it", async () => {
+        await send(body({ title: "First", contact: "robotkid" }), {
+            userId: "their-onshape-id"
+        });
+        await send(body({ title: "Second", message: "The ARM fell off" }));
+
+        const all = await list();
+        expect(titles(all)).toEqual(["Second", "First"]);
+        expect(all.reports[1]).toMatchObject({
+            topic: FeedbackTopic.APP,
+            contact: "robotkid",
+            signedIn: true,
+            diagnostics: DIAGNOSTICS,
+            times: 1
+        });
+        expect(JSON.stringify(all)).not.toContain("their-onshape-id");
+
+        expect(titles(await list("?search=arm%20fell"))).toEqual(["Second"]);
+        const { next, ...page } = await list("?limit=1");
+        expect(titles({ ...page })).toEqual(["Second"]);
+        expect(titles(await list(`?limit=1&before=${next}`))).toEqual([
+            "First"
+        ]);
+    });
+
+    it("counts a repeated crash on its first report", async () => {
+        const crash = body({
+            source: FeedbackSource.ERROR,
+            title: `Crashed: ${crypto.randomUUID()}`,
+            message: ""
+        });
+        await send(crash);
+        await send(crash);
+        await send(body());
+
+        const errors = await list("?isError=true");
+        expect(errors.reports).toMatchObject([
+            { title: crash.title, times: 2 }
+        ]);
+        expect(titles(await list("?isError=false"))).toEqual([
+            "Something broke"
+        ]);
+    });
+
+    it("shows an admin their own libraries' alone, and nobody else any", async () => {
+        await send(body({ title: "App" }));
+        await send(
+            body({ title: "ConfigLib", topic: FeedbackTopic.CONFIG_LIB })
+        );
+
+        const only = (admined: LibraryId) => (id: LibraryId) =>
+            id === admined ? AccessLevel.ADMIN : AccessLevel.USER;
+        expect(titles(await list("", only(LibraryId.CONFIG_LIB)))).toEqual([
+            "ConfigLib"
+        ]);
+        expect(titles(await list("", only(LibraryId.FRC_DESIGN_LIB)))).toEqual([
+            "App"
+        ]);
+        expect(
+            await list("?topic=app", only(LibraryId.CONFIG_LIB))
+        ).toMatchObject({ reports: [] });
+
+        for (const [options, status] of [
+            [{ accessLevel: AccessLevel.EDITOR }, 403],
+            [{ signedIn: false }, 401]
+        ] as const) {
+            const res = await createTestApp(options).request(
+                "/api/reports",
+                {},
+                env
+            );
+            expect(res.status).toBe(status);
+        }
+    });
+
+    it("is emptied of what's past its time", async () => {
+        await send(body());
+        await deleteOldReports(db);
+        expect((await list()).reports).toHaveLength(1);
+        const later = Date.now() + (REPORT_KEPT_DAYS + 1) * 86_400_000;
+        await deleteOldReports(db, later);
+        expect((await list()).reports).toEqual([]);
     });
 });

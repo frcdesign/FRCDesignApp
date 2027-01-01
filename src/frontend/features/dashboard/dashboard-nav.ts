@@ -1,5 +1,10 @@
 import { useMatch } from "@tanstack/react-router";
 import { LibraryId } from "@backend/features/library/library-id";
+import { m } from "../../paraglide/messages";
+import { useReadsLogs, useReadsReports } from "../auth/access-level";
+
+export const REPORTS_URL = "/dashboard/reports";
+export const LOGS_URL = "/dashboard/logs";
 
 export function useIsDashboard(): boolean {
     return useMatch({ from: "/dashboard", shouldThrow: false }) !== undefined;
@@ -14,7 +19,13 @@ export function useDashboardLibraryId(): LibraryId | undefined {
 }
 
 /** The dashboards reachable from the navbar. */
-export type DashboardKey = "app" | "library" | "part" | "auto-assembly";
+export type DashboardKey =
+    | "app"
+    | "library"
+    | "part"
+    | "auto-assembly"
+    | "reports"
+    | "logs";
 
 interface DashboardDefinition {
     key: DashboardKey;
@@ -23,6 +34,8 @@ interface DashboardDefinition {
     to: string;
     /** False for a dashboard that spans every library. */
     needsLibrary: boolean;
+    /** Whether the navbar picks its range. */
+    hasRange: boolean;
 }
 
 export const DASHBOARDS: DashboardDefinition[] = [
@@ -30,27 +43,56 @@ export const DASHBOARDS: DashboardDefinition[] = [
         key: "app",
         label: "App dashboard",
         to: "/dashboard",
-        needsLibrary: false
+        needsLibrary: false,
+        // Its sections set their own.
+        hasRange: false
     },
     {
         key: "library",
         label: "Library dashboard",
         to: "/dashboard/library/$libraryId",
-        needsLibrary: true
+        needsLibrary: true,
+        hasRange: true
     },
     {
         key: "part",
         label: "Part dashboard",
         to: "/dashboard/library/$libraryId/part",
-        needsLibrary: true
+        needsLibrary: true,
+        hasRange: true
     },
     {
         key: "auto-assembly",
         label: "Auto Assembly dashboard",
         to: "/dashboard/auto-assembly",
-        needsLibrary: false
+        needsLibrary: false,
+        hasRange: true
+    },
+    {
+        key: "reports",
+        label: m.reportsTitle(),
+        to: REPORTS_URL,
+        needsLibrary: false,
+        hasRange: false
+    },
+    {
+        key: "logs",
+        label: m.logsTitle(),
+        to: LOGS_URL,
+        needsLibrary: false,
+        hasRange: false
     }
 ];
+
+/** The dashboards this person can open: reports are for a library's admins, and the log for the app's. */
+export function useDashboards(): DashboardDefinition[] {
+    const readsReports = useReadsReports();
+    const readsLogs = useReadsLogs();
+    return DASHBOARDS.filter(({ key }) => {
+        if (key === "reports") return readsReports;
+        return key !== "logs" || readsLogs;
+    });
+}
 
 /** One part's report, as a row of the dashboard's tables navigates to it. */
 export function partDashboardLocation(libraryId: LibraryId, elementId: string) {
@@ -83,6 +125,8 @@ export const DEFAULT_LIBRARY = LibraryId.FRC_DESIGN_LIB;
 export function toDashboardKey(pathname: string): DashboardKey {
     if (pathname.endsWith("/part")) return "part";
     if (pathname.endsWith("/auto-assembly")) return "auto-assembly";
+    if (pathname === REPORTS_URL) return "reports";
+    if (pathname === LOGS_URL) return "logs";
     if (pathname.includes("/library/")) return "library";
     return "app";
 }

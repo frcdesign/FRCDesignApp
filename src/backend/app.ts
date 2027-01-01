@@ -33,6 +33,8 @@ import { adminTeamRoutes } from "./features/admin-team/routes";
 import { loadRoutes } from "./features/load/routes";
 import { hintRoutes } from "./features/hints/routes";
 import { feedbackRoutes } from "./features/feedback/routes";
+import { reportRoutes } from "./features/feedback/report-routes";
+import { logRoutes } from "./features/server-logs/routes";
 import { cadRoutes } from "./features/cad/routes";
 import { cadTransferRoutes } from "./features/cad/transfer-routes";
 import { downloadRoutes } from "./features/download/routes";
@@ -97,6 +99,8 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["version-manager", versionManagerRoutes],
     ["hints", hintRoutes],
     ["feedback", feedbackRoutes],
+    ["feedback", reportRoutes],
+    ["logs", logRoutes],
     ["auto-assembly", autoAssemblyRoutes],
     ["mass-analysis", massAnalysisRoutes],
     ["frcshaper", frcShaperRoutes],

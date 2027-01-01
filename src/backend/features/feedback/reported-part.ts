@@ -15,7 +15,7 @@ import {
     evaluateCondition,
     getOption
 } from "../configurations/utils";
-import { type ReportedPart } from "./discord";
+import { type ReportedPart } from "./report";
 
 /** Links open on cad's own domain: a reporter's company domain means nothing to a reader. */
 const ONSHAPE_ORIGIN = "https://cad.onshape.com";
