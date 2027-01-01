@@ -1376,7 +1376,7 @@
     "dashboardFeatureFrcShaper": "FRCShaper",
     "splashScreenTitle": "Welcome to the FRCDesignApp!",
     "splashScreenDescription": "Parts and tools for your robot, all in one place.",
-    "splashScreenLibraries": "Start with parts",
+    "splashScreenLibraries": "Part libraries",
     "splashScreenSolidworksDescription": "Insert FRCDesignLib parts without leaving SOLIDWORKS",
     "splashScreenSolidworksTrademark": "SOLIDWORKS and its logo are trademarks of Dassault Systèmes, which isn't involved with this app.",
     "splashScreenFrcDesignLibDescription": "FRC® parts",
