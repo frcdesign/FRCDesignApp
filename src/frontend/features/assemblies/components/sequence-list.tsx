@@ -1,4 +1,4 @@
-import { Checkbox, Stack, Text, UnstyledButton } from "@mantine/core";
+import { Stack, Text, UnstyledButton } from "@mantine/core";
 import type { ReactNode } from "react";
 import type { SceneSequence } from "../../../../../skill/src/assembly/scene.ts";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
@@ -11,9 +11,6 @@ interface SequenceListProps {
     sequences: SceneSequence[];
     /** The one shown. */
     sequence: SceneSequence;
-    /** Whether all but its game piece and what drives it is see-through. */
-    isSeeThrough: boolean;
-    onSeeThrough: (isSeeThrough: boolean) => void;
     onPick: (sequence: string) => void;
     /** Goes to one of its poses. */
     onPose: (at: Moved) => void;
@@ -21,22 +18,12 @@ interface SequenceListProps {
 
 /** What a robot does in order, such as scoring or climbing, and each pose on the way. */
 export function SequenceList(props: SequenceListProps): ReactNode {
-    const { sequences, sequence, isSeeThrough } = props;
-    const { onSeeThrough, onPick, onPose } = props;
+    const { sequences, sequence, onPick, onPose } = props;
     return (
         <Stack gap="sm" px="sm" py="xs">
             <Text fz="sm" c={StatusColor.DIMMED}>
                 {m.assemblyViewerSequencesHelp()}
             </Text>
-            {sequence.piece && (
-                <Checkbox
-                    label={m.assemblyViewerSeeThrough()}
-                    checked={isSeeThrough}
-                    onChange={(event) =>
-                        onSeeThrough(event.currentTarget.checked)
-                    }
-                />
-            )}
             {sequences.map((each) => (
                 <Stack key={each.name} gap={2}>
                     <UnstyledButton

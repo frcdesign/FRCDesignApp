@@ -51,6 +51,11 @@ export interface Focus {
     sequence?: SceneSequence;
 }
 
+export interface TintsShown {
+    isHighlighted: boolean;
+    isSeeThrough: boolean;
+}
+
 /** The views there's something to see in. */
 export function viewsOf(scene: AssemblyScene): ViewId[] {
     const views: ViewId[] = [];
@@ -78,7 +83,7 @@ export function focusOn(
             return rigging && { ...rigging, rigging };
         }
         case "mechanisms":
-            return focusOnMovement(scene, colorOf(STILL_COLOR), movement);
+            return focusOnMovement(scene, colorOf, movement);
         case "sequences":
             return focusOnSequence(scene, colorOf, movement);
     }
@@ -86,7 +91,7 @@ export function focusOn(
 
 function focusOnMovement(
     scene: AssemblyScene,
-    stillColor: string,
+    colorOf: (name: string) => string,
     picked: string | undefined
 ): Focus | undefined {
     const mechanisms = mechanismsOf(scene);
@@ -99,12 +104,11 @@ function focusOnMovement(
     const { movements } = mechanism;
     const movement = movements.find(isPicked) ?? movements[0];
     const { all, moving } = partsMovedBy(scene, mechanism, movement);
-    const still = all.filter((id) => !moving.has(id));
+    const driven = { color: colorOf(DRIVEN_COLOR), isFaint: false };
+    const still = { color: colorOf(STILL_COLOR), isFaint: true };
     return {
         shown: new Set(all),
-        tints: new Map(
-            still.map((id) => [id, { color: stillColor, isFaint: true }])
-        ),
+        tints: new Map(all.map((id) => [id, moving.has(id) ? driven : still])),
         moving: { mechanisms, mechanism, movement }
     };
 }
@@ -140,24 +144,22 @@ function focusOnSequence(
     };
 }
 
-/** What's drawn of a view's tints, where someone can turn off what it picks out. */
+/** What's drawn of a view's tints, by whether its colors are shown and whether what's around is see-through. */
 export function tintsOf(
-    { tints, sequence }: Focus,
-    isHighlighted: boolean,
-    colorOf: (name: string) => string
-): ReadonlyMap<string, Tint> | undefined {
-    if (isHighlighted) return tints;
-    return sequence ? undefined : plainTints(tints, colorOf);
-}
-
-/** A view's tints without what it picks out in color: what's faint is gray, and the rest is as it's made. */
-export function plainTints(
-    tints: ReadonlyMap<string, Tint> | undefined,
+    { tints = new Map() }: Focus,
+    { isHighlighted, isSeeThrough }: TintsShown,
     colorOf: (name: string) => string
 ): ReadonlyMap<string, Tint> {
-    const faint = [...(tints ?? [])].filter(([, { isFaint }]) => isFaint);
-    const color = colorOf(STILL_COLOR);
-    return new Map(faint.map(([id, tint]) => [id, { ...tint, color }]));
+    const plain = colorOf(STILL_COLOR);
+    return new Map(
+        [...tints].flatMap(([id, tint]): [string, Tint][] => {
+            const color = isHighlighted ? tint.color : plain;
+            if (tint.isFaint && isSeeThrough) return [[id, { ...tint, color }]];
+            // Solid and with no color of its own, it's as it's made
+            if (!isHighlighted || color === plain) return [];
+            return [[id, { ...tint, isFaint: false, opacity: undefined }]];
+        })
+    );
 }
 
 /** What a view plays, with everything else at these amounts. */

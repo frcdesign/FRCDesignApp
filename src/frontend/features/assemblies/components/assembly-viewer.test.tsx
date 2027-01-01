@@ -69,7 +69,7 @@ import { buildSimplePart, loadSimplifier, SimpleMesh } from "../simple-part";
 import { plateAlone } from "../plate-look";
 import { platesOf } from "../plates";
 import { focusOnExample, type RestShown, showRest } from "../example-focus";
-import { focusOn, plainTints, playFocus } from "../focus";
+import { focusOn, playFocus, tintsOf } from "../focus";
 import { poseIn } from "../sequences";
 import { liftsIn } from "../lifts";
 import { amountsAt, eased, partOf, uneased } from "../playback";
@@ -664,7 +664,8 @@ it("offers the extension limits only where the assembly has them", async () => {
         {
             hasOrigin: true,
             hasLimits: true,
-            hasComments: true
+            hasComments: true,
+            isSeeThrough: true
         }
     );
 });
@@ -1874,13 +1875,6 @@ describe("a view of some of it", () => {
         expect(highlight.checked).toBe(true);
         fireEvent.click(highlight);
         expect(highlight.checked).toBe(false);
-        const { tints } = focusOn(rigged as AssemblyScene, "rigging", String)!;
-        expect(tints!.has("Cord")).toBe(true);
-        const plain = plainTints(tints, String);
-        expect(plain.has("Cord")).toBe(false);
-        expect([...plain.values()].every((each) => each.color === "gray")).toBe(
-            true
-        );
         // Only the pivot and the stage carry it
         const stage = screen.getByText("Stage");
         expect(screen.getByText("Pivot")).toBeDefined();
@@ -2173,9 +2167,6 @@ describe("a view of some of it", () => {
             expect(screen.getByText("Pause")).toBeDefined();
             fireEvent.click(screen.getByText("Up"));
             expect(screen.getByText("Play")).toBeDefined();
-            expect(screen.getByLabelText("See-through robot")).toBeDefined();
-            fireEvent.click(screen.getByText("Climb"));
-            expect(screen.queryByLabelText("See-through robot")).toBeNull();
         });
     });
 
@@ -2214,12 +2205,42 @@ describe("a view of some of it", () => {
         } as AssemblyScene;
         const focus = focusOn(scene, "mechanisms", String, "Lift/Stage")!;
         expect([...focus.shown]).toEqual(["Lift/Pulley", "Lift/Frame"]);
-        expect([...focus.tints!.keys()]).toEqual(["Lift/Frame"]);
+        expect(focus.tints!.get("Lift/Frame")!.isFaint).toBe(true);
+        expect(focus.tints!.get("Lift/Pulley")!.isFaint).toBe(false);
         const played = playFocus(scene, focus, { Pivot: 45 });
         expect(played?.stops).toEqual([
             { Pivot: 45, "Lift/Stage": 0 },
             { Pivot: 45, "Lift/Stage": 10 }
         ]);
+    });
+
+    it("keeps its colors apart from what's see-through", () => {
+        const focus = {
+            shown: new Set<string>(),
+            tints: new Map([
+                ["Cord", { color: "orange", isFaint: false }],
+                ["Stage", { color: "teal", isFaint: true }],
+                ["Frame", { color: "gray", isFaint: true }]
+            ])
+        };
+        const drawn = (isHighlighted: boolean, isSeeThrough: boolean) =>
+            [...tintsOf(focus, { isHighlighted, isSeeThrough }, String)].map(
+                ([id, { color, isFaint }]) => [id, color, isFaint]
+            );
+        expect(drawn(true, true)).toEqual([
+            ["Cord", "orange", false],
+            ["Stage", "teal", true],
+            ["Frame", "gray", true]
+        ]);
+        expect(drawn(false, true)).toEqual([
+            ["Stage", "gray", true],
+            ["Frame", "gray", true]
+        ]);
+        expect(drawn(true, false)).toEqual([
+            ["Cord", "orange", false],
+            ["Stage", "teal", false]
+        ]);
+        expect(drawn(false, false)).toEqual([]);
     });
 
     it("slides through what it plays, and says where that is", () => {
@@ -2259,8 +2280,7 @@ describe("a view of some of it", () => {
         show([], undefined, rigged);
         openView("Mechanisms");
         expect(screen.getByRole("heading", { name: "Views" })).toBeDefined();
-        fireEvent.click(screen.getByText("Low"));
-        expect(localStorage.getItem("assembly-viewer-detail")).toBe('"low"');
+        expect(screen.queryByText("Detail")).toBeNull();
         fireEvent.click(screen.getByText("Stage"));
         expect(screen.queryByRole("heading", { name: "Views" })).toBeNull();
         expect(screen.getByRole("slider")).toBeDefined();
@@ -2385,7 +2405,10 @@ describe("a view of some of it", () => {
             expect(screen.getByText(/usually need magnets/)).toBeDefined();
             const focus = focusOn(lifted, "mechanisms", String, "Stage")!;
             expect(focus.moving!.movement.id).toBe("Carriage");
-            expect(focus.tints!.size).toBe(0);
+            // All of it moves
+            expect(
+                [...focus.tints!.values()].some((each) => each.isFaint)
+            ).toBe(false);
         });
     });
 
