@@ -90,6 +90,7 @@ import {
     nearestTo,
     outlineOf,
     ribbedOf,
+    rounded,
     squarePockets,
     trussOf,
     trussPockets
@@ -2413,6 +2414,56 @@ describe("considering how it's made and put together", () => {
             expect.stringMatching(/Give its cutout 1 a corner, of/)
         ]);
         expect(messages({ corner: undefined, material: "PLA" })).toEqual([]);
+    });
+
+    it("finds an inside corner that only turns a little, and rounds it", () => {
+        // In by 12 degrees halfway along its bottom edge
+        const sharp = (x: number) => [
+            [0, 0],
+            [5, 0.5],
+            [10, 0],
+            [x, 3],
+            [0, 3]
+        ];
+        // An inside curve, drawn as straight lines
+        const curve = Array.from({ length: 11 }, (_, i) => {
+            const angle = ((100 - 2 * i) * Math.PI) / 180;
+            return [5 + 20 * Math.cos(angle), 20 * Math.sin(angle) - 19.5];
+        });
+        const curved = [[0, 0], ...curve, [10, 0], [10, 3], [0, 3]];
+        const parts = (outline: number[][]) => ({
+            A: plate({
+                corner: undefined,
+                category: "plate",
+                holes: {},
+                outline,
+                fixedTo: ["A"]
+            })
+        });
+        const insideOf = (outline: number[][]) =>
+            check(load(parts(outline))).findings.flatMap(
+                ({ check, changes }) =>
+                    check === "sharp-corner" && changes?.length
+                        ? [changes[0].to as Point[] | number]
+                        : []
+            );
+        // Its outside corners are sharp too, which one corner rounds with it
+        expect(insideOf(sharp(10))).toEqual([0.125]);
+        const loop = sharp(10) as Point[];
+        const outside = rounded(loop, [0.25, 0, 0.25, 0.25, 0.25])!;
+        const [filled] = insideOf(outside) as [Point[]];
+        expect(filled.length).toBeGreaterThan(outside.length);
+        // Only added to, where it was sharp
+        const gained = areaOf(filled) - areaOf(outside);
+        expect(gained).toBeGreaterThan(0);
+        expect(gained).toBeLessThan(0.02);
+        expect(insideOf(filled)).toEqual([]);
+        const smooth = rounded(curved as Point[], [
+            0.25,
+            ...curve.map(() => 0),
+            ...[0.25, 0.25, 0.25]
+        ])!;
+        expect(insideOf(smooth)).toEqual([]);
     });
 
     it("finds sharp points where a notch meets a plate's edge", () => {
