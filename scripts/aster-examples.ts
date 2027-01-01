@@ -44,7 +44,7 @@ const EXAMPLES = [
     },
     {
         id: "thrifty-elevator",
-        name: "Thrifty Bot elevator",
+        name: "Thriftybot elevator",
         file: "skill/plugin/frcdesign/skills/frc-parts/examples/elevator/Elevator.assembly.json"
     },
     {
@@ -53,17 +53,6 @@ const EXAMPLES = [
         file: "skill/plugin/frcdesign/skills/frc-parts/examples/coral-robot/Robot.assembly.json"
     }
 ];
-
-/** The block CAD that the page about Aster shows. */
-const MADE_UP = [
-    { id: "tunnel-runner", name: "Tunnel Runner block CAD" },
-    { id: "bridge-lift", name: "Bridge Lift block CAD" },
-    { id: "anchor-chute", name: "Anchor Chute block CAD" }
-].map((robot) => ({
-    ...robot,
-    file: `src/frontend/features/aster/examples/${robot.id}/Robot.assembly.json`,
-    isMadeUp: true as const
-}));
 
 /** Robots teams played with. Their pages show no checks. */
 const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
@@ -141,7 +130,6 @@ const folders = [exampleFilePath(""), partFilePath("")].map((path) =>
 
 const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
     ...EXAMPLES,
-    ...MADE_UP,
     ...LESSONS,
     ...LIBRARY
 ];
@@ -157,7 +145,7 @@ const keptParts = (made: string) =>
     ModelCache.in(join(root, ".aster-parts"), made);
 
 async function build(id: string, made: string): Promise<Built> {
-    const { name, file, record, isMadeUp, isLesson } = all.find(
+    const { name, file, record, isLesson } = all.find(
         (each) => each.id === id
     )!;
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
@@ -175,7 +163,7 @@ async function build(id: string, made: string): Promise<Built> {
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
     return {
-        example: { id, name, record, isMadeUp, isLesson, manifest },
+        example: { id, name, record, isLesson, manifest },
         parts: robot.parts.flatMap(({ model: { part, choices } }) =>
             part && choices ? [{ part, choices }] : []
         )

@@ -170,8 +170,6 @@ export interface DesignExample {
     name: string;
     /** A library robot's: one a team built and played with. */
     record?: DesignRecord;
-    /** Made for a game that never was. */
-    isMadeUp?: true;
     /** Drawn for an article, and in no list. */
     isLesson?: true;
     manifest: DesignManifest;
@@ -230,8 +228,6 @@ export interface DesignSummary {
     /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
     isExample?: true;
-    /** An example for a game that never was. */
-    isMadeUp?: true;
     isPublic: boolean;
     /** Absent for one that hasn't played. */
     record?: DesignRecord;

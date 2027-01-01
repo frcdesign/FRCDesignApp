@@ -13,7 +13,7 @@ import { nodeFiles } from "../../src/util/node-files.ts";
 
 const INCH = 0.0254;
 
-/** Each part's size, in inches, and how many holes it has in each set, from The Thrifty Bot's 2024 elevator CAD and WCP's. */
+/** Each part's size, in inches, and how many holes it has in each set, from The Thrifty Bot's 2024 elevator CAD, WCP's and FRCDesignLib's of AndyMark's. */
 const DRAWN: Record<string, [size: [number, number, number], holes: Record<string, number>]> = {
     TOP_BEARING_PLATE: [[4.5, 1.5, 0.25], { holes: 9, retention: 2 }],
     PLANETARY_PLATE: [[4.5, 2.875, 0.2362], { holes: 15, gearbox: 28 }],
@@ -31,7 +31,14 @@ const DRAWN: Record<string, [size: [number, number, number], holes: Record<strin
     SPRING_BRACKET: [[1, 1.188, 1.438], { tapped: 2, axleHoles: 1 }],
     SPRING_SPOOL: [[1.395, 1.395, 1.3], {}],
     SPRING_RETAINER: [[1.925, 1.925, 0.15], {}],
-    HARDSTOP: [[1.989, 0.928, 0.25], { holes: 5 }]
+    HARDSTOP: [[1.989, 0.928, 0.25], { holes: 5 }],
+    SPRING_KIT: [[2.7125, 4.001, 2.0255], { tapped: 4 }],
+    CLIMBER_WINCH_KIT_2: [[5.5, 2.69, 3], { holes: 24, gearbox: 2 }],
+    CLIMBER_WINCH_KIT_1_5: [[5.5, 2.19, 3], { holes: 16, gearbox: 2 }],
+    CLIMBER_BEARING_KIT_2: [[3.241, 2.69, 2.433], {}],
+    CLIMBER_BEARING_KIT_1_5: [[2.741, 2.19, 2.433], {}],
+    CLIMBER_SLIDER_BLOCK: [[0.55, 1.839, 1.5], {}],
+    CLIMBER_HOOK_KIT: [[4.813, 1.69, 4.187], {}]
 };
 
 const records = Object.entries({ ...HARDWARE, ...PLATES, ...CHAIN }).flatMap(([name, made]) =>

@@ -40,8 +40,8 @@ a robot or a proposal for one a design.
 - **Aster's video is acted out, and its page says so.** `scripts/aster-film.ts` draws it from the
   example robot, so what it shows is real CAD. Its two older intakes are the ones that robot had,
   frozen in `features/aster/film/`, and what the checks say in it is what they say of those.
-- **What the page says a run took was recorded from that run** (`features/aster/examples/`): its
-  model and its minutes.
+- **What the page says a run took was recorded from that run** (`made-examples.tsx`): its prompts,
+  its model and its time.
 - A robot is seen by its team, by everyone while it's public, and by whoever has
   its link's token. Its files are asked for by the same rule as its page. One the
   caller can't see is answered as if it didn't exist.
