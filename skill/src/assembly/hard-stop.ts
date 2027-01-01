@@ -1,5 +1,5 @@
 /** Whether something solid stops what moves at each end of its range, and whether each stop stops something. */
-import type { Frame } from "./frames.ts";
+import { type Frame, inverse, norm, sub, within } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { type Mover, sizeOfAmount } from "./motion.ts";
 import { gearOf, isWheel } from "./names.ts";
@@ -108,6 +108,8 @@ export function checkHardStops(
 interface End {
     at: Frame[];
     past: Frame[][];
+    /** What each part does just past it. */
+    steps: (Frame | undefined)[];
     other: Frame[];
 }
 
@@ -116,16 +118,21 @@ function endsOf(assembly: Assembly, mover: Mover): End[] {
     const size = type === "slide" ? sizeOfAmount(mover) : 1;
     const [from, to] = range!.map((end) => assembly.movedTo({ [id]: end }));
     if (!from || !to) return [];
-    return range!.map((end, side) => ({
-        at: side ? to : from,
-        other: side ? from : to,
-        past: PAST[type].flatMap((past) => {
+    return range!.map((end, side) => {
+        const at = side ? to : from;
+        const past = PAST[type].flatMap((past) => {
             const frames = assembly.movedTo({
                 [id]: end + ((side ? 1 : -1) * past) / size
             });
             return frames ? [frames] : [];
-        })
-    }));
+        });
+        return {
+            at,
+            other: side ? from : to,
+            past,
+            steps: past.length ? stepsOf(at, past[0]) : []
+        };
+    });
 }
 
 /** Whether a stop runs into something at this end, and isn't in it at the other. */
@@ -133,15 +140,11 @@ function meets(
     start: readonly World[],
     solid: readonly boolean[],
     stop: number,
-    { at, past, other }: End
+    { at, past, steps, other }: End
 ): boolean {
     const { part } = start[stop];
-    const [next] = past;
-    if (!next) return false;
-    const isMoving = !isSame(at[stop], next[stop]);
     return start.some((each, i) => {
-        if (i === stop || !solid[i]) return false;
-        if (isSame(at[i], next[i]) !== isMoving) return false;
+        if (!solid[i] || !couldStop(steps[i], steps[stop])) return false;
         const isIn = (frames: readonly Frame[]) => {
             const [a, b] = [
                 worldOf(part, frames[stop]),
@@ -164,7 +167,7 @@ function isStop({ id, model }: Part): boolean {
     );
 }
 
-/** Whether what moves meets nothing that doesn't, on the way past its range. */
+/** Whether nothing that moves another way, or not at all, is met on the way past a range. */
 function isOpen(
     start: readonly World[],
     solid: readonly boolean[],
@@ -174,33 +177,59 @@ function isOpen(
     const [next] = past;
     // Where a linkage can't go, it's stopped by itself
     if (!next || past.includes(undefined)) return false;
-    const moves = start.map((_, i) => !isSame(end[i], next[i]));
-    const still = start.flatMap(({ part }, i) =>
-        solid[i] && !moves[i] ? [worldOf(part, end[i])] : []
+    const steps = stepsOf(end, next);
+    const solids = start.flatMap(({ part }, i) =>
+        solid[i]
+            ? [{ part, i, step: steps[i], atEnd: worldOf(part, end[i]) }]
+            : []
     );
-    const moving = start.flatMap(({ part }, i) =>
-        solid[i] && moves[i] ? [{ part, i, atEnd: worldOf(part, end[i]) }] : []
-    );
-    if (!moving.length) return false;
+    if (!solids.some(({ step }) => step)) return false;
     // What goes into each other there already is how they're put together
     const isJoined = new Map<string, boolean>();
-    return !past.some((frames) =>
-        moving.some(({ part, i, atEnd }) => {
-            const now = worldOf(part, frames![i]);
-            return still.some((other, n) => {
-                if (!near(now, other)) return false;
-                const key = `${i} ${n}`;
+    return !past.some((frames) => {
+        const now = solids.map((each) => ({
+            ...each,
+            world: each.step ? worldOf(each.part, frames![each.i]) : each.atEnd
+        }));
+        return now.some((a, n) => {
+            if (!a.step) return false;
+            return now.some((b, m) => {
+                // Two that both move come up twice
+                if (b.step && m <= n) return false;
+                if (!near(a.world, b.world)) return false;
+                if (!couldStop(a.step, b.step)) return false;
+                const key = `${a.i} ${b.i}`;
                 if (isJoined.get(key)) return false;
-                if (!overlaps(now.placed, other.placed)) return false;
+                if (!overlaps(a.world.placed, b.world.placed)) return false;
                 const isIn =
                     isJoined.get(key) ??
-                    (near(atEnd, other) &&
-                        overlaps(atEnd.placed, other.placed));
+                    (near(a.atEnd, b.atEnd) &&
+                        overlaps(a.atEnd.placed, b.atEnd.placed));
                 isJoined.set(key, isIn);
                 return !isIn;
             });
-        })
+        });
+    });
+}
+
+/** What each part does between two places, and nothing for what stays. */
+function stepsOf(
+    from: readonly Frame[],
+    to: readonly Frame[]
+): (Frame | undefined)[] {
+    return from.map((frame, i) =>
+        isSame(frame, to[i]) ? undefined : within(to[i], inverse(frame))
     );
+}
+
+/**
+ * Whether one could stop the other: one stays, or both slide and one goes further, as an elevator's carriage does. What
+ * turns against what it's on is a joint, whose parts go into each other.
+ */
+function couldStop(a: Frame | undefined, b: Frame | undefined): boolean {
+    if (!a || !b) return a !== b;
+    const isTurned = norm(sub(a.x, b.x)) > 1e-6 || norm(sub(a.z, b.z)) > 1e-6;
+    return !isTurned && norm(sub(a.origin, b.origin)) > 1e-3;
 }
 
 /** What can stop something: nothing that bends, turns with it or only meshes with it. */

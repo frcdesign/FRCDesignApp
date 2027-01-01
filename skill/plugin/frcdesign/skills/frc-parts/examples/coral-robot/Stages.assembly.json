@@ -216,13 +216,6 @@
             ],
             "why": "They go in before the stages go together",
             "state": "67dd9db7"
-        },
-        {
-            "check": "hard-stop",
-            "parts": ["Second Stage"],
-            "why": "The print that holds the energy chain stops it, and that's in Elevator",
-            "alone": true,
-            "state": "4f53cda1"
         }
     ]
 }
