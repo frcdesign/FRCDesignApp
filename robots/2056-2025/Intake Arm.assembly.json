@@ -28,6 +28,8 @@
       "Right Floating Roller Bearing",
       "Floating Roller Shaft",
       "Floating Roller Tube",
+      "Left Floating Roller Plug",
+      "Right Floating Roller Plug",
       "Floating Roller 24t Pulley",
       "Floating Star Wheel 1",
       "Floating Star Wheel 2",
@@ -9090,8 +9092,8 @@
     "Floating Roller Tube": {
       "shape": "shaft",
       "profile": "round",
-      "across": 1.25,
-      "bore": 1.125,
+      "across": 1.5,
+      "bore": 1.25,
       "length": 18.5,
       "material": "polycarbonate",
       "color": "#3a3c40",
@@ -9107,6 +9109,48 @@
       ],
       "fixedTo": [
         "Floating Roller Shaft"
+      ]
+    },
+    "Left Floating Roller Plug": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 1.25,
+      "bore": 0.58,
+      "length": 1.0,
+      "material": "onyx",
+      "at": [
+        -9.25,
+        -11.96268,
+        -6.33852
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "fixedTo": [
+        "Floating Roller Tube"
+      ]
+    },
+    "Right Floating Roller Plug": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 1.25,
+      "bore": 0.58,
+      "length": 1.0,
+      "material": "onyx",
+      "at": [
+        8.25,
+        -11.96268,
+        -6.33852
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "fixedTo": [
+        "Floating Roller Tube"
       ]
     },
     "Floating Roller 24t Pulley": {
