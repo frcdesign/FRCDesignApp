@@ -379,7 +379,7 @@ interface ExampleProps {
 }
 
 /** What one robot did, with its model where we have it. */
-function Example(props: ExampleProps): ReactNode {
+export function Example(props: ExampleProps): ReactNode {
     const {
         title,
         text,
