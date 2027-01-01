@@ -41,7 +41,7 @@ import { length } from "./world.ts";
 /** A zip tie's width, and how far its band stands off the wire, in millimeters. */
 const TIE_WIDTH = 2.5;
 // Off the plate by a hair, so that touching it is not overlapping it
-const LIFT = 0.3;
+export const LIFT = 0.3;
 const TIE_BAND = 1;
 /** How far a wire runs straight through a drilled hole, in millimeters. */
 const HOLE_RUN = 3;
@@ -70,21 +70,31 @@ const CROSSES = (2 * Math.PI) / 3;
 /** How far along a relaxed run its bends reach from each end. */
 const RELAXED = 0.36;
 /** The same at most, for how far the wire bends. */
-const MOST_RELAXED = 4;
+export const MOST_RELAXED = 4;
 /** How far wires lean in a tie through two holes, in radians, before they'd fill the space between them. */
 const MOST_LEAN = 0.44;
 /** How far up a face looks before it's a wall, whose ties say which way wires climb it: the cosine. */
 const UPRIGHT = 0.5;
 /** What turns further than this goes over an edge, so it can't cut the corner: the cosine. */
 const CORNER = 0.25;
+/** The same where `route-wires.ts` has made sure there's room around the corner. */
+export const PLANNED = -0.3;
 const RELAXED_PIECES = 32;
 const NYLON: Color = [0.12, 0.12, 0.13, 1];
 
 /** How many straight pieces a loop is drawn as, and how much each laps the next, for how long it is. */
-const LOOP_PIECES = 32;
+export const LOOP_PIECES = 32;
 const LAP = 0.04;
 /** How far apart a loop's ends can move before something has to carry it, in millimeters. */
 const STRAY = 200;
+
+/** Where a wire is, which way it goes there, and what that moves with. */
+export interface Stop extends Heading {
+    joint?: number;
+    /** The zip tie or hole it's at, as `Part.connector` from the robot's own file. */
+    through?: string;
+    isCarried?: boolean;
+}
 
 /** What of a routed wire is on one thing, drawn where that starts, in the robot's own axes. */
 export interface CablePart extends Part {
@@ -122,6 +132,8 @@ export interface CablePlace {
     overfull: string[];
     /** Where its middle runs, in the robot's axes, in millimeters. */
     line: Vec3[];
+    /** Its start, each place it goes through, and its end. */
+    stops: Stop[];
     /** The holes it's drawn through that it's too wide for, by what they're in. */
     tight: { place: string; width: number; diameter: number }[];
     /** The zip ties it's first in that hold more than fit between their holes, in millimeters. */
@@ -286,7 +298,8 @@ export function cableParts(
             rib && {
                 across: rib.across * mm,
                 thickness: rib.thickness * mm,
-                turn: ((rib.turn ?? 0) * Math.PI) / 180
+                turn: ((rib.turn ?? 0) * Math.PI) / 180,
+                holds: rib.holds
             }
         );
     };
@@ -520,6 +533,7 @@ export function cableParts(
             }
         };
     });
+    const isHeld = (reference: string) => Boolean(ribOf(reference)?.holds);
 
     const keyOf = (tie: Frame) =>
         tie.origin.map((each) => each.toFixed(1)).join();
@@ -527,7 +541,8 @@ export function cableParts(
     const turned = settle(
         resolved,
         keys,
-        (reference) => acrossOf(reference) !== undefined
+        (reference) => acrossOf(reference) !== undefined,
+        isHeld
     );
     const chained = chainedIn(resolved, keys);
     /** A tie stays square to its rib or its holes, whichever way its wires run. */
@@ -850,7 +865,14 @@ export function cableParts(
                 { at: from.origin, along: from.z },
                 mounts,
                 { at: to.origin, along: scale(to.z, -1) },
-                given
+                given,
+                [...through, undefined].map(
+                    (_, leg) =>
+                        (leg > 0 && isHeld(through[leg - 1])) ||
+                        (leg < through.length && isHeld(through[leg])) ||
+                        // Each hole sets which way a wire goes through it
+                        Boolean(holes[leg - 1] && holes[leg])
+                )
             );
             const strands = alongside(
                 route.legs,
@@ -932,6 +954,21 @@ export function cableParts(
                 strays: strays[at],
                 overfull: chained.overfull[at],
                 line: middle,
+                stops: [
+                    { at: from.origin, along: from.z, joint: movers[0] },
+                    ...mounts.map(({ at: origin, run }, i) => ({
+                        at: origin,
+                        along: run,
+                        joint: movers[i + 1],
+                        through: through[i],
+                        isCarried: Boolean(carried[i])
+                    })),
+                    {
+                        at: to.origin,
+                        along: scale(to.z, -1),
+                        joint: movers.at(-1)
+                    }
+                ],
                 tight: tight[at],
                 crowded: crowded[at],
                 plug,
@@ -1135,7 +1172,8 @@ function settle(
         through: string[];
     })[],
     keys: string[][],
-    isDrilled: (reference: string) => boolean
+    isDrilled: (reference: string) => boolean,
+    isHeld: (reference: string) => boolean
 ): Map<string, number> {
     const counts = new Map<string, number>();
     for (const each of keys) {
@@ -1152,7 +1190,18 @@ function settle(
     const isStuck = new Set<string>();
     laid.forEach(
         (
-            { from, ties, to, holes, own, movers, toMover, carried, wire },
+            {
+                from,
+                ties,
+                to,
+                holes,
+                own,
+                movers,
+                toMover,
+                carried,
+                through,
+                wire
+            },
             at
         ) => {
             // Where it's headed by the time it has turned out of each end
@@ -1171,6 +1220,7 @@ function settle(
                 if (
                     holes[i] ||
                     carried[i] ||
+                    isHeld(through[i]) ||
                     isNear(i) ||
                     isNear(i + 1) ||
                     Math.abs(tie.z[2]) < UPRIGHT ||
@@ -1342,7 +1392,7 @@ interface Laid {
 }
 
 /** Where a wire is, and which way it goes. */
-interface Heading {
+export interface Heading {
     at: Vec3;
     along: Vec3;
 }
@@ -1556,7 +1606,9 @@ function routeOf(
     start: { at: Vec3; along: Vec3 },
     mounts: { at: Vec3; run: Vec3; halfWidth: number; outward?: undefined }[],
     end: { at: Vec3; along: Vec3 },
-    given: ReadonlyMap<number, Given>
+    given: ReadonlyMap<number, Given>,
+    /** Each leg that can turn as far as its ends say. */
+    isPlanned: readonly boolean[]
 ): WireRoute & { ways: Vec3[] } {
     const n = mounts.length;
     const points = [start.at, ...mounts.map(({ at }) => at), end.at];
@@ -1621,7 +1673,8 @@ function routeOf(
                     : relaxed(
                           { at: a.center, along: scale(a.run, signA) },
                           { at: b.center, along: scale(b.run, signB) },
-                          edge.bend
+                          edge.bend,
+                          isPlanned[s] ? PLANNED : CORNER
                       )) ?? joined(route.legs);
             const runs = line.map((_, j) =>
                 j ? norm(sub(line[j], line[j - 1])) : 0
@@ -1682,10 +1735,13 @@ function routeOf(
     legs.forEach((leg, i) => {
         if (isTrunk(i) || leg.length < 2) return;
         // Beside a run between moving parts, where there's no room to spare
-        if ([i - 1, i, i + 1].some((near) => given.has(near))) return;
+        if (!isPlanned[i] && [i - 1, i, i + 1].some((near) => given.has(near)))
+            return;
         const from = { at: leg[0], along: ways[i] };
         const to = { at: leg.at(-1)!, along: ways[i + 1] };
-        legs[i] = relaxed(from, to, wire.bend) ?? leg;
+        legs[i] =
+            relaxed(from, to, wire.bend, isPlanned[i] ? PLANNED : CORNER) ??
+            leg;
     });
     const length = legs.reduce((sum, leg) => sum + lengthOfLine(leg), 0);
     return { length, legs, problems, ways };
@@ -1706,7 +1762,7 @@ function canonical(side: Vec3): Vec3 {
 }
 
 /** How wide a wire is, lying flat. */
-function widthOf(wire: Wire): number {
+export function widthOf(wire: Wire): number {
     return wire.conductor + (wire.colors.length === 2 ? wire.spacing : 0);
 }
 
@@ -1718,7 +1774,7 @@ interface Band {
     width: number;
     height: number;
     /** What it goes around with them, where it isn't through a plate's holes. */
-    rib?: { across: number; thickness: number; turn: number };
+    rib?: { across: number; thickness: number; turn: number; holds?: true };
     /** How far it's turned from square across its wires, in radians. */
     skew: number;
 }
@@ -1775,8 +1831,13 @@ function bent(from: Heading, to: Heading, bend: number): Vec3[] {
 }
 
 /** An arc, a straight and an arc, as wide as there's room for, or none where that's tighter than the wire bends. */
-function relaxed(from: Heading, to: Heading, bend: number): Vec3[] | undefined {
-    if (dot(from.along, to.along) < CORNER) return undefined;
+export function relaxed(
+    from: Heading,
+    to: Heading,
+    bend: number,
+    corner: number
+): Vec3[] | undefined {
+    if (dot(from.along, to.along) < corner) return undefined;
     const size = norm(sub(to.at, from.at));
     const reach = Math.min(size * RELAXED, bend * MOST_RELAXED);
     const [b, c] = [
@@ -1991,13 +2052,16 @@ function band({ tie, width, height, rib, skew }: Band): Tube {
         Math.max(width / Math.cos(skew), rib?.across ?? 0) / 2 + TIE_BAND,
         (height + under) / 2 + TIE_BAND
     ];
-    // Around a rib it's pulled square to its corners
-    const power = rib ? 0.35 : 1;
-    const square = (value: number) =>
-        Math.sign(value) * Math.abs(value) ** power;
     const around = Array.from({ length: SIDES }, (_, s) => {
         const angle = (2 * Math.PI * (s + (rib ? 0.5 : 0))) / SIDES;
-        return [square(Math.cos(angle)), square(Math.sin(angle))] as const;
+        const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+        if (!rib) return [cos, sin] as const;
+        // Around a rib it's pulled square to its corners
+        const isSide = Math.abs(cos) > Math.abs(sin);
+        return [
+            Math.sign(cos) * (isSide ? 1 : 1 - TIE_BAND / a),
+            Math.sign(sin) * (isSide ? 1 - TIE_BAND / b : 1)
+        ] as const;
     });
     const normals = around.map(([cos, sin]) =>
         unit(add(scale(side, cos * b), scale(tie.z, sin * a)))
@@ -2044,8 +2108,11 @@ function geometryOfTubes(tubes: Tube[]): Geometry {
     for (const { rings } of tubes) {
         for (const triangle of quads(rings.length)) {
             const [a, b, c] = triangle.map(([i, s]) => rings[i][s]);
+            const normal = cross(sub(b, a), sub(c, a));
+            // A wire not tied yet can turn back on itself
+            if (norm(normal) < 1e-9) continue;
             triangles.push(...a, ...b, ...c);
-            normals.push(...unit(cross(sub(b, a), sub(c, a))));
+            normals.push(...unit(normal));
             for (const point of [a, b, c]) {
                 for (let axis = 0; axis < 3; axis++) {
                     least[axis] = Math.min(least[axis], point[axis]);

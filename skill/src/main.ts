@@ -77,6 +77,7 @@ import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
 import { ARTICLES } from "./assembly/articles.ts";
 import { listArticles, readArticle } from "./assembly/read-article.ts";
+import { routeWires } from "./assembly/route-wires.ts";
 import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
@@ -100,6 +101,7 @@ const USAGE = `Usage:
   parts gearing <gears|belt|chain> [12:54] [--ratio 4.5] [--apart 5] [--size "20 DP"] [--units in]
   parts assembly check <file> [--on PART,PART] [--all]
   parts assembly fix <file> [--all]
+  parts assembly route <file> [WIRE...]
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
@@ -235,6 +237,7 @@ function guideNamed(name: string | undefined, app: string): unknown {
 const MEASURING = [
     "check",
     "fix",
+    "route",
     "swaps",
     "swap",
     "plate",
@@ -582,6 +585,9 @@ export async function command(
                 return shortened(fix(loader, library, resolve(path)), {
                     isAll: values.all
                 });
+            }
+            if (action === "route") {
+                return routeWires(loader, resolve(path), rest.slice(2));
             }
             if (action === "swaps") {
                 return swaps(loader, library, path, {
