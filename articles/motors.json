@@ -308,7 +308,7 @@
                 "Start from how long the move should take. Say an arm should go a quarter of a turn in half a second. That's half a turn a second, or 30 rpm. A motor that spins at 6,000 rpm is 200 times as fast.",
                 "So 200:1 would only make it if the motor ran at full speed the whole way, and nothing does. The arm has to speed up, slow down and lift itself. Plan on about two thirds of free speed, which gives a ratio near 130:1.",
                 "Then check that the motor can hold the weight without getting hot. [Driving an arm](/aster/articles/arm-pivot#ratio) shows how for an arm, where the weight matters most. If no ratio is both quick enough and strong enough, the mechanism needs another motor or less weight.",
-                "A calculator does all of this for you, and [ReCalc](https://www.reca.lc) is the one most teams use. Try a few ratios around your guess and watch how the time and current change. Leave room to swap a gear later, since the real robot is always a little heavier and stiffer to turn than the CAD."
+                "Aster can work all of this out for an arm or elevator that's modeled there, even in blocks. Ask your AI agent to compare a few ratios with `assembly ratio`, and watch how the time and current change. Leave room to swap a gear later, since the real robot is always a little heavier and stiffer to turn than the CAD."
             ]
         },
         {
@@ -395,10 +395,6 @@
         }
     ],
     "links": [
-        {
-            "title": "ReCalc: Mechanism calculators",
-            "url": "https://www.reca.lc"
-        },
         {
             "title": "FRCDesign.org: Gears",
             "url": "https://www.frcdesign.org/learning-course/stage1/1b/gears/"
