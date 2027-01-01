@@ -4082,9 +4082,9 @@
         0
       ],
       "xAxis": [
-        1,
         0,
-        0
+        0,
+        1
       ]
     },
     "Left Stage Bumper": {
@@ -4386,7 +4386,7 @@
       "partNumber": "WCP-0121",
       "at": [
         -1.5,
-        0.69,
+        0.687,
         1.627
       ],
       "zAxis": [
@@ -4466,7 +4466,7 @@
       "belt": "5mm HTD",
       "beltWidth": 0.7087,
       "teeth": 20,
-      "flanges": "medium",
+      "flanges": "small",
       "bore": {
         "profile": "round",
         "across": 0.625
@@ -4879,7 +4879,7 @@
       "partNumber": "WCP-0121",
       "at": [
         1.5,
-        0.69,
+        0.687,
         1.627
       ],
       "zAxis": [
@@ -4959,7 +4959,7 @@
       "belt": "5mm HTD",
       "beltWidth": 0.7087,
       "teeth": 20,
-      "flanges": "medium",
+      "flanges": "small",
       "bore": {
         "profile": "round",
         "across": 0.625

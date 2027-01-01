@@ -46,7 +46,7 @@
       "assembly": "Climber.assembly.json",
       "at": [
         -12.175,
-        0.625,
+        0.5,
         19.733
       ]
     }
@@ -54,39 +54,39 @@
   "startingPose": "Starting",
   "poses": {
     "Starting": {
-      "Intake/Intake Arm": -141,
+      "Intake/Intake Arm": -136,
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 1,
       "Elevator/Gripper Arm": -81,
-      "Climber/Climber Arm": 117
+      "Climber/Climber Arm": 97
     },
     "Ground Intake": {
       "Intake/Intake Arm": 0,
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 5,
       "Elevator/Gripper Arm": -81,
-      "Climber/Climber Arm": 117
+      "Climber/Climber Arm": 97
     },
     "Handoff": {
       "Intake/Intake Arm": 0,
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 0,
       "Elevator/Gripper Arm": -81,
-      "Climber/Climber Arm": 117
+      "Climber/Climber Arm": 97
     },
     "Scoring L4": {
-      "Intake/Intake Arm": -141,
+      "Intake/Intake Arm": -136,
       "Elevator/Elevator Stage": 24,
       "Elevator/Elevator Carriage": 18,
       "Elevator/Gripper Arm": 35,
-      "Climber/Climber Arm": 117
+      "Climber/Climber Arm": 97
     },
     "Scoring Net": {
-      "Intake/Intake Arm": -141,
-      "Elevator/Elevator Stage": 29.75,
-      "Elevator/Elevator Carriage": 20.9,
+      "Intake/Intake Arm": -136,
+      "Elevator/Elevator Stage": 29.63,
+      "Elevator/Elevator Carriage": 20.87,
       "Elevator/Gripper Arm": 70,
-      "Climber/Climber Arm": 117
+      "Climber/Climber Arm": 97
     },
     "Climber Out": {
       "Intake/Intake Arm": 0,

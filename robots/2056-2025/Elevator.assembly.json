@@ -12,13 +12,13 @@
       "at": [
         0,
         0,
-        4.35
+        4.47
       ],
       "moves": {
         "type": "slide",
         "range": [
           0,
-          29.75
+          29.63
         ]
       }
     },
@@ -28,13 +28,13 @@
       "at": [
         0,
         0,
-        6.25
+        6.28
       ],
       "moves": {
         "type": "slide",
         "range": [
           0,
-          20.9
+          20.87
         ]
       }
     },
@@ -158,8 +158,8 @@
       "Gripper Arm": -81
     },
     "Raised": {
-      "Elevator Stage": 29.75,
-      "Elevator Carriage": 20.9,
+      "Elevator Stage": 29.63,
+      "Elevator Carriage": 20.87,
       "Gripper Arm": 60
     }
   }
