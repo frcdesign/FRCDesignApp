@@ -9,22 +9,18 @@
       "Front Left Steer Motor",
       "Front Left Steer Pinion",
       "Front Left Steer Motor Adapter",
-      "Front Left CANcoder",
       "Front Right Swerve",
       "Front Right Steer Motor",
       "Front Right Steer Pinion",
       "Front Right Steer Motor Adapter",
-      "Front Right CANcoder",
       "Back Left Swerve",
       "Back Left Steer Motor",
       "Back Left Steer Pinion",
       "Back Left Steer Motor Adapter",
-      "Back Left CANcoder",
       "Back Right Swerve",
       "Back Right Steer Motor",
       "Back Right Steer Pinion",
-      "Back Right Steer Motor Adapter",
-      "Back Right CANcoder"
+      "Back Right Steer Motor Adapter"
     ],
     "Frame": [
       "Left Side Rail",
@@ -96,7 +92,7 @@
       "at": [
         -7.5,
         -13.57,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
@@ -134,30 +130,12 @@
       "at": [
         -7.5,
         -13.57,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
         0,
         1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "Front Left CANcoder": {
-      "part": "sensors/canCoder",
-      "at": [
-        -11.125,
-        -13.125,
-        6.137
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
       ],
       "xAxis": [
         0,
@@ -199,7 +177,7 @@
       "at": [
         11.57,
         -9.5,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
@@ -237,30 +215,12 @@
       "at": [
         11.57,
         -9.5,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
         0,
         1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Front Right CANcoder": {
-      "part": "sensors/canCoder",
-      "at": [
-        11.125,
-        -13.125,
-        6.137
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
       ],
       "xAxis": [
         1,
@@ -302,7 +262,7 @@
       "at": [
         -11.57,
         9.5,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
@@ -340,30 +300,12 @@
       "at": [
         -11.57,
         9.5,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
         0,
         1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "Back Left CANcoder": {
-      "part": "sensors/canCoder",
-      "at": [
-        -11.125,
-        13.125,
-        6.137
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
       ],
       "xAxis": [
         -1,
@@ -405,7 +347,7 @@
       "at": [
         7.5,
         13.57,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
@@ -443,30 +385,12 @@
       "at": [
         7.5,
         13.57,
-        4.422
+        4.247
       ],
       "zAxis": [
         0,
         0,
         1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "Back Right CANcoder": {
-      "part": "sensors/canCoder",
-      "at": [
-        11.125,
-        13.125,
-        6.137
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
       ],
       "xAxis": [
         0,
@@ -936,7 +860,7 @@
       "color": "#b9bec4",
       "at": [
         0,
-        -6.95,
+        -6.15,
         0.7495
       ],
       "zAxis": [
@@ -1233,7 +1157,7 @@
       "part": "electronics/roboRio",
       "at": [
         -8.7,
-        -3.06,
+        -2.7,
         0.7695
       ],
       "zAxis": [
@@ -1339,7 +1263,7 @@
       "part": "electronics/battery",
       "at": [
         0,
-        -8.25,
+        -8.17,
         2.2695
       ],
       "zAxis": [
