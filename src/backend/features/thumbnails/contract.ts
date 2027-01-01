@@ -9,7 +9,9 @@ export enum RenderStatus {
     /** Rendering, or already rendered; a push says when each size lands. */
     RENDERING = "rendering",
     /** The configuration regenerates into nothing, so no render is coming. */
-    NO_PART = "no-part"
+    NO_PART = "no-part",
+    /** The configuration has a part, but Onshape lists no thumbnail for it. */
+    NO_THUMBNAIL = "no-thumbnail"
 }
 
 export interface RenderOut {

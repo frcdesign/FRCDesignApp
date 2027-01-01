@@ -35,7 +35,8 @@ export function getElementThumbnail(
 
 /**
  * The id Onshape renders a configuration under; asking for its bytes starts
- * the render. Undefined when no part matches the configuration.
+ * the render. Undefined when Onshape lists none, which alone doesn't mean the
+ * configuration has no part.
  */
 export async function getThumbnailId(
     client: OnshapeApi,
@@ -54,7 +55,6 @@ export async function getThumbnailId(
     }
 
     const insertables = await getInsertables(client, elementPath, query);
-    // A configuration matching nothing comes back with no items at all.
     return insertables.items?.[0]?.predictableThumbnailId;
 }
 
