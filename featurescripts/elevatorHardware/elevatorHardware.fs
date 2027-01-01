@@ -7,8 +7,10 @@ import(path : "core/coreUtils.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/tappedHole.fs", version : "");
 import(path : "elevatorBlocks/blockBearings.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
+import(path : "elevatorHardware/climberKits.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "elevatorHardware/elevatorHardwareTables.gen.fs", version : "");
 
@@ -88,14 +90,16 @@ const BUILDERS = {
         "buildSpringBracket" : buildSpringBracket,
         "buildSpringSpool" : buildSpringSpool,
         "buildSpringRetainer" : buildSpringRetainer,
+        "buildSpringKit" : buildSpringKit,
+        "buildClimberWinchKit2" : buildClimberWinchKit2,
+        "buildClimberWinchKit15" : buildClimberWinchKit15,
+        "buildClimberBearingKit2" : buildClimberBearingKit2,
+        "buildClimberBearingKit15" : buildClimberBearingKit15,
+        "buildClimberHookKit" : buildClimberHookKit,
+        "buildClimberSliderBlock" : buildClimberSliderBlock,
         "buildHardstop" : buildHardstop
     };
 
-const TAPPED_HOLE_8_32 = {
-        "holeDiameter" : 0.136 * inch,
-        "size" : "#8",
-        "thread" : { "size" : "#8", "pitch" : "32 tpi", "majorDiameter" : 0.164 * inch, "tapDrillDiameter" : 0.136 * inch }
-    };
 const CLEARANCE_HOLE_1_4 = { "holeDiameter" : 0.265 * inch, "size" : "1/4" };
 
 /** The points of a grid across Z. */
@@ -488,4 +492,47 @@ const buildSpringRetainer = function(context is Context, id is Id, appearance is
                                 [0.1375, thickness]
                             ])]]);
         return { "connectors" : ends(thickness) };
+    };
+
+/** The spring on its spool between two brackets, whose tapped faces sit on a tube, its strip running off along +X. */
+const buildSpringKit = function(context is Context, id is Id, appearance is Color) returns map
+    {
+        const axleZ = 1.063;
+        const bracketY = 1.5005;
+        const seat = bracketY - 0.5;
+        const at = (y, x, z) => coordSystem(vector(0, y, z == Z_DIRECTION ? 0 : axleZ) * inch, x, z);
+        const pieces = {
+                "spring" : { "build" : buildSpring, "color" : APPEARANCES.GOLD, "place" : at(0, Z_DIRECTION, Y_DIRECTION) },
+                "spool" : { "build" : buildSpringSpool, "color" : appearance, "place" : at(-0.65, Z_DIRECTION, Y_DIRECTION) },
+                "retainer1" : { "build" : buildSpringRetainer, "color" : appearance, "place" : at(0.65 - JOIN, Z_DIRECTION, Y_DIRECTION) },
+                "retainer2" : { "build" : buildSpringRetainer, "color" : appearance, "place" : at(JOIN - 0.65, Z_DIRECTION, -Y_DIRECTION) },
+                "bracket1" : { "build" : buildSpringBracket, "color" : appearance, "place" : at(-bracketY, X_DIRECTION, Z_DIRECTION) },
+                "bracket2" : { "build" : buildSpringBracket, "color" : appearance, "place" : at(bracketY, -X_DIRECTION, Z_DIRECTION) }
+            };
+        for (var name, piece in pieces)
+        {
+            piece.build(context, id + name, piece.color);
+            opTransform(context, id + (name ~ "Place"), { "bodies" : qCreatedBy(id + name, EntityType.BODY)->qBodyType(BodyType.SOLID), "transform" : toWorld(piece.place) });
+        }
+        // Holds the coil to the spool, which it's wound loosely on
+        buildPiece(context, id + "core", appearance, [[cylinder(Y_DIRECTION, [axleZ, 0], 1.51, -0.6, 0.6)]]);
+        buildPiece(context, id + "bolt", BLACK, [
+                    [turned([0, 0, axleZ], Y_DIRECTION, [
+                                    [0, -1.25 - seat + 1],
+                                    [0.18, -1.25 - seat + 1],
+                                    [0.1875, -1.24 - seat + 1],
+                                    [0.1875, JOIN - seat],
+                                    [0.14, JOIN - seat],
+                                    [0.14, seat - JOIN],
+                                    [0.125, seat - JOIN],
+                                    [0.125, 1.25],
+                                    [0, 1.25]
+                                ])],
+                    [hexSocket([0, 0, axleZ], -Y_DIRECTION, 0.1875, seat + 0.25, 0.12)]
+                ]);
+        buildPiece(context, id + "nut", ZINC_COATED_STEEL, [[prism(Y_DIRECTION, seat - JOIN, seat + 0.3, [hexagon([axleZ, 0], 0.4375)])]]);
+        return {
+                "holes" : concatenateArrays(mapArray([-bracketY, bracketY], y => mapArray([-0.25, 0.25], past => tappedHole(Z_DIRECTION, [0, y + past], 0, 0.188)))),
+                "connectors" : { "axle" : { "at" : [0, 0, axleZ], "zAxis" : Y_DIRECTION } }
+            };
     };
