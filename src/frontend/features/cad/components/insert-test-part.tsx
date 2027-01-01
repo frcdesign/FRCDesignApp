@@ -18,22 +18,10 @@ import {
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { insertIntoCad } from "../bridge";
-import { type CadDecal, cadDecals, SolidworksMapping } from "../decals";
+import { cadDecals } from "../decals";
 import { fetchText, fixable } from "../queries";
 
 const TOAST_ID = "cad-test-part";
-
-/** Every second round decal wraps the other way, to see which SOLIDWORKS gets right. */
-function withBothWraps(decals: CadDecal[]): CadDecal[] {
-    let round = 0;
-    return decals.map((decal) =>
-        "mapping" in decal &&
-        decal.mapping === SolidworksMapping.CYLINDRICAL &&
-        round++ % 2 === 1
-            ? { ...decal, mapping: SolidworksMapping.SURFACE }
-            : decal
-    );
-}
 
 async function insertTestPart(host: CadHost) {
     const [step, metadata, mesh] = await Promise.all(
@@ -48,7 +36,7 @@ async function insertTestPart(host: CadHost) {
         fileKey: `test${Date.now().toString(36)}`,
         part: { ...info, name },
         step,
-        decals: withBothWraps(cadDecals(host, JSON.parse(mesh) as PageMesh))
+        decals: cadDecals(host, JSON.parse(mesh) as PageMesh)
     });
     return { name, decalProblem };
 }

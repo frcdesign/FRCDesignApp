@@ -330,8 +330,8 @@ function toFusion(decal: PlacedDecal): FusionDecal {
 export enum SolidworksMapping {
     /** Wraps a face as a label does. */
     SURFACE = 0,
-    PROJECTION = 1,
-    CYLINDRICAL = 3
+    /** Prints through to the far side of a round face. */
+    PROJECTION = 1
 }
 
 /** In SOLIDWORKS's meters. */
@@ -358,7 +358,7 @@ function toSolidworks(decal: PlacedDecal): SolidworksDecal {
         mapping:
             decal.radius === undefined
                 ? SolidworksMapping.PROJECTION
-                : SolidworksMapping.CYLINDRICAL
+                : SolidworksMapping.SURFACE
     };
 }
 

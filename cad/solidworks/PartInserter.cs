@@ -25,6 +25,9 @@ namespace FRCDesignApp.SolidWorks
         private const string PartsFolder = "FRCDesignApp";
         private const string DecalsFolder = "decals";
 
+        /// <summary>`IRenderMaterial.MappingType`: wraps a face as a label does.</summary>
+        private const int SurfaceMapping = 0;
+
         /// <returns>Why any of its decals are missing.</returns>
         public string? Insert(PartToInsert part, string step)
         {
@@ -45,25 +48,20 @@ namespace FRCDesignApp.SolidWorks
                 Find(folder, part)
                 ?? Path.Combine(folder, $"{FileName(part.Info.name)} {part.FileKey}.SLDPRT");
 
-            bool isNew = !File.Exists(file);
-            if (isNew)
+            if (File.Exists(file))
             {
-                Import(step, file);
-                int activated = 0;
-                app.ActivateDoc3(
-                    assembly.GetTitle(),
-                    false,
-                    (int)swRebuildOnActivation_e.swDontRebuildActiveDoc,
-                    ref activated
-                );
+                Place(assembly, file);
+                return null;
             }
-            IModelDoc2 document = Open(file);
-            string? decalProblem = null;
-            if (isNew)
-            {
-                decalProblem = AddDecals(document, part.Decals, folder, part.FileKey);
-                Describe(document, part.Info);
-            }
+            Import(step, file);
+            string? decalProblem = Finish(part, file);
+            int activated = 0;
+            app.ActivateDoc3(
+                assembly.GetTitle(),
+                false,
+                (int)swRebuildOnActivation_e.swDontRebuildActiveDoc,
+                ref activated
+            );
             Place(assembly, file);
             return decalProblem;
         }
@@ -147,32 +145,35 @@ namespace FRCDesignApp.SolidWorks
             }
         }
 
-        /// <summary>A part must be open to go into an assembly; this opens it without a window.</summary>
-        private IModelDoc2 Open(string file)
+        /// <summary>Adds what a STEP file leaves out.</summary>
+        /// <returns>Why any of its decals are missing.</returns>
+        private string? Finish(PartToInsert part, string file)
         {
-            if (app.GetOpenDocumentByName(file) is IModelDoc2 open) return open;
-            const int part = (int)swDocumentTypes_e.swDocPART;
             int errors = 0;
             int warnings = 0;
-            app.DocumentVisible(false, part);
-            try
-            {
-                IModelDoc2? opened = app.OpenDoc6(
+            // In a window: SOLIDWORKS drops a hidden part's decals, and says it added them
+            IModelDoc2 document =
+                app.OpenDoc6(
                     file,
-                    part,
+                    (int)swDocumentTypes_e.swDocPART,
                     (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
                     "",
                     ref errors,
                     ref warnings
+                )
+                ?? throw new InvalidOperationException(
+                    $"SOLIDWORKS didn't open the part ({errors})."
                 );
-                return opened
-                    ?? throw new InvalidOperationException(
-                        $"SOLIDWORKS didn't open the part ({errors})."
-                    );
+            try
+            {
+                string folder = Path.GetDirectoryName(file)!;
+                string? problem = AddDecals(document, part.Decals, folder, part.FileKey);
+                Describe(document, part.Info);
+                return problem;
             }
             finally
             {
-                app.DocumentVisible(true, part);
+                app.CloseDoc(document.GetTitle());
             }
         }
 
@@ -215,7 +216,8 @@ namespace FRCDesignApp.SolidWorks
                 extension.CreateDecal()
                 ?? throw new InvalidOperationException("SOLIDWORKS didn't make it.");
             var material = (IRenderMaterial)made;
-            if (!material.AddEntity(FaceAt((IPartDoc)document, decal.point)))
+            IFace2 face = FaceAt((IPartDoc)document, decal.point);
+            if (!material.AddEntity(face))
             {
                 throw new InvalidOperationException("SOLIDWORKS didn't take its face.");
             }
@@ -224,25 +226,70 @@ namespace FRCDesignApp.SolidWorks
             material.FixedAspectRatio = false;
             material.FitWidth = false;
             material.FitHeight = false;
-            material.SetCenterPoint2(decal.point[0], decal.point[1], decal.point[2]);
-            material.SetUDirection2(decal.across[0], decal.across[1], decal.across[2]);
-            material.SetVDirection2(decal.up[0], decal.up[1], decal.up[2]);
+            if (decal.mapping == SurfaceMapping)
+            {
+                PlaceOnSurface(material, face, decal);
+            }
+            else
+            {
+                material.SetCenterPoint2(decal.point[0], decal.point[1], decal.point[2]);
+                material.SetUDirection2(decal.across[0], decal.across[1], decal.across[2]);
+                material.SetVDirection2(decal.up[0], decal.up[1], decal.up[2]);
+            }
             material.Width = decal.width;
             material.Height = decal.height;
             // The image's own clear pixels
             const int alphaChannel = 3;
             ((IDecal)made).MaskType = alphaChannel;
-            if (!extension.AddDecal((Decal)made, out _))
+            int before = extension.GetDecalsCount();
+            if (
+                !extension.AddDecal((Decal)made, out _)
+                || extension.GetDecalsCount() <= before
+            )
             {
                 throw new InvalidOperationException("SOLIDWORKS didn't add it.");
             }
         }
 
-        private static object FaceAt(IPartDoc part, double[] point)
+        /// <summary>
+        /// This mapping ignores a decal's center and directions. It measures from the middle of the face, along the face's
+        /// own directions.
+        /// </summary>
+        private static void PlaceOnSurface(
+            IRenderMaterial material,
+            IFace2 face,
+            PartDecal decal
+        )
+        {
+            // A point and its two parameters
+            var on = (double[])
+                face.GetClosestPointOn(decal.point[0], decal.point[1], decal.point[2]);
+            var bounds = (double[])face.GetUVBounds();
+            const double turn = 2 * Math.PI;
+            double middle = (bounds[0] + bounds[1]) / 2;
+            double around = on[3] - middle;
+            around -= turn * Math.Round(around / turn);
+
+            // The point, then how far it moves with each parameter
+            var surface = (double[])((ISurface)face.GetSurface()).Evaluate(on[3], on[4], 1, 1);
+            double[] u = surface.Skip(3).Take(3).ToArray();
+            double[] v = surface.Skip(6).Take(3).ToArray();
+            double perU = Math.Sqrt(Dot(u, u));
+            double perV = Math.Sqrt(Dot(v, v));
+            material.XPosition = around * perU;
+            material.YPosition = (on[4] - (bounds[2] + bounds[3]) / 2) * perV;
+            double angle = Math.Atan2(Dot(decal.across, v) / perV, Dot(decal.across, u) / perU);
+            material.RotationAngle = angle * 180 / Math.PI;
+        }
+
+        private static double Dot(double[] a, double[] b) =>
+            a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+        private static IFace2 FaceAt(IPartDoc part, double[] point)
         {
             // In meters. The page works from a mesh, which strays this far from the part
             double distance = 1e-4;
-            object? nearest = null;
+            IFace2? nearest = null;
             object? bodies = part.GetBodies2((int)swBodyType_e.swSolidBody, false);
             foreach (IBody2 body in bodies as object[] ?? [])
             {
@@ -335,18 +382,14 @@ namespace FRCDesignApp.SolidWorks
 
         private static void Place(IModelDoc2 assembly, string file)
         {
-            var component = (IComponent2?)
-                ((IAssemblyDoc)assembly).AddComponent5(
-                    file,
-                    (int)
-                        swAddComponentConfigOptions_e.swAddComponentConfigOptions_CurrentSelectedConfig,
-                    "",
-                    false,
-                    "",
-                    0,
-                    0,
-                    0
-                );
+            // Its origin on the assembly's: `AddComponent5` takes the middle of its box instead
+            double[] transform = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
+            object? added = ((IAssemblyDoc)assembly).AddComponents3(
+                new[] { file },
+                transform,
+                new[] { "" }
+            );
+            var component = (added as object[])?.FirstOrDefault() as IComponent2;
             if (component == null)
             {
                 throw new InvalidOperationException("SOLIDWORKS didn't add the part.");
