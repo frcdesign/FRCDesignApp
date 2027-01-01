@@ -3,7 +3,17 @@ import { categoryOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import type { PartEntry, Units } from "./file.ts";
 import { footprint, type Point, spanAt } from "./footprint.ts";
-import { add, dot, inverse, pointFrom, scale, within } from "./frames.ts";
+import {
+    add,
+    dot,
+    type Frame,
+    inverse,
+    norm,
+    pointFrom,
+    scale,
+    sub,
+    within
+} from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { holds } from "./overlap.ts";
 import {
@@ -27,9 +37,22 @@ import { changeTo } from "./changes.ts";
 import { type Change, type Finding, labelOf, listed } from "./report.ts";
 import type { Process } from "./settings.ts";
 import { MM_IN } from "./shapes.ts";
-import { byEntry, middleOf, near, PARALLEL, type World } from "./world.ts";
+import {
+    byEntry,
+    length,
+    middleOf,
+    near,
+    PARALLEL,
+    type World
+} from "./world.ts";
 
 type Plate = Extract<PartEntry, { shape: "plate" }>;
+type TubeWindow = NonNullable<
+    Extract<PartEntry, { shape: "tube" }>["windows"]
+>[number];
+
+/** How far off a hole's axis still is on it, in millimeters. */
+const ON_HOLE = 0.02;
 
 /** How far past its last screw a block in a tube can go before it's longer than it has to be, in millimeters: 1 in. */
 const PAST_SCREW = 25.4;
@@ -167,6 +190,123 @@ export function checkTubes({ parts }: Assembly, findings: Finding[]): void {
             inFile: "Give it stock instead of size and wall. parts stock lists them"
         });
     }
+}
+
+/** Windows in a tube that cut partway through its holes, leave too little beside one, or have square corners. */
+export function checkWindows(
+    { parts, file }: Assembly,
+    findings: Finding[]
+): void {
+    for (const part of eachEntry(parts)) {
+        const { id, entry: made, units } = part.entry;
+        if (!("shape" in made) || made.shape !== "tube") continue;
+        const mm = MM_IN[units];
+        const rows = rowsIn(part);
+        const windows = (made.windows ?? []).map((window, i) => ({
+            window,
+            name: `window ${i + 1}`,
+            walls: wallsBeside(window, rows, mm)
+        }));
+        const square = windows.filter(
+            ({ window: { corner = 0 } }) => corner * mm < BIT_RADIUS
+        );
+        if (square.length) {
+            findings.push({
+                check: "sharp-corner",
+                severity: "warning",
+                parts: [id],
+                message: `${labelOf(id)} has unfilleted corners.`,
+                inFile: `Give its ${listed(square.map(({ name }) => name))} a corner of 0.0625 in or more`
+            });
+        }
+        const cut = windows.filter(({ walls }) =>
+            walls.some(({ wall }) => wall < 0)
+        );
+        if (cut.length) {
+            findings.push({
+                check: "sharp-corner",
+                severity: "warning",
+                parts: [id],
+                message: `${labelOf(id)} has a pocket that cuts partway through its holes, which leaves sharp inside corners.`,
+                fix: "Open the pocket up past the whole holes, or stop it short of them.",
+                inFile: `Its ${listed(cut.map(({ name }) => name))}`
+            });
+        }
+        for (const { name, walls } of windows) {
+            const [thin] = walls
+                .filter(({ wall, enough }) => wall >= 0 && wall < enough - 0.01)
+                .sort((a, b) => a.wall - b.wall);
+            if (!thin) continue;
+            findings.push({
+                check: "hole-edge",
+                severity: "warning",
+                parts: [id],
+                message: `${labelOf(id)} has a hole too close to a pocket.`,
+                fix: `Leave ${length(thin.enough, file.units)} or more between them, or open the pocket up past the hole. There's ${length(thin.wall, file.units)}.`,
+                inFile: `Its ${name}`
+            });
+        }
+    }
+}
+
+/** Each of a tube's holes, on the face it's in, in millimeters. One a window cuts is as big as most of its row. */
+function rowsIn({ model }: Part): { at: Frame; radius: number }[] {
+    const { holes } = model.geometry;
+    return [...model.connectors.values()].flatMap((frames) => {
+        const found = frames.map(({ origin, z }) => {
+            const there = holes.filter(({ start, end }) =>
+                [start, end].every((point) => {
+                    const away = sub(point, origin);
+                    const across = scale(z, dot(away, z));
+                    return norm(sub(away, across)) < ON_HOLE;
+                })
+            );
+            return there.length
+                ? Math.max(...there.map(({ radius }) => radius))
+                : undefined;
+        });
+        const radii = found
+            .filter((radius) => radius !== undefined)
+            .sort((a, b) => a - b);
+        const usual = radii[Math.floor(radii.length / 2)];
+        return frames.flatMap((at, i) => {
+            const radius = found[i] ?? usual;
+            return radius ? [{ at, radius }] : [];
+        });
+    });
+}
+
+/** How much is left between a window and each hole it doesn't take in whole, less than 0 where it cuts one. */
+function wallsBeside(
+    { face, at, size, corner = 0, through }: TubeWindow,
+    rows: readonly { at: Frame; radius: number }[],
+    mm: number
+): { wall: number; enough: number }[] {
+    const isUp = face.endsWith("z");
+    const sign = face.startsWith("+") ? 1 : -1;
+    const spots = (typeof at[0] === "number" ? [at] : at) as Point[];
+    const [halfLong, halfAcross] = size.map((side) => (side * mm) / 2);
+    const round = Math.min(corner * mm, halfLong, halfAcross);
+    return rows.flatMap(({ at: { origin, z }, radius }) => {
+        const facing = z[isUp ? 2 : 1] * sign;
+        if (through ? Math.abs(facing) < PARALLEL : facing < PARALLEL) {
+            return [];
+        }
+        return spots.flatMap(([x, across]) => {
+            const long = Math.abs(origin[0] - x * mm) - halfLong + round;
+            const wide =
+                Math.abs(origin[isUp ? 1 : 2] - across * mm) -
+                halfAcross +
+                round;
+            const away =
+                Math.hypot(Math.max(long, 0), Math.max(wide, 0)) +
+                Math.min(Math.max(long, wide), 0) -
+                round;
+            return away <= ON_HOLE - radius
+                ? []
+                : [{ wall: away - radius, enough: Math.min(radius, 4) }];
+        });
+    });
 }
 
 /** Tubes that end at something, with nothing in them to screw it to. */

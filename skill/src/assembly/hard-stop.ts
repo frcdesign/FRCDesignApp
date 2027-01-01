@@ -117,7 +117,11 @@ function isOpen(
 }
 
 /** What can stop something: nothing that bends, turns with it or only meshes with it. */
-function isSolid(world: World, { places }: Assembly, i: number): boolean {
+export function isSolid(
+    world: World,
+    { places }: Assembly,
+    i: number
+): boolean {
     const { part } = world;
     return (
         "at" in places[i] &&

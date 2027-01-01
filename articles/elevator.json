@@ -267,19 +267,17 @@
                 },
                 {
                     "title": "WCP belt elevator: a screw that pulls the clamp",
-                    "text": "The upper end of each belt is clamped to a block that slides in slots. Turning a screw pulls the block up, which tightens the belt. Two bolts then hold the block in place.",
+                    "text": "The upper end of each belt is clamped to a block that slides inside the carriage's tube. Turning a screw pulls the block up, which tightens the belt. A hex key reaches the screw from above, through the bearing block.",
                     "model": {
                         "robot": "wcp-elevator",
                         "file": "Elevator.assembly.json",
                         "parts": [
                             "Carriage/Left Tension Screw",
                             "Carriage/Right Tension Screw",
-                            "Carriage/Left Upper Belt Clamp",
-                            "Carriage/Right Upper Belt Clamp",
-                            "Carriage/Left Upper Toothed Plate",
-                            "Carriage/Right Upper Toothed Plate",
-                            "Carriage/Left Upper Clamp Plate",
-                            "Carriage/Right Upper Clamp Plate"
+                            "Carriage/Left Tension Clamp",
+                            "Carriage/Right Tension Clamp",
+                            "Carriage/Left Tension Toothed Plate",
+                            "Carriage/Right Tension Toothed Plate"
                         ]
                     },
                     "labels": [
@@ -293,26 +291,24 @@
                         {
                             "name": "Clamps that slide",
                             "parts": [
-                                "Carriage/Left Upper Belt Clamp",
-                                "Carriage/Right Upper Belt Clamp",
-                                "Carriage/Left Upper Toothed Plate",
-                                "Carriage/Right Upper Toothed Plate",
-                                "Carriage/Left Upper Clamp Plate",
-                                "Carriage/Right Upper Clamp Plate"
+                                "Carriage/Left Tension Clamp",
+                                "Carriage/Right Tension Clamp",
+                                "Carriage/Left Tension Toothed Plate",
+                                "Carriage/Right Tension Toothed Plate"
                             ]
                         }
                     ],
                     "around": [
                         "Carriage/Left Tension Bar",
                         "Carriage/Right Tension Bar",
-                        "Carriage/Left Upright",
-                        "Carriage/Right Upright",
-                        "Carriage/Left Belt Idler",
-                        "Carriage/Right Belt Idler",
-                        "Carriage/Back Plate",
+                        "Carriage/Left Bottom Belt Block",
+                        "Carriage/Right Bottom Belt Block",
+                        "Carriage/Lower Crossbar",
+                        "Carriage/Upper Crossbar",
                         "Left Belt",
                         "Right Belt"
-                    ]
+                    ],
+                    "faint": ["Carriage/Left Upright", "Carriage/Right Upright"]
                 },
                 {
                     "title": "Thriftybot Elevator: a cam at each end",

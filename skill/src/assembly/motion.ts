@@ -30,8 +30,8 @@ export interface Mover {
         while: { mover: number; range: [number, number] };
         range: [number, number];
     }[];
-    /** The mover it goes along with, by index, and how far it goes for each of that one's. */
-    follows?: { mover: number; ratio: number };
+    /** The mover it goes along with, by index, and how far it goes for each of that one's. `also` are more, which each add to it. */
+    follows?: { mover: number; ratio: number; also?: number[] };
 }
 
 /** One place a mover is at, since an entry can be on several connectors. In millimeters, as everything is at the start. */
@@ -150,6 +150,14 @@ export const LINKAGE_GAP = 0.25;
 
 const MM = { in: 25.4, mm: 1 };
 
+/** Every mover that one goes along with. */
+export function leadersOf({
+    mover,
+    also = []
+}: NonNullable<Mover["follows"]>): number[] {
+    return [mover, ...also];
+}
+
 /** Millimeters or radians for each of a mover's amount. */
 export function sizeOfAmount({
     type,
@@ -254,7 +262,7 @@ export class Mechanism {
         const add = (index: number) => {
             if (this.inOrder.includes(index)) return;
             const { follows } = movers[index];
-            if (follows) add(follows.mover);
+            if (follows) leadersOf(follows).forEach(add);
             this.inOrder.push(index);
         };
         movers.forEach((_, index) => add(index));
@@ -404,8 +412,9 @@ export class Mechanism {
             if (seen.has(mover)) return;
             seen.add(mover);
             const { follows } = movers[mover];
-            if (follows) addMover(follows.mover, joint);
-            else if (this.solved.has(mover)) {
+            if (follows) {
+                leadersOf(follows).forEach((each) => addMover(each, joint));
+            } else if (this.solved.has(mover)) {
                 const { joins } = linkages.find(({ solves }) =>
                     solves.includes(mover)
                 )!;
@@ -436,7 +445,9 @@ export class Mechanism {
         const all = [...amounts];
         for (const index of this.inOrder) {
             const { follows } = this.motion.movers[index];
-            if (follows) all[index] = all[follows.mover] * follows.ratio;
+            if (!follows) continue;
+            const gone = leadersOf(follows).map((each) => all[each]);
+            all[index] = gone.reduce((a, b) => a + b) * follows.ratio;
         }
         return all;
     }

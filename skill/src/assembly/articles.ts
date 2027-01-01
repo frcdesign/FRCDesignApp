@@ -181,6 +181,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "screw-alone": "servicing#joining",
     "screw-overhang": "shafts#support",
     "slide-overlap": "elevator#even",
+    "unused-travel": "elevator#even",
     "shaft-overhang": "shafts#support",
     "shaft-slide": "shafts#ends",
     "shaft-strength": "arm-pivot#across",

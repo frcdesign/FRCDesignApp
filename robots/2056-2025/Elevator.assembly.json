@@ -18,7 +18,7 @@
         "type": "slide",
         "range": [
           0,
-          24
+          29.75
         ]
       }
     },
@@ -158,7 +158,7 @@
       "Gripper Arm": -81
     },
     "Raised": {
-      "Elevator Stage": 24,
+      "Elevator Stage": 29.75,
       "Elevator Carriage": 20.9,
       "Gripper Arm": 60
     }

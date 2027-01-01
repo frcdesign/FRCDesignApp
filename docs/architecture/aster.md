@@ -38,6 +38,8 @@ a robot or a proposal for one a design.
   played with, so what they find there is a wrong import, a wrong check or a wrong part until shown
   otherwise. Four are left out, as they ask what CAD doesn't say: `shop`, `defaults`, `mass` and `wiring`.
   Each robot's `checks.json` has the most of each it may have, and a pull request that adds one fails.
+  Overlaps aren't counted there. `overlaps.json` names each pair: those okayed, under why, and those in `toReview`, which
+  only shrinks. A pair that isn't there fails, and so does one that got deeper.
 - **The clips on Aster's page are acted out, and it says so.** `scripts/aster-film.ts` draws them from the
   example robot, so what they show is real CAD. Its two older intakes are the ones that robot had,
   frozen in `features/aster/film/`, and what the checks say in them is what they say of those.

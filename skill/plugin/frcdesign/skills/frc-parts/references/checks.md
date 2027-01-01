@@ -122,7 +122,7 @@ A spring has its `id` and `name`, and:
 A joint has its `id` (its entry in the file), `name` and `type` (`turn` or `slide`), and:
 
 - `amounts`: how far it is in each pose, in degrees or millimeters. `range`: the least and most, where the file says.
-- `follows`: the `id` of the joint it's geared to. `isInLinkage`: whether a linkage moves it. Neither of these has the rest.
+- `follows`: the `id` of the joint it's geared to, or the first where there are more. `isInLinkage`: whether a linkage moves it. Neither of these has the rest.
 - `carries`: every part that goes with it.
 - `holdNm` for a turn, or `holdN` for a slide: the most it takes to hold still, springs included. A mass nobody knows isn't in it.
 - `motors`: each that drives it, with its `part`, its `reduction` for a turn or `mmPerTurn` for a slide, and what's known of

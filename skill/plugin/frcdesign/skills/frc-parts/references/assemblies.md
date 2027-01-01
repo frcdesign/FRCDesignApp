@@ -8,7 +8,7 @@ intake that swings out over them, an elevator and an arm, each a file made of sm
 [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) is The Thrifty Bot's two stage
 elevator, with a box tube carriage and its chains, ropes and spring.
 [`examples/wcp-elevator/Elevator.assembly.json`](../examples/wcp-elevator/Elevator.assembly.json) is a continuous one on WCP's
-blocks, whose belts run inside its tubes.
+blocks, whose belts run inside its tubes, and whose tube carriage is joined with tube plugs.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
@@ -303,6 +303,7 @@ on it goes along. People drag these parts in `view`, so give each one its real l
   does. Poses then move only the one it follows. A continuous elevator's stages need none: put each on the one outside it, with
   a `range` and no `follows`, and its cord through all of them has them go up from the inside out, whichever one is dragged.
   A real one usually needs magnets to hold the outer stages down until then, so tell the person.
+  What turns for all of them, such as its spool, lists them: `"part": ["Middle Stage", "Inner Stage"]` adds up how far each goes.
 
 A loop of parts, such as a four bar, needs one more thing: which connectors its last pivot joins.
 
@@ -561,6 +562,9 @@ parts of all of them together, and keeps what each accepts about its own parts. 
 - **Guidance** is often a mistake, but depends on something the check can't see. Think about this one, then change the
   design or `accept` it. The `why` has to be about these parts, such as "It holds the shaft's bearing, so it has to be there",
   since the person reads it in the viewer. Ask them when you don't know.
+- **Every overlap is looked at, one by one.** Move or cut the parts so that they clear. Where they really do go into each
+  other, such as a press fit or a screw that cuts its own thread, `accept` that pair by name and say why. Never leave one, or
+  accept several with one `why` that isn't true of each.
 
 ```json
 {
@@ -572,7 +576,7 @@ parts of all of them together, and keeps what each accepts about its own parts. 
 ```
 
 `state` is the finding's own. It changes when those parts do, and then the finding is back with the old reason beside it:
-think again, and copy the new `state` only if the reason still holds.
+think again, and copy the new `state` only if the reason still holds. An overlap has to have its `state` to be accepted.
 
 `"alone": true` accepts one only when that file is checked by itself, for what the assembly it's in settles: a mechanism's
 screws that thread into the frame, or a shaft that another mechanism's bearing holds. On the robot it's found again if

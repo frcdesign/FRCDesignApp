@@ -99,6 +99,7 @@ export const CHECK_IDS = [
     "uneven-pair",
     "uneven-shaft",
     "uneven-sides",
+    "unused-travel",
     "upright-electronics",
     "signal-light",
     "wire-room",
@@ -146,6 +147,8 @@ export interface Finding {
     changes?: Change[];
     /** Where, in millimeters. */
     atMm?: [number, number, number];
+    /** How far its parts go into each other, in millimeters, where they overlap. */
+    byMm?: number;
     /** What its parts are now. `accept` repeats it, so that changing them asks again. */
     state?: string;
     /** The pose it's in, where that's not `start`. */

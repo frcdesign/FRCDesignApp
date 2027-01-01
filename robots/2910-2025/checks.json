@@ -1,5 +1,4 @@
 {
-    "overlap": 321,
     "loose-part": 204,
     "tool-access": 65,
     "hole-size": 42,
@@ -9,9 +8,9 @@
     "lookalike": 9,
     "wire-room": 8,
     "print-bore": 7,
+    "gear-spacing": 5,
     "uneven-pair": 5,
     "wrong-way": 4,
-    "gear-spacing": 3,
     "bearing-fit": 3,
     "bearing-retention": 3,
     "loose-nut": 2,
