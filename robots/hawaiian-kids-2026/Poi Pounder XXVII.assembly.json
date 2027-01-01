@@ -3,6 +3,7 @@
   "name": "Poi Pounder XXVII",
   "units": "in",
   "kind": "robot",
+  "shownPose": "Intaking",
   "poses": {
     "Intaking": {
       "Intake/Slide": 12.0,
