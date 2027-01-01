@@ -1,0 +1,255 @@
+{
+    "format": 1,
+    "name": "Sprung Arm",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Right Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [1, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.25,
+                "rib": 0.2,
+                "corner": 0.125
+            },
+            "outline": {
+                "wall": 0.3,
+                "links": [["bearing", "tube", "tail", "sprocket"]]
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.85
+                },
+                "tube": {
+                    "at": [
+                        [0, 2.9],
+                        [0, 4.4]
+                    ],
+                    "diameter": 0.201
+                },
+                "sprocket": {
+                    "at": [
+                        [-1.7321, -1],
+                        [-1.7321, 1],
+                        [1.7321, -1],
+                        [1.7321, 1]
+                    ],
+                    "diameter": 0.201
+                },
+                "tail": {
+                    "at": [
+                        [-0.1875, -5.1875],
+                        [0.1875, -4.8125]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [-1.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "outline": {
+                "wall": 0.3,
+                "links": [["bearing", "tube", "tail"]]
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.85
+                },
+                "tube": {
+                    "at": [
+                        [0, 2.9],
+                        [0, 4.4]
+                    ],
+                    "diameter": 0.201
+                },
+                "tail": {
+                    "at": [
+                        [-0.1875, -5.1875],
+                        [0.1875, -4.8125]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Arm Tube": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 13,
+            "at": [0, 0, 1.4],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0],
+            "holes": {
+                "plates": {
+                    "face": "+z",
+                    "at": [
+                        [1.5, 0],
+                        [3, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Tube Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_75"
+            },
+            "on": "Right Plate.tube"
+        },
+        "Tube Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Plate.tube.back"
+        },
+        "Arm Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T60_ALUMINUM"
+            },
+            "modified": "Bored to 1.75 in",
+            "at": [1.81, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Sprocket Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.201,
+            "length": 0.5,
+            "material": "aluminum",
+            "on": "Right Plate.sprocket"
+        },
+        "Sprocket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_125"
+            },
+            "on": "Right Plate.sprocket",
+            "at": [0, 0, 0.619]
+        },
+        "Sprocket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Plate.sprocket.back"
+        },
+        "Tail Tube": {
+            "shape": "tube",
+            "stock": "am-4204",
+            "length": 2,
+            "at": [-1, 0, -5],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0, 1],
+            "holes": {
+                "strap": {
+                    "face": "+z",
+                    "at": [
+                        [1, -0.25],
+                        [1, 0.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "plugs": {
+                    "face": "+y",
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201,
+                    "through": false
+                }
+            }
+        },
+        "Right Tail Plug": {
+            "partNumber": "WCP-2064",
+            "at": [1, 0, -5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Tail Plug": {
+            "partNumber": "WCP-2064",
+            "at": [-1, 0, -5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Tail Tube.plugs"
+        },
+        "Right Tail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Plate.tail"
+        },
+        "Left Tail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Left Plate.tail.back"
+        }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Arm Sprocket"],
+            "why": "The motors and chain are left out, to show the pivot"
+        }
+    ]
+}
