@@ -639,7 +639,7 @@
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
-                    "title": "Thrifty Bot elevator: rivets, and a few screws",
+                    "title": "Thriftybot Elevator: rivets, and a few screws",
                     "text": "The gussets where each upright meets the bottom rail have both. The screws go all the way through the tube, where there's room for a nut.",
                     "model": {
                         "robot": "thrifty-elevator",

@@ -297,7 +297,7 @@
                 },
                 {
                     "title": "Thriftybot Elevator: clamp plates on the crossbar",
-                    "text": "Where a rope passes the base, two plates squeeze it, and two screws hold them. The rope can't slip there, so raising the second stage pulls the carriage up.",
+                    "text": "Where a rope passes the base, screws squeeze it between two plates. The rope can't slip there, so raising the second stage pulls the carriage up.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "file": "Elevator.assembly.json",
