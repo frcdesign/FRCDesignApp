@@ -169,7 +169,7 @@ async function offeredTools(
 ): Promise<[string, McpTool][]> {
     const tools = Object.entries(server.tools);
     const offered = await Promise.all(
-        tools.map(([, { isOffered }]) => isOffered?.(c) ?? true)
+        tools.map(async ([, tool]) => (await tool.isOffered?.(c)) ?? true)
     );
     return tools.filter((_, index) => offered[index]);
 }
