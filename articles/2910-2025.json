@@ -302,15 +302,13 @@
             "ways": [
                 {
                     "title": "Fix the climber to the arm",
-                    "text": ["The climber bolts to one place on the arm."],
+                    "text": "The climber bolts to one place on the arm.",
                     "goodFor": "Fewest parts",
                     "costs": "The robot has to balance well from the start, as the climber can't move"
                 },
                 {
                     "title": "Slide the climber with a motor",
-                    "text": [
-                        "The climber rides on a carriage, and chain pulls it along the arm."
-                    ],
+                    "text": "The climber rides on a carriage, and chain pulls it along the arm.",
                     "goodFor": "Lets you choose where the robot hangs after it's built",
                     "costs": "A motor, a chain and their weight",
                     "examples": [
@@ -361,9 +359,7 @@
                 },
                 {
                     "title": "Link the slide to the arm's turning",
-                    "text": [
-                        "Turning the arm pulls the climber along, with no motor of its own."
-                    ],
+                    "text": "Turning the arm pulls the climber along, with no motor of its own.",
                     "goodFor": "No extra motor",
                     "costs": "The path is always the same, so you set it when you build the robot"
                 }

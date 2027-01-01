@@ -12,17 +12,13 @@
             "ways": [
                 {
                     "title": "Aluminum plate",
-                    "text": [
-                        "For anything that has to stay in line, such as gearboxes, pivots and gussets."
-                    ],
+                    "text": "For anything that has to stay in line, such as gearboxes, pivots and gussets.",
                     "goodFor": "Stiff for its weight",
                     "costs": "Stays bent after a hard hit"
                 },
                 {
                     "title": "Polycarbonate",
-                    "text": [
-                        "For what gets hit, and covers that you need to see through."
-                    ],
+                    "text": "For what gets hit, and covers that you need to see through.",
                     "goodFor": "Takes a hit and springs back",
                     "costs": "Bends about 30 times as easily as aluminum of the same thickness",
                     "examples": [
@@ -52,28 +48,24 @@
                 },
                 {
                     "title": "SRPP",
-                    "text": [
-                        "A plastic sheet made from woven fibers, for what gets hit."
-                    ],
+                    "text": "A plastic sheet made from woven fibers, for what gets hit.",
                     "goodFor": "Lighter and stiffer than polycarbonate",
                     "costs": "About three times the price, and harder to cut cleanly"
                 },
                 {
                     "title": "3D printed plastic",
-                    "text": ["For odd shapes with light loads."],
+                    "text": "For odd shapes with light loads.",
                     "costs": "Splits along the layers"
                 },
                 {
                     "title": "Steel",
-                    "text": [
-                        "For small parts with big loads, such as shafts, and weight down low."
-                    ],
+                    "text": "For small parts with big loads, such as shafts, and weight down low.",
                     "goodFor": "The strongest and stiffest",
                     "costs": "Three times as heavy as aluminum, and hard to cut"
                 },
                 {
                     "title": "Wood",
-                    "text": ["For trying ideas out."],
+                    "text": "For trying ideas out.",
                     "goodFor": "Cheap and quick",
                     "costs": "Splits, so hardly ever belongs on the finished robot"
                 }
@@ -108,22 +100,18 @@
             "ways": [
                 {
                     "title": "1/16 to 3/32 in",
-                    "text": ["For gussets, belly pans and covers."],
+                    "text": "For gussets, belly pans and covers.",
                     "goodFor": "Light",
                     "costs": "Dents, and too thin to tap"
                 },
                 {
                     "title": "1/8 in",
-                    "text": [
-                        "For most plates, and the tubes of the drivetrain's frame."
-                    ],
+                    "text": "For most plates, and the tubes of the drivetrain's frame.",
                     "costs": "Thin for a gearbox that carries a lot"
                 },
                 {
                     "title": "1/4 in",
-                    "text": [
-                        "For gearboxes, pivots, and plates that hold bearings."
-                    ],
+                    "text": "For gearboxes, pivots, and plates that hold bearings.",
                     "goodFor": "Stiff, and thick enough to hold a bearing",
                     "costs": "Twice the weight of 1/8 in, until you cut pockets"
                 }

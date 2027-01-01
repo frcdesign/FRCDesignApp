@@ -14,9 +14,7 @@
             "ways": [
                 {
                     "title": "Belt, 5 mm HTD",
-                    "text": [
-                        "The usual choice for rollers and flywheels, and for light joints."
-                    ],
+                    "text": "The usual choice for rollers and flywheels, and for light joints.",
                     "goodFor": "Quiet, light and fast, and hardly gets longer",
                     "costs": "Skips when a hit is too hard, most of all on small pulleys. Comes in set lengths",
                     "examples": [
@@ -44,17 +42,13 @@
                 },
                 {
                     "title": "Belt, 3 mm GT2",
-                    "text": [
-                        "Smaller teeth suit encoders, flywheels and the fast first stage of a gearbox."
-                    ],
+                    "text": "Smaller teeth suit encoders, flywheels and the fast first stage of a gearbox.",
                     "goodFor": "Fits smaller pulleys",
                     "costs": "Carries less than 5 mm HTD"
                 },
                 {
                     "title": "Chain, #25",
-                    "text": [
-                        "The usual choice for arms, wrists and elevators."
-                    ],
+                    "text": "The usual choice for arms, wrists and elevators.",
                     "goodFor": "Can be any length, and opens anywhere",
                     "costs": "Gets longer with wear, so needs a way to be tightened",
                     "examples": [
@@ -101,15 +95,13 @@
                 },
                 {
                     "title": "Chain, #35",
-                    "text": ["For heavy arms and climbers."],
+                    "text": "For heavy arms and climbers.",
                     "goodFor": "Almost three times as strong as #25",
                     "costs": "More than twice the weight, and bigger sprockets for the same teeth"
                 },
                 {
                     "title": "Gears",
-                    "text": [
-                        "For shafts close together. [Designing a gearbox](/aster/articles/gearbox) covers them."
-                    ],
+                    "text": "For shafts close together. [Designing a gearbox](/aster/articles/gearbox) covers them.",
                     "goodFor": "Little slop and nothing to tighten",
                     "costs": "Only reach as far as they're big, and their spacing has to be right"
                 }
@@ -174,15 +166,13 @@
             "ways": [
                 {
                     "title": "None, with sprockets spaced for the links",
-                    "text": [
-                        "Space the sprockets for a whole number of links. This suits short chains and rollers."
-                    ],
+                    "text": "Space the sprockets for a whole number of links. This suits short chains and rollers.",
                     "goodFor": "Nothing to come loose",
                     "costs": "Nothing makes up for wear, and the plates have to be cut accurately"
                 },
                 {
                     "title": "An idler that slides in slots",
-                    "text": ["Works for almost any chain."],
+                    "text": "Works for almost any chain.",
                     "goodFor": "Made from parts you already have",
                     "costs": "Only the clamping force of its screw holds the idler in place",
                     "examples": [
@@ -292,9 +282,7 @@
                 },
                 {
                     "title": "An idler or shaft on a cam",
-                    "text": [
-                        "Turning the cam pushes the idler into the chain, and a screw locks it."
-                    ],
+                    "text": "Turning the cam pushes the idler into the chain, and a screw locks it.",
                     "goodFor": "Small, exact changes with one wrench, even on a finished robot",
                     "costs": "Moves less than a slot does",
                     "examples": [
@@ -397,9 +385,7 @@
                 },
                 {
                     "title": "A tensioner that's part of the chain",
-                    "text": [
-                        "This suits elevators, and arms that turn less than once."
-                    ],
+                    "text": "This suits elevators, and arms that turn less than once.",
                     "goodFor": "Needs no room on the plates",
                     "costs": "Can't go around a sprocket, so needs a straight stretch as long as the whole travel",
                     "examples": [
@@ -441,7 +427,7 @@
                 },
                 {
                     "title": "Moving a sprocket's whole shaft",
-                    "text": ["This suits heavy loads."],
+                    "text": "This suits heavy loads.",
                     "goodFor": "No idler to wear or break",
                     "costs": "What drives that shaft has to move too, or swing around the shaft before it",
                     "examples": [

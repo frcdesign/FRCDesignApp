@@ -13,9 +13,7 @@
             "ways": [
                 {
                     "title": "Print the part",
-                    "text": [
-                        "For spacers, pulleys, tube blocks, covers, and mounts for sensors and cameras."
-                    ],
+                    "text": "For spacers, pulleys, tube blocks, covers, and mounts for sensors and cameras.",
                     "goodFor": "Odd shapes cost nothing extra",
                     "costs": "Hours for each one, and prints bend, wear and split sooner than metal",
                     "examples": [
@@ -61,17 +59,13 @@
                 },
                 {
                     "title": "Cut the part from plate",
-                    "text": [
-                        "For anything flat that carries load, such as a gearbox's plates."
-                    ],
+                    "text": "For anything flat that carries load, such as a gearbox's plates.",
                     "goodFor": "Far stronger and stiffer",
                     "costs": "Flat parts only. Any other shape takes spacers or more plates"
                 },
                 {
                     "title": "Buy the part",
-                    "text": [
-                        "For small pulleys, gears and hubs that carry a lot."
-                    ],
+                    "text": "For small pulleys, gears and hubs that carry a lot.",
                     "goodFor": "The strongest",
                     "costs": "Only the sizes that are sold"
                 }
@@ -124,7 +118,7 @@
             "ways": [
                 {
                     "title": "More walls",
-                    "text": ["Four to six is common for robot parts."],
+                    "text": "Four to six is common for robot parts.",
                     "goodFor": "The most strength for the least plastic, above all in bending and around screws",
                     "costs": "A little more time and weight",
                     "examples": [
@@ -142,22 +136,18 @@
                 },
                 {
                     "title": "More infill",
-                    "text": [
-                        "For parts that get squeezed, such as tube blocks and pulleys."
-                    ],
+                    "text": "For parts that get squeezed, such as tube blocks and pulleys.",
                     "costs": "More time and weight for each bit of strength than walls"
                 },
                 {
                     "title": "A bigger shape",
-                    "text": [
-                        "A bracket that's twice as thick bends about an eighth as much."
-                    ],
+                    "text": "A bracket that's twice as thick bends about an eighth as much.",
                     "goodFor": "The biggest gain of these",
                     "costs": "Takes up room"
                 },
                 {
                     "title": "A stronger plastic",
-                    "text": ["For a shape that can't get any bigger."],
+                    "text": "For a shape that can't get any bigger.",
                     "costs": "Costs more, and is harder to print well"
                 }
             ]
@@ -172,7 +162,7 @@
             "ways": [
                 {
                     "title": "A screw right through, with a lock nut",
-                    "text": ["The usual choice."],
+                    "text": "The usual choice.",
                     "goodFor": "Squeezes the print, so the layers can't split",
                     "costs": "Both ends have to be in reach",
                     "examples": [
@@ -192,9 +182,7 @@
                 },
                 {
                     "title": "A square nut in a pocket",
-                    "text": [
-                        "The nut slides in from the side, or goes in part way through the print. Use a square nut, as a hex nut's corners are blunter and break loose."
-                    ],
+                    "text": "The nut slides in from the side, or goes in part way through the print. Use a square nut, as a hex nut's corners are blunter and break loose.",
                     "goodFor": "Works where no wrench reaches",
                     "costs": "The pocket has to fit the nut closely",
                     "examples": [
@@ -214,9 +202,7 @@
                 },
                 {
                     "title": "A heat-set insert",
-                    "text": [
-                        "For light parts that come off often, such as a cover or a sensor's mount."
-                    ],
+                    "text": "For light parts that come off often, such as a cover or a sensor's mount.",
                     "goodFor": "Metal threads that last",
                     "costs": "Can pull out, and takes a soldering iron and thick plastic all around",
                     "examples": [
@@ -236,7 +222,7 @@
                 },
                 {
                     "title": "A screw straight into the plastic",
-                    "text": ["For something light that you'll put in once."],
+                    "text": "For something light that you'll put in once.",
                     "goodFor": "No other parts",
                     "costs": "Strips after a few times",
                     "examples": [
@@ -266,7 +252,7 @@
             "ways": [
                 {
                     "title": "A metal insert in the print",
-                    "text": ["For printed pulleys and hubs on a hex shaft."],
+                    "text": "For printed pulleys and hubs on a hex shaft.",
                     "goodFor": "The hex turns in metal, so the print doesn't round out",
                     "costs": "A few dollars each, and the print needs a thick wall around the insert",
                     "examples": [
@@ -310,9 +296,7 @@
                 },
                 {
                     "title": "Screws from the print into a metal hub, gear or sprocket",
-                    "text": [
-                        "For a part that's wide enough to fit the screws."
-                    ],
+                    "text": "For a part that's wide enough to fit the screws.",
                     "goodFor": "Carries more load",
                     "costs": "More parts",
                     "examples": [
@@ -331,9 +315,7 @@
                 },
                 {
                     "title": "The print turning on bearings",
-                    "text": [
-                        "For idlers and rollers, which don't have to turn their shaft."
-                    ],
+                    "text": "For idlers and rollers, which don't have to turn their shaft.",
                     "examples": [
                         {
                             "title": "A printed idler",
@@ -372,33 +354,31 @@
             "ways": [
                 {
                     "title": "PLA",
-                    "text": ["For stiff parts, and trying things out."],
+                    "text": "For stiff parts, and trying things out.",
                     "goodFor": "The easiest to print",
                     "costs": "Snaps when hit, and goes soft at about 60 °C, which a motor or a hot car can reach"
                 },
                 {
                     "title": "PETG",
-                    "text": ["For most parts on a robot."],
+                    "text": "For most parts on a robot.",
                     "goodFor": "Bends before breaking",
                     "costs": "Less stiff than PLA, and soft at about 80 °C"
                 },
                 {
                     "title": "ASA or ABS",
-                    "text": ["For parts near motors, or outside in the sun."],
+                    "text": "For parts near motors, or outside in the sun.",
                     "goodFor": "Takes heat and hits",
                     "costs": "Warps, smells, and the layers hold on less well. An enclosure helps"
                 },
                 {
                     "title": "Nylon, or nylon with carbon fiber",
-                    "text": ["For hard-working pulleys, gears and brackets."],
+                    "text": "For hard-working pulleys, gears and brackets.",
                     "goodFor": "The toughest of these",
                     "costs": "Has to be kept dry, and costs more. The fibers wear out a brass nozzle"
                 },
                 {
                     "title": "TPU",
-                    "text": [
-                        "A rubbery plastic, for covers, bumpers and grips."
-                    ],
+                    "text": "A rubbery plastic, for covers, bumpers and grips.",
                     "goodFor": "Bends and comes back",
                     "costs": "Slow to print, and too soft to hold anything in place"
                 }

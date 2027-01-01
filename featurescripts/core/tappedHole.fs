@@ -115,6 +115,11 @@ export function setHoleAttributes(context is Context, id is Id, holes is array, 
 }
 
 /** Specs for `setHoleAttributes` and `markHolesAt`: #10-32, #10-24, M3 and M4 tapped holes, and a #10 clearance hole. */
+export const TAPPED_HOLE_8_32 = {
+        "holeDiameter" : 0.136 * inch,
+        "size" : "#8",
+        "thread" : { "size" : "#8", "pitch" : "32 tpi", "majorDiameter" : 0.164 * inch, "tapDrillDiameter" : 0.136 * inch }
+    };
 export const TAPPED_HOLE_10_32 = {
         "holeDiameter" : 0.159 * inch,
         "size" : "#10",

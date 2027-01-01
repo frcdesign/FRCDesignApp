@@ -14,9 +14,7 @@
             "ways": [
                 {
                     "title": "Round pipe",
-                    "text": [
-                        "For a shaft that stays still while the arm turns on it."
-                    ],
+                    "text": "For a shaft that stays still while the arm turns on it.",
                     "goodFor": "Comes in many sizes, and is the stiffest for its weight",
                     "costs": "Few hubs to buy, so you make the plugs, clamps or plates",
                     "examples": [
@@ -57,9 +55,7 @@
                 },
                 {
                     "title": "MAXSpline",
-                    "text": [
-                        "An aluminum tube with teeth all around, from REV. MAXSpline runs in common 35 mm bearings."
-                    ],
+                    "text": "An aluminum tube with teeth all around, from REV. MAXSpline runs in common 35 mm bearings.",
                     "goodFor": "REV sells bearings, clamps, blocks, spacers, sprockets and gears for the shape",
                     "costs": "The shape is hard to cut into your own parts, and fits can be tight to put together",
                     "examples": [
@@ -85,9 +81,7 @@
                 },
                 {
                     "title": "HXL",
-                    "text": [
-                        "A large hollow hex, 1-1/8 in across, for a shaft that turns the arm. WCP sells gears, sprockets, hubs and collars for it."
-                    ],
+                    "text": "A large hollow hex, 1-1/8 in across, for a shaft that turns the arm. WCP sells gears, sprockets, hubs and collars for it.",
                     "goodFor": "Your own plates can have the hole",
                     "costs": "Newer, so there are fewer parts to buy",
                     "examples": [
@@ -125,7 +119,7 @@
             "ways": [
                 {
                     "title": "A clamp collar, screwed to the frame",
-                    "text": ["For MAXSpline and HXL, with one at each end."],
+                    "text": "For MAXSpline and HXL, with one at each end.",
                     "goodFor": "One part stops the shaft turning and sliding, with no play",
                     "costs": "The screws need checking",
                     "examples": [
@@ -156,9 +150,7 @@
                 },
                 {
                     "title": "A block with the shaft's shape cut in it",
-                    "text": [
-                        "Such as MAXSpline's pillow block or HXL's motion block."
-                    ],
+                    "text": "Such as MAXSpline's pillow block or HXL's motion block.",
                     "goodFor": "Takes a lot of twist",
                     "costs": "The shaft slides through with a little play, so needs a collar or a bolt as well",
                     "examples": [
@@ -205,9 +197,7 @@
                 },
                 {
                     "title": "A plug in each end, and one long bolt",
-                    "text": [
-                        "For a pipe. The plugs sit in the frame's plates, and the bolt pulls them into the pipe."
-                    ],
+                    "text": "For a pipe. The plugs sit in the frame's plates, and the bolt pulls them into the pipe.",
                     "goodFor": "Taking the bolt out lets the whole arm off",
                     "costs": "The plugs are usually made on a lathe, and only the squeeze keeps the pipe from turning",
                     "examples": [
@@ -248,9 +238,7 @@
                 },
                 {
                     "title": "A short axle on each side",
-                    "text": [
-                        "For an arm with something in the middle, as nothing crosses there."
-                    ],
+                    "text": "For an arm with something in the middle, as nothing crosses there.",
                     "costs": "Each side has to hold an axle straight alone, and the two have to line up",
                     "examples": [
                         {
@@ -323,9 +311,7 @@
             "ways": [
                 {
                     "title": "Ball bearings in the arm's plates",
-                    "text": [
-                        "The usual choice. A flanged one in each side, with the flanges out, can't come through."
-                    ],
+                    "text": "The usual choice. A flanged one in each side, with the flanges out, can't come through.",
                     "goodFor": "Hardly any drag",
                     "costs": "Each plate needs a big, accurate hole",
                     "examples": [
@@ -402,7 +388,7 @@
                 },
                 {
                     "title": "Bushings",
-                    "text": ["For slow, heavy arms, on a smooth round shaft."],
+                    "text": "For slow, heavy arms, on a smooth round shaft.",
                     "goodFor": "Small and simple",
                     "costs": "More drag than a ball bearing",
                     "examples": [
@@ -432,9 +418,7 @@
                 },
                 {
                     "title": "A hub made for a tube",
-                    "text": [
-                        "For a shaft that turns the arm. WCP's has an HXL hole, and goes into the end of a 2x1 tube."
-                    ],
+                    "text": "For a shaft that turns the arm. WCP's has an HXL hole, and goes into the end of a 2x1 tube.",
                     "goodFor": "No plates to make",
                     "costs": "The arm has to use that tube, with 1/8 in walls",
                     "examples": [
@@ -459,7 +443,7 @@
                 },
                 {
                     "title": "A clamp collar, screwed to the arm's plate",
-                    "text": ["For a shaft that turns the arm."],
+                    "text": "For a shaft that turns the arm.",
                     "goodFor": "No play",
                     "costs": "More screws to check",
                     "examples": [

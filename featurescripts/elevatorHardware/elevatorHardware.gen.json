@@ -115,6 +115,83 @@
           "partNumber": "WCP-2169",
           "material": "Aluminum - 6061",
           "url": "https://wcproducts.com/products/elevator-components"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "hardwareType": "SPRING_KIT"
+          },
+          "name": "Constant Force Spring Kit",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-ELEV-SPRING",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/constant-force-spring-kit"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "hardwareType": "CLIMBER_WINCH_KIT_2"
+          },
+          "name": "Climber in a Box Winch Kit (2 x 2 in. Extrusion)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4664",
+          "material": "Aluminum - 6061",
+          "url": "https://andymark.com/products/climber-in-a-box-winch-kits"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "hardwareType": "CLIMBER_WINCH_KIT_1_5"
+          },
+          "name": "Climber in a Box Winch Kit (1.5 x 1.5 in. Extrusion)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4663",
+          "material": "Aluminum - 6061",
+          "url": "https://andymark.com/products/climber-in-a-box-winch-kits"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "hardwareType": "CLIMBER_BEARING_KIT_2"
+          },
+          "name": "Climber in a Box Bearing Kit (1.5 to 2 in. Extrusion)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4662",
+          "material": "Aluminum - 6061",
+          "url": "https://andymark.com/products/climber-in-a-box-bearing-kits"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "hardwareType": "CLIMBER_BEARING_KIT_1_5"
+          },
+          "name": "Climber in a Box Bearing Kit (1 to 1.5 in. Extrusion)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4661",
+          "material": "Aluminum - 6061",
+          "url": "https://andymark.com/products/climber-in-a-box-bearing-kits"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "hardwareType": "CLIMBER_SLIDER_BLOCK"
+          },
+          "name": "1.5 x 1.5 in. Clamp Slider Block",
+          "vendor": "AndyMark",
+          "partNumber": "am-4631",
+          "material": "Onyx",
+          "url": "https://andymark.com/products/climber-in-a-box-bearing-kits"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "hardwareType": "CLIMBER_HOOK_KIT"
+          },
+          "name": "Climber in a Box Hook Kit",
+          "vendor": "AndyMark",
+          "partNumber": "am-4660",
+          "material": "Aluminum - 6061",
+          "url": "https://andymark.com/products/climber-in-a-box-hook-kit"
         }
       ]
     }
@@ -127,6 +204,10 @@
     {
       "id": "WCP",
       "name": "WCP"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
     }
   ]
 }

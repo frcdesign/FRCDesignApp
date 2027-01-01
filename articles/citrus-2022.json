@@ -58,17 +58,13 @@
                             "moves": "Crank"
                         }
                     ],
-                    "text": [
-                        "Two arms of different lengths hold the rollers on each side. Their lengths and pivots set the path the rollers take, and how far the rollers tip on the way."
-                    ]
+                    "text": "Two arms of different lengths hold the rollers on each side. Their lengths and pivots set the path the rollers take, and how far the rollers tip on the way."
                 },
                 {
                     "title": "Single pivot",
                     "goodFor": "Fewest parts",
                     "costs": "Needs room above or in front of the robot for the rollers to swing through",
-                    "text": [
-                        "The rollers swing in a circle on one pair of arms."
-                    ]
+                    "text": "The rollers swing in a circle on one pair of arms."
                 }
             ],
             "examples": [

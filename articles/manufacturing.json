@@ -12,9 +12,7 @@
             "ways": [
                 {
                     "title": "Buy the part",
-                    "text": [
-                        "For gears, hubs, bearings, plugs and brackets that somebody already sells."
-                    ],
+                    "text": "For gears, hubs, bearings, plugs and brackets that somebody already sells.",
                     "goodFor": "Accurate, and no time in the shop",
                     "costs": "Costs money and shipping, and comes only in their sizes",
                     "examples": [
@@ -42,15 +40,13 @@
                 },
                 {
                     "title": "Saw and drill",
-                    "text": [
-                        "For tube, standoffs and simple brackets. Prepunched tube and printed drill guides help a lot."
-                    ],
+                    "text": "For tube, standoffs and simple brackets. Prepunched tube and printed drill guides help a lot.",
                     "goodFor": "Any team can do this",
                     "costs": "Only as accurate as your marking"
                 },
                 {
                     "title": "Cut on a router",
-                    "text": ["For flat plates, and holes in tube."],
+                    "text": "For flat plates, and holes in tube.",
                     "goodFor": "Quick and accurate, on the day you need the part",
                     "costs": "Needs somebody who can run it, and a queue forms when everyone needs it",
                     "examples": [
@@ -81,15 +77,13 @@
                 },
                 {
                     "title": "3D print",
-                    "text": [
-                        "For odd shapes with light loads. [3D printing parts](/aster/articles/prints) has more."
-                    ],
+                    "text": "For odd shapes with light loads. [3D printing parts](/aster/articles/prints) has more.",
                     "goodFor": "Complex shapes cost nothing extra",
                     "costs": "Hours for each, and weaker parts"
                 },
                 {
                     "title": "Mill or turn",
-                    "text": ["For thick parts, shafts and bearing blocks."],
+                    "text": "For thick parts, shafts and bearing blocks.",
                     "goodFor": "The most accurate",
                     "costs": "Takes the most skill and time of any of these",
                     "examples": [
@@ -115,9 +109,7 @@
                 },
                 {
                     "title": "Send the part out",
-                    "text": [
-                        "For flat or bent plates, without a machine of your own."
-                    ],
+                    "text": "For flat or bent plates, without a machine of your own.",
                     "goodFor": "Accurate, and needs no machine",
                     "costs": "Days in the mail, each time you change the part"
                 }
@@ -179,9 +171,7 @@
             "ways": [
                 {
                     "title": "Prepunched tube",
-                    "text": [
-                        "Cut to length, and every hole is there. This suits most of a robot."
-                    ],
+                    "text": "Cut to length, and every hole is there. This suits most of a robot.",
                     "goodFor": "Only needs a saw",
                     "costs": "Holes only where the pattern puts them, and a little weaker",
                     "examples": [
@@ -213,7 +203,7 @@
                 },
                 {
                     "title": "Plain tube, drilled through a guide",
-                    "text": ["For a few holes, without a machine."],
+                    "text": "For a few holes, without a machine.",
                     "costs": "Needs a guide to print or make",
                     "examples": [
                         {

@@ -14,7 +14,7 @@
             "ways": [
                 {
                     "title": "Gears between two plates",
-                    "text": ["The usual way to build one."],
+                    "text": "The usual way to build one.",
                     "goodFor": "Any ratio, thin, and easy to repair",
                     "costs": "Plates to cut accurately, and shafts, bearings and spacers to make",
                     "examples": [
@@ -67,9 +67,7 @@
                 },
                 {
                     "title": "A planetary on the motor",
-                    "text": [
-                        "A planetary is a gearbox you buy. Its gears turn inside a ring, and stages stack to change the ratio."
-                    ],
+                    "text": "A planetary is a gearbox you buy. Its gears turn inside a ring, and stages stack to change the ratio.",
                     "goodFor": "A lot of ratio in little room, already built",
                     "costs": "Long, with more slop, and a load limit that depends on the ratio",
                     "examples": [
@@ -125,9 +123,7 @@
                 },
                 {
                     "title": "Chain or belt for the last stage",
-                    "text": [
-                        "[Belts and chain](/aster/articles/belts-and-chain) covers how to size and tighten them."
-                    ],
+                    "text": "[Belts and chain](/aster/articles/belts-and-chain) covers how to size and tighten them.",
                     "goodFor": "Keeps the motors low, with the biggest reduction at the end",
                     "costs": "Takes room, and has slack to take up"
                 }
@@ -328,9 +324,7 @@
             "ways": [
                 {
                     "title": "Steel",
-                    "text": [
-                        "For pinions, and the last stages of arms and climbers."
-                    ],
+                    "text": "For pinions, and the last stages of arms and climbers.",
                     "goodFor": "The strongest, and wears the slowest",
                     "costs": "About three times the weight of aluminum. Pocketed ones win some back",
                     "examples": [
@@ -358,15 +352,13 @@
                 },
                 {
                     "title": "Aluminum",
-                    "text": ["For larger gears in most mechanisms."],
+                    "text": "For larger gears in most mechanisms.",
                     "goodFor": "Light",
                     "costs": "Wears faster, most of all when badly spaced or lined up"
                 },
                 {
                     "title": "Printed",
-                    "text": [
-                        "For encoders, and light work while you try things. [Shafts, pulleys and gears](/aster/articles/prints#shafts) has more."
-                    ],
+                    "text": "For encoders, and light work while you try things. [Shafts, pulleys and gears](/aster/articles/prints#shafts) has more.",
                     "costs": "The teeth break under a real load"
                 }
             ]

@@ -6,7 +6,8 @@ FRCDesign's library planetaries in full detail, generated for FRCDesignApp: `max
 standard input and output. Each is one part, each piece in its own color, with each cartridge's label printed on it as a decal.
 It also has `max90Gearbox`, REV's MAX 90 Degree Gearbox (REV-21-2120), which takes no inputs, and `sportGearbox`, AndyMark's Sport
 Gearbox (am-3972). REV's other three are `max180Gearbox` (REV-25-2741), `throughBoreGearbox`, its Through Bore Gearbox for two
-motors (REV-21-2099), and `ultraPlanetary`. A MAXPlanetary sits as its block planetary (`blockPlanetaries/`) does, with the same mate connectors, so one can stand in for the other.
+motors (REV-21-2099), and `ultraPlanetary`. The rest are `planetaryX`, WCP's PlanetaryX, and `thriftyCycloidal`, The Thrifty
+Bot's 23:1 cycloidal gearbox. A MAXPlanetary sits as its block planetary (`blockPlanetaries/`) does, with the same mate connectors, so one can stand in for the other.
 
 | File | Holds |
 | --- | --- |
@@ -16,6 +17,8 @@ motors (REV-21-2099), and `ultraPlanetary`. A MAXPlanetary sits as its block pla
 | `sportGearbox.fs` | `buildSportGearbox`, which builds AndyMark's Sport Gearbox |
 | `plateGearboxes.fs` | `buildMax180Gearbox` and `buildThroughBoreGearbox`, which build REV's gearboxes of two plates round a MAXSpline output |
 | `ultraPlanetary.fs` | `buildUltraPlanetary`, which builds REV's UltraPlanetary |
+| `planetaryX.fs` | `buildPlanetaryX`, which builds WCP's PlanetaryX |
+| `cycloidal.fs` | `buildThriftyCycloidal`, which builds The Thrifty Bot's cycloidal gearbox, its motor plate and its output adapter |
 | `planetaryTables.ts` | Their studios. It generates `planetaryTables.gen.fs`, the manifest `planetaries.gen.json` and the labels' PNGs |
 | `lib/maxPlanetaryArt.ts`, `lib/max90Art.ts` | The outlines the labels are drawn from |
 
@@ -53,7 +56,12 @@ brepkit can't unite a motor's face with a plate's cutouts. With none, the adapte
 
 The UltraPlanetary's output's mounting face is on the XY plane, with `shaftMateConnector` at its shaft's face and
 `inputMateConnector` at its motor plate. It's named by what its cartridges are sold as, as REV does: 5:1 is really 5.23:1.
-`ULTRA_CARTRIDGES` has what each really is.
+`ULTRA_CARTRIDGES` has what each really is. Its output is REV's 1/2 in hex shaft (REV-41-1620) by default, or its own 5 mm hex
+bore.
+
+The PlanetaryX sits as its block planetary does. The cycloidal gearbox stands on the XY plane, `mateConnector` on its output's
+face, with `shaftMateConnector` at what it turns with: that face, or the adapter's under it. A motor comes with its motor plate.
+Both are read from FRCDesignLib's CAD.
 
 ## Assumed
 
@@ -73,5 +81,9 @@ The UltraPlanetary's output's mounting face is on the XY plane, with `shaftMateC
 - REV's assembly guide has a NEO on the MAX 180. The other motors are those that bolt to its holes.
 - The UltraPlanetary's lettering is the MAXPlanetary's, and only the ratio: REV's is molded in, in black. Its cartridges are
   taken to weigh what the 3:1 does, and its output and motor plate what REV's kit lists.
-- Left out of the UltraPlanetary: the 1/2 in hex output (REV-41-1620), which REV publishes no model of, and the HD Hex Motor.
+- Left out of the UltraPlanetary: the HD Hex Motor.
+- The PlanetaryX's weight, and those of the cycloidal's motor plate, output adapter and the UltraPlanetary's hex shaft, aren't
+  published for the part alone, so they're estimated. The cycloidal gearbox's own is The Thrifty Bot's.
+- The cycloidal's motor plate is drawn for a Kraken X60 or X44, whose shafts end inside it. Its adapter's tapped holes are
+  #10-32, on 2 in and 1.875 in circles.
 - Not tried in Onshape.
