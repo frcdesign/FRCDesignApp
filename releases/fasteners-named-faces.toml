@@ -1,3 +1,0 @@
-name = "fasteners"
-bump = "major"
-description = "Names what each face is made from, so mates last when a configuration changes. In new tabs: the old ones stay, deprecated, as they were"

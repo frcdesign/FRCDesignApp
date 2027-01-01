@@ -51,7 +51,7 @@ November 2026, on a link-shared one too):
 | --- | --- | --- |
 | `GET /documents/{did}` | Yes | `getDocument` |
 | `GET /documents/d/{did}/{wvm}/{wvmid}/elements` | Yes | `getDocumentElements` |
-| `GET /metadata/d/{did}/{wvm}/{wvmid}/e/{eid}` | Yes | `getElementMetadata` |
+| `GET /metadata/d/{did}/{wvm}/{wvmid}/e/{eid}` | Yes, but without what's `editable` | `getElementMetadata` |
 | `GET /blobelements/d/{did}/{wvm}/{wvmid}/e/{eid}` | Yes | `downloadFile` |
 | `GET /documents/d/{did}/{wvm}/{wvmid}/contents` | No (401) | `getDocumentContents` |
 | `GET /documents/d/{did}/versions` | No (401) | `getVersions` (and so the std's versions) |
