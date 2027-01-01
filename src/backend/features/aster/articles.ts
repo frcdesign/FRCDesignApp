@@ -4,7 +4,9 @@ import { HttpStatus } from "http-status-ts";
 import { articleSchema } from "../../../../skill/src/assembly/article-schema.ts";
 import {
     type Article,
-    ARTICLES
+    ARTICLES,
+    commentableIn,
+    FRONT_PAGE
 } from "../../../../skill/src/assembly/articles.ts";
 import {
     type Articles,
@@ -58,12 +60,13 @@ export async function commentedArticles(db: Db): Promise<Commented> {
         id: ARTICLES_ID,
         isArticle: true,
         manifest: {
-            documents: Object.entries(await listLiveArticles(db)).flatMap(
-                ([topic, article]) =>
-                    (article?.sections ?? []).map(({ id }) => ({
-                        file: `${topic}#${id}`
-                    }))
-            )
+            documents: [
+                ...commentableIn(FRONT_PAGE, { sections: [] }),
+                ...Object.entries(await listLiveArticles(db)).flatMap(
+                    ([topic, article]) =>
+                        article ? commentableIn(topic, article) : []
+                )
+            ]
         }
     };
 }

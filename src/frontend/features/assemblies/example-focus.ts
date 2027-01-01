@@ -13,6 +13,7 @@ import type {
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Playing, Shown, Tint } from "./assembly-stage";
 import { partsOf } from "./comments";
+import { nearbyParts } from "./nearby";
 import { focusOn, lookAtFocus, playFocus } from "./focus";
 import { lookAtPlate, turnIn } from "./plate-look";
 import { playMovement } from "./mechanisms";
@@ -21,6 +22,8 @@ import { playRunning } from "./running";
 
 /** The cosine of less than a degree. */
 const SQUARE = 0.9999;
+/** Where a drawing is first seen from. */
+const FROM_HOME: Vec3 = [1, -1, 1];
 const PICKED_COLOR = "orange";
 /** Mantine's names for the colors of labeled parts, in turn. */
 const LABEL_COLORS = ["orange", "cyan", "violet", "lime", "pink", "teal"];
@@ -39,6 +42,8 @@ export interface ExampleFocus {
 }
 
 export interface ExampleParts {
+    /** Whether it's part of a robot, so that what's around it is drawn wherever that isn't in the way. */
+    isOnRobot?: boolean;
     parts?: string[];
     /** The sorts of them, each in its own color. */
     labels?: ArticleLabel[];
@@ -86,6 +91,38 @@ export function showRest(
     };
 }
 
+/** The color of an example's label, by its place among them. */
+export function labelColor(
+    index: number,
+    colorOf: (name: string) => string
+): string {
+    return colorOf(LABEL_COLORS[index % LABEL_COLORS.length]);
+}
+
+/** Only some parts as they're colored, with everything else see-through. */
+export function pointOut(
+    { parts }: AssemblyScene,
+    shown: Shown,
+    { names, color }: { names: string[]; color: string },
+    colorOf: (name: string) => string
+): Shown {
+    const pointed = new Set(partsOf(parts, names).map(({ id }) => id));
+    const faint = {
+        color: colorOf(REST_COLOR),
+        isFaint: true,
+        opacity: REST_OPACITY
+    };
+    return {
+        ...shown,
+        tints: new Map(
+            parts.flatMap(({ id }): [string, Tint][] => {
+                if (pointed.has(id)) return [[id, { color, isFaint: false }]];
+                return shown.hidden.has(id) ? [] : [[id, faint]];
+            })
+        )
+    };
+}
+
 /** Every example is drawn by this, so that they all look alike. */
 export function focusOnExample(
     scene: AssemblyScene,
@@ -93,7 +130,21 @@ export function focusOnExample(
     colorOf: (name: string) => string
 ): ExampleFocus {
     const focus = focusOnParts(scene, example, colorOf);
-    return { ...focus, from: example.from ?? focus.from };
+    const from = example.from ?? focus.from;
+    const { shown, around } = focus;
+    if (!example.isOnRobot || !example.parts?.length || example.view) {
+        return { ...focus, from };
+    }
+    const picked = partsOf(scene.parts, example.parts).map(({ id }) => id);
+    const near = nearbyParts(
+        scene,
+        new Set(picked),
+        around,
+        shown.pose,
+        from ?? FROM_HOME
+    );
+    const hidden = new Set([...shown.hidden].filter((id) => !near.has(id)));
+    return { ...focus, from, shown: { ...shown, hidden } };
 }
 
 function focusOnParts(
@@ -164,7 +215,7 @@ function focusOnParts(
     const isPicked = new Set(picked.map(({ id }) => id));
     const legend = labels.map(({ name }, i) => ({
         name,
-        color: colorOf(LABEL_COLORS[i % LABEL_COLORS.length])
+        color: labelColor(i, colorOf)
     }));
     const labeled = new Map(
         labels.flatMap(({ parts }, i) =>

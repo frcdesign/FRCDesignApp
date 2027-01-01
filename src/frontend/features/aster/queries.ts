@@ -48,6 +48,7 @@ import { PushType } from "@backend/features/push/contract";
 import { type DesignRecord } from "@backend/features/aster/records-contract";
 import {
     type Article,
+    FRONT_PAGE,
     type ArticleId,
     ARTICLES
 } from "../../../../skill/src/assembly/articles.ts";
@@ -192,6 +193,9 @@ function isGone(error: unknown): boolean {
     );
 }
 
+/** What articles draw from, which a deploy replaces under a page that's open. */
+const EXAMPLES_KEY = [DESIGNS_KEY, "examples"];
+
 /** Reads one of a robot's files. One that's gone was replaced while the page was open, so the robot is read again. */
 async function readFile<Value>(
     client: QueryClient,
@@ -203,10 +207,15 @@ async function readFile<Value>(
         return await read();
     } catch (error) {
         if (isGone(error)) {
-            await client.invalidateQueries(
-                { queryKey: designQueryKey(designId, link) },
-                { cancelRefetch: false }
-            );
+            for (const queryKey of [
+                designQueryKey(designId, link),
+                EXAMPLES_KEY
+            ]) {
+                await client.invalidateQueries(
+                    { queryKey },
+                    { cancelRefetch: false }
+                );
+            }
         }
         throw error;
     }
@@ -280,7 +289,7 @@ export function useExampleDocumentQuery(robotId: string, file?: string) {
     const choose = (documents: DesignDocument[] = []) =>
         documents.find((each) => each.file === file) ?? documents.at(0);
     const examples = useQuery({
-        queryKey: [DESIGNS_KEY, "examples"],
+        queryKey: EXAMPLES_KEY,
         queryFn: async ({ signal }): Promise<DesignExample[]> => {
             const found = await fetch(EXAMPLES_PATH, { signal });
             if (!found.ok) throw new Error(`No examples: ${found.status}`);
@@ -299,7 +308,7 @@ export function useExampleDocumentQuery(robotId: string, file?: string) {
     });
     return {
         data: choose(example?.manifest.documents ?? hosted.data?.documents),
-        isError: examples.isError || hosted.isError
+        error: examples.error ?? hosted.error
     };
 }
 
@@ -309,7 +318,7 @@ const ARTICLES_PATH = "/articles";
 
 /** What comments on an article are under: all of Aster's own are as one, and each of a team's is by itself. */
 export function commentedIdOf(topic: string): string {
-    return isArticleId(topic) ? ARTICLES_ID : topic;
+    return topic === FRONT_PAGE || isArticleId(topic) ? ARTICLES_ID : topic;
 }
 
 /** The built-in ones until the rest have come. */

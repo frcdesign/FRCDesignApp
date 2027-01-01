@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Architecture and block CAD",
     "intro": "A robot's architecture is what its mechanisms are, where each one sits, and how the game piece gets from one end to the other. The architecture decides more about how good a robot is than any part does, and is cheap to change for about a week. Block CAD is how you try a few in that time.",
     "sections": [
@@ -189,7 +189,6 @@
             "title": "What to find out from the blocks",
             "text": [
                 "Make a pose for each thing the robot does: starting, picking up, each place to score, and climbing. Then go through these in every one.",
-                "In Aster, a robot marked as block CAD is checked only for its layout. Each mechanism gets every check once you've settled where it goes.",
                 "Does the robot reach? Put the field against the bumpers, as that's where the robot will be. Is the robot legal? Look at the starting height, and at how far the robot goes past the frame, also halfway through a movement.",
                 "Is the game piece's path clear, all the way? Slide the game piece along the path and look for what gets in the way. Does anything hit anything else between two poses?",
                 "Where's the weight? Give each block a guess in pounds, and see how high and how far out the center of gravity goes. What's closest to not fitting? Write the smallest gap down, since that's what to watch as the parts get real."
