@@ -1070,12 +1070,6 @@
     },
     "accept": [
         {
-            "check": "hard-stop",
-            "parts": ["Flap"],
-            "why": "No motor turns it. Someone folds it up by hand before a match, and it drops from there",
-            "state": "4f53cda1"
-        },
-        {
             "check": "plate-size",
             "parts": ["Floor"],
             "why": "The coral slides over all of it",

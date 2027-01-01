@@ -286,7 +286,7 @@ With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"
 on it goes along. People drag these parts in `view`, so give each one its real limits:
 
 - `"range": [0, 27.5]`: how far it goes each way from the start. Without it, it's dragged only as far as the poses take it.
-  `check` looks for a hard stop at both ends of it, and for how much of a slide is still held there.
+  `check` looks at how much of a slide is still held at each end of it, and in a robot's file, for a hard stop there.
 - `"limits": [{ "while": { "part": "Elevator", "range": [0, 5] }, "range": [-20, 45] }]`: how far it goes while another part
   is in a range of its own, such as a wrist that would hit the arm it's pulled into. Neither can be dragged past it.
 - `"follows": { "part": "Second Stage", "ratio": 2 }`: it goes along with another part, as a cascade elevator's carriage

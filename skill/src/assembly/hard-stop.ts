@@ -27,6 +27,8 @@ export function checkHardStops(
     findings: Finding[]
 ): void {
     const { motion, file } = assembly;
+    // One mechanism's stop is often on another
+    if (file.kind !== "robot") return;
     // Without a range of its own, poses say where it goes, and not where it ends
     const isStated = new Set(
         [...assembly.parts.map(({ entry }) => entry), ...assembly.assemblies]
