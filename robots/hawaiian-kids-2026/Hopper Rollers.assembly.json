@@ -1,0 +1,7720 @@
+{
+  "format": 1,
+  "name": "Hopper Rollers",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Upright Roller 12t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_ALUMINUM_LONG",
+        "width": "MM_9"
+      },
+      "at": [
+        -6.529052,
+        0.549779,
+        13.09375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.999999889,
+        0.000470796,
+        0
+      ]
+    },
+    "Upright Roller Motor Standoff": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "1.25 in",
+        "color": "323232"
+      },
+      "at": [
+        -6.209272,
+        -0.121218,
+        12.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.427479901,
+        -0.904024853,
+        0
+      ]
+    },
+    "Upright Roller Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        -6.529435,
+        0.549779,
+        12.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Upright Roller Motor Standoff 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "1.25 in",
+        "color": "323232"
+      },
+      "at": [
+        -6.797214,
+        1.121742,
+        12.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.427479901,
+        -0.904024853,
+        0
+      ]
+    },
+    "Upright Roller Motor Standoff 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "1.25 in",
+        "color": "323232"
+      },
+      "at": [
+        -7.124723,
+        0.206291,
+        12.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.427479901,
+        -0.904024853,
+        0
+      ]
+    },
+    "Hopper Guide Wall": {
+      "step": "step/Hopper Guide Wall.step",
+      "color": "#e6e6e6"
+    },
+    "Roller Motor Spacer": {
+      "step": "step/Roller Indexer Motor Standoff.step",
+      "color": "#323232"
+    },
+    "Roller Gearbox Plate": {
+      "step": "step/Roller Indexer Gearbox Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Roller Support Shim": {
+      "step": "step/3DP Plate Shim.step",
+      "color": "#323232"
+    },
+    "Top Roller Mount": {
+      "step": "step/Top Roller Sidetapped Mount.step",
+      "color": "#e6e6e6"
+    },
+    "Side Plate Nut Strip": {
+      "step": "step/Nut Strip (1-2- Square ,5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      }
+    },
+    "Roller Support Plate": {
+      "step": "step/Back Roller Floor Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Lower Output Shaft": {
+      "step": "step/1-2- Rounded Hex (1.875- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        13.8125,
+        9.745719,
+        8.08612
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Roller Gearbox Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        13.7495,
+        10.639992,
+        11.416925
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.865990939,
+        -0.500059689
+      ]
+    },
+    "Roller Gearbox Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        13.7495,
+        10.995971,
+        8.086245
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.865990939,
+        -0.500059689
+      ]
+    },
+    "Lower Output 24t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        12.21875,
+        9.745719,
+        8.08612
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866025519,
+        0.4999998
+      ]
+    },
+    "Lower Idler 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        13.28025,
+        8.811991,
+        9.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660252,
+        0.500000354
+      ]
+    },
+    "Upper Output 24t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        12.21875,
+        9.38974,
+        11.6668
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866025519,
+        0.4999998
+      ]
+    },
+    "Lower Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        13.752375,
+        8.811991,
+        9.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        0.865983716
+      ]
+    },
+    "Roller Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        12.9995,
+        12.298383,
+        8.89831
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865993783,
+        -0.500054765
+      ]
+    },
+    "Roller Gearbox Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        13.7495,
+        8.249743,
+        11.000125
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.865990939,
+        -0.500059689
+      ]
+    },
+    "Roller Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        12.9995,
+        10.579243,
+        9.109394
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865993783,
+        -0.500054765
+      ]
+    },
+    "Lower Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        12.810125,
+        8.811991,
+        9.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        -0.865983716
+      ]
+    },
+    "Roller Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        12.9995,
+        11.621617,
+        10.492671
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865993783,
+        -0.500054765
+      ]
+    },
+    "Upper Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        13.752375,
+        10.5,
+        10.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        0.865983716
+      ]
+    },
+    "Upper Output Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        13.752375,
+        9.38974,
+        11.6668
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        0.865983716
+      ]
+    },
+    "Lower Output Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        13.752375,
+        9.745719,
+        8.08612
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        0.865983716
+      ]
+    },
+    "14t Roller Motor Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T14_STEEL"
+      },
+      "at": [
+        13.156496,
+        11.499216,
+        9.502733
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.871456431,
+        0.490472923
+      ]
+    },
+    "Roller Motor": {
+      "part": "motors/krakenX60",
+      "at": [
+        12.5625,
+        11.5,
+        9.5
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.390731128,
+        -0.920504854
+      ]
+    },
+    "Upper Output Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        11.9375,
+        9.38974,
+        11.6668
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866012293,
+        0.500022708
+      ]
+    },
+    "Upper Output Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        13.8125,
+        9.38974,
+        11.6668
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.866012293,
+        0.500022708
+      ]
+    },
+    "Upper Idler Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        13.8125,
+        10.5,
+        10.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.866012293,
+        0.500022708
+      ]
+    },
+    "Lower Idler Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        13.8125,
+        8.811991,
+        9.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.866012293,
+        0.500022708
+      ]
+    },
+    "Upper Idler Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        12.75,
+        10.5,
+        10.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866012293,
+        0.500022708
+      ]
+    },
+    "Upper Idler 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        13.28025,
+        10.5,
+        10.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660252,
+        0.500000354
+      ]
+    },
+    "Upper Idler Shaft": {
+      "step": "step/1-2- Rounded Hex (1.062- L, 13.75mm OD).step",
+      "color": "#373737",
+      "at": [
+        13.8125,
+        10.5,
+        10.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            1.0625,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "shaft",
+        "profile": "hex",
+        "axis": "axis"
+      }
+    },
+    "Lower Output Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        13.8125,
+        9.745719,
+        8.08612
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.866012293,
+        0.500022708
+      ]
+    },
+    "Lower Idler Shaft": {
+      "step": "step/1-2- Rounded Hex (1.062- L, 13.75mm OD).step",
+      "color": "#373737",
+      "at": [
+        13.8125,
+        8.811991,
+        9.625
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            1.0625,
+            9e-06
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "shaft",
+        "profile": "hex",
+        "axis": "axis"
+      }
+    },
+    "Roller Gearbox Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        13.7495,
+        8.249743,
+        8.500125
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.865990939,
+        -0.500059689
+      ]
+    },
+    "Upper Output Shaft": {
+      "step": "step/1-2- Rounded Hex (1.875- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        13.8125,
+        9.38974,
+        11.6668
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Upper Output 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        13.28025,
+        9.38974,
+        11.6668
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660252,
+        0.500000354
+      ]
+    },
+    "Roller Gearbox Standoff": {
+      "step": "step/Roller Indexer Gearbox Standoff.step",
+      "color": "#323232",
+      "at": [
+        0,
+        -2.390249,
+        -1.1668
+      ]
+    },
+    "Roller Gearbox Standoff 2": {
+      "step": "step/Roller Indexer Gearbox Standoff.step",
+      "color": "#323232",
+      "at": [
+        0,
+        -2.390249,
+        1.3332
+      ]
+    },
+    "Roller Gearbox Standoff 3": {
+      "step": "step/Roller Indexer Gearbox Standoff.step",
+      "color": "#323232",
+      "at": [
+        0,
+        0,
+        1.75
+      ]
+    },
+    "Upper Output Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        12.810125,
+        9.38974,
+        11.6668
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        -0.865983716
+      ]
+    },
+    "Floor Roller 5 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -4.171859,
+        5.151341
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 5 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        -4.172234,
+        5.900871
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 5 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        -4.171842,
+        5.900841
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.000158,
+            0.000159,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 5 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -11.125,
+        -4.171842,
+        5.900841
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 5 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -4.171825,
+        6.650341
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 5 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -12.6875,
+        -4.172128,
+        5.900824
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 5 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -4.171825,
+        6.650341
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 5 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -4.171859,
+        5.151341
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 5 Tube": {
+      "step": "step/Deadaxle Tube_23.875_in.step",
+      "at": [
+        0,
+        -4.171842,
+        5.900841
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 5 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -10.93775,
+        -4.17145,
+        5.900871
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 5 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -10.844,
+        -4.171991,
+        5.90108
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 5 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -10.8445,
+        -4.171561,
+        5.900858
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 5 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        -4.17145,
+        5.900871
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 5 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -12.49975,
+        -4.172234,
+        5.900871
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 5 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        -4.172123,
+        5.900858
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 5 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        -4.171693,
+        5.90108
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 5 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        -4.172128,
+        5.900858
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 5 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        -4.171842,
+        5.900841
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 5 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        -12.5625,
+        -4.171842,
+        5.900841
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.000158,
+            -0.000159,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 1 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -12.6875,
+        -12.125287,
+        7.44249
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 1 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -12.124983,
+        8.192007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 1 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        -12.125,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            0.000493,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 1 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -11.125,
+        -12.125,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 1 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        -12.125,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 1 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        -12.124851,
+        7.442746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 1 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        -12.125281,
+        7.442524
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 1 Tube": {
+      "step": "step/Deadaxle Tube_23.875_in.step",
+      "at": [
+        0,
+        -12.125,
+        7.442507
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 1 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        -12.5625,
+        -12.125,
+        7.442507
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            -0.000493,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 1 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -12.125017,
+        6.693007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 1 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -10.93775,
+        -12.124608,
+        7.442538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 1 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        -12.125287,
+        7.442525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 1 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        -12.124608,
+        7.442538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 1 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -12.125017,
+        6.693007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 1 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -12.124983,
+        8.192007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 1 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -12.49975,
+        -12.125392,
+        7.442538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 1 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        -12.125392,
+        7.442538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 1 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -10.8445,
+        -12.124719,
+        7.442524
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 1 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -10.844,
+        -12.125149,
+        7.442746
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 6 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        -12.5625,
+        -2.258263,
+        5.130007
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.000263,
+            7e-06,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 6 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -10.93775,
+        -2.257871,
+        5.130038
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 6 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -12.49975,
+        -2.258655,
+        5.130038
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 6 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        -2.258549,
+        5.130025
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 6 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -12.6875,
+        -2.258549,
+        5.12999
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 6 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        -2.257871,
+        5.130038
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 6 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -2.25828,
+        4.380507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 6 Tube": {
+      "step": "step/Deadaxle Tube_23.875_in.step",
+      "at": [
+        0,
+        -2.258263,
+        5.130007
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 6 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -2.258246,
+        5.879507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 6 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        -2.258655,
+        5.130038
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 6 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        -2.258544,
+        5.130024
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 6 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        -2.258114,
+        5.130246
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 6 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        -2.258263,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.000263,
+            -7e-06,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 6 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -11.125,
+        -2.258263,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 6 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -10.8445,
+        -2.257982,
+        5.130024
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 6 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -10.844,
+        -2.258412,
+        5.130246
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 6 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -2.258246,
+        5.879507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 6 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        -2.258263,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 6 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -2.25828,
+        4.380507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 1 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        1.370398,
+        12.422538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 1 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 3.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -0.625,
+        1.37079,
+        12.422508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Top Roller 1 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 2.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        1.37079,
+        12.422508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.00021,
+            0.000492,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Top Roller 1 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.937219,
+        1.370807,
+        13.172008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 1 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        1.371182,
+        12.422538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 1 Tube": {
+      "step": "step/Deadaxle Tube_13.375_in.step",
+      "at": [
+        5.25,
+        1.37079,
+        12.422508
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Top Roller 1 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -2.1875,
+        1.370504,
+        12.42249
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Top Roller 1 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        1.370807,
+        13.172008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 1 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -1.99975,
+        1.370398,
+        12.422538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 1 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        1.37079,
+        12.422508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Top Roller 1 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.937219,
+        1.370773,
+        11.673008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 1 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -0.43775,
+        1.371182,
+        12.422538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 1 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -0.344,
+        1.370641,
+        12.422746
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Top Roller 1 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.3445,
+        1.371071,
+        12.422525
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Top Roller 1 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        1.370509,
+        12.422525
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Top Roller 1 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        1.370939,
+        12.422746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Top Roller 1 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        1.370773,
+        11.673008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 1 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 2.step",
+      "color": "#404040",
+      "at": [
+        -2.0625,
+        1.37079,
+        12.422508
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.00021,
+            -0.000492,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Top Roller 1 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        1.370504,
+        12.422525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 9 Right 24t Pulley": {
+      "step": "step/Roller Endcap_Double HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        3.92979,
+        5.192508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.00021,
+            0.000492,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "innerBelt": {
+          "at": [
+            0.00021,
+            0.000492,
+            -0.7125
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 9 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 4.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -1.625,
+        3.92979,
+        5.192508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 9 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        3.930182,
+        5.192538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 9 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.56275,
+        3.929398,
+        5.192538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 9 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.937219,
+        3.929807,
+        5.942008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 9 Tube": {
+      "step": "step/Deadaxle Tube_14_in.step",
+      "at": [
+        4.75,
+        3.92979,
+        5.192508
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 9 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -1.43775,
+        3.930182,
+        5.192538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 9 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -3.1875,
+        3.929504,
+        5.19249
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 9 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        3.929504,
+        5.192525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 9 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-2.313-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -2.0625
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        3.92979,
+        5.192508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 9 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.469,
+        3.929939,
+        5.192746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 9 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.4695,
+        3.929509,
+        5.192525
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 9 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -2.99975,
+        3.929398,
+        5.192538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 9 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.937219,
+        3.929773,
+        4.443008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 9 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.062781,
+        3.929773,
+        4.443008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 9 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.062781,
+        3.929807,
+        5.942008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 9 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 3.step",
+      "color": "#404040",
+      "at": [
+        -3.0625,
+        3.92979,
+        5.192508
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.00021,
+            -0.000492,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 9 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.3445,
+        3.930071,
+        5.192525
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 9 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -1.344,
+        3.929641,
+        5.192746
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 8 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.937219,
+        1.867754,
+        5.879507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 8 Right 24t Pulley": {
+      "step": "step/Roller Endcap_Double HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        1.867737,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.000263,
+            -7e-06,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "innerBelt": {
+          "at": [
+            0.000263,
+            -7e-06,
+            -0.7125
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 8 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 4.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -1.625,
+        1.867737,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 8 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.56275,
+        1.867345,
+        5.130038
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 8 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -2.99975,
+        1.867345,
+        5.130038
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 8 Tube": {
+      "step": "step/Deadaxle Tube_14_in.step",
+      "at": [
+        4.75,
+        1.867737,
+        5.130007
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 8 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        1.868129,
+        5.130038
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 8 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -3.1875,
+        1.867451,
+        5.12999
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 8 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.937219,
+        1.86772,
+        4.380507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 8 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.062781,
+        1.867754,
+        5.879507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 8 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        1.867451,
+        5.130025
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 8 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -1.344,
+        1.867588,
+        5.130246
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 8 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.3445,
+        1.868018,
+        5.130024
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 8 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.062781,
+        1.86772,
+        4.380507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 8 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 3.step",
+      "color": "#404040",
+      "at": [
+        -3.0625,
+        1.867737,
+        5.130007
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.000263,
+            7e-06,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 8 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -1.43775,
+        1.868129,
+        5.130038
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 8 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.4695,
+        1.867456,
+        5.130024
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 8 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.469,
+        1.867886,
+        5.130246
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 8 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-2.313-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -2.0625
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        1.867737,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Lower Output Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        11.9375,
+        9.745719,
+        8.08612
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866012293,
+        0.500022708
+      ]
+    },
+    "Lower Output 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        13.28025,
+        9.745719,
+        8.08612
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660252,
+        0.500000354
+      ]
+    },
+    "Upper Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        12.810125,
+        10.5,
+        10.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        -0.865983716
+      ]
+    },
+    "Floor Roller 3 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        -7.999392,
+        7.442538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 3 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        -7.999,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            0.000493,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 3 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -11.125,
+        -7.999,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 3 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -7.998983,
+        8.192007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 3 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -10.844,
+        -7.999149,
+        7.442746
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 3 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -10.8445,
+        -7.998719,
+        7.442524
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 3 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -10.93775,
+        -7.998608,
+        7.442538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 3 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -12.49975,
+        -7.999392,
+        7.442538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 3 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        -12.5625,
+        -7.999,
+        7.442507
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            -0.000493,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 3 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        -7.999,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 3 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -7.999017,
+        6.693007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 3 Tube": {
+      "step": "step/Deadaxle Tube_23.875_in.step",
+      "at": [
+        0,
+        -7.999,
+        7.442507
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 3 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -7.998983,
+        8.192007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 3 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        -7.999287,
+        7.442525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 3 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -7.999017,
+        6.693007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 3 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -12.6875,
+        -7.999287,
+        7.44249
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 3 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        -7.999281,
+        7.442524
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 3 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        -7.998851,
+        7.442746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 3 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        -7.998608,
+        7.442538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Upright Roller Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_2"
+      },
+      "at": [
+        -4.12476,
+        1.625158,
+        4.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.865890849,
+        -0.500232984,
+        0
+      ]
+    },
+    "Upright Roller Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.5463 in",
+        "outside": "0.75 in",
+        "length": "0.375 in",
+        "color": "404040"
+      },
+      "at": [
+        -4.125287,
+        1.624982,
+        13.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.03180871,
+        -0.999493975,
+        0
+      ]
+    },
+    "Upright Roller Tube": {
+      "step": "step/Deadaxle Tube_6.625_in.step"
+    },
+    "Upright Roller Upper 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 4.step",
+      "color": "#404040",
+      "connectors": {
+        "axis": {
+          "at": [
+            -4.125,
+            1.625,
+            13.094
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Upright Roller Lower Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-3.313-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -4.125,
+            1.625,
+            3.875
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "Upright Roller Lower End Cap": {
+      "step": "step/Roller Endcap_None_24_Tooth_Tapped.step",
+      "color": "#404040"
+    },
+    "Upright Roller Upper Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-2.063-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -4.125,
+            1.625,
+            11.6875
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
+    },
+    "Upright Roller Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -4.8745,
+        1.625017,
+        12.250281
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Upright Roller Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -3.3755,
+        1.624983,
+        6.625281
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Upright Roller Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -4.12503,
+        1.624608,
+        5.93775
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.076765511,
+        0.997049174,
+        0
+      ]
+    },
+    "Upright Roller Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -4.12503,
+        1.624608,
+        11.75025
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.076765511,
+        0.997049174,
+        0
+      ]
+    },
+    "Upright Roller Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -4.12503,
+        1.625392,
+        13.31225
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.076765511,
+        -0.997049174,
+        0
+      ]
+    },
+    "Upright Roller Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -4.8745,
+        1.625017,
+        6.625281
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Upright Roller Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -4.12503,
+        1.625392,
+        7.12475
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.076765511,
+        -0.997049174,
+        0
+      ]
+    },
+    "Upright Roller Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -4.125017,
+        1.624719,
+        11.657
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Upright Roller Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -4.125239,
+        1.625149,
+        11.6565
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.660053489,
+        -0.751218605,
+        0
+      ]
+    },
+    "Upright Roller Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -3.3755,
+        1.624983,
+        12.250281
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Upright Roller Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -4.125239,
+        1.624851,
+        7.2185
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.660053489,
+        0.751218605,
+        0
+      ]
+    },
+    "Upright Roller Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -4.125017,
+        1.625281,
+        7.218
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Top Roller 2 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 2.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        3.92979,
+        12.422508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.00021,
+            0.000492,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Top Roller 2 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -0.43775,
+        3.930182,
+        12.422538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 2 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 3.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -0.625,
+        3.92979,
+        12.422508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Top Roller 2 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        3.92979,
+        12.422508
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Top Roller 2 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 2.step",
+      "color": "#404040",
+      "at": [
+        -2.0625,
+        3.92979,
+        12.422508
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.00021,
+            -0.000492,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Top Roller 2 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        3.929773,
+        11.673008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 2 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -2.1875,
+        3.929504,
+        12.42249
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Top Roller 2 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.937219,
+        3.929807,
+        13.172008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 2 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        3.929504,
+        12.422525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Top Roller 2 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -1.99975,
+        3.929398,
+        12.422538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 2 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        3.929807,
+        13.172008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 2 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        3.929398,
+        12.422538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 2 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.3445,
+        3.930071,
+        12.422525
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Top Roller 2 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -0.344,
+        3.929641,
+        12.422746
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Top Roller 2 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.937219,
+        3.929773,
+        11.673008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Top Roller 2 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        3.930182,
+        12.422538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Top Roller 2 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        3.929939,
+        12.422746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Top Roller 2 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        3.929509,
+        12.422525
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Top Roller 2 Tube": {
+      "step": "step/Deadaxle Tube_13.375_in.step",
+      "at": [
+        5.25,
+        3.92979,
+        12.422508
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Lower Output Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        12.810125,
+        9.745719,
+        8.08612
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        -0.865983716
+      ]
+    },
+    "Lower Idler Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        12.75,
+        8.811991,
+        9.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866012293,
+        0.500022708
+      ]
+    },
+    "Floor Roller 4 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -12.6875,
+        -6.085708,
+        6.671657
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 4 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        -6.085708,
+        6.671691
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 4 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -12.49975,
+        -6.085813,
+        6.671704
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 4 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -6.085404,
+        7.421174
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 4 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        -6.085421,
+        6.671674
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 4 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -6.085438,
+        5.922174
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 4 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        -12.5625,
+        -6.085421,
+        6.671674
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.9e-05,
+            -0.000326,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 4 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -10.844,
+        -6.08557,
+        6.671913
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 4 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -10.8445,
+        -6.08514,
+        6.671691
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 4 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -6.085404,
+        7.421174
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 4 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        -6.085702,
+        6.671691
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 4 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        -6.085272,
+        6.671913
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 4 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        -6.085029,
+        6.671704
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 4 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -10.93775,
+        -6.085029,
+        6.671704
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 4 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -11.125,
+        -6.085421,
+        6.671674
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 4 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        -6.085421,
+        6.671674
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.9e-05,
+            0.000326,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 4 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -6.085438,
+        5.922174
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 4 Tube": {
+      "step": "step/Deadaxle Tube_23.875_in.step",
+      "at": [
+        0,
+        -6.085421,
+        6.671674
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 4 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        -6.085813,
+        6.671704
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 7 Tube": {
+      "step": "step/Deadaxle Tube_14.375_in.step"
+    },
+    "Floor Roller 7 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        -0.194871,
+        5.130038
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 7 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 4.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -1.625,
+        -0.195263,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 7 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 3.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        -0.195263,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.000263,
+            -7e-06,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 7 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -0.19528,
+        4.380507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 7 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -1.43775,
+        -0.194871,
+        5.130038
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 7 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        -0.195655,
+        5.130038
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 7 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -0.195246,
+        5.879507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 7 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        -0.195114,
+        5.130246
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 7 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        -0.195544,
+        5.130024
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 7 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -3.1875,
+        -0.195549,
+        5.12999
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Floor Roller 7 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.937219,
+        -0.19528,
+        4.380507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 7 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        -0.195263,
+        5.130007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 7 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 3.step",
+      "color": "#404040",
+      "at": [
+        -3.0625,
+        -0.195263,
+        5.130007
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.000263,
+            7e-06,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 7 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.937219,
+        -0.195246,
+        5.879507
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 7 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -2.99975,
+        -0.195655,
+        5.130038
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 7 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -1.344,
+        -0.195412,
+        5.130246
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 7 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.3445,
+        -0.194982,
+        5.130024
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 7 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        -0.195549,
+        5.130025
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 2 Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -10.061983,
+        8.192007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 2 Tube": {
+      "step": "step/Deadaxle Tube_23.875_in.step",
+      "at": [
+        0,
+        -10.062,
+        7.442507
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Floor Roller 2 Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -10.062017,
+        6.693007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 2 Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        -12.5625,
+        -10.062,
+        7.442507
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            -0.000493,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 2 Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -10.93775,
+        -10.061608,
+        7.442538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 2 Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        12.49975,
+        -10.061608,
+        7.442538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 2 Right Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938- 2.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        12.5625,
+        -10.062,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Floor Roller 2 Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        12.6875,
+        -10.062287,
+        7.442525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        0.000269063
+      ]
+    },
+    "Floor Roller 2 Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -12.49975,
+        -10.062392,
+        7.442538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 2 Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.437781,
+        -10.061983,
+        8.192007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 2 Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        10.844,
+        -10.061851,
+        7.442746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 2 Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        10.8445,
+        -10.062281,
+        7.442524
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 2 Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.437219,
+        -10.062017,
+        6.693007
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Floor Roller 2 Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        10.93775,
+        -10.062392,
+        7.442538
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.997049174,
+        -0.076765511
+      ]
+    },
+    "Floor Roller 2 Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -10.8445,
+        -10.061719,
+        7.442524
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Floor Roller 2 Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_5_8_X_0_031"
+      },
+      "at": [
+        -10.844,
+        -10.062149,
+        7.442746
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.751218605,
+        0.660053489
+      ]
+    },
+    "Floor Roller 2 Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped.step",
+      "color": "#404040",
+      "at": [
+        12.5625,
+        -10.062,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            0.000493,
+            -0.3095
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      }
+    },
+    "Floor Roller 2 Left Shaft": {
+      "step": "step/1-2- Rounded Hex (13.75mm OD)-1.938-.step",
+      "color": "#2d2d2d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            -1.6875
+          ]
+        }
+      },
+      "at": [
+        -11.125,
+        -10.062,
+        7.442507
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Floor Roller 2 Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -12.6875,
+        -10.062287,
+        7.44249
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999964,
+        -0.000269063
+      ]
+    },
+    "Roller Gearbox Standoff 4": {
+      "step": "step/Roller Indexer Gearbox Standoff.step",
+      "color": "#323232",
+      "at": [
+        0,
+        0.355979,
+        -1.58068
+      ]
+    }
+  },
+  "folders": {
+    "Floor Roller 1": [
+      "Floor Roller 1 Spacer",
+      "Floor Roller 1 Screw",
+      "Floor Roller 1 Right 24t Pulley",
+      "Floor Roller 1 Left Shaft",
+      "Floor Roller 1 Right Shaft",
+      "Floor Roller 1 Washer",
+      "Floor Roller 1 Screw 2",
+      "Floor Roller 1 Tube",
+      "Floor Roller 1 Left 24t Pulley",
+      "Floor Roller 1 Screw 3",
+      "Floor Roller 1 Bearing",
+      "Floor Roller 1 Spacer 2",
+      "Floor Roller 1 Bearing 2",
+      "Floor Roller 1 Screw 4",
+      "Floor Roller 1 Screw 5",
+      "Floor Roller 1 Bearing 3",
+      "Floor Roller 1 Bearing 4",
+      "Floor Roller 1 Screw 6",
+      "Floor Roller 1 Washer 2"
+    ],
+    "Floor Roller 2": [
+      "Floor Roller 2 Screw",
+      "Floor Roller 2 Tube",
+      "Floor Roller 2 Screw 2",
+      "Floor Roller 2 Left 24t Pulley",
+      "Floor Roller 2 Bearing",
+      "Floor Roller 2 Bearing 2",
+      "Floor Roller 2 Right Shaft",
+      "Floor Roller 2 Spacer",
+      "Floor Roller 2 Bearing 3",
+      "Floor Roller 2 Screw 3",
+      "Floor Roller 2 Washer",
+      "Floor Roller 2 Screw 4",
+      "Floor Roller 2 Screw 5",
+      "Floor Roller 2 Bearing 4",
+      "Floor Roller 2 Screw 6",
+      "Floor Roller 2 Washer 2",
+      "Floor Roller 2 Right 24t Pulley",
+      "Floor Roller 2 Left Shaft",
+      "Floor Roller 2 Spacer 2"
+    ],
+    "Floor Roller 3": [
+      "Floor Roller 3 Bearing",
+      "Floor Roller 3 Right 24t Pulley",
+      "Floor Roller 3 Left Shaft",
+      "Floor Roller 3 Screw",
+      "Floor Roller 3 Washer",
+      "Floor Roller 3 Screw 2",
+      "Floor Roller 3 Bearing 2",
+      "Floor Roller 3 Bearing 3",
+      "Floor Roller 3 Left 24t Pulley",
+      "Floor Roller 3 Right Shaft",
+      "Floor Roller 3 Screw 3",
+      "Floor Roller 3 Tube",
+      "Floor Roller 3 Screw 4",
+      "Floor Roller 3 Spacer",
+      "Floor Roller 3 Screw 5",
+      "Floor Roller 3 Spacer 2",
+      "Floor Roller 3 Screw 6",
+      "Floor Roller 3 Washer 2",
+      "Floor Roller 3 Bearing 4"
+    ],
+    "Floor Roller 4": [
+      "Floor Roller 4 Spacer",
+      "Floor Roller 4 Spacer 2",
+      "Floor Roller 4 Bearing",
+      "Floor Roller 4 Screw",
+      "Floor Roller 4 Right Shaft",
+      "Floor Roller 4 Screw 2",
+      "Floor Roller 4 Left 24t Pulley",
+      "Floor Roller 4 Washer",
+      "Floor Roller 4 Screw 3",
+      "Floor Roller 4 Screw 4",
+      "Floor Roller 4 Screw 5",
+      "Floor Roller 4 Washer 2",
+      "Floor Roller 4 Bearing 2",
+      "Floor Roller 4 Bearing 3",
+      "Floor Roller 4 Left Shaft",
+      "Floor Roller 4 Right 24t Pulley",
+      "Floor Roller 4 Screw 6",
+      "Floor Roller 4 Tube",
+      "Floor Roller 4 Bearing 4"
+    ],
+    "Floor Roller 5": [
+      "Floor Roller 5 Screw",
+      "Floor Roller 5 Bearing",
+      "Floor Roller 5 Right 24t Pulley",
+      "Floor Roller 5 Left Shaft",
+      "Floor Roller 5 Screw 2",
+      "Floor Roller 5 Spacer",
+      "Floor Roller 5 Screw 3",
+      "Floor Roller 5 Screw 4",
+      "Floor Roller 5 Tube",
+      "Floor Roller 5 Bearing 2",
+      "Floor Roller 5 Washer",
+      "Floor Roller 5 Screw 5",
+      "Floor Roller 5 Bearing 3",
+      "Floor Roller 5 Bearing 4",
+      "Floor Roller 5 Screw 6",
+      "Floor Roller 5 Washer 2",
+      "Floor Roller 5 Spacer 2",
+      "Floor Roller 5 Right Shaft",
+      "Floor Roller 5 Left 24t Pulley"
+    ],
+    "Floor Roller 6": [
+      "Floor Roller 6 Left 24t Pulley",
+      "Floor Roller 6 Bearing",
+      "Floor Roller 6 Bearing 2",
+      "Floor Roller 6 Spacer",
+      "Floor Roller 6 Spacer 2",
+      "Floor Roller 6 Bearing 3",
+      "Floor Roller 6 Screw",
+      "Floor Roller 6 Tube",
+      "Floor Roller 6 Screw 2",
+      "Floor Roller 6 Bearing 4",
+      "Floor Roller 6 Screw 3",
+      "Floor Roller 6 Washer",
+      "Floor Roller 6 Right 24t Pulley",
+      "Floor Roller 6 Left Shaft",
+      "Floor Roller 6 Screw 4",
+      "Floor Roller 6 Washer 2",
+      "Floor Roller 6 Screw 5",
+      "Floor Roller 6 Right Shaft",
+      "Floor Roller 6 Screw 6"
+    ],
+    "Floor Roller 7": [
+      "Floor Roller 7 Tube",
+      "Floor Roller 7 Bearing",
+      "Floor Roller 7 Left Shaft",
+      "Floor Roller 7 Right 24t Pulley",
+      "Floor Roller 7 Screw",
+      "Floor Roller 7 Bearing 2",
+      "Floor Roller 7 Bearing 3",
+      "Floor Roller 7 Screw 2",
+      "Floor Roller 7 Washer",
+      "Floor Roller 7 Screw 3",
+      "Floor Roller 7 Spacer",
+      "Floor Roller 7 Screw 4",
+      "Floor Roller 7 Right Shaft",
+      "Floor Roller 7 Left 24t Pulley",
+      "Floor Roller 7 Screw 5",
+      "Floor Roller 7 Bearing 4",
+      "Floor Roller 7 Washer 2",
+      "Floor Roller 7 Screw 6",
+      "Floor Roller 7 Spacer 2"
+    ],
+    "Floor Roller 8": [
+      "Floor Roller 8 Screw",
+      "Floor Roller 8 Right 24t Pulley",
+      "Floor Roller 8 Left Shaft",
+      "Floor Roller 8 Bearing",
+      "Floor Roller 8 Bearing 2",
+      "Floor Roller 8 Tube",
+      "Floor Roller 8 Bearing 3",
+      "Floor Roller 8 Spacer",
+      "Floor Roller 8 Screw 2",
+      "Floor Roller 8 Screw 3",
+      "Floor Roller 8 Spacer 2",
+      "Floor Roller 8 Washer",
+      "Floor Roller 8 Screw 4",
+      "Floor Roller 8 Screw 5",
+      "Floor Roller 8 Left 24t Pulley",
+      "Floor Roller 8 Bearing 4",
+      "Floor Roller 8 Screw 6",
+      "Floor Roller 8 Washer 2",
+      "Floor Roller 8 Right Shaft"
+    ],
+    "Floor Roller 9": [
+      "Floor Roller 9 Right 24t Pulley",
+      "Floor Roller 9 Left Shaft",
+      "Floor Roller 9 Bearing",
+      "Floor Roller 9 Bearing 2",
+      "Floor Roller 9 Screw",
+      "Floor Roller 9 Tube",
+      "Floor Roller 9 Bearing 3",
+      "Floor Roller 9 Spacer",
+      "Floor Roller 9 Spacer 2",
+      "Floor Roller 9 Right Shaft",
+      "Floor Roller 9 Washer",
+      "Floor Roller 9 Screw 2",
+      "Floor Roller 9 Bearing 4",
+      "Floor Roller 9 Screw 3",
+      "Floor Roller 9 Screw 4",
+      "Floor Roller 9 Screw 5",
+      "Floor Roller 9 Left 24t Pulley",
+      "Floor Roller 9 Screw 6",
+      "Floor Roller 9 Washer 2"
+    ],
+    "Hopper Walls": [
+      "Hopper Guide Wall",
+      "Roller Support Shim",
+      "Top Roller Mount",
+      "Side Plate Nut Strip",
+      "Roller Support Plate"
+    ],
+    "Lower Idler Shaft": [
+      "Lower Idler 36t Gear",
+      "Lower Idler Bearing",
+      "Lower Idler Bearing 2",
+      "Lower Idler Shaft End Screw",
+      "Lower Idler Shaft",
+      "Lower Idler Shaft End Screw 2"
+    ],
+    "Lower Output Shaft": [
+      "Lower Output Shaft",
+      "Lower Output 24t Pulley",
+      "Lower Output Bearing",
+      "Lower Output Shaft End Screw",
+      "Lower Output Shaft End Screw 2",
+      "Lower Output 36t Gear",
+      "Lower Output Bearing 2"
+    ],
+    "Roller Gearbox": [
+      "Roller Motor Spacer",
+      "Roller Gearbox Plate",
+      "Roller Gearbox Screw",
+      "Roller Gearbox Screw 2",
+      "Roller Motor Screw",
+      "Roller Gearbox Screw 3",
+      "Roller Motor Screw 2",
+      "Roller Motor Screw 3",
+      "14t Roller Motor Gear",
+      "Roller Motor",
+      "Roller Gearbox Screw 4",
+      "Roller Gearbox Standoff",
+      "Roller Gearbox Standoff 2",
+      "Roller Gearbox Standoff 3",
+      "Roller Gearbox Standoff 4"
+    ],
+    "Top Roller 1": [
+      "Top Roller 1 Bearing",
+      "Top Roller 1 Left Shaft",
+      "Top Roller 1 Right 24t Pulley",
+      "Top Roller 1 Screw",
+      "Top Roller 1 Bearing 2",
+      "Top Roller 1 Tube",
+      "Top Roller 1 Spacer",
+      "Top Roller 1 Screw 2",
+      "Top Roller 1 Bearing 3",
+      "Top Roller 1 Right Shaft",
+      "Top Roller 1 Screw 3",
+      "Top Roller 1 Bearing 4",
+      "Top Roller 1 Washer",
+      "Top Roller 1 Screw 4",
+      "Top Roller 1 Screw 5",
+      "Top Roller 1 Washer 2",
+      "Top Roller 1 Screw 6",
+      "Top Roller 1 Left 24t Pulley",
+      "Top Roller 1 Spacer 2"
+    ],
+    "Top Roller 2": [
+      "Top Roller 2 Right 24t Pulley",
+      "Top Roller 2 Bearing",
+      "Top Roller 2 Left Shaft",
+      "Top Roller 2 Right Shaft",
+      "Top Roller 2 Left 24t Pulley",
+      "Top Roller 2 Screw",
+      "Top Roller 2 Spacer",
+      "Top Roller 2 Screw 2",
+      "Top Roller 2 Spacer 2",
+      "Top Roller 2 Bearing 2",
+      "Top Roller 2 Screw 3",
+      "Top Roller 2 Bearing 3",
+      "Top Roller 2 Screw 4",
+      "Top Roller 2 Washer",
+      "Top Roller 2 Screw 5",
+      "Top Roller 2 Bearing 4",
+      "Top Roller 2 Washer 2",
+      "Top Roller 2 Screw 6",
+      "Top Roller 2 Tube"
+    ],
+    "Upper Idler Shaft": [
+      "Upper Idler Bearing",
+      "Upper Idler Shaft End Screw",
+      "Upper Idler Shaft End Screw 2",
+      "Upper Idler 36t Gear",
+      "Upper Idler Shaft",
+      "Upper Idler Bearing 2"
+    ],
+    "Upper Output Shaft": [
+      "Upper Output 24t Pulley",
+      "Upper Output Bearing",
+      "Upper Output Shaft End Screw",
+      "Upper Output Shaft End Screw 2",
+      "Upper Output Shaft",
+      "Upper Output 36t Gear",
+      "Upper Output Bearing 2"
+    ],
+    "Upright Roller": [
+      "Upright Roller 12t Pulley",
+      "Upright Roller Motor Standoff",
+      "Upright Roller Motor",
+      "Upright Roller Motor Standoff 2",
+      "Upright Roller Motor Standoff 3",
+      "Upright Roller Spacer",
+      "Upright Roller Spacer 2",
+      "Upright Roller Tube",
+      "Upright Roller Upper 24t Pulley",
+      "Upright Roller Lower Shaft",
+      "Upright Roller Lower End Cap",
+      "Upright Roller Upper Shaft",
+      "Upright Roller Screw",
+      "Upright Roller Screw 2",
+      "Upright Roller Bearing",
+      "Upright Roller Bearing 2",
+      "Upright Roller Bearing 3",
+      "Upright Roller Screw 3",
+      "Upright Roller Bearing 4",
+      "Upright Roller Screw 4",
+      "Upright Roller Washer",
+      "Upright Roller Screw 5",
+      "Upright Roller Washer 2",
+      "Upright Roller Screw 6"
+    ]
+  },
+  "runs": {
+    "45t Belt": {
+      "type": "belt",
+      "around": [
+        "Upright Roller 12t Pulley",
+        "Upright Roller Upper 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "45t Belt 2": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 1 Left 24t Pulley",
+        "Floor Roller 2 Left 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "45t Belt 3": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 7 Left 24t Pulley",
+        "Floor Roller 8 Left 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "90t Belt": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 9 Right 24t Pulley",
+        "Lower Output 24t Pulley"
+      ],
+      "buy": {
+        "name": "90T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 90
+    },
+    "45t Belt 4": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 4 Right 24t Pulley",
+        "Floor Roller 5 Right 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "45t Belt 5": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 6 Right 24t Pulley",
+        "Floor Roller 7 Right 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "45t Belt 6": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 5 Left 24t Pulley",
+        "Floor Roller 6 Left 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "80t Belt": {
+      "type": "belt",
+      "around": [
+        "Top Roller 2 Right 24t Pulley",
+        "Upper Output 24t Pulley"
+      ],
+      "buy": {
+        "name": "80T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 80
+    },
+    "45t Belt 7": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 2 Right 24t Pulley",
+        "Floor Roller 3 Right 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "45t Belt 8": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 8 Right 24t Pulley.innerBelt",
+        "Floor Roller 9 Right 24t Pulley.innerBelt"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "45t Belt 9": {
+      "type": "belt",
+      "around": [
+        "Floor Roller 3 Left 24t Pulley",
+        "Floor Roller 4 Left 24t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "50t Belt": {
+      "type": "belt",
+      "around": [
+        "Top Roller 1 Left 24t Pulley",
+        "Top Roller 2 Left 24t Pulley"
+      ],
+      "buy": {
+        "name": "50T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 50
+    }
+  }
+}

@@ -507,7 +507,9 @@ function cablePart(
         {
             diameter,
             band: { pitch: diameter, inside: half, outside: half },
-            looks: { color: isElastic ? "#c98f4e" : "#f2f2ee" },
+            looks: {
+                color: run.color ?? (isElastic ? "#c98f4e" : "#f2f2ee")
+            },
             name: (needed) =>
                 isElastic
                     ? `Elastic, ${length(diameter, units)} across, ${length(rest, units)} long at rest`

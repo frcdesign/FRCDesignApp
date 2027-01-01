@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "name": "Intake",
+  "units": "in",
+  "kind": "mechanism",
+  "poses": {
+    "Out": {
+      "Slide": 12.0,
+      "Kicker Bar": 125.0
+    }
+  },
+  "parts": {
+    "Base": {
+      "assembly": "Intake Base.assembly.json"
+    },
+    "Slide": {
+      "assembly": "Intake Slide.assembly.json",
+      "at": [
+        0.0,
+        -1.40889,
+        11.105829
+      ],
+      "zAxis": [
+        0.0,
+        -0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "moves": {
+        "type": "slide",
+        "axis": "z",
+        "range": [
+          0,
+          12.0
+        ]
+      }
+    },
+    "Kicker Bar": {
+      "assembly": "Intake Bar.assembly.json",
+      "at": [
+        0.0,
+        -12.125,
+        7.443
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.573576436,
+        -0.819152044
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "z",
+        "range": [
+          0,
+          125.0
+        ]
+      }
+    }
+  }
+}

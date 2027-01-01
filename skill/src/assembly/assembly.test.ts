@@ -106,6 +106,7 @@ import {
     within,
     WORLD
 } from "./frames.ts";
+import { ropePath } from "./rope-path.ts";
 import { Fitter } from "./fit.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
@@ -7437,6 +7438,25 @@ describe("parts the operations make", () => {
                 expect.closeTo(1.9375, 2),
                 expect.closeTo(14.0625, 2)
             ]);
+        });
+
+        it("bends around something wide in more pieces", () => {
+            const origin = (x: number, y: number) => ({
+                ...WORLD,
+                origin: [x, y, 0] as Vec3
+            });
+            const pieces = (radius: number) =>
+                ropePath(
+                    [
+                        origin(-2 * radius, -radius),
+                        origin(0, 0),
+                        origin(-2 * radius, radius)
+                    ],
+                    [0, radius, 0],
+                    3
+                ).wheels[1].pieces;
+            expect(pieces(20)).toBe(12);
+            expect(pieces(150)).toBeGreaterThan(18);
         });
 
         it("finds one that would have to stretch", () => {

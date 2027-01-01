@@ -1,0 +1,926 @@
+{
+  "format": 1,
+  "name": "Hood",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Roller Drive Shaft": {
+      "step": "step/1-2- Rounded Hex (1.625- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.875448,
+            2.937482,
+            20.947484
+          ],
+          "zAxis": [
+            0.999999991,
+            -0.000135146,
+            0
+          ],
+          "xAxis": [
+            -6.967e-06,
+            -0.051561806,
+            -0.998669805
+          ]
+        }
+      },
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Hood Roller Gearbox Plate": {
+      "step": "step/Hood Roller Gearbox Plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Hood Roller 24t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T24_ALUMINUM"
+      },
+      "at": [
+        -6.977762,
+        -1.605247,
+        -3.904687
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.890632672,
+        0.454723464,
+        0.000120373
+      ]
+    },
+    "Left Hood Spacer": {
+      "step": "step/3DP Hood Spacer.step",
+      "color": "#323232",
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Hood Gear Sector": {
+      "step": "step/45T 10DP Hood Rack Gear.step",
+      "color": "#323232",
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.25,
+            9.0604,
+            18.5
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 145,
+        "pitch": 10,
+        "axis": "axis"
+      },
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Right Hood Spacer": {
+      "step": "step/3DP Hood Spacer Cutout.step",
+      "color": "#323232",
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Left Hood Plate": {
+      "step": "step/Left Hood Arm Plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Roller Drive 24t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM"
+      },
+      "at": [
+        -6.122989,
+        -2.447483,
+        -3.904802
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.890638014,
+        0.454713002,
+        0.000120373
+      ]
+    },
+    "Right Hood Plate": {
+      "step": "step/Right Hood Arm Plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Hood Roller Shaft": {
+      "step": "step/3-8- Rounded Hex (8.125- L, 10.25mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -10.938064,
+            2.083664,
+            20.105247
+          ],
+          "zAxis": [
+            0.999999991,
+            -0.000135154,
+            0
+          ],
+          "xAxis": [
+            -6.97e-06,
+            -0.051566438,
+            -0.998669566
+          ]
+        }
+      },
+      "at": [
+        -9.0604,
+        18.5,
+        -7.25
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Right Hood Pivot Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        1e-05,
+        0.0,
+        -3.627755
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.454754548,
+        -0.890616807,
+        6.1462e-05
+      ]
+    },
+    "Hood Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "SUSHI",
+        "bore": "HEX_3_8",
+        "durometer": "A60"
+      },
+      "at": [
+        -6.977235,
+        -1.605247,
+        0.000563
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.051557998,
+        0.998670002,
+        6.968e-06
+      ]
+    },
+    "Hood Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -7.053425,
+        -2.539448,
+        3.625074
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.839048774,
+        -0.544056194,
+        0.000113401
+      ]
+    },
+    "Hood Roller Gearbox Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "0.625 in",
+        "color": "323232"
+      },
+      "at": [
+        -6.049539,
+        -1.442201,
+        -4.249562
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.83920369,
+        -0.543817207,
+        0.000113422
+      ]
+    },
+    "Hood Cross Rod": {
+      "step": "step/Hood Rack Shaft.step",
+      "color": "#323232",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.4375,
+            -5.165688,
+            5.383477
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.881919602,
+            0.471399846
+          ]
+        }
+      },
+      "at": [
+        -3.014509,
+        3.849659,
+        2.8e-05
+      ],
+      "zAxis": [
+        0.051562668,
+        -0.998669761,
+        -6.969e-06
+      ],
+      "xAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ]
+    },
+    "Roller Drive Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -6.122918,
+        -2.447484,
+        -3.374552
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        0.45470365,
+        0.890642794,
+        -6.1455e-05
+      ]
+    },
+    "Hood Wheel 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "SUSHI",
+        "bore": "HEX_3_8",
+        "durometer": "A60"
+      },
+      "at": [
+        -6.97737,
+        -1.605247,
+        -0.999437
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.051557998,
+        0.998670002,
+        6.968e-06
+      ]
+    },
+    "Hood Wheel 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "SUSHI",
+        "bore": "HEX_3_8",
+        "durometer": "A60"
+      },
+      "at": [
+        -6.9771,
+        -1.605247,
+        1.000563
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.051567337,
+        0.99866952,
+        6.97e-06
+      ]
+    },
+    "Hood Cross Rod 2": {
+      "step": "step/Hood Rack Shaft.step",
+      "color": "#323232",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.4375,
+            -5.165688,
+            5.383477
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.881919602,
+            0.471399846
+          ]
+        }
+      },
+      "at": [
+        -2.172931,
+        3.103087,
+        -8.6e-05
+      ],
+      "zAxis": [
+        0.051562668,
+        -0.998669761,
+        -6.969e-06
+      ],
+      "xAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ]
+    },
+    "Hood Roller Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -6.97803,
+        -1.604706,
+        3.627938
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.376279721,
+        -0.926506109,
+        5.0856e-05
+      ]
+    },
+    "Roller Drive Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -6.123053,
+        -2.447484,
+        -4.376927
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.454754548,
+        -0.890616807,
+        6.1462e-05
+      ]
+    },
+    "Roller Drive 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -6.123394,
+        -2.447209,
+        -4.718302
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        0.839092151,
+        0.543989291,
+        -0.000113407
+      ]
+    },
+    "Hood Roller Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -6.976736,
+        -1.605247,
+        3.688063
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        0.45470365,
+        0.890642794,
+        -6.1455e-05
+      ]
+    },
+    "Hood Roller Gearbox Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "0.625 in",
+        "color": "323232"
+      },
+      "at": [
+        -7.054508,
+        -2.539418,
+        -4.249426
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.83920369,
+        -0.543817207,
+        0.000113422
+      ]
+    },
+    "Hood Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -7.054493,
+        -2.539698,
+        -4.373926
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.890618544,
+        0.454751134,
+        0.000120371
+      ]
+    },
+    "Hood Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -7.895004,
+        -1.792875,
+        3.625187
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.839048774,
+        -0.544056194,
+        0.000113401
+      ]
+    },
+    "Roller Drive Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -6.123137,
+        -2.447484,
+        -4.999552
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        0.544011458,
+        -0.839077784,
+        -7.3525e-05
+      ]
+    },
+    "Hood Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        -6.049523,
+        -1.442481,
+        -4.374062
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.890623368,
+        0.454741687,
+        0.000120371
+      ]
+    },
+    "Roller Drive Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -6.122926,
+        -2.447484,
+        -3.434677
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.54405941,
+        0.839046693,
+        7.3532e-05
+      ]
+    },
+    "Left Hood Pivot Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        0.00099,
+        0.0,
+        3.626995
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.54405941,
+        0.839046693,
+        7.3532e-05
+      ]
+    },
+    "Hood Roller Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -6.977834,
+        -1.605247,
+        -4.436937
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        0.544011458,
+        -0.839077784,
+        -7.3525e-05
+      ]
+    },
+    "Hood Roller Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -6.979049,
+        -1.605917,
+        -4.376812
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.469698039,
+        0.882827134,
+        6.3482e-05
+      ]
+    },
+    "Hood Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -7.89597,
+        -1.793125,
+        -3.623813
+      ],
+      "zAxis": [
+        -0.000135154,
+        0.0,
+        -0.999999991
+      ],
+      "xAxis": [
+        -0.890618544,
+        0.454751134,
+        0.000120371
+      ]
+    },
+    "Hood Roller Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -6.978985,
+        -1.604706,
+        -3.434562
+      ],
+      "zAxis": [
+        0.000135154,
+        0.0,
+        0.999999991
+      ],
+      "xAxis": [
+        -0.376279721,
+        -0.926506109,
+        5.0856e-05
+      ]
+    }
+  },
+  "folders": {
+    "Hood Backspin Roller": [
+      "Hood Roller 24t Gear",
+      "Hood Roller Shaft",
+      "Hood Wheel",
+      "Hood Wheel 2",
+      "Hood Wheel 3",
+      "Hood Roller Bearing",
+      "Hood Roller Shaft End Screw",
+      "Hood Roller Shaft End Screw 2",
+      "Hood Roller Bearing 2",
+      "Hood Roller Bearing 3"
+    ],
+    "Hood Roller Drive Shaft": [
+      "Roller Drive Shaft",
+      "Roller Drive 24t Gear",
+      "Roller Drive Shaft End Screw",
+      "Roller Drive Bearing",
+      "Roller Drive 18t Pulley",
+      "Roller Drive Shaft End Screw 2",
+      "Roller Drive Bearing 2"
+    ]
+  }
+}

@@ -428,6 +428,8 @@ trying it with the real piece and a wheel on a board. A roller drawn as a `cylin
   [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
   the carriage, around the screw beside it, whose washer clamps the rope, over the second stage's top pulley, through a clamp on the
   base, and back under the bottom pulley to another screw and cam.
+  A hose of wires to a turret is a `cable` too, in a `color` of its own (`#1c1c1c`). A rope goes less than once around each thing, so for
+  a turret that turns further, tie it halfway: a small part with `follows` at a `ratio` of 0.5, listed between the turret and itself again.
 - A `belt` can have two ends too, such as one clamped to an elevator's carriage: `ends`, `radius`, `ways` and `fixedTo` work as they do for
   a `cable`, with its `size` and `width`. It's drawn flat on each pulley, and listed by its length.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its

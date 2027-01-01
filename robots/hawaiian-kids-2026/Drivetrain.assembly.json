@@ -1,0 +1,1210 @@
+{
+  "format": 1,
+  "name": "Drivetrain",
+  "units": "in",
+  "kind": "drivetrain",
+  "parts": {
+    "Network Switch": {
+      "part": "electronics/brainboxesSwitch",
+      "at": [
+        10.248031,
+        0.898313,
+        3.75
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Back Frame Rail": {
+      "step": "step/Dt back framerail.step",
+      "color": "#e6e6e6"
+    },
+    "Left Cross Rail": {
+      "step": "step/Crossbrace left.step",
+      "color": "#e6e6e6"
+    },
+    "Right Cover": {
+      "step": "step/Right Cover.step",
+      "color": "#323232"
+    },
+    "Main Breaker": {
+      "part": "electronics/mainBreaker",
+      "at": [
+        -5.375,
+        11.5,
+        8.96375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.999999988,
+        0,
+        0.000158112
+      ]
+    },
+    "Lower Battery Plate": {
+      "step": "step/Bottom Battery Plate.step",
+      "color": "#eaeaea"
+    },
+    "Left Cover": {
+      "step": "step/Left Cover.step",
+      "color": "#323232"
+    },
+    "RoboRIO": {
+      "part": "electronics/roboRio",
+      "at": [
+        0.6855,
+        5.5,
+        3.75
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Belly Pan": {
+      "step": "step/Brainpan.step",
+      "color": "#e6e6e6"
+    },
+    "Left Frame Rail": {
+      "step": "step/Dt left framerail.step",
+      "color": "#e6e6e6"
+    },
+    "Upper Battery Plate": {
+      "step": "step/Top Battery Plate.step",
+      "color": "#eaeaea"
+    },
+    "Front Frame Rail": {
+      "step": "step/Dt front framerail.step",
+      "color": "#e6e6e6"
+    },
+    "Main Breaker Plate": {
+      "step": "step/Main Breaker Plate.step",
+      "color": "#eaeaea"
+    },
+    "Right Frame Rail": {
+      "step": "step/Dt right framerail.step",
+      "color": "#e6e6e6"
+    },
+    "Pigeon": {
+      "part": "sensors/pigeon",
+      "at": [
+        0.004252,
+        0.0,
+        3.245
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Battery": {
+      "part": "electronics/battery",
+      "at": [
+        0,
+        -11.997401,
+        3.249498
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Cross Rail": {
+      "step": "step/Crossbrace right.step",
+      "color": "#e6e6e6"
+    },
+    "Center Cover": {
+      "step": "step/Center Cover.step",
+      "color": "#323232"
+    },
+    "Back Panel": {
+      "step": "step/HMI Plate.step",
+      "color": "#eaeaea"
+    },
+    "Battery Plate Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.625252,
+        -12.500125,
+        1.6255
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865998314,
+        0.500046919,
+        0
+      ]
+    },
+    "Cover Rivet Nut": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        3.833375,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Battery Plate Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -4.124748,
+        -5.500125,
+        1.6255
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865998314,
+        0.500046919,
+        0
+      ]
+    },
+    "Battery Plate Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4.125252,
+        -5.500125,
+        1.6255
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865998314,
+        0.500046919,
+        0
+      ]
+    },
+    "Cover Rivet Nut 2": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        8.468792,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 3": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        2.802125,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "CANdle": {
+      "part": "electronics/candle",
+      "at": [
+        -5.375,
+        12.875394,
+        12.484375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Battery Connector": {
+      "part": "electronics/batteryConnector",
+      "at": [
+        -1.43687,
+        -1.804956,
+        2.624077
+      ],
+      "zAxis": [
+        0.573576436,
+        -0.819152044,
+        0.0
+      ],
+      "xAxis": [
+        0.469696804,
+        0.328885243,
+        0.819279812
+      ]
+    },
+    "Cover Rivet Nut 4": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        2.802125,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 5": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        5.635459,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 6": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        13.499716,
+        -6.249958,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 7": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        5.635459,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 8": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        3.833375,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cross Rail Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -4.125,
+        -11.995,
+        2.75
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Cover Rivet Nut 9": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        1.000042,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Left Mini Power Module": {
+      "part": "electronics/miniPowerModule",
+      "at": [
+        -8.685,
+        -4.75,
+        3.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Cover Rivet Nut 10": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        6.666709,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 11": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        -4.499958,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 12": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        4.2e-05,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cross Rail Plug 2": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        4.125,
+        11.995,
+        2.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Cover Rivet Nut 13": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -13.500284,
+        6.250042,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 14": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        8.468792,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 15": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -13.500284,
+        -6.249958,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 16": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        -4.499958,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Battery Plate Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -4.125252,
+        -5.499875,
+        4.8745
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.865987567,
+        -0.500065529,
+        0
+      ]
+    },
+    "Cross Rail Plug 3": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        4.125,
+        -11.995,
+        2.75
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Battery Plate Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -3.624748,
+        -12.500125,
+        1.6255
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865998314,
+        0.500046919,
+        0
+      ]
+    },
+    "Cross Rail Plug 4": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -4.125,
+        11.995,
+        2.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Cover Rivet Nut 17": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        13.499716,
+        6.250042,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 18": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        1.000042,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Battery Plate Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -4.125252,
+        -12.500125,
+        3.6255
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.865987567,
+        0.500065529,
+        0
+      ]
+    },
+    "Cover Rivet Nut 19": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        -4.125284,
+        6.666709,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Cover Rivet Nut 20": {
+      "part": "hardware/insert",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RIVET_NUT",
+        "thread": "NO_10_32"
+      },
+      "at": [
+        4.124716,
+        4.2e-05,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.538536791,
+        0.842601997,
+        0
+      ]
+    },
+    "Right Mini Power Module": {
+      "part": "electronics/miniPowerModule",
+      "at": [
+        10.5,
+        -4.75,
+        3.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Power Distribution Panel": {
+      "part": "electronics/powerDistributionPanel",
+      "at": [
+        -8.685,
+        2.092467,
+        3.750079
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Right Swerve": {
+      "part": "swerves/mk5n",
+      "choices": {
+        "moduleType": "B",
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X44",
+        "lPlate": "CORNER_BLOCK",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        13.5,
+        -12.5,
+        3.625
+      ]
+    },
+    "Back Right Swerve": {
+      "part": "swerves/mk5n",
+      "choices": {
+        "moduleType": "A",
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X44",
+        "lPlate": "CORNER_BLOCK",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        13.5,
+        12.5,
+        3.625
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Back Left Swerve": {
+      "part": "swerves/mk5n",
+      "choices": {
+        "moduleType": "B",
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X44",
+        "lPlate": "CORNER_BLOCK",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -13.5,
+        12.5,
+        3.625
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Front Left Swerve": {
+      "part": "swerves/mk5n",
+      "choices": {
+        "moduleType": "A",
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X44",
+        "lPlate": "CORNER_BLOCK",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -13.5,
+        -12.5,
+        3.625
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Breaker Plate Standoff": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_25",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -4.0,
+        11.5,
+        7.849
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Breaker Plate Standoff 2": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_25",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -4.0,
+        11.5,
+        10.079
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Breaker Plate Standoff 3": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_25",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -6.75,
+        11.5,
+        7.849
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Breaker Plate Standoff 4": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "MCMASTER",
+        "shape": "HEX",
+        "outside": "IN_0_25",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -6.75,
+        11.5,
+        10.079
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "folders": {
+    "Back Panel": [
+      "Main Breaker",
+      "Main Breaker Plate",
+      "Back Panel",
+      "CANdle"
+    ],
+    "Battery": [
+      "Lower Battery Plate",
+      "Upper Battery Plate",
+      "Battery",
+      "Battery Plate Screw",
+      "Battery Plate Screw 2",
+      "Battery Plate Screw 3",
+      "Battery Connector",
+      "Battery Plate Screw 4",
+      "Battery Plate Screw 5",
+      "Battery Plate Screw 6"
+    ],
+    "Covers": [
+      "Right Cover",
+      "Left Cover",
+      "Center Cover",
+      "Cover Rivet Nut",
+      "Cover Rivet Nut 2",
+      "Cover Rivet Nut 3",
+      "Cover Rivet Nut 4",
+      "Cover Rivet Nut 5",
+      "Cover Rivet Nut 6",
+      "Cover Rivet Nut 7",
+      "Cover Rivet Nut 8",
+      "Cover Rivet Nut 9",
+      "Cover Rivet Nut 10",
+      "Cover Rivet Nut 11",
+      "Cover Rivet Nut 12",
+      "Cover Rivet Nut 13",
+      "Cover Rivet Nut 14",
+      "Cover Rivet Nut 15",
+      "Cover Rivet Nut 16",
+      "Cover Rivet Nut 17",
+      "Cover Rivet Nut 18",
+      "Cover Rivet Nut 19",
+      "Cover Rivet Nut 20"
+    ],
+    "Electronics": [
+      "Network Switch",
+      "RoboRIO",
+      "Pigeon",
+      "Left Mini Power Module",
+      "Right Mini Power Module",
+      "Power Distribution Panel"
+    ],
+    "Frame": [
+      "Back Frame Rail",
+      "Left Cross Rail",
+      "Belly Pan",
+      "Left Frame Rail",
+      "Front Frame Rail",
+      "Right Frame Rail",
+      "Right Cross Rail",
+      "Cross Rail Plug",
+      "Cross Rail Plug 2",
+      "Cross Rail Plug 3",
+      "Cross Rail Plug 4"
+    ],
+    "Main Breaker": [
+      "Breaker Plate Standoff 4",
+      "Breaker Plate Standoff 3",
+      "Breaker Plate Standoff 2",
+      "Breaker Plate Standoff"
+    ],
+    "Swerves": [
+      "Front Left Swerve",
+      "Back Left Swerve",
+      "Back Right Swerve",
+      "Front Right Swerve"
+    ]
+  }
+}
