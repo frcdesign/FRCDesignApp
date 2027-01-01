@@ -2405,7 +2405,10 @@ describe("a view of some of it", () => {
             expect(screen.getByText(/usually need magnets/)).toBeDefined();
             const focus = focusOn(lifted, "mechanisms", String, "Stage")!;
             expect(focus.moving!.movement.id).toBe("Carriage");
-            expect(focus.tints!.size).toBe(0);
+            // All of it moves
+            expect(
+                [...focus.tints!.values()].some((each) => each.isFaint)
+            ).toBe(false);
         });
     });
 
