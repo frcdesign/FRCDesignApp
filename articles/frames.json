@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "picture": {
@@ -358,7 +358,26 @@
                             "around": [
                                 "Drivetrain/Front 2x1 Frame Tube",
                                 "Drivetrain/Back 2x1 Frame Tube",
-                                "Elevator"
+                                "Elevator/Base/Left Base Tube",
+                                "Elevator/Base/Right Base Tube",
+                                "Elevator/Base/Left Upright Tube",
+                                "Elevator/Base/Right Upright Tube",
+                                "Elevator/Base/Front Left Base Gusset",
+                                "Elevator/Base/Front Right Base Gusset",
+                                "Elevator/Base/Back Left Base Gusset",
+                                "Elevator/Base/Back Right Base Gusset",
+                                "Elevator/Base/Button Screw 3",
+                                "Elevator/Base/Button Screw 4",
+                                "Elevator/Base/Button Screw 6",
+                                "Elevator/Base/Button Screw 7",
+                                "Elevator/Base/Button Screw 9",
+                                "Elevator/Base/Button Screw 10",
+                                "Elevator/Base/Button Screw 12",
+                                "Elevator/Base/Button Screw 14"
+                            ],
+                            "faint": [
+                                "Drivetrain/Left 2x1 Frame Tube",
+                                "Drivetrain/Right 2x1 Frame Tube"
                             ],
                             "held": {
                                 "name": "side rails",
