@@ -14,6 +14,7 @@ const GROUPS = [
     "structure",
     "making",
     "electronics",
+    "games",
     "robots"
 ] as const;
 
@@ -54,7 +55,8 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     "tube-joints": "structure",
     electronics: "electronics",
     sensing: "electronics",
-    wiring: "electronics"
+    wiring: "electronics",
+    reefscape: "games"
 };
 
 const ORDER: string[] = [
@@ -97,6 +99,8 @@ export function groupName(group: ArticleGroup): string {
             return m.asterArticleMaking();
         case "electronics":
             return m.asterArticleElectronics();
+        case "games":
+            return m.asterArticleGames();
         case "robots":
             return m.asterArticleRobots();
     }

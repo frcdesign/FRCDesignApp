@@ -5,33 +5,67 @@
   "kind": "robot",
   "startingPose": "Starting",
   "poses": {
+    "start": {
+      "Reef": false,
+      "Coral": false,
+      "Truss": false,
+      "Chain": false,
+      "Cage": false
+    },
     "Starting": {
       "Arm/Outer Stage": 46.7,
       "Arm/Middle Stage": 0,
       "Arm/Wrist": 0,
       "Arm/Climber": 0,
-      "Kickstand": 74.8
+      "Kickstand": 74.8,
+      "Reef": false,
+      "Coral": false,
+      "Truss": false,
+      "Chain": false,
+      "Cage": false
     },
     "Ground Intake": {
       "Arm/Outer Stage": 3,
       "Arm/Middle Stage": 3,
       "Arm/Wrist": 130,
       "Arm/Climber": 0,
-      "Kickstand": 0
+      "Kickstand": 0,
+      "Reef": false,
+      "Coral": false,
+      "Truss": false,
+      "Chain": false,
+      "Cage": false
     },
     "Scoring High": {
       "Arm/Outer Stage": 80,
       "Arm/Middle Stage": 20.2,
       "Arm/Wrist": 110,
       "Arm/Climber": 0,
-      "Kickstand": 0
+      "Kickstand": 0,
+      "Reef": false,
+      "Coral": false,
+      "Truss": false,
+      "Chain": false,
+      "Cage": false
     },
     "Climbed": {
       "Arm/Outer Stage": 0,
       "Arm/Middle Stage": 1.7,
       "Arm/Wrist": 0,
       "Arm/Climber": 4,
-      "Kickstand": 0
+      "Kickstand": 0,
+      "Reef": false,
+      "Coral": false
+    },
+    "Scoring On L4": {
+      "Arm/Outer Stage": 72.4,
+      "Arm/Middle Stage": 19.2,
+      "Arm/Wrist": 107.4,
+      "Arm/Climber": 0,
+      "Kickstand": 0,
+      "Truss": false,
+      "Chain": false,
+      "Cage": false
     }
   },
   "parts": {
@@ -63,6 +97,82 @@
     },
     "Arm": {
       "assembly": "Arm.assembly.json"
+    },
+    "Reef": {
+      "assembly": "../../fields/2025/Reef.assembly.json",
+      "at": [
+        6.47,
+        -49.485,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Coral": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 4.5,
+      "bore": 4,
+      "length": 11.875,
+      "material": "pvc",
+      "color": "#f3f3f0",
+      "at": [
+        0,
+        -18.76,
+        71.1
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "gamePiece": true
+    },
+    "Truss": {
+      "assembly": "../../fields/2022/Truss 4 Ft.assembly.json",
+      "at": [
+        -24,
+        -5.633,
+        57.6
+      ]
+    },
+    "Chain": {
+      "shape": "cylinder",
+      "diameter": 0.6,
+      "length": 31.4,
+      "color": "#c3c8cf",
+      "at": [
+        0,
+        -5.633,
+        19.745
+      ],
+      "gamePiece": true
+    },
+    "Cage": {
+      "assembly": "../../fields/2025/Red Cage.assembly.json",
+      "at": [
+        0.0,
+        19.081,
+        27.965
+      ],
+      "zAxis": [
+        0,
+        -0.93969,
+        -0.34202
+      ],
+      "xAxis": [
+        -0.70711,
+        0.24184,
+        -0.66446
+      ]
     }
   }
 }

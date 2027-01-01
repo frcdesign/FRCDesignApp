@@ -1,0 +1,19 @@
+{
+    "format": 1,
+    "name": "Reefscape",
+    "units": "in",
+    "parts": {
+        "Reef With Pieces": {
+            "assembly": "Reef With Pieces.assembly.json",
+            "at": [0, 0, 0]
+        },
+        "Processor With Algae": {
+            "assembly": "Processor With Algae.assembly.json",
+            "at": [0, 150, 0]
+        },
+        "Barge With Algae": {
+            "assembly": "Barge With Algae.assembly.json",
+            "at": [0, 300, 0]
+        }
+    }
+}
