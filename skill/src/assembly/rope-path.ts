@@ -145,6 +145,31 @@ export function layRope(
     return { bends, strands, length };
 }
 
+/** How far a rope goes past each of its wheels toward its last end, as its wheels move a little, in millimeters. */
+export function ropePassed(
+    before: readonly Frame[],
+    after: readonly Frame[],
+    wheels: readonly Pick<RopeWheel, "radius" | "side">[]
+): number[] {
+    const [was, is] = [before, after].map((frames) => {
+        const lay = layRope(frames, wheels);
+        let length = 0;
+        return lay.bends.map(({ from, turn, radius }, i) => {
+            const reached = length;
+            const strand = lay.strands[i];
+            length +=
+                radius * Math.abs(turn) +
+                (strand ? norm(sub(strand[1], strand[0])) : 0);
+            return { from, reached };
+        });
+    });
+    return wheels.map(({ radius, side }, i) => {
+        const angle = is[i].from - was[i].from;
+        const around = angle - WHOLE * Math.round(angle / WHOLE);
+        return was[i].reached - is[i].reached + side * radius * around;
+    });
+}
+
 /** The sides of its wheels that make a rope shortest, but for those `asked` for, and how to draw it so. */
 export function ropePath(
     frames: readonly Frame[],

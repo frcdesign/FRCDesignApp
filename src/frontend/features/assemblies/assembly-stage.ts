@@ -103,7 +103,7 @@ import {
 } from "./page-renderers";
 import { passGestures } from "./pin-gestures";
 import { amountsAt, eased, partOf, uneased } from "./playback";
-import { RUNNING_SPEED } from "./running";
+import { moversOf, RUNNING_SPEED } from "./running";
 import { poseIn } from "./sequences";
 import {
     type Drawn,
@@ -1445,8 +1445,12 @@ export class AssemblyStage {
 
     /** How far a train's fastest part has turned, in radians. */
     private turnedIn(train: number, { amounts }: Position): number {
-        const { mover } = this.trains[train];
-        return mover ? amounts[mover.index] * mover.turns : this.turned[train];
+        const movers = moversOf(this.trains[train]);
+        if (!movers.length) return this.turned[train];
+        return movers.reduce(
+            (sum, { index, turns }) => sum + amounts[index] * turns,
+            0
+        );
     }
 
     /** Turns each train that moves nothing, until something else is shown. */

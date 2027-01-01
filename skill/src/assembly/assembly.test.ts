@@ -7649,6 +7649,82 @@ describe("parts the operations make", () => {
         );
     });
 
+    it("turns a belt's pulleys by all that slides on it, each the way it goes, when it has ends", () => {
+        const pitch = (24 * 5) / 25.4 / (2 * Math.PI);
+        const pulley = (at: number[], zAxis = [0, 0, 1]) => ({
+            part: "pulleys/pulley",
+            choices: {
+                vendor: "WCP",
+                belt: "HTD_5MM",
+                bore: "HEX_1_2",
+                teeth: "T24_ALUMINUM",
+                width: "MM_15"
+            },
+            at,
+            zAxis,
+            fixedTo: ["Base"]
+        });
+        const slides = { type: "slide", axis: "y" };
+        const box = { shape: "box", size: [0.1, 1, 0.1], material: "aluminum" };
+        const lift = load(
+            {
+                Base: {
+                    ...base,
+                    connectors: { end: { at: [-6, 5, 1] } }
+                },
+                Stage: { ...box, at: [3, 5, 1], moves: slides },
+                Carriage: {
+                    ...box,
+                    at: [pitch - 3, 0, 0],
+                    connectors: { clamp: { at: [0, 0, 0] } },
+                    on: "Stage",
+                    moves: slides
+                },
+                Drive: pulley([0, 0, 1]),
+                Turned: pulley([-4, 0, 1], [0, 0, -1])
+            },
+            {
+                runs: {
+                    Belt: {
+                        type: "belt",
+                        size: "5mm HTD",
+                        width: 15 / 25.4,
+                        around: [
+                            "Carriage.clamp",
+                            "Drive",
+                            "Turned",
+                            "Base.end"
+                        ],
+                        radius: [0, pitch, pitch, 0],
+                        ways: [
+                            "shortest",
+                            "clockwise",
+                            "clockwise",
+                            "shortest"
+                        ],
+                        fixedTo: ["Carriage"],
+                        ends: true
+                    }
+                }
+            }
+        );
+        const at = lift.placed("start");
+        const { trains, spins } = spinsOf(lift);
+        expect(trains).toHaveLength(1);
+        const [{ mover, also = [] }] = trains;
+        /** How far one turns about Z for each inch that something slides. */
+        const turnsOf = (name: string, { turns }: { turns: number }) => {
+            const i = lift.parts.findIndex(({ id }) => id === name);
+            const spin = spins.get(lift.parts[i])!;
+            return directionFrom(at[i], spin.axis)[2] * spin.turns * turns;
+        };
+        expect([mover!, ...also].map(({ index }) => index)).toEqual([0, 1]);
+        for (const each of [mover!, ...also]) {
+            expect(turnsOf("Drive", each)).toBeCloseTo(1 / pitch, 2);
+            expect(turnsOf("Turned", each)).toBeCloseTo(-1 / pitch, 2);
+        }
+    });
+
     describe("a cascade elevator's rope", () => {
         /** From the carriage over the stage's pulley, down through a clamp that doesn't move, and back under to the carriage. */
         const cascade = (ratio: number) => {
