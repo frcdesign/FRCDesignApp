@@ -160,6 +160,8 @@ export interface AssemblyScene {
     poses: string[];
     /** The pose it starts a match in, where that isn't the first. */
     startingPose?: string;
+    /** The pose it's first shown in, where that isn't the one it starts in. */
+    shownPose?: string;
     models: SceneModel[];
     parts: ScenePart[];
     /** Absent from a robot published before parts could be dragged. */
@@ -186,3 +188,12 @@ export type SceneUpdate =
           documents: AssemblyDocument[];
       }
     | { error: string };
+
+/** The pose it's first shown in. */
+export function firstPoseOf({
+    shownPose,
+    startingPose,
+    poses
+}: Pick<AssemblyScene, "shownPose" | "startingPose" | "poses">): string {
+    return shownPose ?? startingPose ?? poses[0];
+}

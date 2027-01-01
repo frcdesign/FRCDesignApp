@@ -10,6 +10,7 @@ const QUESTIONS = [
     { question: m.asterFaqAgents, answer: m.asterFaqAgentsAnswer },
     { question: m.asterFaqOnshape, answer: m.asterFaqOnshapeAnswer },
     { question: m.asterFaqEdit, answer: m.asterFaqEditAnswer },
+    { question: m.asterFaqMaterial, answer: m.asterFaqMaterialAnswer },
     { question: m.asterFaqDecisions, answer: m.asterFaqDecisionsAnswer },
     { question: m.asterFaqTrust, answer: m.asterFaqTrustAnswer }
 ];

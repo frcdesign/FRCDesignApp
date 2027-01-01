@@ -39,11 +39,12 @@ export interface McpCall {
     isLong: boolean;
 }
 
-/** An answer's picture, a PNG, beside what's written as JSON. */
+/** An answer's picture, beside what's written as JSON. */
 export class McpPicture {
     constructor(
         readonly about: unknown,
-        readonly png: Uint8Array
+        readonly bytes: Uint8Array,
+        readonly type: "image/png" | "image/jpeg" = "image/png"
     ) {}
 }
 
@@ -170,7 +171,7 @@ async function runTool(
     try {
         const result = await tool.run(c, input, call);
         if (result instanceof McpPicture) {
-            return { content: [textOf(result.about), pictureOf(result.png)] };
+            return { content: [textOf(result.about), pictureOf(result)] };
         }
         return { content: [textOf(result)] };
     } catch (error) {
@@ -190,9 +191,9 @@ function textOf(result: unknown) {
     return { type: "text", text };
 }
 
-function pictureOf(png: Uint8Array) {
-    const data = Buffer.from(png).toString("base64");
-    return { type: "image", data, mimeType: "image/png" };
+function pictureOf({ bytes, type }: McpPicture) {
+    const data = Buffer.from(bytes).toString("base64");
+    return { type: "image", data, mimeType: type };
 }
 
 function failed(text: string) {

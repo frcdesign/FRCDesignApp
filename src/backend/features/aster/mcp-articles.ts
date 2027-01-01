@@ -128,7 +128,8 @@ export const ARTICLE_TOOLS = {
     })
 };
 
-async function onlyTeamOf(c: AppContext): Promise<string | undefined> {
+/** Their team where they're on one, and none where they're on their own. */
+export async function onlyTeamOf(c: AppContext): Promise<string | undefined> {
     const teams = await getMyTeams(getDb(c.env.DB), await c.var.getUserId());
     if (teams.length < 2) return teams.at(0)?.id;
     const named = teams.map(({ id, first }) => `${teamLabel(first)} is ${id}`);

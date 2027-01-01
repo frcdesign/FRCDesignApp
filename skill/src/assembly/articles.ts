@@ -34,6 +34,8 @@ export interface Article {
     title: string;
     /** What it's about, and the choice in it. */
     intro: string;
+    /** What its thumbnail is of, in place of its first example. */
+    picture?: ArticlePicture;
     sections: ArticleSection[];
     /** Where others go deeper. */
     links: ArticleLink[];
@@ -107,6 +109,14 @@ export interface ArticleExample {
     from?: Vec3;
     links?: ArticleLink[];
 }
+
+/** An example that's only seen. */
+export type ArticlePicture = Pick<
+    ArticleExample,
+    "around" | "faint" | "held" | "from"
+> & {
+    model: NonNullable<ArticleExample["model"]>;
+};
 
 export interface ArticleLabel {
     name: string;

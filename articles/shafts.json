@@ -1,7 +1,13 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Shafts and bearings",
     "intro": "A shaft has two jobs: to turn something, and to stay where you put it. The second is the one that gets forgotten. Shafts that slide out and bearings that pop out are common ways for a mechanism to stop working in a match.",
+    "picture": {
+        "model": {
+            "robot": "shaft-lessons",
+            "file": "Clipped Shaft.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "choosing",
