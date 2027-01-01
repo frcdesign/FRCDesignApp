@@ -109,6 +109,10 @@ The testbench's **Copy tab** tries both
 
 ## Elements
 
+- An anonymous `GET /documents/d/{did}/w/{wid}/elements` can give a tab the name
+  it had before a rename, minutes after it or later. It did on 2027-01-01, and a
+  release wrote into the wrong tab. A tab's metadata, read signed in, had the
+  new name.
 - The types the app handles are `PARTSTUDIO`, `ASSEMBLY`, `DRAWING`,
   `FEATURESTUDIO` and `BLOB` (`OnshapeElementType`) — _documented_.
 - A part studio can hold any number of parts. An **open composite** is a part
