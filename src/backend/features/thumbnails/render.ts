@@ -6,6 +6,8 @@ import { handledError } from "../../lib/api-error";
 import { getDb } from "../../db/client";
 import { configurations, insertables } from "../../db/schema";
 import { type ElementPath, toElementPath } from "../../lib/onshape/path";
+import { ElementType } from "../../lib/onshape/element-type";
+import { getParts } from "../../lib/onshape/endpoints/parts";
 import { getThumbnailId } from "../../lib/onshape/endpoints/thumbnails";
 import { getSessionId } from "../auth/session";
 import {
@@ -54,13 +56,19 @@ export async function requestRender(
             HttpStatus.BAD_REQUEST
         );
     }
+    const onshapeApi = await c.var.getOnshapeApi();
+    const overrides = renderOverrides(selection, parameters);
     const thumbnailId = await getThumbnailId(
-        await c.var.getOnshapeApi(),
+        onshapeApi,
         target.path,
-        renderOverrides(selection, parameters)
+        overrides
     );
     if (!thumbnailId) {
-        return RenderStatus.NO_PART;
+        // Onshape can list no thumbnail for a configuration that has a part.
+        const hasPart =
+            target.elementType === ElementType.PART_STUDIO &&
+            (await getParts(onshapeApi, target.path, overrides)).length > 0;
+        return hasPart ? RenderStatus.NO_THUMBNAIL : RenderStatus.NO_PART;
     }
     const { elementId } = target.path;
     const { microversionId } = target;
@@ -146,6 +154,7 @@ async function findInstance(
 interface RenderTarget {
     libraryId: LibraryId;
     path: ElementPath;
+    elementType: ElementType;
     microversionId: string;
     /** Empty for an insertable with nothing to configure. */
     parameters: ConfigurationParameter[];
@@ -161,6 +170,7 @@ async function renderTargetOf(
             documentId: insertables.documentId,
             versionId: insertables.versionId,
             elementId: insertables.elementId,
+            elementType: insertables.elementType,
             microversionId: insertables.microversionId,
             parameters: configurations.parameters
         })
@@ -177,6 +187,7 @@ async function renderTargetOf(
     return {
         libraryId: row.libraryId,
         path: toElementPath(row),
+        elementType: row.elementType,
         microversionId: row.microversionId,
         parameters: row.parameters ?? []
     };

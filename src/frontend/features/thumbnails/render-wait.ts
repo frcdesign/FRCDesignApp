@@ -91,11 +91,15 @@ export async function loadRenderedImage(
             }
             if (!started) {
                 started = true;
-                if ((await startRender()) === RenderStatus.NO_PART) {
-                    throw new NoPartError();
+                switch (await startRender()) {
+                    case RenderStatus.NO_PART:
+                        throw new NoPartError();
+                    case RenderStatus.NO_THUMBNAIL:
+                        throw new Error("Onshape lists no thumbnail.");
+                    case RenderStatus.RENDERING:
+                        // It may have landed between the miss and the start.
+                        continue;
                 }
-                // It may have landed between the miss and the start.
-                continue;
             }
             // Once more at the deadline, for a push that never reached us.
             if (!waiting.pushed) {

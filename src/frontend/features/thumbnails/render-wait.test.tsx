@@ -124,4 +124,15 @@ describe("waiting out a render", () => {
         const error: unknown = await loaded.catch((caught: unknown) => caught);
         expect(isInvalidConfiguration(error)).toBe(true);
     });
+
+    it("doesn't blame the configuration when only its thumbnail is missing", async () => {
+        mockRoute();
+        const loaded = loadRenderedImage(URL_WAITED_ON, () =>
+            Promise.resolve(RenderStatus.NO_THUMBNAIL)
+        );
+
+        const error: unknown = await loaded.catch((caught: unknown) => caught);
+        expect(error).toBeInstanceOf(Error);
+        expect(isInvalidConfiguration(error)).toBe(false);
+    });
 });

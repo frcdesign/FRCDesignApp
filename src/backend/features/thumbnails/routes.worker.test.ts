@@ -9,6 +9,7 @@ import {
     resetDb,
     seedPartStudio
 } from "../../../__test_utils__";
+import * as PartEndpoints from "../../lib/onshape/endpoints/parts";
 import * as ThumbnailEndpoints from "../../lib/onshape/endpoints/thumbnails";
 import { getDb } from "../../db/client";
 import { configurations } from "../../db/schema";
@@ -440,11 +441,29 @@ describe("rendering a configuration's thumbnail", () => {
         vi.spyOn(ThumbnailEndpoints, "getThumbnailId").mockResolvedValue(
             undefined
         );
+        vi.spyOn(PartEndpoints, "getParts").mockResolvedValue([]);
 
         const started = await startedDuring(async () => {
             expect(await statusOf(await render())).toBe(RenderStatus.NO_PART);
         });
         expect(started).toBe(0);
+    });
+
+    it("says when only the thumbnail is missing, not the part", async () => {
+        vi.spyOn(ThumbnailEndpoints, "getThumbnailId").mockResolvedValue(
+            undefined
+        );
+        const parts = vi
+            .spyOn(PartEndpoints, "getParts")
+            .mockResolvedValue([{ partId: "JHD" }]);
+
+        const started = await startedDuring(async () => {
+            expect(await statusOf(await render())).toBe(
+                RenderStatus.NO_THUMBNAIL
+            );
+        });
+        expect(started).toBe(0);
+        expect(parts.mock.calls[0][2]).toEqual({ size: "l" });
     });
 
     it("refuses a caller with no session to render under", async () => {
