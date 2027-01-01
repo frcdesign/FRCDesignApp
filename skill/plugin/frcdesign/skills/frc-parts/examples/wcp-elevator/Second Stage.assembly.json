@@ -41,7 +41,7 @@
                         [2.25, 0],
                         [10.25, 0]
                     ],
-                    "size": [0.85, 1.3],
+                    "size": [1.8, 1.3],
                     "corner": 0.125,
                     "through": true
                 }
@@ -475,47 +475,6 @@
             "xAxis": [1, 0, 0],
             "fixedTo": ["Lower Crossbar"]
         },
-        "Left Stop Tube": {
-            "shape": "tube",
-            "stock": "WCP-0924",
-            "length": 2,
-            "at": [-5.25, -1, 36.625],
-            "xAxis": [0, 1, 0],
-            "zAxis": [0, 0, 1],
-            "firstHole": 0.5,
-            "holes": {
-                "access": {
-                    "face": "-z",
-                    "at": [
-                        [0.5, 0],
-                        [1.5, 0]
-                    ],
-                    "diameter": 0.4,
-                    "through": false
-                }
-            },
-            "connectors": {
-                "stopTubeRivets": {
-                    "at": [
-                        [0.5, 0.0, 0.4375],
-                        [1.5, 0.0, 0.4375]
-                    ],
-                    "zAxis": [0.0, 0.0, -1.0],
-                    "xAxis": [0.0, -1.0, 0.0]
-                }
-            }
-        },
-        "Left Stop Tube Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_8"
-            },
-            "on": "Left Stop Tube.stopTubeRivets"
-        },
         "Left Upper Stop": {
             "shape": "plate",
             "category": "print",
@@ -529,9 +488,9 @@
                 [-0.25, 0.9]
             ],
             "corner": 0.0625,
-            "at": [-5.25, 0.0, 36.0],
+            "at": [-4.5, 0.0, 37.0],
             "xAxis": [1, 0, 0],
-            "fixedTo": ["Left Stop Tube"]
+            "fixedTo": ["Top Crossbar"]
         },
         "Right Upright": {
             "shape": "tube",
@@ -843,47 +802,6 @@
             "xAxis": [1, 0, 0],
             "fixedTo": ["Lower Crossbar"]
         },
-        "Right Stop Tube": {
-            "shape": "tube",
-            "stock": "WCP-0924",
-            "length": 2,
-            "at": [5.25, -1, 36.625],
-            "xAxis": [0, 1, 0],
-            "zAxis": [0, 0, 1],
-            "firstHole": 0.5,
-            "holes": {
-                "access": {
-                    "face": "-z",
-                    "at": [
-                        [0.5, 0],
-                        [1.5, 0]
-                    ],
-                    "diameter": 0.4,
-                    "through": false
-                }
-            },
-            "connectors": {
-                "stopTubeRivets": {
-                    "at": [
-                        [0.5, 0.0, 0.4375],
-                        [1.5, 0.0, 0.4375]
-                    ],
-                    "zAxis": [0.0, 0.0, -1.0],
-                    "xAxis": [0.0, -1.0, 0.0]
-                }
-            }
-        },
-        "Right Stop Tube Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_8"
-            },
-            "on": "Right Stop Tube.stopTubeRivets"
-        },
         "Right Upper Stop": {
             "shape": "plate",
             "category": "print",
@@ -897,9 +815,9 @@
                 [-0.25, 0.9]
             ],
             "corner": 0.0625,
-            "at": [5.25, 0.0, 36.0],
+            "at": [4.5, 0.0, 37.0],
             "xAxis": [1, 0, 0],
-            "fixedTo": ["Right Stop Tube"]
+            "fixedTo": ["Top Crossbar"]
         }
     },
     "accept": [

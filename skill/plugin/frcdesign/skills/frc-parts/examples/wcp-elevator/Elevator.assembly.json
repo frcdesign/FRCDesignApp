@@ -44,7 +44,7 @@
                 "Carriage/Left Lower Belt Clamp.end",
                 "Carriage/Left Lower Belt Clamp.entry",
                 "Base Stage/Left Gearbox Idler.belt",
-                "Base Stage/Left Drive Pulley.belt",
+                "Base Stage/Left Front Drive Pulley.belt",
                 "Base Stage/Left Foot Idler.belt",
                 "Base Stage/Left Top Belt Block.belt",
                 "Second Stage/Left Bottom Belt Block.belt",
@@ -54,7 +54,7 @@
                 "Carriage/Left Upper Toothed Clamp.end"
             ],
             "radius": [
-                0, 0, 0.4405, 0.598, 0.4405, 0.4405, 0.4405, 0.4405, 0.726, 0, 0
+                0, 0, 0.4405, 1.504, 0.4405, 0.4405, 0.4405, 0.4405, 0.771, 0, 0
             ],
             "ways": [
                 "shortest",
@@ -93,7 +93,7 @@
                 "Carriage/Right Lower Belt Clamp.end",
                 "Carriage/Right Lower Belt Clamp.entry",
                 "Base Stage/Right Gearbox Idler.belt",
-                "Base Stage/Right Drive Pulley.belt",
+                "Base Stage/Right Front Drive Pulley.belt",
                 "Base Stage/Right Foot Idler.belt",
                 "Base Stage/Right Top Belt Block.belt",
                 "Second Stage/Right Bottom Belt Block.belt",
@@ -103,7 +103,7 @@
                 "Carriage/Right Upper Toothed Clamp.end"
             ],
             "radius": [
-                0, 0, 0.4405, 0.598, 0.4405, 0.4405, 0.4405, 0.4405, 0.726, 0, 0
+                0, 0, 0.4405, 1.504, 0.4405, 0.4405, 0.4405, 0.4405, 0.771, 0, 0
             ],
             "ways": [
                 "shortest",
@@ -136,6 +136,18 @@
     },
     "accept": [
         {
+            "check": "overlap",
+            "parts": ["Base Stage/Left Back Drive Pulley", "Left Belt"],
+            "why": "It's the other half of the pulley the belt's teeth are in",
+            "state": "a7b1b01d"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Base Stage/Right Back Drive Pulley", "Right Belt"],
+            "why": "It's the other half of the pulley the belt's teeth are in",
+            "state": "864b307b"
+        },
+        {
             "check": "loose-part",
             "parts": [
                 "Carriage/Lower Crossbar",
@@ -167,7 +179,11 @@
                 "Carriage/Right Front Lower Nut Strip",
                 "Carriage/Right Front Upper Nut Strip",
                 "Carriage/Right Back Lower Nut Strip",
-                "Carriage/Right Back Upper Nut Strip"
+                "Carriage/Right Back Upper Nut Strip",
+                "Carriage/Left Lower Nut Strip Holder",
+                "Carriage/Left Upper Nut Strip Holder",
+                "Carriage/Right Lower Nut Strip Holder",
+                "Carriage/Right Upper Nut Strip Holder"
             ],
             "why": "It rides on the bearing blocks, and the belts hold it up"
         },
@@ -180,13 +196,11 @@
                 "Second Stage/Left Front Hardstop Nut Strip",
                 "Second Stage/Left Back Hardstop Nut Strip",
                 "Second Stage/Left Lower Stop",
-                "Second Stage/Left Stop Tube",
                 "Second Stage/Left Upper Stop",
                 "Second Stage/Right Upright",
                 "Second Stage/Right Front Hardstop Nut Strip",
                 "Second Stage/Right Back Hardstop Nut Strip",
                 "Second Stage/Right Lower Stop",
-                "Second Stage/Right Stop Tube",
                 "Second Stage/Right Upper Stop"
             ],
             "why": "It rides on the bearing blocks, and the belts hold it up"
@@ -225,11 +239,11 @@
             "check": "unused-travel",
             "parts": [
                 "Carriage",
-                "Carriage/Left Upper Stop",
-                "Second Stage/Left Stop Tube"
+                "Carriage/Upper Crossbar",
+                "Second Stage/Left Upper Stop"
             ],
-            "why": "Any further, its top block hits the pulleys' bolts",
-            "state": "7063a8d3"
+            "why": "Its crossbar meets the one above it there",
+            "state": "70c84d93"
         }
     ]
 }
