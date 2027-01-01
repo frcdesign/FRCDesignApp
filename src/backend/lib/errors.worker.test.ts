@@ -145,3 +145,16 @@ describe("api error responses", () => {
         });
     });
 });
+
+describe("an answer that says nothing of caching", () => {
+    // Cloudflare keeps one for two hours otherwise
+    it("is kept out of Cloudflare's cache", async () => {
+        const app = createTestApp();
+        for (const path of ["/api/articles", "/api/designs", "/api/none"]) {
+            const res = await app.request(path, jsonRequest("GET"), env);
+            expect(res.headers.get("Cache-Control"), path).toBe(
+                "private, no-store"
+            );
+        }
+    });
+});
