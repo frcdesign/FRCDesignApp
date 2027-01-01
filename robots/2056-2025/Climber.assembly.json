@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "name": "Climber",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Climber Winch": {
+      "assembly": "Climber Winch.assembly.json"
+    },
+    "Climber Arm": {
+      "assembly": "Climber Arm.assembly.json",
+      "moves": {
+        "type": "turn",
+        "axis": "y",
+        "range": [
+          0,
+          142
+        ]
+      }
+    }
+  },
+  "runs": {
+    "Winch Rope": {
+      "type": "cable",
+      "ends": true,
+      "diameter": 0.125,
+      "around": [
+        "Climber Winch/Winch Spool",
+        "Climber Winch/Rope Idler.rope",
+        "Climber Arm/Arm End Plug.rope"
+      ],
+      "radius": [
+        0.44,
+        0.36,
+        0
+      ],
+      "ways": [
+        "shortest",
+        "counterclockwise",
+        "shortest"
+      ],
+      "fixedTo": [
+        "Climber Arm/Arm End Plug",
+        "Climber Winch/Winch Spool"
+      ]
+    }
+  },
+  "poses": {
+    "Starting": {
+      "Climber Arm": 117
+    },
+    "Climbed": {
+      "Climber Arm": 142
+    }
+  }
+}
