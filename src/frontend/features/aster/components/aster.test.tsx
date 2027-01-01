@@ -1016,8 +1016,8 @@ describe("what's kept of a robot", () => {
             expect(reads("/designs/one/comments")).toHaveLength(1)
         );
         screen.getByText("Mine");
-        await act(async () => answer(comments()));
-        screen.getByText("Mine");
+        act(() => answer(comments()));
+        await screen.findByText("Mine");
     });
 
     it("is asked after again when a connection that had gone quiet is made anew", async () => {

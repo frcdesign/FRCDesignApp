@@ -2773,7 +2773,7 @@ async function addOwnArticle(userId: string): Promise<string> {
         })
     });
     expect(response.status).toBe(200);
-    return ((await response.json()) as NewArticleOut).id;
+    return (await response.json<NewArticleOut>()).id;
 }
 
 describe("a team's own article", () => {
