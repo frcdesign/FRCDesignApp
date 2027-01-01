@@ -266,51 +266,6 @@
                     ]
                 },
                 {
-                    "title": "WCP belt elevator: a screw that pulls the clamp",
-                    "text": "The upper end of each belt is clamped to a block that slides inside the carriage's tube. Turning a screw pulls the block up, which tightens the belt. A hex key reaches the screw from above, through the bearing block.",
-                    "model": {
-                        "robot": "wcp-elevator",
-                        "file": "Elevator.assembly.json",
-                        "parts": [
-                            "Carriage/Left Tension Screw",
-                            "Carriage/Right Tension Screw",
-                            "Carriage/Left Tension Clamp",
-                            "Carriage/Right Tension Clamp",
-                            "Carriage/Left Tension Toothed Plate",
-                            "Carriage/Right Tension Toothed Plate"
-                        ]
-                    },
-                    "labels": [
-                        {
-                            "name": "Tension screws",
-                            "parts": [
-                                "Carriage/Left Tension Screw",
-                                "Carriage/Right Tension Screw"
-                            ]
-                        },
-                        {
-                            "name": "Clamps that slide",
-                            "parts": [
-                                "Carriage/Left Tension Clamp",
-                                "Carriage/Right Tension Clamp",
-                                "Carriage/Left Tension Toothed Plate",
-                                "Carriage/Right Tension Toothed Plate"
-                            ]
-                        }
-                    ],
-                    "around": [
-                        "Carriage/Left Tension Bar",
-                        "Carriage/Right Tension Bar",
-                        "Carriage/Left Bottom Belt Block",
-                        "Carriage/Right Bottom Belt Block",
-                        "Carriage/Lower Crossbar",
-                        "Carriage/Upper Crossbar",
-                        "Left Belt",
-                        "Right Belt"
-                    ],
-                    "faint": ["Carriage/Left Upright", "Carriage/Right Upright"]
-                },
-                {
                     "title": "Thriftybot Elevator: a cam at each end",
                     "text": "Each end of a rope goes around a cam, then around a screw. A washer under the screw's head clamps the string to the tube. Turning the cam takes up the slack.",
                     "model": {
