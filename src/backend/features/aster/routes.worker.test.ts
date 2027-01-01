@@ -5,6 +5,13 @@ import type {
     ArticlesOut,
     NewArticleOut
 } from "./articles-contract";
+import {
+    type AgentTeamsOut,
+    type NewReferenceOut,
+    type TeamSetupIn,
+    type TeamSetupsOut,
+    TeamTool
+} from "./team-setup-contract";
 import { env as bindings } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -2263,7 +2270,7 @@ describe("an example", () => {
             );
             return (await response.json<ArticleHitsOut>()).hits;
         };
-        expect(await search("Brass practice")).toMatchObject([
+        expect(await search("Brass spins")).toMatchObject([
             { topic: "2910-2025", section: "weight" }
         ]);
         expect(await search("tightening")).toContainEqual(
@@ -2620,6 +2627,174 @@ describe("a team's own article", () => {
         });
         expect(JSON.parse(changed)).toMatchObject({ version: 2 });
         expect(await use("read_article", { topic })).toContain("it's light");
+    });
+});
+
+describe("a team's setup", () => {
+    const send = (userId: string, method: string, path: string, body = {}) =>
+        as(userId).request(`/api${path}`, jsonRequest(method, body), env);
+    const setupsOf = async (userId: string) => {
+        const response = await as(userId).request("/api/team-setups", {}, env);
+        return (await response.json<TeamSetupsOut>()).setups;
+    };
+    const addPdf = async (userId: string) => {
+        const query = new URLSearchParams({
+            teamId: TEAM,
+            title: "Binder",
+            name: "binder.pdf"
+        });
+        const response = await as(userId).request(
+            `/api/team-references/file?${query}`,
+            {
+                method: "POST",
+                body: "%PDF",
+                headers: {
+                    "Content-Type": "application/pdf",
+                    "Content-Length": "4"
+                }
+            },
+            env
+        );
+        expect(response.status).toBe(200);
+        return (await response.json<NewReferenceOut>()).id;
+    };
+
+    it("is changed by anyone on the team a part at a time, and seen by nobody else", async () => {
+        const save = (userId: string, setup: TeamSetupIn["setup"]) =>
+            send(userId, "PUT", "/team-setups", { teamId: TEAM, setup });
+        await save("maker", { tools: [TeamTool.LATHE], motors: "Kraken X60" });
+        await save("member", { motors: "", materials: "1/8 in sheet" });
+        expect(await setupsOf("maker")).toMatchObject([
+            {
+                teamId: TEAM,
+                setup: { tools: [TeamTool.LATHE], materials: "1/8 in sheet" }
+            }
+        ]);
+        expect((await setupsOf("maker"))[0].setup.motors).toBeUndefined();
+        expect((await save("outsider", { motors: "None" })).status).toBe(403);
+        expect(await setupsOf("outsider")).toEqual([]);
+    });
+
+    it("needs no team, and then is its maker's alone", async () => {
+        const given = { setup: { motors: "NEO" } };
+        expect((await send("outsider", "PUT", "/team-setups", given)).ok).toBe(
+            true
+        );
+        const [own] = await setupsOf("outsider");
+        expect(own).toMatchObject(given);
+        expect(own.team).toBeUndefined();
+    });
+
+    it("has references that only the team opens, and that go with their files", async () => {
+        const id = await addPdf("maker");
+        const open = (userId: string, kind: string) =>
+            as(userId).request(`/api/team-references/${id}/${kind}`, {}, env);
+        const put = (userId: string) =>
+            as(userId).request(
+                `/api/team-references/${id}/text`,
+                { method: "PUT", body: "Ratio 8:1" },
+                env
+            );
+        expect((await put("member")).status).toBe(403);
+        expect((await put("maker")).status).toBe(204);
+        expect(await (await open("member", "file")).text()).toBe("%PDF");
+        expect(await (await open("member", "text")).text()).toBe("Ratio 8:1");
+        expect((await open("outsider", "file")).status).toBe(404);
+
+        const remove = (userId: string) =>
+            send(userId, "DELETE", `/team-references/${id}`);
+        expect((await remove("outsider")).status).toBe(404);
+        expect((await remove("member")).status).toBe(403);
+        expect((await remove("maker")).status).toBe(204);
+        const left = await env.BLOB.list({ prefix: `team-references/${id}/` });
+        expect(left.objects).toEqual([]);
+    });
+
+    it("refuses a file that isn't a PDF or a picture, and a link that isn't to a website", async () => {
+        const html = await as("maker").request(
+            `/api/team-references/file?teamId=${TEAM}&title=Page&name=a.html`,
+            {
+                method: "POST",
+                body: "<b>",
+                headers: { "Content-Type": "text/html", "Content-Length": "3" }
+            },
+            env
+        );
+        expect(html.status).toBe(400);
+        const script = { teamId: TEAM, title: "Link", url: "javascript:1" };
+        const link = await send("maker", "POST", "/team-references", script);
+        expect(link.status).toBe(400);
+    });
+
+    it("is read, added to and searched by a connected agent, for its person's team alone", async () => {
+        const id = await addPdf("maker");
+        await as("maker").request(
+            `/api/team-references/${id}/text`,
+            { method: "PUT", body: "Cover\fThe elevator runs 8:1\fClimber" },
+            env
+        );
+        await send("maker", "PUT", "/team-setups", {
+            teamId: TEAM,
+            setup: { tools: [TeamTool.ROUTER] }
+        });
+        for (const userId of ["member", "outsider"]) {
+            const keyHash = await hashOf(bytesOf(userId));
+            await send(userId, "POST", "/agents", { keyHash, name: "Laptop" });
+        }
+        const ask = async (key: string, name: string, given: object) => {
+            const response = await as("nobody").request(
+                "/api/agent/mcp",
+                {
+                    ...jsonRequest("POST", {
+                        jsonrpc: "2.0",
+                        id: 1,
+                        method: "tools/call",
+                        params: { name, arguments: given }
+                    }),
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${key}`
+                    }
+                },
+                env
+            );
+            const { result } = await response.json<{
+                result: { content: [{ text: string }]; isError?: boolean };
+            }>();
+            return result;
+        };
+        const answer = async (name: string, given: object) =>
+            JSON.parse(
+                (await ask("member", name, given)).content[0].text
+            ) as unknown;
+
+        expect(
+            await answer("save_team_setup", { setup: { motors: "Kraken X60" } })
+        ).toEqual({ tools: [TeamTool.ROUTER], motors: "Kraken X60" });
+        await answer("add_reference", { title: "Notes", text: "Belts slip" });
+        const { teams } = (await answer("read_team", {})) as AgentTeamsOut;
+        expect(teams).toMatchObject([
+            {
+                teamId: TEAM,
+                settings: { format: 1, allow: ["pocketed"] },
+                references: [
+                    { title: "Notes", hasText: true },
+                    { title: "Binder", hasText: true }
+                ]
+            }
+        ]);
+        expect(teams[0].notSaid).toContain("materials");
+        expect(teams[0].notSaid).not.toContain("motors");
+
+        expect(
+            await answer("read_reference", { id, words: "elevator 8:1" })
+        ).toMatchObject({ pages: 3, found: [{ page: 2 }] });
+        const page = await ask("member", "read_reference", { id, page: 2 });
+        expect(page.content[0].text).toContain("runs 8:1");
+        expect(page.content[0].text).not.toContain("Cover");
+        expect((await ask("outsider", "read_reference", { id })).isError).toBe(
+            true
+        );
     });
 });
 

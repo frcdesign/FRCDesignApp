@@ -699,14 +699,6 @@
         1
       ]
     },
-    "Hood Belt": {
-      "step": "step/223t HTD 5mm.step",
-      "color": "#212124",
-      "buy": {
-        "name": "223T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Hood Motor": {
       "part": "motors/falcon500V1V2",
       "at": [
@@ -727,7 +719,35 @@
     },
     "Hood Pinion": {
       "step": "step/1678-21o-P-0326.step",
-      "color": "#666b75"
+      "color": "#666b75",
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 12,
+        "pitch": 10
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.0,
+            -9.531069,
+            23.177773
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "fixedTo": [
+        "Hood Pinion Shaft"
+      ]
     },
     "Hood Pinion Shaft": {
       "step": "step/1678-22-P-0912.step",
@@ -768,6 +788,9 @@
         0.13833,
         0.00017,
         0.02031
+      ],
+      "fixedTo": [
+        "Hood Pinion Shaft"
       ]
     },
     "Lower Gear Shaft": {
@@ -810,6 +833,9 @@
         6.31332,
         0.00017,
         0.02031
+      ],
+      "fixedTo": [
+        "Hood Pinion Shaft"
       ]
     },
     "Small Bearing 3": {
@@ -4189,6 +4215,19 @@
       },
       "width": 0.5906,
       "teeth": 120
+    },
+    "Hood Belt": {
+      "type": "belt",
+      "around": [
+        "18t Pulley 5",
+        "24t Pulley 4"
+      ],
+      "buy": {
+        "name": "223T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 223
     }
   }
 }

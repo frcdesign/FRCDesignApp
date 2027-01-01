@@ -29,6 +29,7 @@ The rest is in files of its own. Read one when you get to it, not before:
 
 | When                                                                                  | Read                           |
 | ------------------------------------------------------------------------------------- | ------------------------------ |
+| Starting a new robot or mechanism, before you model any of it                         | [brief.md](brief.md)           |
 | Sending a design to other CAD, or bringing one in and cleaning it up                  | [cad-files.md](cad-files.md)   |
 | Publishing to Aster, versions, or modeling a big idea apart from the design first     | [publishing.md](publishing.md) |
 | `check` counts open comments, someone asks you to look at them, or you leave your own | [comments.md](comments.md)     |
@@ -40,7 +41,7 @@ The rest is in files of its own. Read one when you get to it, not before:
 The person should be able to explain the robot to a judge when it's done, so do this with them: say why at each step, and
 leave the choices to them.
 
-1. Agree the limits with the person: frame perimeter, starting size and height, reach past the frame, and weight. Take
+1. Agree the [brief](brief.md) with the person, and keep it in the top file's `brief`. Then the limits: frame perimeter, starting size and height, reach past the frame, and weight. Take
    them from this season's game manual, never from memory, since they change every year. Then ask how the robot folds up to
    start a match, its starting configuration, before designing anything that reaches out: each mechanism needs a way back in.
 2. Start `assembly view` in the background, since it runs until stopped, and give the person its `url`.
@@ -459,7 +460,8 @@ top folder:
 { "format": 1, "allow": ["pocketed", "lathe"] }
 ```
 
-Ask the person before you add to it: it says what their shop can do, not what the design needs.
+Ask the person before you add to it: it says what their shop can do, not what the design needs. A team that has said how it builds in Aster
+has the answer already: `team` gives it as `settings`.
 
 `"prefer": "WCP"` or `"REV"` there says whose parts they mostly build with. `find` then lists that vendor's first. Start from
 them, since they fit together, and use anyone else's where it does the job better.

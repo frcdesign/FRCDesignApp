@@ -876,6 +876,8 @@ const assemblyFile = z.strictObject({
      * that doesn't say. `detailed` without.
      */
     stage: z.enum(["block", "detailed"]).optional(),
+    /** What the team wants it to do, in Markdown, for whoever works on it next. */
+    brief: z.string().max(5000).optional(),
     /** It's as another CAD program had it. Taken out once its parts are swapped and it's been gone through. */
     imported: z.literal(true).optional(),
     parts: z.record(name, entry),

@@ -1609,7 +1609,32 @@
         0,
         0,
         -29.97
-      ]
+      ],
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 222,
+        "pitch": 10
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.0,
+            0,
+            29.97
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "Left Rack End Standoff": {
       "step": "step/1678-22-P-0913.step",
