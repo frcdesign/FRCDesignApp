@@ -19,6 +19,7 @@ import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import { teams } from "../../db/schema";
 import type { ProposalStatus, DesignManifest, DesignSource } from "./contract";
 import type { JobAnswer, JobRequest } from "./jobs-contract";
+import type { TeamReference, TeamSetup } from "./team-setup-contract";
 
 /** A robot hosted for a team, or a proposal for one. A robot's files, and its proposals', are in R2 under its id; see `files.ts`. */
 export const designs = sqliteTable(
@@ -170,6 +171,36 @@ export const teamArticles = sqliteTable(
         createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull()
     },
     (t) => [index("team_articles_team_idx").on(t.teamId)]
+);
+
+/** How a team builds, as its members said once for every robot. */
+export const teamSetups = sqliteTable("team_setups", {
+    teamId: text("team_id")
+        .primaryKey()
+        .references(() => teams.id, { onDelete: "cascade" }),
+    setup: text("setup", { mode: "json" }).$type<TeamSetup>().notNull(),
+    updatedBy: text("updated_by").notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull()
+});
+
+/** What a team gives its AI agents to design from. Its file and text are in R2 under its id; see `team-setups.ts`. */
+export const teamReferences = sqliteTable(
+    "team_references",
+    {
+        id: text("id").primaryKey(),
+        // No cascade: a deleted row would leave its file behind.
+        teamId: text("team_id")
+            .notNull()
+            .references(() => teams.id),
+        title: text("title").notNull(),
+        note: text("note"),
+        url: text("url"),
+        file: text("file", { mode: "json" }).$type<TeamReference["file"]>(),
+        hasText: integer("has_text", { mode: "boolean" }).notNull(),
+        createdBy: text("created_by").notNull(),
+        createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull()
+    },
+    (t) => [index("team_references_team_idx").on(t.teamId)]
 );
 
 /** An article as it was published once in the app. The newest is shown, but for one of Aster's own whose file's number is as high. */

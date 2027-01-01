@@ -9,7 +9,13 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { BookOpenIcon, PlusIcon, RobotIcon } from "@phosphor-icons/react";
+import {
+    BookOpenIcon,
+    type Icon,
+    PlusIcon,
+    RobotIcon,
+    WrenchIcon
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import {
@@ -32,7 +38,7 @@ import { formatMass } from "../../assemblies/format-mass";
 import { useNeedsIdentity } from "../../auth/access-level";
 import { openCreateTeam } from "../../teams/open-create-team";
 import { useTeamContextQuery } from "../../teams/queries";
-import { ARTICLES_URL } from "../navigation";
+import { ARTICLES_URL, TEAM_SETUP_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
 import { useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
@@ -67,7 +73,18 @@ export function DesignList(): ReactNode {
                 <Group justify="space-between">
                     <Title order={3}>{m.asterYours()}</Title>
                     <Group gap="xs">
-                        <ArticlesButton />
+                        <PageButton
+                            label={m.asterArticles()}
+                            icon={BookOpenIcon}
+                            to={ARTICLES_URL}
+                        />
+                        {!needsSignIn && (
+                            <PageButton
+                                label={m.asterSetup()}
+                                icon={WrenchIcon}
+                                to={TEAM_SETUP_URL}
+                            />
+                        )}
                         {!needsSignIn && mine.length > 0 && newRobot}
                     </Group>
                 </Group>
@@ -124,28 +141,35 @@ export function DesignList(): ReactNode {
     );
 }
 
-function ArticlesButton(): ReactNode {
+interface PageButtonProps {
+    label: string;
+    icon: Icon;
+    to: string;
+}
+
+function PageButton(props: PageButtonProps): ReactNode {
+    const { label, icon: PageIcon, to } = props;
     const isNarrow = useIsNarrow();
     // Its words would wrap the title beside it
     if (isNarrow) {
         return (
             <ActionIcon
-                title={m.asterArticles()}
+                title={label}
                 variant="default"
                 size="input-sm"
-                renderRoot={(others) => <Link to={ARTICLES_URL} {...others} />}
+                renderRoot={(others) => <Link to={to} {...others} />}
             >
-                <BookOpenIcon size={IconSize.CONTROL} />
+                <PageIcon size={IconSize.CONTROL} />
             </ActionIcon>
         );
     }
     return (
         <Button
             variant="default"
-            leftSection={<BookOpenIcon />}
-            renderRoot={(others) => <Link to={ARTICLES_URL} {...others} />}
+            leftSection={<PageIcon />}
+            renderRoot={(others) => <Link to={to} {...others} />}
         >
-            {m.asterArticles()}
+            {label}
         </Button>
     );
 }
