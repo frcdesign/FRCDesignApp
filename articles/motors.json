@@ -1,0 +1,423 @@
+{
+    "version": 1,
+    "title": "Motors and gear ratios",
+    "intro": "A motor on its own spins very fast and pushes very weakly. Gears trade some of that speed for strength, and the gear ratio says how much. Picking one is the first decision in almost every mechanism.",
+    "picture": {
+        "model": {
+            "robot": "reefscape",
+            "file": "Arm Gearbox.assembly.json"
+        }
+    },
+    "sections": [
+        {
+            "id": "speed",
+            "title": "Speed or strength",
+            "text": [
+                "How hard something twists is called torque. A motor gives the most torque when it's held still, and none at its top speed. In between, every bit of speed costs some torque.",
+                "With nothing attached, most FRC motors spin at about 6,000 rpm, or 100 turns every second. That's called free speed. A motor with too much load to turn at all has stalled. A stalled motor pushes as hard as it ever will, but nothing moves, so all of its power turns into heat.",
+                "A motor does the most work at about half its free speed. Aim for mechanisms that move with the motor well above that, where it runs cool, and let it drop lower only for a moment as things speed up."
+            ]
+        },
+        {
+            "id": "ratio",
+            "title": "What a gear ratio does",
+            "text": [
+                "When a small gear turns a big one, the big one turns slower and twists harder by the same amount. Divide the big gear's teeth by the small one's to get the ratio. A 12 tooth gear turning a 60 tooth one is 5:1, so the big gear has a fifth of the speed and five times the torque.",
+                "This is called a reduction. Sprockets and pulleys work the same way, so count their teeth too.",
+                "Reductions in a row multiply, so 5:1 and then 4:1 is 20:1. Gears never add power. They only trade one for the other, and lose a little to friction on the way."
+            ],
+            "examples": [
+                {
+                    "title": "Reefscape robot: about 50:1 in three steps",
+                    "text": "The motor's small gear turns a big one, and that happens again on the next shaft. A chain does the last step. The arm ends up with about 50 times the motor's torque and a fiftieth of its speed.",
+                    "model": {
+                        "robot": "reefscape",
+                        "file": "Arm Gearbox.assembly.json",
+                        "parts": [
+                            "Motor Pinion",
+                            "First Gear",
+                            "Second Pinion",
+                            "Second Gear",
+                            "Output Sprocket",
+                            "Arm Chain",
+                            "Arm Sprocket"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "First step",
+                            "parts": ["Motor Pinion", "First Gear"]
+                        },
+                        {
+                            "name": "Second step",
+                            "parts": ["Second Pinion", "Second Gear"]
+                        },
+                        {
+                            "name": "Last step",
+                            "parts": [
+                                "Output Sprocket",
+                                "Arm Chain",
+                                "Arm Sprocket"
+                            ]
+                        }
+                    ],
+                    "around": [
+                        "Arm Motor",
+                        "First Shaft",
+                        "Second Shaft",
+                        "Pivot Pipe",
+                        "Shaft Bearings",
+                        "Back Plate"
+                    ],
+                    "faint": ["Front Plate"]
+                }
+            ]
+        },
+        {
+            "id": "real",
+            "title": "Ratios on real robots",
+            "text": [
+                "Light things that should spin fast need hardly any reduction. Heavy things that move a short way need a lot. Look at what a mechanism does, and you can guess roughly where its ratio will land."
+            ],
+            "ways": [
+                {
+                    "title": "Flywheels, about 1:1",
+                    "text": "A shooter's wheels need all the speed they can get, and a ball is light. They keep spinning between shots, so the motor has time to bring them up to speed.",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: 1:1",
+                            "text": "Two motors turn the flywheel through a belt. All three pulleys have 24 teeth, so the flywheel goes as fast as the motors.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Shooter.assembly.json",
+                                "parts": [
+                                    "Flywheel Motor",
+                                    "Flywheel Motor 2",
+                                    "24t Pulley",
+                                    "24t Pulley 2",
+                                    "24t Pulley 3",
+                                    "Flywheel Belt",
+                                    "Left Flywheel",
+                                    "Right Flywheel"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Motors",
+                                    "parts": [
+                                        "Flywheel Motor",
+                                        "Flywheel Motor 2"
+                                    ]
+                                },
+                                {
+                                    "name": "Pulleys",
+                                    "parts": [
+                                        "24t Pulley",
+                                        "24t Pulley 2",
+                                        "24t Pulley 3"
+                                    ]
+                                },
+                                {
+                                    "name": "Belt",
+                                    "parts": ["Flywheel Belt"]
+                                },
+                                {
+                                    "name": "Flywheel",
+                                    "parts": ["Left Flywheel", "Right Flywheel"]
+                                }
+                            ],
+                            "around": [
+                                "Flywheel Shaft",
+                                "Stealth Wheel 5",
+                                "Stealth Wheel 6",
+                                "Stealth Wheel 7",
+                                "Stealth Wheel 8",
+                                "Idler Block"
+                            ],
+                            "faint": ["Right Side Plate"]
+                        }
+                    ]
+                },
+                {
+                    "title": "Rollers, about 2:1 to 5:1",
+                    "text": "Intake rollers have to move a little faster than the robot drives, and still pull when a game piece gets stuck.",
+                    "examples": [
+                        {
+                            "title": "Reefscape robot: 2:1",
+                            "text": "A 12 tooth pulley on the motor turns a 24 tooth one. A second belt goes on to the top roller without changing the speed.",
+                            "model": {
+                                "robot": "reefscape",
+                                "file": "Roller Frame.assembly.json",
+                                "parts": [
+                                    "Roller Motor",
+                                    "Motor Pulley",
+                                    "Transfer Hub",
+                                    "Top Roller/Pulley",
+                                    "Motor Belt",
+                                    "Roller Belt"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Motor",
+                                    "parts": ["Roller Motor"]
+                                },
+                                {
+                                    "name": "Pulleys",
+                                    "parts": [
+                                        "Motor Pulley",
+                                        "Transfer Hub",
+                                        "Top Roller/Pulley"
+                                    ]
+                                },
+                                {
+                                    "name": "Belts",
+                                    "parts": ["Motor Belt", "Roller Belt"]
+                                }
+                            ],
+                            "around": ["Top Roller", "Left Arm", "Right Arm"]
+                        }
+                    ]
+                },
+                {
+                    "title": "Elevators, about 4:1 to 10:1",
+                    "text": "The ratio depends on the size of the spool, pulley or sprocket at the end, as a bigger one lifts faster with less force.",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: 4:1",
+                            "text": "Two motors with 9 tooth gears each turn a 36 tooth one. The pulleys on the same shafts pull the belts that lift the elevator.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator Base.assembly.json",
+                                "parts": [
+                                    "Left Motor",
+                                    "Right Motor",
+                                    "Left 9t Motor Gear",
+                                    "Left 36t Gear",
+                                    "Right 36t Gear",
+                                    "Right 9t Motor Gear",
+                                    "Left 24t Belt Pulley",
+                                    "Right 24t Belt Pulley"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Motors",
+                                    "parts": ["Left Motor", "Right Motor"]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": [
+                                        "Left 9t Motor Gear",
+                                        "Left 36t Gear",
+                                        "Right 36t Gear",
+                                        "Right 9t Motor Gear"
+                                    ]
+                                },
+                                {
+                                    "name": "Pulleys",
+                                    "parts": [
+                                        "Left 24t Belt Pulley",
+                                        "Right 24t Belt Pulley"
+                                    ]
+                                }
+                            ],
+                            "around": [
+                                "Left Gearbox Shaft",
+                                "Right Gearbox Shaft",
+                                "Gearbox Back Plate"
+                            ],
+                            "faint": ["Gearbox Front Plate"]
+                        }
+                    ]
+                },
+                {
+                    "title": "Arms and folding intakes, about 30:1 to 120:1",
+                    "text": "They turn less than once, and carry their weight far from the pivot. That takes several steps, usually with a chain at the end.",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: 121:1",
+                            "text": "Three motors share one big arm. Two steps of gears lead to a chain, which turns the sprocket on the arm itself.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "2910 2025.assembly.json",
+                                "parts": [
+                                    "Pivot/Pivot Kraken 1",
+                                    "Pivot/Pivot Kraken 2",
+                                    "Pivot/Pivot Kraken 3",
+                                    "Pivot/Motor Pinion 2",
+                                    "Pivot/Motor Pinion 4",
+                                    "Pivot/Motor Pinion 5",
+                                    "Pivot/60t Gear 1",
+                                    "Pivot/16t Gear",
+                                    "Pivot/60t Gear 2",
+                                    "Pivot/Left 36t Gear",
+                                    "Pivot/Pivot Chain",
+                                    "Pivot/9t Sprocket",
+                                    "Arm/Outer Stage/Pivot Sprocket"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Motors",
+                                    "parts": [
+                                        "Pivot/Pivot Kraken 1",
+                                        "Pivot/Pivot Kraken 2",
+                                        "Pivot/Pivot Kraken 3"
+                                    ]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": [
+                                        "Pivot/Motor Pinion 2",
+                                        "Pivot/Motor Pinion 4",
+                                        "Pivot/Motor Pinion 5",
+                                        "Pivot/60t Gear 1",
+                                        "Pivot/16t Gear",
+                                        "Pivot/60t Gear 2",
+                                        "Pivot/Left 36t Gear"
+                                    ]
+                                },
+                                {
+                                    "name": "Chain",
+                                    "parts": ["Pivot/Pivot Chain"]
+                                },
+                                {
+                                    "name": "Sprockets",
+                                    "parts": [
+                                        "Pivot/9t Sprocket",
+                                        "Arm/Outer Stage/Pivot Sprocket"
+                                    ]
+                                }
+                            ],
+                            "from": [-1, -0.9, 0.5],
+                            "around": ["Pivot", "Arm/Outer Stage"],
+                            "faint": [
+                                "Pivot/Left Outer Gearbox Plate",
+                                "Pivot/Left Motor Plate"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "choosing",
+            "title": "Choosing a ratio",
+            "text": [
+                "Start from how long the move should take. Say an arm should go a quarter of a turn in half a second. That's half a turn a second, or 30 rpm. A motor that spins at 6,000 rpm is 200 times as fast.",
+                "So 200:1 would only make it if the motor ran at full speed the whole way, and nothing does. The arm has to speed up, slow down and lift itself. Plan on about two thirds of free speed, which gives a ratio near 130:1.",
+                "Then check that the motor can hold the weight without getting hot. [Driving an arm](/aster/articles/arm-pivot#ratio) shows how for an arm, where the weight matters most. If no ratio is both quick enough and strong enough, the mechanism needs another motor or less weight.",
+                "A calculator does all of this for you, and [ReCalc](https://www.reca.lc) is the one most teams use. Try a few ratios around your guess and watch how the time and current change. Leave room to swap a gear later, since the real robot is always a little heavier and stiffer to turn than the CAD."
+            ]
+        },
+        {
+            "id": "motors",
+            "title": "Which motor",
+            "text": [
+                "Any of these can run almost any mechanism with the right ratio. Most teams buy one or two kinds and use them everywhere, so that spares and code fit the whole robot.",
+                "All of them are brushless. Each needs a motor controller, the electronics that turn battery power into something that spins the motor. Krakens have one built in."
+            ],
+            "ways": [
+                {
+                    "title": "Kraken X60",
+                    "text": "Goes anywhere, and is a common choice for drivetrains, elevators and big arms.",
+                    "goodFor": "The most power of these, with the controller built in",
+                    "costs": "The heaviest and most expensive",
+                    "examples": [
+                        {
+                            "title": "Kraken X60",
+                            "text": "Sold by WCP. The splined shaft takes gears and pulleys made for it.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Kraken X60.assembly.json"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Kraken X44",
+                    "text": "Suits rollers, wrists, and anything that rides on an arm or elevator.",
+                    "goodFor": "Smaller and about a third lighter than an X60, and faster",
+                    "costs": "A little over half the torque of an X60, so needs more reduction for the same job",
+                    "examples": [
+                        {
+                            "title": "Kraken X44",
+                            "text": "Sold by WCP. The front is narrower than an X60's, so it fits in tighter places.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Kraken X44.assembly.json"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "NEO",
+                    "text": "REV's motors, run by REV's SPARK controllers. The NEO Vortex is a stronger version.",
+                    "goodFor": "Cheaper, and plenty for rollers and most mechanisms",
+                    "costs": "Less power than an X60. The controller is a separate part to mount and wire",
+                    "examples": [
+                        {
+                            "title": "NEO",
+                            "text": "Sold by REV. The wires go to a separate controller.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "NEO Motor.assembly.json"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "current",
+            "title": "Current, heat and the battery",
+            "text": [
+                "The harder a motor pushes, the more current it draws, measured in amps. Current is also what heats a motor up. One that pushes against something that won't move can burn out in seconds.",
+                "More reduction means less current for the same job, as the motor turns faster and pushes less. So when a mechanism runs hot, look at the ratio first.",
+                "Every motor shares one battery. When they all pull hard at once, the battery's voltage drops. If the drop is big enough, the robot shuts its motors off for a moment to protect the electronics. That's called a brownout.",
+                "A current limit is a number in the code that stops a motor from drawing more than you choose. Set one on every motor, and a low one on rollers that hold a game piece, since those are stalled on purpose."
+            ],
+            "alerts": [
+                {
+                    "severity": "warning",
+                    "title": "A breaker won't save a stalled motor",
+                    "text": "Each motor is on a breaker of up to 40 A, but breakers are slow. A small motor can burn out well before its breaker trips, so set a current limit in the code."
+                }
+            ]
+        },
+        {
+            "id": "next",
+            "title": "Building it",
+            "text": [
+                "Once you have a ratio, split it into steps and choose the gears. [Designing a gearbox](/aster/articles/gearbox) covers that, how far apart gears go, and using more than one motor. [Belts and chain](/aster/articles/belts-and-chain) covers the other ways to get there."
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "ReCalc: Mechanism calculators",
+            "url": "https://www.reca.lc"
+        },
+        {
+            "title": "FRCDesign.org: Gears",
+            "url": "https://www.frcdesign.org/learning-course/stage1/1b/gears/"
+        },
+        {
+            "title": "WCP: Brushless motors",
+            "url": "https://docs.wcproducts.com/frc-build-system/electronics-and-pneumatics/brushless-motors"
+        },
+        {
+            "title": "REV: NEO motors compared",
+            "url": "https://docs.revrobotics.com/brushless/neo/compare"
+        },
+        {
+            "title": "REV: How long a stalled motor lasts",
+            "url": "https://docs.revrobotics.com/brushless/neo/locked-rotor-testing"
+        },
+        {
+            "title": "The Blue Alliance: Understanding motor and gearbox design",
+            "url": "https://blog.thebluealliance.com/2013/06/24/behind-the-design-understanding-motor-and-gearbox-design/"
+        }
+    ]
+}
