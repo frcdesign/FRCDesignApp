@@ -1758,7 +1758,7 @@ describe("articles", () => {
             "A rivet nut spins once stripped."
         );
         await userEvent.hover(screen.getByText("Rivet nuts"));
-        await screen.findByText(/to give it a strong thread/);
+        await screen.findByText(/something to thread into/);
     });
 
     it("color the words for what an example picks out, which point at it", async () => {

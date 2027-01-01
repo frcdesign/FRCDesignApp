@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Pivot hubs",
     "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs, blocks and collars that hold them.",
     "sections": [
@@ -14,12 +14,15 @@
             "ways": [
                 {
                     "title": "Round pipe",
-                    "goodFor": "A shaft that stays still. Comes in many sizes, and a 1.5 in one with 1/16 in walls weighs about what MAXSpline does and is half as stiff again",
-                    "costs": "Few hubs to buy, so you make the plugs, clamps or plates. Only the squeeze of the clamp stops the pipe turning",
+                    "text": [
+                        "For a shaft that stays still while the arm turns on it."
+                    ],
+                    "goodFor": "Comes in many sizes, and is the stiffest for its weight",
+                    "costs": "Few hubs to buy, so you make the plugs, clamps or plates",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: a 2.5 in pipe",
-                            "text": "A wide pipe bought off the shelf, and sanded until the bearings went on. The arm's two bearings are about 2.7 in apart on the pipe.",
+                            "title": "FRC 1778, 2025: a wide pipe",
+                            "text": "A wide pipe bought off the shelf, and sanded until the bearings went on.",
                             "model": {
                                 "robot": "chill-out-2025",
                                 "file": "Elevator.assembly.json",
@@ -54,7 +57,10 @@
                 },
                 {
                     "title": "MAXSpline",
-                    "goodFor": "Buying nearly everything. REV sells bearings, clamps, blocks, spacers, sprockets and gears for the shape, and MAXSpline runs in common 35 mm bearings",
+                    "text": [
+                        "An aluminum tube with teeth all around, from REV. MAXSpline runs in common 35 mm bearings."
+                    ],
+                    "goodFor": "REV sells bearings, clamps, blocks, spacers, sprockets and gears for the shape",
                     "costs": "The shape is hard to cut into your own parts, and fits can be tight to put together",
                     "examples": [
                         {
@@ -79,8 +85,11 @@
                 },
                 {
                     "title": "HXL",
-                    "goodFor": "A shaft that turns the arm. A plain hex, 1-1/8 in across, so your own plates can have the hole, and WCP sells gears, sprockets, hubs and collars",
-                    "costs": "Newer, so there are fewer parts, and fewer teams to ask. Needs a 1-1/4 in bearing, and WCP's own was still listed as coming soon in December 2026",
+                    "text": [
+                        "A large hollow hex, 1-1/8 in across, for a shaft that turns the arm. WCP sells gears, sprockets, hubs and collars for it."
+                    ],
+                    "goodFor": "Your own plates can have the hole",
+                    "costs": "Newer, so there are fewer parts to buy",
                     "examples": [
                         {
                             "title": "HXL that turns an arm",
@@ -116,8 +125,9 @@
             "ways": [
                 {
                     "title": "A clamp collar, screwed to the frame",
-                    "goodFor": "MAXSpline and HXL. One part stops the shaft turning and sliding, with no play",
-                    "costs": "Has to be on both ends, and the screws need checking",
+                    "text": ["For MAXSpline and HXL, with one at each end."],
+                    "goodFor": "One part stops the shaft turning and sliding, with no play",
+                    "costs": "The screws need checking",
                     "examples": [
                         {
                             "title": "MAXSpline in clamps",
@@ -146,7 +156,10 @@
                 },
                 {
                     "title": "A block with the shaft's shape cut in it",
-                    "goodFor": "Taking a lot of twist, such as MAXSpline's pillow block or HXL's motion block",
+                    "text": [
+                        "Such as MAXSpline's pillow block or HXL's motion block."
+                    ],
+                    "goodFor": "Takes a lot of twist",
                     "costs": "The shaft slides through with a little play, so needs a collar or a bolt as well",
                     "examples": [
                         {
@@ -192,12 +205,15 @@
                 },
                 {
                     "title": "A plug in each end, and one long bolt",
-                    "goodFor": "A pipe. The plugs sit in the frame's plates, the bolt pulls them into the pipe, and taking the bolt out lets the whole arm off",
+                    "text": [
+                        "For a pipe. The plugs sit in the frame's plates, and the bolt pulls them into the pipe."
+                    ],
+                    "goodFor": "Taking the bolt out lets the whole arm off",
                     "costs": "The plugs are usually made on a lathe, and only the squeeze keeps the pipe from turning",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: plugs and one bolt",
-                            "text": "The pipe is about 2.6 in wide. A plug goes through two of the frame's plates into each end, and a 7-1/2 in long 1/4-20 screw pulls the two together. With the screw out, the arm comes off.",
+                            "text": "A plug goes through two of the frame's plates into each end, and a long 1/4-20 screw pulls the two together. With the screw out, the arm comes off.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "2910 2025.assembly.json",
@@ -232,12 +248,14 @@
                 },
                 {
                     "title": "A short axle on each side",
-                    "goodFor": "An arm with something in the middle, as nothing crosses there",
+                    "text": [
+                        "For an arm with something in the middle, as nothing crosses there."
+                    ],
                     "costs": "Each side has to hold an axle straight alone, and the two have to line up",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: a short axle on each side",
-                            "text": "Each side has a 1 in axle, 3 in long, fixed to the arm. The axle turns in two bronze bushings in a block between the frame's plates, so the middle of the arm stays open.",
+                            "text": "Each side has a short axle fixed to the arm. The axle turns in two bronze bushings in a block between the frame's plates, so the middle of the arm stays open.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
@@ -305,8 +323,11 @@
             "ways": [
                 {
                     "title": "Ball bearings in the arm's plates",
-                    "goodFor": "Most arms. A flanged one in each side, flanges out, can't come through",
-                    "costs": "A big accurate hole in each plate, and spacers to keep them in place",
+                    "text": [
+                        "The usual choice. A flanged one in each side, with the flanges out, can't come through."
+                    ],
+                    "goodFor": "Hardly any drag",
+                    "costs": "Each plate needs a big, accurate hole",
                     "examples": [
                         {
                             "title": "An arm that spins on MAXSpline",
@@ -381,8 +402,9 @@
                 },
                 {
                     "title": "Bushings",
-                    "goodFor": "Slow, heavy arms, and little room",
-                    "costs": "More drag than a ball bearing. They need a smooth round shaft, not a spline or a hex",
+                    "text": ["For slow, heavy arms, on a smooth round shaft."],
+                    "goodFor": "Small and simple",
+                    "costs": "More drag than a ball bearing",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: bronze on the arm's pivot",
@@ -410,7 +432,10 @@
                 },
                 {
                     "title": "A hub made for a tube",
-                    "goodFor": "A shaft that turns. WCP's has an HXL hole, and goes into the end of a 2x1 tube",
+                    "text": [
+                        "For a shaft that turns the arm. WCP's has an HXL hole, and goes into the end of a 2x1 tube."
+                    ],
+                    "goodFor": "No plates to make",
                     "costs": "The arm has to use that tube, with 1/8 in walls",
                     "examples": [
                         {
@@ -434,8 +459,9 @@
                 },
                 {
                     "title": "A clamp collar, screwed to the arm's plate",
-                    "goodFor": "A shaft that turns, with no play",
-                    "costs": "A split part with more screws to check",
+                    "text": ["For a shaft that turns the arm."],
+                    "goodFor": "No play",
+                    "costs": "More screws to check",
                     "examples": [
                         {
                             "title": "A clamp that turns with the shaft",
@@ -468,7 +494,7 @@
             "title": "Turning the arm through the shaft",
             "text": [
                 "Here the shaft turns in the frame, and the arm is fixed to it. This suits two sides driven from one place, as on many intakes, because the shaft keeps them together.",
-                "What costs you is play. A part that only slides onto the shaft has a little, and at the end of a long arm a little is a lot. A wide shaft has less play than 1/2 in hex, as the same gap is further from the middle.",
+                "Watch for play. A part that only slides onto the shaft has a little, which grows along a long arm. A wide shaft has less play than 1/2 in hex, as the same gap is further from the middle.",
                 "Clamp what carries the most, and slide on only what has to come off."
             ],
             "examples": [

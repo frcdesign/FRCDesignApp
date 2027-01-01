@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "3D printing parts",
     "intro": "A 3D printer makes shapes nothing else on the team can, overnight, for very little. The part that comes out is softer than metal and splits along the layers, so design for both.",
     "sections": [
@@ -7,18 +7,21 @@
             "id": "what",
             "title": "What to print",
             "text": [
-                "Print a part when the shape is the hard bit, and the load isn't. Cut or buy a part that carries a lot, gets hot or has to stay exactly in line.",
+                "Print a part that has a complex shape and a light load. Cut or buy a part that carries a lot, gets hot or has to stay exactly in line.",
                 "Look for several parts that could be one. A print can be a mount, its spacers and a wire guide at once. Print an early version even of a part you'll machine. Finding out that a print doesn't fit costs an hour instead of a week."
             ],
             "ways": [
                 {
                     "title": "Print the part",
-                    "goodFor": "Spacers, pulleys, tube blocks, covers, and mounts for sensors and cameras. Odd shapes cost nothing extra",
+                    "text": [
+                        "For spacers, pulleys, tube blocks, covers, and mounts for sensors and cameras."
+                    ],
+                    "goodFor": "Odd shapes cost nothing extra",
                     "costs": "Hours for each one, and prints bend, wear and split sooner than metal",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: a rubbery cover",
-                            "text": "The roboRIO sits in a stretchy cover printed from flexible TPU. The cover keeps metal chips out and softens hits. They think the cover was printed with 25% infill.",
+                            "text": "The roboRIO sits in a stretchy cover printed from flexible TPU. The cover keeps metal chips out and softens hits.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "Drivetrain.assembly.json",
@@ -58,12 +61,18 @@
                 },
                 {
                     "title": "Cut the part from plate",
-                    "goodFor": "Anything flat that carries load, such as a gearbox's plates",
+                    "text": [
+                        "For anything flat that carries load, such as a gearbox's plates."
+                    ],
+                    "goodFor": "Far stronger and stiffer",
                     "costs": "Flat parts only. Any other shape takes spacers or more plates"
                 },
                 {
                     "title": "Buy the part",
-                    "goodFor": "Small pulleys, gears and hubs that carry a lot",
+                    "text": [
+                        "For small pulleys, gears and hubs that carry a lot."
+                    ],
+                    "goodFor": "The strongest",
                     "costs": "Only the sizes that are sold"
                 }
             ],
@@ -80,7 +89,7 @@
             "title": "Which way up",
             "text": [
                 "A print is a stack of layers, and weakest where they meet. Choose which way up a part prints before you draw the details, as everything else depends on that.",
-                "In one test, the same hook held about half as much printed standing up as lying down: 55% as much in PLA, 46% in PETG and 29% in ASA.",
+                "In one test, the same hook held far less printed standing up than lying down. PLA held 55% as much, PETG 46% and ASA 29%.",
                 "Picture the load, then lay the part down so that the load runs along the layers. A hook or bracket usually prints best on one side.",
                 "Where a load has to pull layers apart, run a long screw through all of them. The bolt squeezes the stack together, and carries the pull."
             ],
@@ -115,7 +124,8 @@
             "ways": [
                 {
                     "title": "More walls",
-                    "goodFor": "Bending, and around screws. Four to six is common for robot parts",
+                    "text": ["Four to six is common for robot parts."],
+                    "goodFor": "The most strength for the least plastic, above all in bending and around screws",
                     "costs": "A little more time and weight",
                     "examples": [
                         {
@@ -132,18 +142,23 @@
                 },
                 {
                     "title": "More infill",
-                    "goodFor": "Parts that get squeezed, such as tube blocks and pulleys",
+                    "text": [
+                        "For parts that get squeezed, such as tube blocks and pulleys."
+                    ],
                     "costs": "More time and weight for each bit of strength than walls"
                 },
                 {
                     "title": "A bigger shape",
-                    "goodFor": "Almost everything. A bracket that's twice as thick bends about an eighth as much",
-                    "costs": "Room"
+                    "text": [
+                        "A bracket that's twice as thick bends about an eighth as much."
+                    ],
+                    "goodFor": "The biggest gain of these",
+                    "costs": "Takes up room"
                 },
                 {
                     "title": "A stronger plastic",
-                    "goodFor": "A shape that can't get any bigger",
-                    "costs": "Money, and harder to print well"
+                    "text": ["For a shape that can't get any bigger."],
+                    "costs": "Costs more, and is harder to print well"
                 }
             ]
         },
@@ -157,7 +172,8 @@
             "ways": [
                 {
                     "title": "A screw right through, with a lock nut",
-                    "goodFor": "Nearly everything. Squeezes the print, so the layers can't split",
+                    "text": ["The usual choice."],
+                    "goodFor": "Squeezes the print, so the layers can't split",
                     "costs": "Both ends have to be in reach",
                     "examples": [
                         {
@@ -176,8 +192,11 @@
                 },
                 {
                     "title": "A square nut in a pocket",
-                    "goodFor": "A place no wrench reaches. Slides in from the side, or goes in part way through the print",
-                    "costs": "The pocket has to fit the nut closely. Don't use a hex nut: the corners are blunter, so a hex nut breaks loose and spins",
+                    "text": [
+                        "The nut slides in from the side, or goes in part way through the print. Use a square nut, as a hex nut's corners are blunter and break loose."
+                    ],
+                    "goodFor": "Works where no wrench reaches",
+                    "costs": "The pocket has to fit the nut closely",
                     "examples": [
                         {
                             "title": "A square nut slid in from the side",
@@ -195,7 +214,10 @@
                 },
                 {
                     "title": "A heat-set insert",
-                    "goodFor": "Light parts that come off often, such as a cover or a sensor's mount",
+                    "text": [
+                        "For light parts that come off often, such as a cover or a sensor's mount."
+                    ],
+                    "goodFor": "Metal threads that last",
                     "costs": "Can pull out, and takes a soldering iron and thick plastic all around",
                     "examples": [
                         {
@@ -214,7 +236,8 @@
                 },
                 {
                     "title": "A screw straight into the plastic",
-                    "goodFor": "Something light that you'll put in once",
+                    "text": ["For something light that you'll put in once."],
+                    "goodFor": "No other parts",
                     "costs": "Strips after a few times",
                     "examples": [
                         {
@@ -243,8 +266,9 @@
             "ways": [
                 {
                     "title": "A metal insert in the print",
-                    "goodFor": "Printed pulleys and hubs on a hex shaft",
-                    "costs": "A few dollars each, and a bore big enough to leave a thick wall around the insert",
+                    "text": ["For printed pulleys and hubs on a hex shaft."],
+                    "goodFor": "The hex turns in metal, so the print doesn't round out",
+                    "costs": "A few dollars each, and the print needs a thick wall around the insert",
                     "examples": [
                         {
                             "title": "FRC 1778, 2025: inserts in the drive pulleys",
@@ -286,8 +310,11 @@
                 },
                 {
                     "title": "Screws from the print into a metal hub, gear or sprocket",
-                    "goodFor": "More load, on a part that's wide enough",
-                    "costs": "More parts, and room for the screws",
+                    "text": [
+                        "For a part that's wide enough to fit the screws."
+                    ],
+                    "goodFor": "Carries more load",
+                    "costs": "More parts",
                     "examples": [
                         {
                             "title": "A print on a metal hub",
@@ -304,8 +331,9 @@
                 },
                 {
                     "title": "The print turning on bearings",
-                    "goodFor": "Idlers and rollers, which don't have to turn their shaft",
-                    "costs": "Bearings, and something to hold them in",
+                    "text": [
+                        "For idlers and rollers, which don't have to turn their shaft."
+                    ],
                     "examples": [
                         {
                             "title": "A printed idler",
@@ -344,28 +372,35 @@
             "ways": [
                 {
                     "title": "PLA",
-                    "goodFor": "Stiff parts, and trying things out. The easiest to print",
+                    "text": ["For stiff parts, and trying things out."],
+                    "goodFor": "The easiest to print",
                     "costs": "Snaps when hit, and goes soft at about 60 °C, which a motor or a hot car can reach"
                 },
                 {
                     "title": "PETG",
-                    "goodFor": "Most parts on a robot. Bends before breaking",
+                    "text": ["For most parts on a robot."],
+                    "goodFor": "Bends before breaking",
                     "costs": "Less stiff than PLA, and soft at about 80 °C"
                 },
                 {
                     "title": "ASA or ABS",
-                    "goodFor": "Heat and hits",
+                    "text": ["For parts near motors, or outside in the sun."],
+                    "goodFor": "Takes heat and hits",
                     "costs": "Warps, smells, and the layers hold on less well. An enclosure helps"
                 },
                 {
                     "title": "Nylon, or nylon with carbon fiber",
-                    "goodFor": "Hard-working pulleys, gears and brackets",
+                    "text": ["For hard-working pulleys, gears and brackets."],
+                    "goodFor": "The toughest of these",
                     "costs": "Has to be kept dry, and costs more. The fibers wear out a brass nozzle"
                 },
                 {
                     "title": "TPU",
-                    "goodFor": "Covers, bumpers and grips that bend and come back",
-                    "costs": "Slow to print, and no use where something has to stay in place"
+                    "text": [
+                        "A rubbery plastic, for covers, bumpers and grips."
+                    ],
+                    "goodFor": "Bends and comes back",
+                    "costs": "Slow to print, and too soft to hold anything in place"
                 }
             ],
             "alerts": [
@@ -414,7 +449,7 @@
             "id": "spares",
             "title": "Printing spares",
             "text": [
-                "A print is the easiest part to have a spare of, but not at an event. Print one of each before you go.",
+                "Print a spare of each part before an event, as there's no time to print one there.",
                 "If one breaks twice, don't print a third. Change the shape, turn the part another way, or use metal."
             ]
         }

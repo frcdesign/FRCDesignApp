@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Margie, FRC 1678's 2022 robot",
     "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar.",
     "sections": [
@@ -7,8 +7,8 @@
             "id": "layout",
             "title": "Five assemblies",
             "text": [
-                "The whole robot is a drivetrain, an intake, a shooter, a hood and a climber, and each is one assembly. Everything on the robot is in one of them.",
-                "The hood sits on the shooter but moves separately, so the hood is an assembly too. That's a good test for where to split a robot: anything that moves separately, or comes off in one piece, is an assembly.",
+                "The robot is a drivetrain, an intake, a shooter, a hood and a climber, and each is an assembly of its own.",
+                "The hood sits on the shooter but moves separately, so the hood is an assembly too. Anything that moves separately, or comes off in one piece, is worth its own assembly.",
                 "Splitting a robot like this lets five people work at once, with little to agree on but where each assembly bolts on."
             ],
             "examples": [
@@ -26,16 +26,16 @@
             "id": "intake",
             "title": "An intake that folds over the bumper",
             "text": [
-                "The rollers swing out over the bumper on two pairs of 1/4 in plates, about 12.2 and 13.7 in between pivots, on supports 5.8 in apart. As the pairs differ in length, the rollers tip as they come out.",
-                "One Falcon 500 turns both sides through a shaft across the robot, geared 30:1: 8 to 40 teeth, 20 to 60, then a 16 to 32 tooth chain. A second one turns the rollers.",
-                "The last chain on each side is short, and has no tensioner. The shafts are 4.96 in apart, which fits a 64 link loop of #25 exactly. Nothing makes up for wear, so this suits a chain that's easy to replace.",
-                "With belts like that, a roller can only go where a belt you can buy fits. Look up the lengths before you place the rollers."
+                "The rollers swing out over the bumper on two pairs of plates. One pair is longer than the other, so the rollers tip as they come out.",
+                "One Falcon 500 turns both sides through a shaft across the robot, geared 30:1. A second one turns the rollers.",
+                "The last chain on each side is short and has no tensioner. The shafts sit exactly as far apart as a whole number of links needs. Nothing takes up slack as the chain wears, which suits a short chain that's easy to replace.",
+                "Belts carry the turn from roller to roller. Belts come in set lengths, so the lengths you can buy decide where the rollers go."
             ],
             "ways": [
                 {
-                    "title": "Four bars, as here",
-                    "goodFor": "Folding into a small space, or coming down at another angle than the one the intake is stored at",
-                    "costs": "Twice the pivots",
+                    "title": "Four bar linkage",
+                    "goodFor": "Folds into a small space, and can come down at another angle than the one the intake is stored at",
+                    "costs": "Twice as many pivots",
                     "examples": [
                         {
                             "title": "Two pairs of plates",
@@ -57,18 +57,24 @@
                             ],
                             "moves": "Crank"
                         }
+                    ],
+                    "text": [
+                        "Two arms of different lengths hold the rollers on each side. Their lengths and pivots set the path the rollers take, and how far the rollers tip on the way."
                     ]
                 },
                 {
-                    "title": "An arm on one pivot",
-                    "goodFor": "The fewest parts",
-                    "costs": "Room above or in front, as the rollers swing in a circle"
+                    "title": "Single pivot",
+                    "goodFor": "Fewest parts",
+                    "costs": "Needs room above or in front of the robot for the rollers to swing through",
+                    "text": [
+                        "The rollers swing in a circle on one pair of arms."
+                    ]
                 }
             ],
             "examples": [
                 {
                     "title": "A chain with no tensioner",
-                    "text": "16 teeth to 32, on both sides.",
+                    "text": "One on each side, from the cross shaft to the front pair of plates.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Intake.assembly.json",
@@ -147,9 +153,9 @@
             "id": "indexer",
             "title": "From the intake to the shooter",
             "text": [
-                "The intake is far wider than the path up to the shooter. Two 4 in omni wheels on upright shafts, one on each side just inside the frame, sweep balls to the middle. One motor drives both.",
-                "Flexible star wheels, 4.8 in across, then move them up between the side plates: one row low down, and one on each side of the path higher up, with three wheels to a row.",
-                "Star wheels grip a range of sizes, but they don't place a ball exactly, and they wear. A belt along the path holds a ball better and takes more parts."
+                "The intake is far wider than the path up to the shooter. Two omni wheels on upright shafts, one on each side just inside the frame, sweep balls to the middle. One motor drives both.",
+                "Flexible star wheels then move the balls up between the side plates. The balls touch one row low down, then a row on each side of the path higher up.",
+                "Star wheels flex to grip balls of slightly different sizes, and keep gripping when a ball comes in off center."
             ],
             "examples": [
                 {
@@ -173,7 +179,7 @@
                 },
                 {
                     "title": "Star wheels move them up",
-                    "text": "Three rows of three.",
+                    "text": "One row at the bottom, and one on each side of the path above.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Shooter.assembly.json",
@@ -210,9 +216,9 @@
             "id": "shooter",
             "title": "The flywheel",
             "text": [
-                "Two Falcon 500s at the bottom of the robot drive the flywheel, 25 in above them, with one long belt, 24 teeth to 24.",
-                "The motors are 3 in apart, and an idler between them pushes the belt back up, so that the belt wraps about halfway around each pulley.",
-                "The idler's screw is in a slot 1.6 in long, which also sets the tension. If the one belt breaks, the shooter stops. Leave room to change the belt without taking the side plate off."
+                "Two Falcon 500s at the bottom of the robot drive the flywheel at the top with one long belt, geared 1:1.",
+                "An idler between the motors pushes the belt back up, so the belt wraps about halfway around each pulley. More teeth in the belt share the load that way.",
+                "The idler's screw sits in a slot, and sliding the idler up tightens the belt."
             ],
             "examples": [
                 {
@@ -224,7 +230,15 @@
                         "parts": [
                             "Flywheel Belt",
                             "Right Flywheel",
-                            "Left Flywheel"
+                            "Left Flywheel",
+                            "24t Pulley",
+                            "24t Pulley 2",
+                            "24t Pulley 3",
+                            "Round Bearing",
+                            "Round Bearing 2",
+                            "Idler Block",
+                            "Flywheel Motor",
+                            "Flywheel Motor 2"
                         ]
                     },
                     "labels": [
@@ -235,6 +249,26 @@
                         {
                             "name": "Flywheels",
                             "parts": ["Right Flywheel", "Left Flywheel"]
+                        },
+                        {
+                            "name": "Pulleys",
+                            "parts": [
+                                "24t Pulley",
+                                "24t Pulley 2",
+                                "24t Pulley 3"
+                            ]
+                        },
+                        {
+                            "name": "Idler",
+                            "parts": [
+                                "Round Bearing",
+                                "Round Bearing 2",
+                                "Idler Block"
+                            ]
+                        },
+                        {
+                            "name": "Motors",
+                            "parts": ["Flywheel Motor", "Flywheel Motor 2"]
                         }
                     ]
                 }
@@ -244,14 +278,15 @@
             "id": "hood",
             "title": "The hood",
             "text": [
-                "The hood sets the angle of a shot by turning about the flywheel's own axis. A curved rack 6 in wide hangs from the hood's middle, and a pinion as wide turns against the rack, with a flange on each end to keep the rack centered.",
-                "A belt from the flywheel's shaft drives the hood's three rollers. Since the hood turns about that same shaft, the belt stays the right length wherever the hood is.",
-                "That's worth copying anywhere: when something that moves has to be driven, put the pivot on the shaft that drives it."
+                "The hood sets the angle of a shot by turning about the flywheel's own axis. A wide curved rack hangs from the hood, and a pinion as wide turns against the rack. A flange on each end of the pinion keeps the rack centered.",
+                "The rack does a second job. When the hood is up, the rack fills the gap between the hood's rollers and the rest of the shooter, so a ball always has something to roll along.",
+                "The hood's motor stays on the shooter, geared 99:1 to the hood through gears, a belt and the rack.",
+                "A belt from the flywheel's shaft drives the hood's three rollers. The hood turns about that same shaft, so the belt stays the right length at every angle."
             ],
             "examples": [
                 {
                     "title": "A wide curved rack",
-                    "text": "The motor stays on the shooter, and only the hood moves.",
+                    "text": "The pinion turns in place on the shooter, and the rack carries the hood around the flywheel.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Shooter.assembly.json",
@@ -259,7 +294,13 @@
                             "Hood/Curved Rack",
                             "Hood Pinion",
                             "Left Pinion Flange",
-                            "Right Pinion Flange"
+                            "Right Pinion Flange",
+                            "Hood Motor",
+                            "14t Pinion 2",
+                            "56t Gear 3",
+                            "18t Pulley 5",
+                            "24t Pulley 4",
+                            "Hood Belt"
                         ]
                     },
                     "labels": [
@@ -277,9 +318,69 @@
                                 "Left Pinion Flange",
                                 "Right Pinion Flange"
                             ]
+                        },
+                        {
+                            "name": "Gears and belt",
+                            "parts": [
+                                "14t Pinion 2",
+                                "56t Gear 3",
+                                "18t Pulley 5",
+                                "24t Pulley 4",
+                                "Hood Belt"
+                            ]
+                        },
+                        {
+                            "name": "Motor",
+                            "parts": ["Hood Motor"]
                         }
                     ],
                     "moves": "Hood"
+                },
+                {
+                    "title": "Rollers driven from the flywheel",
+                    "text": "Belts and a pair of gears carry the flywheel's turn up to three rollers.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Hood/Roller",
+                            "Hood/Roller 2",
+                            "Hood/Roller 3",
+                            "Hood/Roller 4",
+                            "Hood/Roller 5",
+                            "Hood/Roller 6",
+                            "Hood/Roller 7",
+                            "Hood/Roller 8",
+                            "Hood/Roller 9",
+                            "Upper Flywheel Belt",
+                            "Hood/Bottom Roller Belt",
+                            "Hood/Top Roller Belt"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Rollers",
+                            "parts": [
+                                "Hood/Roller",
+                                "Hood/Roller 2",
+                                "Hood/Roller 3",
+                                "Hood/Roller 4",
+                                "Hood/Roller 5",
+                                "Hood/Roller 6",
+                                "Hood/Roller 7",
+                                "Hood/Roller 8",
+                                "Hood/Roller 9"
+                            ]
+                        },
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Upper Flywheel Belt",
+                                "Hood/Bottom Roller Belt",
+                                "Hood/Top Roller Belt"
+                            ]
+                        }
+                    ]
                 }
             ]
         },
@@ -287,20 +388,100 @@
             "id": "climber",
             "title": "The climber",
             "text": [
-                "Two arms, side by side. In each, a 1-1/2 in square tube 36 in long slides in a 2 in one on bearing blocks, pulled down by a string on a spool 2.7 in across.",
-                "Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52. The arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each.",
-                "Each string runs from its spool to a roller under the tube."
+                "The climber is two telescoping arms, side by side. In each, a square tube with a hook on the end slides inside a larger one on bearing blocks.",
+                "A string pulls each tube down. The string winds onto a metal spool that 1678 machined, and runs from there to a roller under the tube. Each arm has its own Falcon 500, geared 31:1 to the spool.",
+                "The arms also lean. They turn on bronze bushings at the bottom, and a gas spring pushes each one over. With one arm pulling the robot up, the other can lean out and reach for the next bar."
             ],
             "examples": [
                 {
-                    "title": "Two arms, each with its own motor",
-                    "text": "The tubes slide out of the arms, and the arms lean.",
+                    "title": "One arm at a time",
+                    "text": "Each tube slides out and back in on its own motor.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Climber.assembly.json",
-                        "parts": ["Left Arm", "Right Arm"]
+                        "parts": ["Left Arm/Tube", "Right Arm/Tube"]
                     },
+                    "around": ["Left Arm", "Right Arm", "Base"],
+                    "moves": "all"
+                },
+                {
+                    "title": "The gearbox and its spool",
+                    "text": "Three pairs of gears slow the motor down, and the string winds onto the spool.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Climber.assembly.json",
+                        "parts": [
+                            "Left Arm/Motor",
+                            "Left Arm/8t Pinion",
+                            "Left Arm/40t Gear",
+                            "Left Arm/48t Gear",
+                            "Left Arm/Lower 20t Gear",
+                            "Left Arm/Upper 20t Gear",
+                            "Left Arm/Spool/52t Gear",
+                            "Left Arm/Spool/String Spool",
+                            "Left Arm/String"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Left Arm/Motor"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Left Arm/8t Pinion",
+                                "Left Arm/40t Gear",
+                                "Left Arm/48t Gear",
+                                "Left Arm/Lower 20t Gear",
+                                "Left Arm/Upper 20t Gear",
+                                "Left Arm/Spool/52t Gear"
+                            ]
+                        },
+                        {
+                            "name": "Spool",
+                            "parts": ["Left Arm/Spool/String Spool"]
+                        },
+                        {
+                            "name": "String",
+                            "parts": ["Left Arm/String"]
+                        }
+                    ],
+                    "around": [
+                        "Left Arm/First Shaft",
+                        "Left Arm/Second Shaft",
+                        "Left Arm/Spool/Spool Shaft",
+                        "Left Arm/Inside Gearbox Plate",
+                        "Left Arm/String Roller"
+                    ],
+                    "faint": [
+                        "Left Arm/Outside Gearbox Plate",
+                        "Left Arm/Outer Tube"
+                    ],
                     "moves": "Left Arm/Tube"
+                },
+                {
+                    "title": "Gas springs lean the arms",
+                    "text": "Each spring pushes between the base and the arm.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Climber.assembly.json",
+                        "parts": [
+                            "Base/Left Gas Spring Body",
+                            "Base/Left Gas Spring Rod",
+                            "Base/Right Gas Spring Body",
+                            "Base/Right Gas Spring Rod"
+                        ]
+                    },
+                    "around": [
+                        "Left Arm/Gas Spring Mount",
+                        "Right Arm/Gas Spring Mount",
+                        "Left Arm/Gas Spring Standoff",
+                        "Right Arm/Gas Spring Standoff",
+                        "Left Arm/Outer Tube",
+                        "Right Arm/Outer Tube",
+                        "Base"
+                    ]
                 }
             ]
         }
