@@ -240,7 +240,8 @@ export function checkTubeEnds(
             severity: "consideration",
             parts: [part.id, ...new Set(against)],
             message: `${labelOf(part.id)} has no plug where it meets ${listed(against)}.`,
-            fix: "Consider a tube plug in its end, with screws into it."
+            fix: "Consider a tube plug in its end, with screws into it.",
+            inFile: "parts assembly plugs lists those that fit, and puts one in"
         });
     }
 }

@@ -63,6 +63,8 @@ export interface JointOptions {
     hold?: string;
     size?: string;
     head?: string;
+    /** In millimeters, where something not in the file yet will be in the way. */
+    longest?: number;
 }
 
 /** One part a screw goes through or into, and how far along the screw it starts and ends. */
@@ -114,7 +116,7 @@ export function joints(
     library: PartLibrary,
     path: string,
     holes: string | undefined,
-    { hold, size, head = "button" }: JointOptions
+    { hold, size, head = "button", longest: most = Infinity }: JointOptions
 ) {
     const assembly = loader.load(path);
     const { units } = assembly.file;
@@ -148,7 +150,7 @@ export function joints(
             `${under.part.id} is on that face of ${holes}, so a screw's head can't go there. Name holes on the outside of the joint. NAME.back is their other side`
         );
     }
-    const sold = lengthsOf(library, screw);
+    const sold = lengthsOf(library, screw).filter(({ long }) => long <= most);
     const longest = sold.at(-1)?.long ?? 0;
     const nutModel = loader.modelOf(nut);
     if (!nutModel) throw new PartsError(`There's no lock nut for ${thread}`);

@@ -79,6 +79,9 @@ normal 2 x 1's broad sides, which are 1/8 in (`inside`).
 
 There are no `try`s.
 
+All but its mate connectors is `buildTubePlug`, which Robot tube plug
+([robotTubePlug.md](../released/tubePlug/robotTubePlug.md)) puts in tubes too.
+
 `libraryTubePlugSleeve` builds a sleeve from its STEP file's sizes (`SLEEVES`) with `blockShapes.fs`: open at the tube's end,
 0.75 in deep to a 1/16 in lip, with 1/4 in holes over its plug's side holes. Its connectors are where a plug's are. The
 tests check each against its STEP file's volume, within 5%.

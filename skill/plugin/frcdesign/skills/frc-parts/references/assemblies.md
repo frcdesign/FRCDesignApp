@@ -19,6 +19,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too                         |
 | `assembly gearing <file>`          | Each pair of gears, belt and chain, its ratio, and the spacings that suit it                                |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
+| `assembly plugs <file> [tube]`     | Tube ends with no plug, and the plugs that fit one. `--vendor` puts them in, with screws                    |
 | `assembly hang <file> --pose NAME` | Hangs a robot from a field element in that pose, by a hook. See [Posing on the field](#posing-on-the-field) |
 | `assembly show <file> [part]`      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too                             |
 | `assembly near <file> <part>`      | What holds one part, and what it touches, meshes with and moves with                                        |
@@ -629,6 +630,17 @@ Then `--hold nut` or `--hold threads` puts the screws, and their nuts, in the fi
 would cause an error. `--size "#10-32"` and `--head socket` choose another screw than the biggest button head that fits.
 
 Holes in line are only found in the file you name, so use the one that has every part of the joint.
+
+### Plugs in tubes
+
+`assembly plugs <file>` lists `open` ends: those of a tube that meet another part, with nothing in them. First ask the person
+whether the joint needs one. A plate on each side of it holds as well, and a printed block is cheaper and lighter.
+`assembly plugs <file> "Cross Tube"` lists each vendor's plug that fits, and how many holes its end has.
+
+Once they've chosen, `--vendor WCP` puts that one in each end that meets something, or only in `--end start` or `--end end`. It
+screws the tube to the plug, in the tube's own holes where they line up, and drills a plate it ends at for two screws more.
+`notScrewed` says what it left for you, and why. It only drills plates and tubes in the file you name, and changes nothing where
+that would cause an error.
 
 ### Getting to fasteners
 

@@ -48,33 +48,10 @@ export const libraryTubePlug = defineFeature(function(context is Context, id is 
         }
         const plug = choices.made;
 
-        // 1. Its block, below the tube's end
+        const body = buildTubePlug(context, id, plug);
         const length = plugLength(plug);
-        if (plug.pocket == undefined)
-        {
-            const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
-            skRoundedRectangle(sketch, plug.width, plug.height, CORNER_RADIUS);
-            skSolve(sketch);
-            opExtrude(context, id + "block", {
-                        "entities" : qSketchRegion(id + "sketch"),
-                        "direction" : -Z_DIRECTION,
-                        "endBound" : BoundingType.BLIND,
-                        "endDepth" : length
-                    });
-        }
-        else
-        {
-            buildPiece(context, id + "block", BLACK, [
-                        [prism(Z_DIRECTION, -length / inch, 0, [machinedOutline(plug)])],
-                        [prism(Z_DIRECTION, -length / inch - PAST, -POCKET_START, [pocketOutline(plug.pocket)])]
-                    ]);
-        }
-        const body = qCreatedBy(id + "block", EntityType.BODY)->qBodyType(BodyType.SOLID);
 
-        // 2. Its holes, down the end face and across it
-        cutHoles(context, id + "holes", body, plug);
-
-        // 3. Seat it on the tube's end, and mark its bottom
+        // Seat it on the tube's end, and mark its bottom
         opMateConnector(context, id + "mateConnector", {
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
@@ -84,9 +61,44 @@ export const libraryTubePlug = defineFeature(function(context is Context, id is 
                     "owner" : body
                 });
 
-        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
-        setTubePlugProperties(context, body, plug);
     });
+
+/**
+ * @internal
+ * Builds one of `TUBE_PLUGS`, its properties set: the tube runs along Z below the origin, its width along X.
+ */
+export function buildTubePlug(context is Context, id is Id, plug is map) returns Query
+{
+    // 1. Its block, below the tube's end
+    const length = plugLength(plug);
+    if (plug.pocket == undefined)
+    {
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+        skRoundedRectangle(sketch, plug.width, plug.height, CORNER_RADIUS);
+        skSolve(sketch);
+        opExtrude(context, id + "block", {
+                    "entities" : qSketchRegion(id + "sketch"),
+                    "direction" : -Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : length
+                });
+    }
+    else
+    {
+        buildPiece(context, id + "block", BLACK, [
+                    [prism(Z_DIRECTION, -length / inch, 0, [machinedOutline(plug)])],
+                    [prism(Z_DIRECTION, -length / inch - PAST, -POCKET_START, [pocketOutline(plug.pocket)])]
+                ]);
+    }
+    const body = qCreatedBy(id + "block", EntityType.BODY)->qBodyType(BodyType.SOLID);
+
+    // 2. Its holes, down the end face and across it
+    cutHoles(context, id + "holes", body, plug);
+
+    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+    setTubePlugProperties(context, body, plug);
+    return body;
+}
 
 annotation { "Feature Type Name" : "Tube plug sleeve",
         "Feature Type Description" : "A sleeve that fits a tube plug to thinner tube." ~ CREDIT }
@@ -289,7 +301,7 @@ const PAST = 0.01;
 
 // Every plug's length, and how far into the tube its side holes are
 const LENGTH = 0.75 * inch;
-const SIDE_HOLE_DEPTH = 0.5 * inch;
+export const SIDE_HOLE_DEPTH = 0.5 * inch;
 // The block's corners, rounded to clear the tube's inside corners
 const CORNER_RADIUS = 0.06 * inch;
 // Every plug's tapped holes

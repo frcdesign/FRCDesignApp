@@ -52,6 +52,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly sweep <file>`            | What hits on the way from one pose to another                       |
 | `assembly shafts <file>`           | What's on each shaft in order. `--stack` places it, end to end      |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it            |
+| `assembly plugs <file> [tube]`     | Tube ends with no plug, and the plugs that fit one                  |
 | `assembly energy-chains <file>`    | Imported solids that are energy chains, and how to make them move   |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in       |
 | `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one         |
