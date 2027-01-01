@@ -24,7 +24,12 @@ import {
     type OpenedProposal
 } from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
-import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
+import {
+    FittedSettingsControls,
+    NavbarRow,
+    SettingsControls
+} from "../../../components/app-navbar";
+import navbarStyles from "../../../components/app-navbar.module.css";
 import { NavbarMenu } from "../../../components/navbar-menu";
 import {
     type NavbarAction,
@@ -61,10 +66,16 @@ export function AsterNavbar(): ReactNode {
                 <HistoryButtons />
                 {designId && <RobotName designId={designId} />}
             </Group>
-            <Group gap="xs" ml="auto" className={styles.noShrink}>
+            <Group
+                gap="xs"
+                // A robot's long name gives way to the buttons
+                {...(designId
+                    ? { ml: "auto", className: styles.noShrink }
+                    : { className: navbarStyles.end })}
+            >
                 {designId && <RobotButtons designId={designId} />}
                 <AiButton designId={designId ?? (topic && ARTICLES_ID)} />
-                <SettingsControls isFolded={isNarrow} />
+                {designId ? <SettingsControls /> : <FittedSettingsControls />}
             </Group>
         </NavbarRow>
     );

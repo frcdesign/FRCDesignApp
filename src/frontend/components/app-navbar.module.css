@@ -1,0 +1,16 @@
+/* The row's last group: what's left once the page's name is whole. */
+.end {
+    flex: 1 1 0;
+    justify-content: flex-end;
+}
+
+.end > * {
+    flex-shrink: 0;
+}
+
+/* Sized by the room there is rather than the buttons showing, which are picked by it. */
+.fitted {
+    flex-grow: 0;
+    flex-shrink: 1;
+    contain: inline-size;
+}
