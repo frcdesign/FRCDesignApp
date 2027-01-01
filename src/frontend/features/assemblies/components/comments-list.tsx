@@ -38,6 +38,7 @@ import { useHover } from "../hovering";
 import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
 import { useCommentDraft } from "../use-comment-draft";
+import { useWordCards } from "../word-cards";
 import { CommentInput } from "./comment-input";
 import styles from "./comments-list.module.css";
 import { ViewerMenu } from "./viewer-menu";
@@ -67,6 +68,7 @@ export function CommentsList(props: CommentsListProps): ReactNode {
     const { store, parts, active, isHighlighted, versions } = props;
     const { onShow, onShowParts, onMenu, menuItems, aboutOf } = props;
     const isPhone = useIsPhone();
+    const withCards = useWordCards();
     const hover = useHover();
     const activeRef = useRef<HTMLDivElement>(null);
     // What opens under a comment, or one opened from its pin, can be past the list's end
@@ -91,7 +93,9 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                         truncate={!isActive}
                         className={isActive ? styles.words : undefined}
                     >
-                        {comment.messages[0].text}
+                        {isActive
+                            ? withCards(comment.messages[0].text)
+                            : comment.messages[0].text}
                     </Text>
                 }
                 description={
@@ -437,6 +441,7 @@ interface MessageProps {
 function Message(props: MessageProps): ReactNode {
     const { message, isFirst, assemblyParts } = props;
     const { onShowParts, onChoose } = props;
+    const withCards = useWordCards();
     const { at, text, parts = [], options = [] } = message;
     return (
         <div>
@@ -453,7 +458,7 @@ function Message(props: MessageProps): ReactNode {
             </Group>
             {!isFirst && (
                 <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-                    {text}
+                    {withCards(text)}
                 </Text>
             )}
             {options.length > 0 && (

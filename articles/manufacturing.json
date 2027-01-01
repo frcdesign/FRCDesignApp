@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Designing parts you can make",
     "intro": "A part isn't finished when the CAD looks right. Someone has to make the part, often late and in a hurry, so the best design is one your team can make well with the tools you have.",
     "sections": [
@@ -12,8 +12,9 @@
             "ways": [
                 {
                     "title": "Buy the part",
-                    "goodFor": "Gears, hubs, bearings, plugs and brackets that somebody already sells",
-                    "costs": "Money, shipping, and only their sizes",
+                    "text": "For gears, hubs, bearings, plugs and brackets that somebody already sells.",
+                    "goodFor": "Accurate, and no time in the shop",
+                    "costs": "Costs money and shipping, and comes only in their sizes",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: bought swerve modules",
@@ -39,13 +40,15 @@
                 },
                 {
                     "title": "Saw and drill",
-                    "goodFor": "Tube, standoffs and simple brackets. Any team can do this",
-                    "costs": "Only as accurate as your marking. Prepunched tube and printed drill guides help a lot"
+                    "text": "For tube, standoffs and simple brackets. Prepunched tube and printed drill guides help a lot.",
+                    "goodFor": "Any team can do this",
+                    "costs": "Only as accurate as your marking"
                 },
                 {
                     "title": "Cut on a router",
-                    "goodFor": "Flat plates, and holes in tube, on the day you need them",
-                    "costs": "Somebody who can run the router, and a queue when everyone needs it",
+                    "text": "For flat plates, and holes in tube.",
+                    "goodFor": "Quick and accurate, on the day you need the part",
+                    "costs": "Needs somebody who can run it, and a queue forms when everyone needs it",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: a gearbox's plates",
@@ -74,17 +77,19 @@
                 },
                 {
                     "title": "3D print",
-                    "goodFor": "Odd shapes with light loads. There's an article on printing",
+                    "text": "For odd shapes with light loads. [3D printing parts](/aster/articles/prints) has more.",
+                    "goodFor": "Complex shapes cost nothing extra",
                     "costs": "Hours for each, and weaker parts"
                 },
                 {
                     "title": "Mill or turn",
-                    "goodFor": "Thick parts, shafts and bearing blocks",
-                    "costs": "The most skill and time of any of these",
+                    "text": "For thick parts, shafts and bearing blocks.",
+                    "goodFor": "The most accurate",
+                    "costs": "Takes the most skill and time of any of these",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: what a router can't do",
-                            "text": "They say the arm's tubes, bearing blocks, axle and plugs were the hardest parts to machine. They'd expect a router to be fine for nearly everything else.",
+                            "text": "The arm's tubes, bearing blocks, axle and plugs were the hardest parts to machine. A router would be fine for nearly everything else.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "Arm.assembly.json",
@@ -104,7 +109,8 @@
                 },
                 {
                     "title": "Send the part out",
-                    "goodFor": "Flat or bent plates without a machine of your own",
+                    "text": "For flat or bent plates, without a machine of your own.",
+                    "goodFor": "Accurate, and needs no machine",
                     "costs": "Days in the mail, each time you change the part"
                 }
             ]
@@ -165,7 +171,8 @@
             "ways": [
                 {
                     "title": "Prepunched tube",
-                    "goodFor": "Most of a robot. Cut to length, and every hole is there",
+                    "text": "Cut to length, and every hole is there. This suits most of a robot.",
+                    "goodFor": "Only needs a saw",
                     "costs": "Holes only where the pattern puts them, and a little weaker",
                     "examples": [
                         {
@@ -181,7 +188,7 @@
                 {
                     "title": "Plain tube, cut on a router or mill",
                     "goodFor": "Holes anywhere, such as for a bearing",
-                    "costs": "A fixture, and turning the tube for each side",
+                    "costs": "Needs a fixture, and turning the tube for each side",
                     "examples": [
                         {
                             "title": "A bearing right in the tube",
@@ -196,8 +203,8 @@
                 },
                 {
                     "title": "Plain tube, drilled through a guide",
-                    "goodFor": "A few holes, without a machine",
-                    "costs": "A guide to print or make, and care",
+                    "text": "For a few holes, without a machine.",
+                    "costs": "Needs a guide to print or make",
                     "examples": [
                         {
                             "title": "A printed drill guide",
@@ -218,13 +225,13 @@
             "id": "setups",
             "title": "Milled and turned parts",
             "text": [
-                "Each time a part is taken out and clamped another way is a setup. Each setup takes time, and adds a small error between what was cut before and after. So count them: one or two is easy, and four is a lot of work.",
+                "Each time a part is taken out and clamped another way is a setup. Each setup takes time, and adds a small error between what was cut before and after. One or two is easy, and four is a lot of work.",
                 "Put everything that has to line up on the same side, such as both bearings' bores. Keep pockets no deeper than about four times their width. A longer cutter bends, and leaves a rough wall."
             ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: many setups, but plain ones",
-                    "text": "The arm's rear bearing blocks were the hardest parts on the robot, because of how many setups they took. Even so, any 3-axis mill and a plain vise can make them.",
+                    "text": "The arm's rear bearing blocks were the hardest parts on the robot, because of how many setups they took. Any 3-axis mill and a plain vise can still make them.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm Inner Stage.assembly.json",
@@ -252,8 +259,8 @@
                     }
                 },
                 {
-                    "title": "FRC 1778, 2025: a week on the lathe",
-                    "text": "They turned down hex shafts to take smaller bearings. That made the gearbox smaller, and the shoulders hold the shafts in place. That also took a week.",
+                    "title": "FRC 1778, 2025: shafts from the lathe",
+                    "text": "They turned down hex shafts to take smaller bearings. That made the gearbox smaller, and the shoulders hold the shafts in place, but took a week.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator Carriage.assembly.json",
@@ -284,7 +291,7 @@
             "id": "repeat",
             "title": "Make fewer different parts",
             "text": [
-                "The second of a part is far quicker than the first: the drawing, the program and the setup are done. So use one part in more places, even if some of the holes go unused.",
+                "The second of a part is far quicker than the first, as the drawing, the program and the setup are done. Use one part in more places, even if some of the holes go unused.",
                 "Make the left and right the same part, turned over, rather than mirrored. Don't change a part that works to save a little weight. That's a new part to make, and a new spare."
             ],
             "examples": [
@@ -324,13 +331,13 @@
             "id": "ready",
             "title": "Before you make a part",
             "text": [
-                "The cheapest mistake is one that's found on the screen. Have somebody who didn't draw the part look over the drawing with whoever will make it.",
-                "Write the number, material, thickness and how many, on the drawing and on the part. Cut a doubtful one from wood or cardboard first, and try that on the robot."
+                "Mistakes are cheapest to fix in CAD. Have somebody who didn't draw the part look over the drawing with whoever will make it.",
+                "Write the number, material, thickness and how many, on the drawing and on the part. If you aren't sure a part fits, cut it from wood or cardboard first and try that on the robot."
             ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: rounding by hand",
-                    "text": "Game pieces caught on an edge of the first intake's plates, so they rounded it with a file. Later plates were rounded on the machine, and they say that by hand is just as good.",
+                    "text": "Game pieces caught on an edge of the first intake's plates, so they rounded it with a file. Later plates were rounded on the machine, and both worked just as well.",
                     "links": [
                         {
                             "title": "2910's answers in their release thread",

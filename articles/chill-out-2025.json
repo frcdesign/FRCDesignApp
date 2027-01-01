@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "SubZero, FRC 1778's 2025 robot",
     "intro": "SubZero picks coral up off the floor with an intake on one side, hands the coral to an arm, and places it from an elevator.",
     "sections": [
@@ -25,7 +25,7 @@
             "id": "elevator",
             "title": "The elevator",
             "text": [
-                "Two open-ended belts, 15 mm wide with a 5 mm pitch and about 13.5 ft long, run from the carriage around both stages and back to it. Two Krakens turn them through 9 to 36 tooth gears and 24 tooth pulleys.",
+                "Two open-ended belts run from the carriage around both stages and back to it. Two Krakens turn them, geared 4:1.",
                 "Each end is clamped at the carriage, between aluminum and a printed part with the belt's teeth. [Rigging an elevator](/aster/articles/elevator) compares this with the other ways.",
                 "The elevator wobbled. Large plates connect the braces to the elevator, and let it sway under load. The team would also run the braces out to the frame's corners rather than straight back, for support at the sides."
             ],
@@ -46,9 +46,9 @@
             "id": "arm",
             "title": "The arm",
             "text": [
-                "The arm turns on a wide tube, sanded down to fit the bearings. They chose it wide because that's where a tube gets its strength for its weight.",
-                "The arm turns 290 degrees each way from hanging straight down. Only the software stops the arm there, and any further would break the power wires.",
-                "The encoder is geared 2.22:1, so one turn covers 800 degrees of the arm. The arm moves 580, so no two places read the same. They read the encoder only at the start of a match."
+                "The arm turns on a wide tube, sanded down to fit the bearings. A wide tube is stiffer than a narrow one of the same weight.",
+                "The arm turns most of the way around in both directions from hanging straight down. The software stops it there, before the wires pull tight.",
+                "The encoder is geared 2.22:1, so it turns less than once over everything the arm can do. No two places read the same, so the robot knows where the arm is as soon as it's turned on."
             ],
             "examples": [
                 {
@@ -89,9 +89,9 @@
             "id": "gearboxes",
             "title": "Smaller gearboxes",
             "text": [
-                "Their gearboxes turn on 1/2 in hex shafts with the ends turned down round, to fit bearings 7/8 in across. Smaller bearings let the gears sit closer.",
+                "Their gearboxes turn on hex shafts with the ends turned down round, to fit smaller bearings. Smaller bearings let the gears sit closer.",
                 "The step where the hex ends also holds the shaft in place, and keeps the two plates apart.",
-                "The tube took a week of work on the lathe. Without one, a spacer on a plain hex shaft does the same with bigger bearings."
+                "The shafts take a lathe and a lot of time. A spacer on a plain hex shaft does the same with bigger bearings."
             ],
             "examples": [
                 {
@@ -114,8 +114,8 @@
             "id": "intake",
             "title": "The intake",
             "text": [
-                "Rollers take a coral in and wheels in the middle turn the coral straight. The intake took some fixing: the lowest roller first turned freely, and a coral only spun against that roller and wouldn't come out.",
-                "They fixed that roller in place. Gorilla tape held the roller's axle all season.",
+                "Rollers take a coral in, and wheels in the middle turn the coral straight.",
+                "The lowest roller first turned freely, and a coral only spun against it and wouldn't come out. They fixed that roller in place, which solved it.",
                 "A line break sensor tells when a coral is in. Next time they'd use distance sensors (LaserCAN), as line breaks are hard to mount and need ports on the RoboRIO."
             ],
             "examples": [
