@@ -13,7 +13,8 @@ Ratio4::import(path : "planetaries/ultraPlanetary4.png", version : "");
 Ratio5::import(path : "planetaries/ultraPlanetary5.png", version : "");
 
 /**
- * REV's UltraPlanetary with its 5 mm hex output and 550 motor plate, in millimeters, from their STEP files. Its axis is Z:
+ * REV's UltraPlanetary with its 550 motor plate, in millimeters, from their STEP files, and its 1/2 in hex shaft from
+ * FRCDesignLib's. Its axis is Z:
  * its output's mounting face is on the XY plane, and its motor is over it.
  */
 
@@ -42,6 +43,9 @@ const around = function(radius is number, angles is array) returns array
     };
 const SCREWS = around(SCREW_RADIUS, [0, 60, 120, 180, 240, 300]);
 const FACE_HOLES = around(16, [30, 90, 150, 210, 270, 330]);
+// Its 1/2 in hex shaft, bolted to its output: its flange's face, and its end
+const HEX_FLANGE = SHAFT_FACE - 3;
+const HEX_END = -51.1;
 const SHAFT_HOLES = around(8, [0, 60, 120, 180, 300]);
 
 /** Builds an UltraPlanetary. `definition` holds its feature's parameters (planetaries.fs). */
@@ -60,7 +64,12 @@ export function buildUltraPlanetary(context is Context, id is Id, definition is 
     const plate = OUTPUT_TOP + STAGE * size(cartridges);
     const motorTop = plate + MOTOR_PLATE;
 
-    buildOutput(context, id + "output");
+    const hasHex = definition.output == UltraOutput.HEX_1_2;
+    buildOutput(context, id + "output", !hasHex);
+    if (hasHex)
+    {
+        buildHexShaft(context, id + "hexShaft");
+    }
     for (var i, cartridge in cartridges)
     {
         buildCartridge(context, id + ("cartridge" ~ i), plate - STAGE * (i + 1));
@@ -84,7 +93,7 @@ export function buildUltraPlanetary(context is Context, id is Id, definition is 
     }
     const body = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
     opBoolean(context, id + "union", { "tools" : body, "operationType" : BooleanOperationType.UNION });
-    for (var name, holes in { "faceHoles" : [FACE_HOLES, 0], "shaftHoles" : [SHAFT_HOLES, SHAFT_FACE] })
+    for (var name, holes in hasHex ? { "faceHoles" : [FACE_HOLES, 0] } : { "faceHoles" : [FACE_HOLES, 0], "shaftHoles" : [SHAFT_HOLES, SHAFT_FACE] })
     {
         markHolesAt(context, id + name, body, mapArray(holes[0], center => {
                             "start" : vector(append(center, holes[1])) * millimeter,
@@ -94,8 +103,12 @@ export function buildUltraPlanetary(context is Context, id is Id, definition is 
                             "set" : name
                         }), TAPPED_HOLE_M3);
     }
+    if (hasHex)
+    {
+        markHolesAt(context, id + "endHole", body, [{ "start" : vector(0, 0, HEX_END) * millimeter, "direction" : Z_DIRECTION, "length" : 16.5 * millimeter, "blind" : true }], TAPPED_HOLE_10_32);
+    }
     var ratio = 1;
-    var mass = ULTRA_MASS;
+    var mass = ULTRA_MASS + (hasHex ? ULTRA_HEX_MASS : 0 * kilogram);
     for (var i, cartridge in cartridges)
     {
         const stage = ULTRA_CARTRIDGES[cartridge];
@@ -113,7 +126,7 @@ export function buildUltraPlanetary(context is Context, id is Id, definition is 
         printLibraryMotor(context, id + "print", body, motor);
         mass += motorMass(motor.motor, motor.wiring);
     }
-    for (var name, z in { "mateConnector" : 0, "inputMateConnector" : motorTop, "shaftMateConnector" : SHAFT_FACE })
+    for (var name, z in { "mateConnector" : 0, "inputMateConnector" : motorTop, "shaftMateConnector" : hasHex ? HEX_END : SHAFT_FACE })
     {
         opMateConnector(context, id + name, { "coordSystem" : coordSystem(vector(0, 0, z) * millimeter, X_DIRECTION, Z_DIRECTION), "owner" : body });
     }
@@ -128,8 +141,8 @@ export function buildUltraPlanetary(context is Context, id is Id, definition is 
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : BLACK });
 }
 
-/** Its housing, cut in round its screws' heads, and its output, a 5 mm hex through its middle. */
-function buildOutput(context is Context, id is Id)
+/** Its housing, cut in round its screws' heads, and its output, `open` to show the 5 mm hex through its middle. */
+function buildOutput(context is Context, id is Id, open is boolean)
 {
     buildPiece(context, id + "housing", BLACK, [
                 [cylinder(Z_DIRECTION, [0, 0], 36.2, 0, FLANGE + 0.05)],
@@ -138,13 +151,33 @@ function buildOutput(context is Context, id is Id)
                 [cylinder(Z_DIRECTION, [0, 0], 23, -1, 6), prism(Z_DIRECTION, -1, 5, mapArray(FACE_HOLES, center => circle(center, M3)))]
             ], millimeter);
     buildPiece(context, id + "bearing", STEEL_GRAY, [[tube([0, 0, 0.6], Z_DIRECTION, 21.5, 23.6, 5)]], millimeter);
-    buildPiece(context, id + "shaft", LIGHT_GRAY, [
-                [turned([0, 0, 0], Z_DIRECTION, [[0, SHAFT_FACE], [10.7, SHAFT_FACE], [11, SHAFT_FACE + 0.3], [11, 6.5], [0, 6.5]])],
-                [
+    var shaft = [[turned([0, 0, 0], Z_DIRECTION, [[0, SHAFT_FACE], [10.7, SHAFT_FACE], [11, SHAFT_FACE + 0.3], [11, 6.5], [0, 6.5]])]];
+    if (open)
+    {
+        shaft = append(shaft, [
                     cylinder(Z_DIRECTION, [0, 0], 9.2, SHAFT_FACE - 1, SHAFT_FACE + 1.5),
                     prism(Z_DIRECTION, SHAFT_FACE - 1, 5.5, [hexagon([0, 0], 5)]),
                     prism(Z_DIRECTION, SHAFT_FACE - 1, SHAFT_FACE + 5, mapArray(SHAFT_HOLES, center => circle(center, M3)))
-                ]
+                ]);
+    }
+    buildPiece(context, id + "shaft", LIGHT_GRAY, shaft, millimeter);
+}
+
+/** The shaft on its output, held by five of the output's screws. */
+function buildHexShaft(context is Context, id is Id)
+{
+    buildPiece(context, id, BLACK, [
+                [
+                    turned([0, 0, 0], Z_DIRECTION, [[0, -15], [5, -15], [5, HEX_FLANGE], [10.98, HEX_FLANGE], [10.98, SHAFT_FACE - 0.3], [10.5, SHAFT_FACE + 0.05], [0, SHAFT_FACE + 0.05]]),
+                    turned([0, 0, 0], Z_DIRECTION, [[0, -17.4], [6.6, -17.4], [5, -14.6], [0, -14.6]]),
+                    prism(Z_DIRECTION, HEX_END, -16.9, [hexagon([0, 0], 12.7)])
+                ],
+                [cylinder(Z_DIRECTION, [0, 0], TAPPED_HOLE_10_32.holeDiameter / millimeter, HEX_END - 1, HEX_END + 16.5)]
+            ], millimeter);
+    const heads = mapArray(SHAFT_HOLES, center => append(center, HEX_FLANGE + 0.05));
+    buildPiece(context, id + "screws", STEEL_GRAY, [
+                mapArray(heads, head => turned(head, -Z_DIRECTION, [[0, -4], [1.5, -4], [1.5, 0], [2.75, 0], [2.75, 2.8], [2.5, 3], [0, 3]])),
+                mapArray(heads, head => hexSocket(head, -Z_DIRECTION, 2.5, 3, 1.5))
             ], millimeter);
 }
 

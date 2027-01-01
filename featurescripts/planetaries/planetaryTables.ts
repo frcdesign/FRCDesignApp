@@ -73,6 +73,20 @@ export const UltraStages = new Enum("UltraStages", ["STAGES_1", "STAGES_2", "STA
 /** Its first is nearest its motor. */
 const ULTRA_RATIOS = ["RATIO_5", "RATIO_4", "RATIO_3"];
 
+/** What its shaft is, by how REV sells it, and what the 1/2 in one weighs. */
+export const UltraOutput = new Enum("UltraOutput", ["HEX_1_2", "HEX_5MM"], { HEX_1_2: '1/2" hex shaft', HEX_5MM: "5 mm hex bore" });
+
+const PLANETARY_X = [3, 4, 5].map((ratio) => ({ id: `RATIO_${ratio}`, name: `${ratio}:1`, ratio }));
+export const PlanetaryXRatio = new Enum("PlanetaryXRatio", PLANETARY_X.map(({ id }) => id), Object.fromEntries(PLANETARY_X.map(({ id, name }) => [id, name])));
+export const PlanetaryXStageCount = new Enum("PlanetaryXStageCount", ["STAGES_1", "STAGES_2", "STAGES_3"], { STAGES_1: "1", STAGES_2: "2", STAGES_3: "3" });
+/** Its first is nearest its motor. */
+const PLANETARY_X_DEFAULTS = ["RATIO_5", "RATIO_4", "RATIO_3"];
+/** By its input's two circles, 2 in and 1.375 in. */
+const PLANETARY_X_MOTORS = [...PLATE_MOTORS, "KRAKEN_X44"];
+
+/** What it turns with: its own face, whose #8 holes are on a 1.5 in circle, or the adapter on it. */
+export const CycloidalOutput = new Enum("CycloidalOutput", ["FACE", "ADAPTER"], { FACE: "Face", ADAPTER: "Adapter" });
+
 export const STUDIOS = {
     maxPlanetary: new ConfiguredStudio({
         name: "maxPlanetary",
@@ -141,7 +155,39 @@ export const STUDIOS = {
                         shownWhen: i === 0 ? undefined : UltraStages.values.slice(i).map((stages) => ({ stages }))
                     })
             ),
+            new Input({ id: "output", name: "Output", parameter: "output", enumName: UltraOutput.name, options: listOf(UltraOutput), default: "HEX_1_2" }),
             ...motorInputs({ motor: ["motor", "Motor"], wiring: ["wiring", "Wiring"], options: ["NONE", "NEO_550"] })
+        ],
+        mateConnector: "mateConnector"
+    }),
+    planetaryX: new ConfiguredStudio({
+        name: "planetaryX",
+        feature: "planetaryX",
+        inputs: [
+            new Input({ id: "stages", name: "Stages", parameter: "stages", enumName: PlanetaryXStageCount.name, options: listOf(PlanetaryXStageCount), default: "STAGES_2" }),
+            ...PLANETARY_X_DEFAULTS.map(
+                (ratio, i) =>
+                    new Input({
+                        id: `ratio${i + 1}`,
+                        name: `Stage ${i + 1} ratio`,
+                        parameter: `ratio${i + 1}`,
+                        enumName: PlanetaryXRatio.name,
+                        options: listOf(PlanetaryXRatio),
+                        default: ratio,
+                        shownWhen: i === 0 ? undefined : PlanetaryXStageCount.values.slice(i).map((stages) => ({ stages }))
+                    })
+            ),
+            ...motorInputs({ motor: ["motor", "Motor"], wiring: ["wiring", "Wiring"], options: PLANETARY_X_MOTORS })
+        ],
+        tab: "PlanetaryX",
+        mateConnector: "mateConnector"
+    }),
+    thriftyCycloidal: new ConfiguredStudio({
+        name: "thriftyCycloidal",
+        feature: "thriftyCycloidal",
+        inputs: [
+            new Input({ id: "output", name: "Output", parameter: "output", enumName: CycloidalOutput.name, options: listOf(CycloidalOutput), default: "FACE" }),
+            ...motorInputs({ motor: ["motor", "Motor"], wiring: ["wiring", "Wiring"], options: ["NONE", "KRAKEN_X60", "KRAKEN_X44"] })
         ],
         mateConnector: "mateConnector"
     }),
@@ -175,6 +221,10 @@ export const CONTENTS = [
     ThroughBoreRatio,
     UltraStages,
     UltraCartridge,
+    UltraOutput,
+    PlanetaryXStageCount,
+    PlanetaryXRatio,
+    CycloidalOutput,
     new Code(
         "/** Each MAX 180 Degree Gearbox's motor, in millimeters from its output, and its weight without it. */\n" +
             `export const MAX_180_RATIOS = {\n${MAX_180.map(({ id, name, center, mass }) => `    ${Max180Ratio.get(id)} : { "name" : ${string(name)}, "center" : ${center}, "mass" : ${mass} * kilogram }`).join(",\n")}\n};\n` +
@@ -198,9 +248,16 @@ export const CONTENTS = [
     new Code(
         "/** Each UltraPlanetary cartridge's ratio, as sold and as it is, and its label's size and middle. */\n" +
             `export const ULTRA_CARTRIDGES = {\n${ULTRA_LABELS.map(({ id, ratio, actual, decal }) => `    ${UltraCartridge.get(id)} : { "ratio" : ${ratio}, "actual" : ${actual}, "label" : ${decal.placement()} }`).join(",\n")}\n};\n` +
-            "/** What each cartridge weighs, and what its output and motor plate do. */\nexport const ULTRA_CARTRIDGE_MASS = 0.0355 * kilogram;\nexport const ULTRA_MASS = 0.1 * kilogram;\n" +
+            "/** What each cartridge weighs, what its output and motor plate do, and what its 1/2 in hex shaft does. */\nexport const ULTRA_CARTRIDGE_MASS = 0.0355 * kilogram;\nexport const ULTRA_MASS = 0.1 * kilogram;\nexport const ULTRA_HEX_MASS = 0.018 * kilogram;\n" +
             'export const ULTRA_PAGE = "https://www.revrobotics.com/frc/motion/ultraplanetary/";'
     ),
+    new Code(
+        "/** Each PlanetaryX gear set's ratio, and what a stage and the rest weigh. */\n" +
+            `export const PLANETARY_X_RATIOS = { ${PLANETARY_X.map(({ id, ratio }) => `${PlanetaryXRatio.get(id)} : ${ratio}`).join(", ")} };\n` +
+            "export const PLANETARY_X_STAGE_MASS = 0.31 * pound;\nexport const PLANETARY_X_MASS = 0.57 * pound;\n" +
+            'export const PLANETARY_X_PAGE = "https://wcproducts.com/products/wcp-planetaryx";'
+    ),
+    new Code('/** The Thrifty Cycloidal\'s weight, and what its adapter and motor plate add. */\nexport const CYCLOIDAL_MASS = 0.91 * pound;\nexport const CYCLOIDAL_ADAPTER_MASS = 0.16 * pound;\nexport const CYCLOIDAL_PLATE_MASS = 0.1 * pound;\nexport const CYCLOIDAL_PAGE = "https://www.thethriftybot.com/products/thrifty-cycloidal-gearbox";'),
     new Code(`/** The MAX 90 Degree Gearbox's label, from the middle of its bottom. */\nexport const MAX_90_LABEL = ${MAX_90_DECAL.placement()};\nexport const MAX_90_PAGE = ${string(MAX_90_PAGE)};`)
 ];
 
