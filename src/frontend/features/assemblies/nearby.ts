@@ -33,6 +33,7 @@ const SAMPLES = 4;
 const MAX_POINTS = 600;
 
 const MOTOR = /kraken|falcon|\bneo\b|vortex|minion|motor|planetary|gearbox/i;
+const LOOP = /#\d+ chain$|htd belt\b/i;
 const TURNING = /gear|pinion|sprocket|pulley|spool|coupler/i;
 const STRUCTURAL = /nut ?strip|tube|block|mount|limelight|camera|sensor/i;
 const NOT_TURNING = /plate|guard|mount|cover/i;
@@ -159,10 +160,14 @@ function isJoined(from: Placed, to: Placed, step: number): boolean {
     // Else it goes on along the frame, to all that's fastened there
     if (to.role === "structure" && from.role !== "hardware") return false;
     if (from.role === "structure" && step > 0) return false;
-    if (to.role === "turning" && from.role !== "turning") {
-        return from.role === "motor"
-            ? isTouching(from, to)
-            : from.role === "hardware" && goesThrough(from, to);
+    if (from.role === "turning") return isTouching(from, to);
+    if (to.role === "turning" && from.role === "hardware") {
+        return goesThrough(from, to);
+    }
+    const isDriven = to.role === "turning" || to.role === "motor";
+    const isBolted = to.role === "motor" && from.role === "structure";
+    if (isDriven && !isBolted && (from.role !== "motor" || step > 0)) {
+        return false;
     }
     return isTouching(from, to);
 }
@@ -201,7 +206,7 @@ function placedIn(
             low: [...bounds[0]] as Vec3,
             high: [...bounds[1]] as Vec3,
             open: plate?.cutAway ?? 0,
-            around: run?.around
+            around: run?.around ?? (LOOP.test(name) ? [] : undefined)
         }
     ];
 }
