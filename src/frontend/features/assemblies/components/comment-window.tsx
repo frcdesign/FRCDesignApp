@@ -4,14 +4,12 @@ import {
     Image,
     Pill,
     SegmentedControl,
-    Select,
     Stack,
     Text
 } from "@mantine/core";
 import { PencilSimpleIcon, PolygonIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useState } from "react";
 import {
-    COMMENT_TYPES,
     type CommentType,
     type NewComment,
     PROPOSAL_DETAILS,
@@ -26,12 +24,7 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import {
-    commentPrompt,
-    proposalDetailName,
-    responseHelp,
-    responseName
-} from "../comment-type-name";
+import { commentPrompt, proposalDetailName } from "../comment-type-name";
 import { useHover } from "../hovering";
 import { tagName } from "../tag-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
@@ -39,6 +32,7 @@ import type { MouseControls } from "../mouse-controls";
 import { useCommentDraft } from "../use-comment-draft";
 import { CommentFailed } from "./comment-failed";
 import { CommentInput } from "./comment-input";
+import { CommentTypeSelect } from "./comment-type-select";
 import styles from "./comment-window.module.css";
 import { DrawingEditor } from "./drawing-editor";
 import { ViewerWindow } from "./viewer-window";
@@ -145,18 +139,10 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                 onClose={close}
             >
                 <Stack gap="sm" p="sm" pt={0}>
-                    <Select
-                        label={m.assemblyViewerResponse()}
-                        description={responseHelp(type)}
+                    <CommentTypeSelect
                         value={type}
-                        onChange={(value) => value !== null && setType(value)}
-                        data={COMMENT_TYPES.filter(
-                            (value) => canPropose || value !== "proposal"
-                        ).map((value) => ({
-                            value,
-                            label: responseName(value)
-                        }))}
-                        allowDeselect={false}
+                        onChange={setType}
+                        canPropose={canPropose}
                     />
                     {type === "proposal" && (
                         <SegmentedControl

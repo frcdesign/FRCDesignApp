@@ -63,7 +63,8 @@ A proposal is a copy of a robot that an idea is modeled in. The robot stays as i
 on it and has it changed, until they merge it or close it. Make one when:
 
 - a comment's `type` is `proposal`, or someone asks for one;
-- the work is major, whoever thought of it: a redesign, a new or different mechanism, or another layout. An `idea` that's too
+- the work is major, whoever thought of it, and no comment of type `update` asks for it: a redesign, a new or different mechanism,
+  or another layout. An `idea` that's too
   big to weigh up in words is one too.
 
 Then wait for a person to approve it, and don't make the change on the robot meanwhile. Skip the proposal only for a robot at an

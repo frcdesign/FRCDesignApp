@@ -12,6 +12,8 @@ export function commentTypeName(type: CommentType): string {
             return m.assemblyViewerTypeNote();
         case "change":
             return m.assemblyViewerTypeChange();
+        case "update":
+            return m.assemblyViewerTypeUpdate();
         case "question":
             return m.assemblyViewerTypeQuestion();
         case "idea":
@@ -22,29 +24,14 @@ export function commentTypeName(type: CommentType): string {
 }
 
 /** What an AI does with a comment of a type, as whoever writes it picks. */
-export function responseName(type: CommentType): string {
-    switch (type) {
-        case "auto":
-            return m.assemblyViewerTypeAuto();
-        case "change":
-            return m.assemblyViewerTypeChange();
-        case "question":
-            return m.assemblyViewerRespondAnswer();
-        case "idea":
-            return m.assemblyViewerRespondOptions();
-        case "proposal":
-            return m.assemblyViewerRespondPropose();
-        case "note":
-            return m.assemblyViewerRespondNone();
-    }
-}
-
-export function responseHelp(type: CommentType): string {
+export function commentTypeHelp(type: CommentType): string {
     switch (type) {
         case "auto":
             return m.assemblyViewerAutoHelp();
         case "change":
             return m.assemblyViewerFixHelp();
+        case "update":
+            return m.assemblyViewerUpdateHelp();
         case "question":
             return m.assemblyViewerAnswerHelp();
         case "idea":
@@ -74,6 +61,8 @@ export function commentPrompt(type: CommentType): string {
             return m.assemblyViewerNotePlaceholder();
         case "change":
             return m.assemblyViewerCommentPlaceholder();
+        case "update":
+            return m.assemblyViewerUpdatePlaceholder();
         case "question":
             return m.assemblyViewerQuestionPlaceholder();
         case "idea":
