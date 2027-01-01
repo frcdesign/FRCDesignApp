@@ -414,15 +414,16 @@ export async function findFrontendStudio(
     return (await remote.listStudios(target)).find((studio) => studio.name === name);
 }
 
-/** `findFrontendStudio`'s studio, created at the document's top level where there's none. */
+/** The studio named `name` but for those in `except`, created at the document's top level where there's none. */
 export async function findOrCreateFrontendStudio(
     remote: Remote,
     target: InstancePath,
     name: string,
     label: string,
-    log: Log
+    log: Log,
+    except: ReadonlySet<string> = new Set()
 ): Promise<RemoteStudio> {
-    const found = await findFrontendStudio(remote, target, name);
+    const found = (await remote.listStudios(target)).find((each) => each.name === name && !except.has(each.elementId));
     if (found !== undefined) return found;
     log(`Creating ${name} in the ${label}...`);
     return remote.create(target, name);
