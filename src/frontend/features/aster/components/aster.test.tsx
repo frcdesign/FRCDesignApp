@@ -1869,6 +1869,7 @@ describe("articles", () => {
         const [section] = ARTICLES["arm-pivot"]!.sections;
         const example = {
             title: "Wide rollers",
+            source: "FRC 1678, 2023",
             text: "They take both.",
             model: { robot: "citrus-2023", parts: ["Rollers"] },
             held: [
@@ -1893,6 +1894,7 @@ describe("articles", () => {
         );
         screen.getByText("Pros");
         screen.getByText("Speed.");
+        screen.getByText("FRC 1678, 2023");
         expect(screen.getByLabelText("Cone")).toHaveProperty("checked", true);
         await userEvent.click(screen.getByText("None"));
         expect(screen.getByLabelText("Cone")).toHaveProperty("checked", false);

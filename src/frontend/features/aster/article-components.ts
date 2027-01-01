@@ -181,8 +181,9 @@ export const ARTICLE_COMPONENTS: readonly ArticleComponent[] = [
     ),
     component(
         "Pipe",
-        "A round tube. Big ones make stiff, light axles for an arm.",
-        ["pipe", "round tube"]
+        "Aluminum tube with a round outside. Big ones make stiff, light axles for an arm. Often called pipe.",
+        ["pipe", "round tube"],
+        "Round tube"
     ),
     component(
         "Plate",

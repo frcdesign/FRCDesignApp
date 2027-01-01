@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Choosing a material",
     "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether the part has to be stiff, survive hits or be light, and one part can rarely be all three.",
     "picture": {
@@ -13,67 +13,88 @@
             "id": "needs",
             "title": "What the part has to do",
             "text": [
-                "Strong and stiff aren't the same. A strong part doesn't break, and a stiff one doesn't bend. Gearboxes and arms have to be stiff. An intake past the bumpers has to bend, and come back."
+                "Strong and stiff aren't the same. A strong part doesn't break, and a stiff one doesn't bend. Gearboxes and arms have to be stiff. An intake past the bumpers has to bend, and come back.",
+                "Aluminum is the stiff one. Gearboxes, pivots, gussets and arms are made of it, as everything in them has to stay in line. A hard hit bends aluminum for good, though.",
+                "Polycarbonate bends about 30 times as easily as aluminum of the same thickness, and springs back. That suits an intake's side plates, guards, and covers that you need to see through. SRPP, a sheet made from woven plastic fibers, does the same jobs. SRPP is lighter and stiffer than polycarbonate, but costs about three times as much and is harder to cut cleanly.",
+                "[3D printed plastic](/aster/articles/prints) can be almost any shape, which suits pulleys, spacers and sensor mounts. Prints split along their layers, so keep big loads off them.",
+                "Steel is the strongest and the stiffest, but three times as heavy as aluminum and hard to cut. That's why most of the steel on a robot is small: shafts, screws and the smallest gears. Wood is cheap and quick for trying an idea out. It splits, so on a finished robot it's usually only the boards inside the bumpers."
             ],
-            "ways": [
+            "examples": [
                 {
-                    "title": "Aluminum plate",
-                    "text": "For anything that has to stay in line, such as gearboxes, pivots and gussets.",
-                    "goodFor": "Stiff for its weight",
-                    "costs": "Stays bent after a hard hit"
-                },
-                {
-                    "title": "Polycarbonate",
-                    "text": "For what gets hit, and covers that you need to see through.",
-                    "goodFor": "Takes a hit and springs back",
-                    "costs": "Bends about 30 times as easily as aluminum of the same thickness",
-                    "examples": [
-                        {
-                            "title": "FRC 1678, 2023: the rollers' side plates",
-                            "text": "They reach out past the bumpers, so they bend when something hits them.",
-                            "model": {
-                                "robot": "citrus-2023",
-                                "file": "Wrist.assembly.json",
-                                "parts": [
-                                    "Left Side Plate",
-                                    "Right Side Plate",
-                                    "Left Wrist Plate",
-                                    "Right Wrist Plate"
-                                ]
-                            },
-                            "around": [
-                                "Inner Roller",
-                                "Middle Roller",
-                                "Outer Roller",
-                                "2x1 Cross Tube",
-                                "1x1 Cross Tube",
-                                "Neck Tube"
-                            ]
-                        }
+                    "title": "Aluminum gearbox plates",
+                    "source": "FRC 2910, 2025",
+                    "text": "Three aluminum plates hold the motors and every shaft. They can't bend, or the gears would move apart.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Left Inner Gearbox Plate",
+                            "Left Outer Gearbox Plate",
+                            "Left Motor Plate"
+                        ]
+                    },
+                    "around": [
+                        "Pivot Output Shaft",
+                        "60t Gear 1",
+                        "60t Gear 2",
+                        "16t Gear",
+                        "Left 36t Gear",
+                        "Pivot Kraken 1",
+                        "Pivot Kraken 2",
+                        "Pivot Kraken 3"
+                    ],
+                    "faint": [
+                        "Left Inner Swing Plate",
+                        "Left Outer Swing Plate"
                     ]
                 },
                 {
-                    "title": "SRPP",
-                    "text": "A plastic sheet made from woven fibers, for what gets hit.",
-                    "goodFor": "Lighter and stiffer than polycarbonate",
-                    "costs": "About three times the price, and harder to cut cleanly"
+                    "title": "Polycarbonate intake plates",
+                    "source": "FRC 1678, 2023",
+                    "text": "These polycarbonate plates reach out past the bumpers, so they bend when something hits them, then spring back.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Wrist.assembly.json",
+                        "parts": [
+                            "Left Side Plate",
+                            "Right Side Plate",
+                            "Left Wrist Plate",
+                            "Right Wrist Plate"
+                        ]
+                    },
+                    "around": [
+                        "Inner Roller",
+                        "Middle Roller",
+                        "Outer Roller",
+                        "2x1 Cross Tube",
+                        "1x1 Cross Tube",
+                        "Neck Tube"
+                    ]
                 },
                 {
-                    "title": "3D printed plastic",
-                    "text": "For odd shapes with light loads.",
-                    "costs": "Splits along the layers"
-                },
-                {
-                    "title": "Steel",
-                    "text": "For small parts with big loads, such as shafts, and weight down low.",
-                    "goodFor": "The strongest and stiffest",
-                    "costs": "Three times as heavy as aluminum, and hard to cut"
-                },
-                {
-                    "title": "Wood",
-                    "text": "For trying ideas out.",
-                    "goodFor": "Cheap and quick",
-                    "costs": "Splits, so hardly ever belongs on the finished robot"
+                    "title": "Printed pulleys",
+                    "source": "FRC 2056, 2025",
+                    "text": "These pulleys are printed in Onyx, which is nylon with bits of carbon fiber in it. They only turn light rollers, and printing them let the team pick any size.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "file": "Straightenator.assembly.json",
+                        "parts": [
+                            "Left 36t Drive Pulley",
+                            "Left Drive Upper Pulley",
+                            "Left Star Upper Pulley",
+                            "Left Star Lower Pulley",
+                            "Left Middle Upper Pulley",
+                            "Left Middle Lower Pulley",
+                            "Left End Upper Pulley",
+                            "Right 36t Drive Pulley",
+                            "Right Drive Upper Pulley",
+                            "Right Star Upper Pulley",
+                            "Right Star Lower Pulley",
+                            "Right Middle Upper Pulley",
+                            "Right Middle Lower Pulley",
+                            "Right End Upper Pulley"
+                        ]
+                    }
                 }
             ]
         },
@@ -86,13 +107,19 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: a thicker rod",
-                    "text": "One rod across the front of their intake takes the hit when the intake runs into a wall. Two thinner ones bent, one of them steel. The 1/2 in steel rod is about three times as stiff as the 3/8 in one, and lasted.",
-                    "links": [
-                        {
-                            "title": "2910's answers in their release thread",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
-                        }
+                    "title": "Steel rod across the intake",
+                    "source": "FRC 2910, 2025",
+                    "text": "When the intake runs into a wall, one steel rod across the front takes the hit. Two thinner rods bent, one of them steel too. At 1/2 in, this one is about three times as stiff as a 3/8 in rod, and lasted.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Wrist.assembly.json",
+                        "parts": ["Rear Roller Shaft"]
+                    },
+                    "around": [
+                        "Left Side Plate",
+                        "Right Side Plate",
+                        "Front Roller Shaft",
+                        "Cross Plate"
                     ]
                 }
             ]
@@ -101,26 +128,9 @@
             "id": "aluminum",
             "title": "Aluminum",
             "text": [
-                "6061 is the usual choice, as it's strong, cheap and easy to cut. 7075 is nearly twice as strong but no stiffer, so it helps a part that would stay bent, not one that flexes too much."
-            ],
-            "ways": [
-                {
-                    "title": "1/16 to 3/32 in",
-                    "text": "For gussets, belly pans and covers.",
-                    "goodFor": "Light",
-                    "costs": "Dents, and too thin to tap"
-                },
-                {
-                    "title": "1/8 in",
-                    "text": "For most plates, and the tubes of the drivetrain's frame.",
-                    "costs": "Thin for a gearbox that carries a lot"
-                },
-                {
-                    "title": "1/4 in",
-                    "text": "For gearboxes, pivots, and plates that hold bearings.",
-                    "goodFor": "Stiff, and thick enough to hold a bearing",
-                    "costs": "Twice the weight of 1/8 in, until you cut pockets"
-                }
+                "6061 is the usual choice, as it's strong, cheap and easy to cut. 7075 is nearly twice as strong but no stiffer, so it helps a part that would stay bent, not one that flexes too much.",
+                "Most plates are 1/8 in, and so are the walls of most drivetrain tubes. Gearboxes, pivots and plates that hold bearings are usually 1/4 in, which is stiff, and thick enough to hold a bearing. That's twice the weight until you [cut pockets](/aster/articles/plates).",
+                "Gussets, belly pans and covers can be thinner, from 1/16 to 3/32 in. Sheet that thin dents, and there isn't enough of it to cut threads into."
             ],
             "alerts": [
                 {
@@ -131,8 +141,9 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: 7075 for parts that get hit",
-                    "text": "They used 7075 for many parts, among them the climber's and intake's plates and the belly pan.",
+                    "title": "7075 climber plates",
+                    "source": "FRC 2910, 2025",
+                    "text": "They used 7075 for many of the parts that get hit, such as these plates, the intake's plates and the belly pan.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Climber.assembly.json",
@@ -168,7 +179,7 @@
                 {
                     "severity": "error",
                     "title": "Acrylic shatters",
-                    "text": "It looks like polycarbonate, and breaks into sharp pieces."
+                    "text": "It looks like polycarbonate, but it's much weaker, and cracks into sharp pieces."
                 }
             ]
         },
@@ -181,7 +192,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: a rail made of brass",
+                    "title": "Brass frame rail",
+                    "source": "FRC 2910, 2025",
                     "text": "The front rail of the drivetrain is solid brass, which is far heavier than tube, to balance the arm.",
                     "model": {
                         "robot": "2910-2025",

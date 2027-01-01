@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Shafts and bearings",
     "intro": "A shaft has two jobs: to turn something, and to stay where you put it. The second is the one that gets forgotten. Shafts that slide out and bearings that pop out are common ways for a mechanism to stop working in a match.",
     "picture": {
@@ -23,7 +23,8 @@
                     "costs": "About a third as stiff as 1/2 in, and less than half as strong",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: 3/8 in hex in the climber",
+                            "title": "3/8 in hex in the climber",
+                            "source": "FRC 2910, 2025",
                             "text": "Each climber wheel has a short shaft with plates close on both sides, so 3/8 in is enough, and the gearbox stays small.",
                             "model": {
                                 "robot": "2910-2025",
@@ -63,7 +64,8 @@
                     "costs": "Bends and twists over a long span. Stays bent after a hard hit",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: 1/2 in hex between two gearboxes",
+                            "title": "1/2 in hex between two gearboxes",
+                            "source": "FRC 1678, 2023",
                             "text": "This shaft ties the arm's two gearboxes together, so both sides turn as one. Gears with a hex bore slide straight on.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -106,12 +108,14 @@
                     "examples": [
                         {
                             "title": "An arm on HXL",
-                            "text": "A single tube goes all the way across, from one upright to the other. The blocks on the uprights have the same hex cut in them.",
+                            "text": "A single tube goes all the way across. Blocks on the uprights have the same hex cut in them, which keeps the tube still, and the arm's plates ride around it on two bearings.",
                             "model": {
                                 "robot": "pivot-lessons",
                                 "file": "HXL Pivot.assembly.json",
                                 "parts": [
                                     "Shaft",
+                                    "Left Bearing",
+                                    "Right Bearing",
                                     "Left Motion Block",
                                     "Right Motion Block"
                                 ]
@@ -121,14 +125,19 @@
                                 "Right Upright",
                                 "Base Rail",
                                 "Left Collar",
-                                "Right Collar"
+                                "Right Collar",
+                                "Middle Spacer",
+                                "Arm"
                             ],
-                            "faint": ["Arm"],
                             "labels": [
                                 {
                                     "name": "HXL tube",
                                     "names": ["tube"],
                                     "parts": ["Shaft"]
+                                },
+                                {
+                                    "name": "Bearings",
+                                    "parts": ["Left Bearing", "Right Bearing"]
                                 },
                                 {
                                     "name": "Motion blocks",
@@ -149,23 +158,34 @@
                     "examples": [
                         {
                             "title": "The same arm on MAXSpline",
-                            "text": "The splines run the whole length, so clamps, hubs and sprockets grip anywhere along the tube.",
+                            "text": "A clamp on each upright keeps the tube still. The arm's plates ride around the tube on two bearings, and nothing on the arm grips the splines.",
                             "model": {
                                 "robot": "pivot-lessons",
                                 "file": "MAXSpline Pivot.assembly.json",
-                                "parts": ["Shaft", "Left Clamp", "Right Clamp"]
+                                "parts": [
+                                    "Shaft",
+                                    "Left Bearing",
+                                    "Right Bearing",
+                                    "Left Clamp",
+                                    "Right Clamp"
+                                ]
                             },
                             "around": [
                                 "Left Upright",
                                 "Right Upright",
-                                "Base Rail"
+                                "Base Rail",
+                                "Middle Spacer",
+                                "Arm"
                             ],
-                            "faint": ["Arm"],
                             "labels": [
                                 {
                                     "name": "MAXSpline tube",
                                     "names": ["tube"],
                                     "parts": ["Shaft"]
+                                },
+                                {
+                                    "name": "Bearings",
+                                    "parts": ["Left Bearing", "Right Bearing"]
                                 },
                                 {
                                     "name": "Clamps",
@@ -181,8 +201,9 @@
                     "costs": "Can't turn anything, unless you bolt or clamp the part on",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: a wide pipe for the arm",
-                            "text": "The pipe is about 2.6 in wide, and the whole arm turns on it. Pivots like this are in [Pivot hubs](/aster/articles/pivot-hubs).",
+                            "title": "A wide round tube for the arm",
+                            "source": "FRC 2910, 2025",
+                            "text": "The tube is about 2.6 in wide, and the whole arm turns on it. Pivots like this are in [Pivot hubs](/aster/articles/pivot-hubs).",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "2910 2025.assembly.json",
@@ -216,7 +237,8 @@
                     "costs": "The bearings are in the plates, where a hit can pop them out. The shaft has to be kept from sliding",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: a flywheel's live shaft",
+                            "title": "A flywheel's live shaft",
+                            "source": "FRC 1678, 2022",
                             "text": "The belt's pulley turns the shaft, and the shaft turns the wheels. The bearings are in the plates.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -418,7 +440,8 @@
                     "costs": "Bigger and heavier. Hits and dirt can ruin the bearing",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: ball bearings on the flywheel",
+                            "title": "Ball bearings on the flywheel",
+                            "source": "FRC 1678, 2022",
                             "text": "The flywheel turns as fast as its motors, so the shaft is on ball bearings. The inner bearing on each side is in the shooter's plate. The outer one is in the hood's plate, so the hood tips around the same shaft.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -473,7 +496,8 @@
                     "costs": "More drag, and heat at speed. Wears a soft aluminum shaft, so steel is better",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: bronze on the arm's pivot",
+                            "title": "Bronze bushings on the arm's pivot",
+                            "source": "FRC 1678, 2023",
                             "text": "The arm turns slowly and weighs a lot, which suits bronze. On each side, the axle turns in two oil-filled bushings, one from each side of a block. The two long screws pull the block up to tighten the chain. 1678's CAD leaves out the screws, so the ones here are ours.",
                             "verdict": "do",
                             "model": {
@@ -514,7 +538,8 @@
                             ]
                         },
                         {
-                            "title": "FRC 1778, 2025: bronze in the middle of a roller",
+                            "title": "Bronze bushings in the middle of a roller",
+                            "source": "FRC 1778, 2025",
                             "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. They worked, but this isn't recommended, because the roller turns fast and a sliding bushing heats up. Use ball bearings here.",
                             "verdict": "dont",
                             "model": {
@@ -695,7 +720,8 @@
                     "costs": "One more part to buy or print, and more screw holes",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: retention plates on the intake",
+                            "title": "Retention plates on the intake",
+                            "source": "FRC 1778, 2025",
                             "text": "The intake's side plates get hit, so each roller bearing has a bought plate screwed over it. Screws in the shaft's ends stop it from sliding. 1778's CAD leaves out the plates' own screws, so the ones here are ours.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -779,7 +805,8 @@
                     "costs": "The ends have to be tapped, and the screws can work loose. Use threadlocker, and tighten the screw against the shaft, not the spacers",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: a screw in each end",
+                            "title": "A screw in each end",
+                            "source": "FRC 1778, 2025",
                             "text": "Both of the arm's rollers turn on hex shafts, with a flanged screw in each end. The flange is wider than the shaft, so the screw needs no washer.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -881,7 +908,8 @@
                     "costs": "Wider and heavier than a clip. Choose ones that clamp all the way around, as a set screw digs into the shaft",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: collars on the climber",
+                            "title": "Collars on the climber",
+                            "source": "FRC 2910, 2025",
                             "text": "Each of the climber's two 3/8 in hex drive shafts has a collar against its gear, with spacers past that.",
                             "model": {
                                 "robot": "2910-2025",
@@ -972,7 +1000,8 @@
                     "costs": "Time on a lathe for every shaft",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: a step at each end",
+                            "title": "A step at each end",
+                            "source": "FRC 1778, 2025",
                             "text": "The ends are turned down to 3/8 in round. Where the hex starts, the shaft is too wide to go through the bearing. That took them a week of work on the lathe.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -1010,7 +1039,8 @@
                     "costs": "Hex stays bent after a hit, and the shaft has to slide out sideways to be swapped",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: intake wheels on hex",
+                            "title": "Intake wheels on hex",
+                            "source": "FRC 1778, 2025",
                             "text": "Two hex shafts go through the intake, with the wheels straight on them. The ends turn in bearings, and a screw in each end keeps the shaft in.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -1125,7 +1155,8 @@
                             ]
                         },
                         {
-                            "title": "FRC 1678, 2023: a plug and one screw",
+                            "title": "A plug and one screw",
+                            "source": "FRC 1678, 2023",
                             "text": "Each roller is a 2 in tube with a plug or pulley in each end. A screw through the side plate takes the place of the stub. The plug turns around it on two small bearings, with a spacer between them and a lock nut inside. 1678's CAD leaves out most of this hardware, so what's here is ours.",
                             "model": {
                                 "robot": "citrus-2023",

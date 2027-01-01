@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Choosing wheels for game pieces",
     "intro": "The wheels in an intake, indexer or shooter are what hold the game piece. Pick them by what the game piece is made of, then set how far they press in. This isn't about the wheels a robot drives on.",
     "sections": [
@@ -33,7 +33,8 @@
                     "costs": "Only the tips touch, so they don't place a game piece exactly",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: stars carry the ball up",
+                            "title": "Star wheels carry the ball up",
+                            "source": "FRC 1678, 2022",
                             "text": "Nine star wheels, 45A, in three rows between the intake and the shooter.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -65,7 +66,8 @@
                     "costs": "The tube doesn't bend, so the game piece, foam under the cover or the arms that hold the roller have to",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: rollers, not wheels",
+                            "title": "Covered rollers",
+                            "source": "FRC 1678, 2023",
                             "text": "Three 2 in tubes covered in silicone tubing reach all the way across, so a cone or cube can come in anywhere.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -114,7 +116,8 @@
                     "costs": "They don't center a game piece, only let it move. The hard rollers have little grip",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: omni wheels inside the frame",
+                            "title": "Omni wheels inside the frame",
+                            "source": "FRC 1678, 2022",
                             "text": "These lie flat on upright shafts, so turning them sweeps balls to the middle.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -168,7 +171,8 @@
                     "costs": "Not the best at either end",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: medium wheels on hard pipe",
+                            "title": "Medium wheels on hard pipe",
+                            "source": "FRC 1778, 2025",
                             "text": "Four 3 in compliant wheels, 50A, hold a coral at the end of the arm. The coral can't bend, so the wheels do.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -207,7 +211,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: soft in front, firm behind",
+                    "title": "Soft in front, firm behind",
+                    "source": "FRC 1678, 2022",
                     "text": "The front roller, the first to touch a ball, has 35A compliant wheels. The two behind it have 60A ones. A ball full of air gives enough for either.",
                     "model": {
                         "robot": "citrus-2022",
@@ -253,7 +258,8 @@
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: 1/4 in on each side",
+                    "title": "Squeezed 1/4 in on each side",
+                    "source": "Reefscape robot",
                     "text": "The gap between the two rows of 2 in wheels is 4 in, and a coral is 4-1/2 in across. So each wheel is pressed in 1/4 in.",
                     "model": {
                         "robot": "reefscape",
@@ -276,7 +282,8 @@
                     }
                 },
                 {
-                    "title": "FRC 1678, 2022: far more, to shoot",
+                    "title": "Squeezed far more, to shoot",
+                    "source": "FRC 1678, 2022",
                     "text": "In their CAD, the gap between the flywheel and the hood's rollers is 8-1/4 in. A 9-1/2 in ball is squeezed by 1-1/4 in on the way through.",
                     "model": {
                         "robot": "citrus-2022",
@@ -331,7 +338,8 @@
                     ]
                 },
                 {
-                    "title": "FRC 2910, 2025: less than they planned",
+                    "title": "Squeezed less than planned",
+                    "source": "FRC 2910, 2025",
                     "text": "They drew 2-1/4 in wheels to press 1/8 in into a coral, then changed to 2 in ones and moved nothing else. It \"just worked\", so they left it.",
                     "model": {
                         "robot": "2910-2025",
@@ -398,7 +406,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: three sizes, one rpm",
+                    "title": "Three sizes, one rpm",
+                    "source": "FRC 1678, 2022",
                     "text": "The belts turn all three rollers at the same rpm. From front to back their wheels are 2-1/4, 2 and 3 in, so the back wheels are 33% faster than the front ones.",
                     "model": {
                         "robot": "citrus-2022",
@@ -480,7 +489,8 @@
                     "costs": "A hex shaft all the way across, which weighs more than a tube",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: wheels with a hex of their own",
+                            "title": "Wheels with a hex bore",
+                            "source": "FRC 2910, 2025",
                             "text": "On their first intake, stretched wheels slipped on printed hubs. They changed the four upright ones to wheels with a hex middle.",
                             "model": {
                                 "robot": "2910-2025",
@@ -511,7 +521,8 @@
                     "costs": "Only grip holds the middle, so the wheel can slip under load. The hub's size and finish matter",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: wheels stretched over hubs",
+                            "title": "Wheels stretched over hubs",
+                            "source": "FRC 2910, 2025",
                             "text": "The climber's two 4 in wheels, 45A, are stretched over hubs, and pull a bar of the cage in.",
                             "model": {
                                 "robot": "2910-2025",
@@ -559,7 +570,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: cleaned before every match",
+                    "title": "Wheels cleaned before every match",
+                    "source": "FRC 2910, 2025",
                     "text": "They wiped the upright wheels with baby wipes before each match, and didn't sand them. New wheels worked noticeably better than worn ones.",
                     "model": {
                         "robot": "2910-2025",

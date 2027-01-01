@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Architecture and block CAD",
     "intro": "A robot's architecture is what its mechanisms are, where each one sits, and how the game piece gets from one end to the other. The architecture decides more about how good a robot is than any part does, and is cheap to change for about a week. Block CAD is how you try a few in that time.",
     "sections": [
@@ -27,7 +27,8 @@
                     "costs": "The path takes up the middle of the robot, and the robot turns around between picking up and scoring",
                     "examples": [
                         {
-                            "title": "Simple coral robot: straight through",
+                            "title": "Straight through the robot",
+                            "source": "Simple coral robot",
                             "text": "A coral slides down one straight slope, from the station into the rollers. Only the elevator moves, and the coral passes through the middle of it. The robot can't pick up from the floor.",
                             "model": {
                                 "robot": "coral-robot",
@@ -35,7 +36,8 @@
                             }
                         },
                         {
-                            "title": "FRC 1678, 2022: straight through, and up",
+                            "title": "Straight through, and up",
+                            "source": "FRC 1678, 2022",
                             "text": "Balls come in over the bumper, go up the middle and leave from the top. The intake folds and the hood turns, but the path between them never moves. [How the robot is laid out](/aster/articles/citrus-2022).",
                             "model": {
                                 "robot": "citrus-2022",
@@ -51,7 +53,8 @@
                     "costs": "The robot is tall, and the weight goes up with the elevator. Needs braces, and room in the middle",
                     "examples": [
                         {
-                            "title": "Reefscape robot: an arm on an elevator",
+                            "title": "An arm on an elevator",
+                            "source": "Reefscape robot",
                             "text": "The elevator picks the height, and the arm on the carriage tips a coral onto each branch. A separate intake on the floor hands the coral off to the arm.",
                             "model": {
                                 "robot": "reefscape",
@@ -67,7 +70,8 @@
                     "costs": "The arm has to stay stiff while chains, strings and wires follow it. The arm also moves the robot's balance",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: one arm that does everything",
+                            "title": "One arm that does everything",
+                            "source": "FRC 2910, 2025",
                             "text": "One arm picks up, scores at every level and lifts the robot. The motors that turn and extend the arm stay down on the frame, and the robot still needed brass in the front for balance. [How the robot is laid out](/aster/articles/2910-2025).",
                             "model": {
                                 "robot": "2910-2025",
@@ -83,7 +87,8 @@
                     "costs": "The two have to line up at every handoff, and the robot carries the weight of both",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: an intake that hands off",
+                            "title": "An intake that hands off",
+                            "source": "FRC 1778, 2025",
                             "text": "The intake lifts a coral to the middle of the robot. The arm hangs straight down from the elevator and takes it from there, so it never has to reach the floor. [How the robot is laid out](/aster/articles/chill-out-2025).",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -182,7 +187,8 @@
                     }
                 },
                 {
-                    "title": "FRC 2910, 2025: a climber that slides",
+                    "title": "A climber that slides",
+                    "source": "FRC 2910, 2025",
                     "text": "About a week after kickoff, they moved the center of gravity around in their sketches to see how much room a climb left. There was hardly any, so they put the climber on a carriage while there was still room for one.",
                     "model": {
                         "robot": "2910-2025",

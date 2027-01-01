@@ -87,7 +87,10 @@ export interface ArticleWay {
 
 /** What one robot did, apart from what's true of any. */
 export interface ArticleExample {
+    /** What it shows, such as `Polycarbonate intake plates`. */
     title: string;
+    /** Whose it is, under the title: a team and year as `FRC 1678, 2023`, or an example robot's name. */
+    source?: string;
     text: string;
     /** Whether to copy it. Those with one that come after each other are side by side. */
     verdict?: Verdict;
