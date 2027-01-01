@@ -55,8 +55,6 @@ export function DesignList(): ReactNode {
         );
     }
     const { mine, examples, library, shared } = designsQuery.data;
-    const real = examples.filter(({ isMadeUp }) => !isMadeUp);
-    const madeUp = examples.filter(({ isMadeUp }) => isMadeUp);
     const teams = teamsQuery.data?.teams ?? [];
     const newRobot = (
         <Button leftSection={<PlusIcon />} onClick={() => openNewRobot(teams)}>
@@ -112,16 +110,10 @@ export function DesignList(): ReactNode {
                     <DesignCards designs={library} />
                 </Stack>
             )}
-            {real.length > 0 && (
+            {examples.length > 0 && (
                 <Stack>
                     <Title order={3}>{m.asterExamples()}</Title>
-                    <DesignCards designs={real} />
-                </Stack>
-            )}
-            {madeUp.length > 0 && (
-                <Stack>
-                    <Title order={3}>{m.asterMadeUpGame()}</Title>
-                    <DesignCards designs={madeUp} />
+                    <DesignCards designs={examples} />
                 </Stack>
             )}
             {shared.length > 0 && (

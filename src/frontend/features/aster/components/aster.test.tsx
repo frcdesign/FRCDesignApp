@@ -240,17 +240,6 @@ describe("the robots listed", () => {
         screen.getByText("2024 season");
         expect(screen.queryByText(/parts/)).toBeNull();
     });
-
-    it("says which examples are for a made-up game", () => {
-        renderList({
-            mine: [],
-            examples: [robot("a"), robot("b", { isMadeUp: true })],
-            library: [],
-            shared: []
-        });
-        screen.getByRole("heading", { name: "Examples" });
-        screen.getByRole("heading", { name: "For a made-up game" });
-    });
 });
 
 it("keeps to the robot's name and a menu in the navbar on a phone", async () => {
