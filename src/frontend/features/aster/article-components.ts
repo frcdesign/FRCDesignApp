@@ -382,7 +382,8 @@ export const ARTICLE_COMPONENTS: readonly ArticleComponent[] = [
     ),
     component(
         "Coral",
-        "2025's game piece: a white PVC pipe, 11-7/8 in long and 4-1/2 in wide."
+        "2025's game piece: a white PVC pipe, 11-7/8 in long and 4-1/2 in wide.",
+        ["coral", "pvc pipe", "white pvc pipe", "white pipe", "hard pipe"]
     ),
     component(
         "Algae",
