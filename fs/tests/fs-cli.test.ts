@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Role, loadConfig } from "../src/cli/config.ts";
 import { FrcDesign, find } from "../src/cli/cots.ts";
 import { main, onshapeRemote, terminal } from "../src/cli/main.ts";
-import { OnshapeRemote, RemoteImage, type Remote, Version, folderPaths } from "../src/cli/remote.ts";
+import { OnshapeRemote, RemoteImage, RemoteStudio, type Remote, Version, folderPaths } from "../src/cli/remote.ts";
 import { releaseSources } from "../src/cli/parts.ts";
 import { InvalidRecordError, parseReleaseRecord } from "../src/cli/release-record.ts";
 import { State, contentHash, toPathImports } from "../src/cli/state.ts";
@@ -1228,7 +1228,19 @@ describe("part sets", () => {
         refused.mockRestore();
         capsys.readouterr();
 
+        // Onshape's listing lags behind the rename at first
+        const list = onshape.listStudios.bind(onshape);
+        const renames = vi.spyOn(onshape, "rename");
+        let lags = 2;
+        const listing = vi.spyOn(onshape, "listStudios").mockImplementation(async (instance) => {
+            const studios = await list(instance);
+            if (instance.documentId !== PART_FRONTEND || !renames.mock.calls.length || lags-- <= 0) return studios;
+            return studios.map((each) => new RemoteStudio(each.elementId, each.name.replace("DEPRECATED ", ""), each.microversionId));
+        });
         expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(lags).toBeLessThan(0);
+        listing.mockRestore();
+        renames.mockRestore();
         expect(capsys.readouterr().out).toContain("and leave them as they are");
         const tabs = ["DEPRECATED Screw", "DEPRECATED partMaker.fs", "Screw", "partMaker.fs"];
         expect(await tabNames(PART_FRONTEND)).toEqual(tabs);
