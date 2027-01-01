@@ -33,7 +33,7 @@ const SAMPLES = 4;
 const MAX_POINTS = 600;
 
 const MOTOR = /kraken|falcon|\bneo\b|vortex|minion|motor|planetary|gearbox/i;
-const LOOP = /#\d+ chain$|htd belt\b/i;
+const LOOP = /(belt|chain)( \d+)?$|htd belt\b/i;
 const TURNING = /gear|pinion|sprocket|pulley|spool|coupler/i;
 const STRUCTURAL = /nut ?strip|tube|block|mount|limelight|camera|sensor/i;
 const NOT_TURNING = /plate|guard|mount|cover/i;
@@ -49,8 +49,10 @@ interface Placed {
     high: Vec3;
     /** How much of its outline is open to see through. */
     open: number;
-    /** What it goes around, if it's a belt or chain. */
-    around?: string[];
+    /** Whether it's a belt, chain or cord, whose box is mostly empty. */
+    isLoop: boolean;
+    /** What it goes around, where that's known. */
+    around: string[];
 }
 
 /**
@@ -67,14 +69,10 @@ export function nearbyParts(
 ): Set<string> {
     const boxes = scene.parts.flatMap((part) => placedIn(scene, part, pose));
     const subject = boxes.filter(({ id }) => picked.has(id));
-    const regions = subject
-        .filter(({ around }) => !around)
-        .map((box) => {
-            const size = Math.hypot(
-                ...box.high.map((to, i) => to - box.low[i])
-            );
-            return grown(box, Math.max(size * REACH, LEAST_REACH));
-        });
+    const regions = subject.map((box) => {
+        const size = Math.hypot(...box.high.map((to, i) => to - box.low[i]));
+        return grown(box, Math.max(size * REACH, LEAST_REACH));
+    });
     const isInReach = (box: Placed) => {
         const points = pointsIn(box);
         const inside = points.filter((point) =>
@@ -84,12 +82,12 @@ export function nearbyParts(
     };
     const isThrough = (box: Placed) =>
         box.role === "hardware" &&
-        subject.some((part) => !part.around && goesThrough(box, part));
+        subject.some((part) => !part.isLoop && goesThrough(box, part));
     const members = boxes.filter(
         (box) =>
             !picked.has(box.id) &&
             box.role !== "other" &&
-            !box.around &&
+            !box.isLoop &&
             (box.role === "motor" || isInReach(box) || isThrough(box))
     );
     const homes = new Set([...picked].map(homeOf));
@@ -156,7 +154,11 @@ function isOnBoth(from: Placed, to: Placed): boolean {
 
 /** Whether the mechanism goes on from one part to another. */
 function isJoined(from: Placed, to: Placed, step: number): boolean {
-    if (from.around) return from.around.includes(to.id);
+    if (from.isLoop) {
+        return from.around.length
+            ? from.around.includes(to.id)
+            : to.role === "turning" && isTouching(from, to);
+    }
     // Else it goes on along the frame, to all that's fastened there
     if (to.role === "structure" && from.role !== "hardware") return false;
     if (from.role === "structure" && step > 0) return false;
@@ -206,7 +208,8 @@ function placedIn(
             low: [...bounds[0]] as Vec3,
             high: [...bounds[1]] as Vec3,
             open: plate?.cutAway ?? 0,
-            around: run?.around ?? (LOOP.test(name) ? [] : undefined)
+            isLoop: !!run || LOOP.test(id) || LOOP.test(name),
+            around: run?.around ?? []
         }
     ];
 }
