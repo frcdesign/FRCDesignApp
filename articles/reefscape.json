@@ -53,13 +53,21 @@
                             "parts": ["Coral On L4"]
                         }
                     ],
-                    "around": [
-                        "Reef",
-                        "Algae 1",
-                        "Algae 2",
-                        "Algae 3",
-                        "Algae 4",
-                        "Algae 5"
+                    "held": [
+                        {
+                            "name": "reef",
+                            "parts": ["Reef"]
+                        },
+                        {
+                            "name": "algae",
+                            "parts": [
+                                "Algae 1",
+                                "Algae 2",
+                                "Algae 3",
+                                "Algae 4",
+                                "Algae 5"
+                            ]
+                        }
                     ]
                 }
             ]
@@ -79,7 +87,8 @@
                     "model": {
                         "robot": "coral-robot",
                         "pose": "Loading"
-                    }
+                    },
+                    "from": [1, -0.2, 0.3]
                 }
             ]
         },
@@ -116,7 +125,10 @@
                             "parts": ["Algae 1", "Algae 3", "Algae 5"]
                         }
                     ],
-                    "around": ["Reef"],
+                    "held": {
+                        "name": "reef",
+                        "parts": ["Reef"]
+                    },
                     "from": [-1, 0.5, 0.55]
                 },
                 {
@@ -127,7 +139,10 @@
                         "file": "Processor With Algae.assembly.json",
                         "parts": ["Algae"]
                     },
-                    "around": ["Processor"],
+                    "held": {
+                        "name": "processor",
+                        "parts": ["Processor"]
+                    },
                     "from": [0.5, -1, 0.5]
                 }
             ]
@@ -181,7 +196,10 @@
                             "parts": ["Algae 1", "Algae 2", "Algae 3"]
                         }
                     ],
-                    "around": ["Barge"]
+                    "held": {
+                        "name": "barge",
+                        "parts": ["Barge"]
+                    }
                 }
             ]
         },
