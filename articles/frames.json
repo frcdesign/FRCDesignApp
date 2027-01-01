@@ -1,20 +1,26 @@
 {
-    "version": 4,
+    "version": 6,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
+    "picture": {
+        "model": {
+            "robot": "citrus-2023",
+            "file": "Arm Base.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "kinds",
             "title": "Plate or tube",
             "text": [
-                "Tube is stiff in every direction. A plate is stiff only along the face, and bends easily across it. Stood on edge, a 1/4 in plate 2 in wide is about as stiff as thin 2x1 tube. Laid flat, the plate bends over 20 times as easily.",
-                "So use tube for anything long, and plate where a lot has to be held in exact places. Most mechanisms use both."
+                "Tube is stiff in every direction. A plate is stiff only along its face, and bends easily across it. Use tube for anything long, and plate where a lot has to be held in exact places. Most mechanisms use both."
             ],
             "ways": [
                 {
                     "title": "Box tube",
-                    "goodFor": "Frames, uprights, arms, and anything longer than about a foot. Prepunched, tube needs only a saw",
-                    "costs": "Parts have to line up with the holes, and thin walls crush or tear if all the load is on one screw",
+                    "text": "This suits frames, uprights, arms and anything longer than about a foot.",
+                    "goodFor": "Stiff and light, and prepunched tube needs only a saw",
+                    "costs": "Parts have to line up with the holes, and thin walls can crush",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: a drivetrain of 2x1",
@@ -45,8 +51,9 @@
                 },
                 {
                     "title": "Two plates, held apart",
-                    "goodFor": "Gearboxes, pivots, and mechanisms full of shafts and bearings. Every hole is cut in one go, so they line up",
-                    "costs": "Each plate alone is floppy, so a pair needs standoffs or tube across, and a router or somebody to cut them",
+                    "text": "This suits gearboxes, pivots, and mechanisms full of shafts and bearings. Standoffs or tubes between the plates keep them parallel.",
+                    "goodFor": "Every hole is cut in one go, so they all line up",
+                    "costs": "Each plate alone is floppy, and somebody has to cut them",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: plates, held apart",
@@ -67,8 +74,7 @@
                 },
                 {
                     "title": "Tube with plates on the sides",
-                    "goodFor": "Most mechanisms. Tube makes the shape, and plates hold the motors and bearings",
-                    "costs": "More joints to design",
+                    "text": "Tube makes the shape, and plates hold the motors and bearings. Most mechanisms are built this way.",
                     "examples": [
                         {
                             "title": "FRC 1678, 2022: tube for the shape, plate for the details",
@@ -107,14 +113,15 @@
             "id": "tube",
             "title": "Which tube",
             "text": [
-                "2x1 aluminum with a 1/16 in wall suits most of a robot. A 1/8 in wall is about 1.8 times as stiff, and weighs 1.9 times as much. A taller tube gets you more for the same weight.",
-                "Stand 2x1 on the narrow side where it carries weight. That way up is 3 times as stiff. Use the same prepunched tube everywhere, so that every gusset and block fits every tube."
+                "2x1 aluminum with a 1/16 in wall suits most of a robot. A taller tube adds more stiffness than a thicker wall does, for the same weight.",
+                "Stand 2x1 on the narrow side where it carries weight, as that way up is 3 times as stiff. Use the same prepunched tube everywhere, so that every gusset and block fits every tube."
             ],
             "ways": [
                 {
                     "title": "2x1, 1/16 in wall",
-                    "goodFor": "Uprights, stages, crossbars and arms",
-                    "costs": "Crushes if a bolt through the tube is tightened hard.",
+                    "text": "For uprights, elevator stages, crossbars and arms.",
+                    "goodFor": "Light",
+                    "costs": "Crushes if a bolt through the tube is tightened hard",
                     "examples": [
                         {
                             "title": "Thin 2x1, beside the others",
@@ -135,7 +142,8 @@
                 },
                 {
                     "title": "2x1, 1/8 in wall",
-                    "goodFor": "Drivetrain rails, and tubes that take direct hits",
+                    "text": "For drivetrain rails, and tubes that take direct hits.",
+                    "goodFor": "Nearly twice as stiff, and hard to crush",
                     "costs": "Nearly twice the weight",
                     "examples": [
                         {
@@ -153,8 +161,9 @@
                 },
                 {
                     "title": "1x1, 1/16 in wall",
-                    "goodFor": "Braces, bumper mounts and light supports",
-                    "costs": "Only 1 in to fit screws in, and much less stiff",
+                    "text": "For braces, bumper mounts and light supports.",
+                    "goodFor": "Small and light",
+                    "costs": "Much less stiff, with little room for screws",
                     "examples": [
                         {
                             "title": "1x1, beside the others",
@@ -171,8 +180,9 @@
                 },
                 {
                     "title": "Round tube",
-                    "goodFor": "Rollers, axles and spacers between plates",
-                    "costs": "Nothing bolts flat to a round tube",
+                    "text": "For rollers, axles and spacers between plates.",
+                    "goodFor": "Bends the same any way it's pushed, so it suits parts that turn",
+                    "costs": "Nothing bolts flat to it",
                     "examples": [
                         {
                             "title": "Round tube, beside the others",
@@ -199,8 +209,9 @@
             "ways": [
                 {
                     "title": "Gussets",
-                    "goodFor": "Any joint. They're flat, cheap, and hold the corner square. Best on both sides",
-                    "costs": "They stick out by their thickness, where a bearing block or another tube may have to go",
+                    "text": "Flat plates across the corner, best on both sides.",
+                    "goodFor": "Cheap, and hold the corner square",
+                    "costs": "Stick out by their thickness, where a bearing block or another tube may have to go",
                     "examples": [
                         {
                             "title": "FRC 1778, 2025: gussets above",
@@ -225,8 +236,9 @@
                 },
                 {
                     "title": "Tube plugs",
-                    "goodFor": "A tube that ends at another tube or a plate. The screws go in from the end, so the sides stay clear for bearing blocks",
-                    "costs": "They cost more, and the end has to be cut square. All the screws are within the tube's end, so a long tube can still lever on them",
+                    "text": "A block in the end of the tube, with threads for screws. This suits a tube that ends at another tube or a plate.",
+                    "goodFor": "The sides stay clear for bearing blocks",
+                    "costs": "Cost more, and the tube's end has to be cut square. The screws are close together, so a long tube can still lever on them",
                     "examples": [
                         {
                             "title": "FRC 1778, 2025: plugs below",
@@ -249,8 +261,8 @@
                 },
                 {
                     "title": "Welding",
-                    "goodFor": "A light, stiff frame that won't change",
-                    "costs": "Takes skill, warps, softens the aluminum beside the weld, and can't be undone"
+                    "goodFor": "Light and stiff",
+                    "costs": "Takes skill, warps the frame, softens the aluminum beside the weld, and can't be undone"
                 }
             ]
         },
@@ -310,7 +322,7 @@
             "ways": [
                 {
                     "title": "A gusset or plate on each side",
-                    "goodFor": "Joints, as you often have them anyway. They spread the load over more of the wall",
+                    "text": "The plates spread the load over more of the wall. Most joints have them anyway.",
                     "costs": "The wall can still give if you tighten hard",
                     "examples": [
                         {
@@ -328,8 +340,9 @@
                 },
                 {
                     "title": "A printed crush block",
-                    "goodFor": "A tube's end, where something heavy is bolted on. Cheap and light",
-                    "costs": "Has to be put in from the end, and one far down the tube is hard to place or replace",
+                    "text": "A solid print inside the tube, where something heavy bolts on.",
+                    "goodFor": "Cheap and light",
+                    "costs": "Has to go in from the end, so one far down the tube is hard to place",
                     "examples": [
                         {
                             "title": "FRC 1778, 2025: a block under the elevator",
@@ -359,7 +372,8 @@
                 },
                 {
                     "title": "Clamp one wall only",
-                    "goodFor": "Anywhere along the tube. Open up the hole in the near wall, so that the head goes inside",
+                    "text": "Open up the hole in the near wall, so that the screw's head goes inside and clamps the far wall alone.",
+                    "goodFor": "Works anywhere along the tube",
                     "costs": "The big hole weakens that wall, and the tool has to reach inside",
                     "examples": [
                         {
@@ -377,7 +391,7 @@
                 },
                 {
                     "title": "Tube plug",
-                    "goodFor": "A tube's end that also needs threads",
+                    "text": "A plug fills the tube's end, and adds threads there too.",
                     "costs": "The most expensive and heaviest of these",
                     "examples": [
                         {
@@ -433,8 +447,9 @@
             "ways": [
                 {
                     "title": "Nut strip",
-                    "goodFor": "A row of screws along a tube, or two plates that meet at a corner. A bar with tapped holes on all four sides",
-                    "costs": "The threads are aluminum, and strip if you cross them or use short screws. Nothing keeps screws from shaking loose but threadlocker",
+                    "text": "A bar with tapped holes on all four sides. This suits a row of screws along a tube, or two plates that meet at a corner.",
+                    "goodFor": "Many threads in one part",
+                    "costs": "The threads are aluminum, so they can strip, and the screws need threadlocker",
                     "examples": [
                         {
                             "title": "Nut strip in a tube",
@@ -468,8 +483,9 @@
                 },
                 {
                     "title": "Tube nut",
-                    "goodFor": "The end of a round tube, such as an axle or a spacer between two plates. Press the nut in, and steel petals grip the wall",
-                    "costs": "Only friction holds the nut, so it can work loose or spin. Each is made for one inside diameter",
+                    "text": "Press the nut into the end of a round tube, and its steel petals grip the wall. This suits an axle, or a spacer between two plates.",
+                    "goodFor": "Quick, with no machining",
+                    "costs": "Only friction holds the nut, so it can work loose or spin",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: tube nuts in a spacer",
@@ -492,7 +508,8 @@
                 },
                 {
                     "title": "Tube plug",
-                    "goodFor": "The end of a box tube",
+                    "text": "For the end of a box tube.",
+                    "goodFor": "Threads on every side",
                     "costs": "Heaviest, costs the most, and only fits at the end",
                     "examples": [
                         {
@@ -509,8 +526,8 @@
                 },
                 {
                     "title": "Rivet nut",
-                    "goodFor": "One thread in a thin wall, anywhere along the tube",
-                    "costs": "A special tool, and the nut can spin in the hole. Drill exactly the size the maker asks for",
+                    "text": "One thread in a thin wall, anywhere along the tube. Drill exactly the size the maker asks for.",
+                    "costs": "Requires a special tool, and the nut can spin in the hole",
                     "examples": [
                         {
                             "title": "Rivet nuts in the near wall",
@@ -545,13 +562,14 @@
             "text": [
                 "Both hold a frame together for a season. Rivets are lighter, quick to put in, and need only one side. Screws are stronger, clamp harder, and come apart. Many teams rivet the frame, and bolt the mechanisms on.",
                 "If you rivet, use 3/16 in ones with an aluminum body and a steel mandrel, the pin that the tool pulls. The steel pulls the joint tighter than an aluminum one before it snaps, and the body still drills out easily.",
-                "Put at least one screw in each riveted joint. The screw pulls the parts together before you rivet, and holds if the rivets loosen. Add up the thickness of the parts, and buy the grip range that covers the total. The wrong one is the usual reason rivets loosen."
+                "Some teams like to include a screw alongside rivets. The screw pulls the parts together before you rivet, and holds if the rivets loosen. Add up the thickness of the parts, and buy rivets with a grip range that covers the total. The wrong range is the usual reason rivets loosen."
             ],
             "ways": [
                 {
                     "title": "Aluminum rivet, steel mandrel",
-                    "goodFor": "Gussets on tube. The usual pick: about 465 lb each, sideways",
-                    "costs": "Some of the steel pin can stay inside. Punch the steel out before you drill",
+                    "text": "The usual pick for gussets on tube. Each holds about 465 lb sideways.",
+                    "goodFor": "Pulls tight, and still drills out easily",
+                    "costs": "Some of the steel pin can stay inside. Punch it out before you drill",
                     "examples": [
                         {
                             "title": "Rivets through a gusset",
@@ -568,18 +586,21 @@
                 },
                 {
                     "title": "All-aluminum rivet",
-                    "goodFor": "Light parts and thin sheet, with plenty of rivets. About 260 lb each",
+                    "text": "For light parts and thin sheet. Each holds about 260 lb sideways.",
+                    "goodFor": "Easy to drill out",
                     "costs": "Clamps less, so works loose sooner"
                 },
                 {
                     "title": "All-steel rivet",
-                    "goodFor": "Places where only a few fit. About 610 lb each",
-                    "costs": "Hard to drill out, and the drill wanders into the softer aluminum around the rivet"
+                    "text": "For places where only a few fit. Each holds about 610 lb sideways.",
+                    "goodFor": "The strongest rivet",
+                    "costs": "Hard to drill out, as the drill wanders into the softer aluminum around it"
                 },
                 {
                     "title": "#10-32 screw and lock nut",
-                    "goodFor": "Anything that comes off, gets pulled on, or takes hard hits. A few times as strong as any of these rivets",
-                    "costs": "Both sides have to be reached, and bolts are heavier",
+                    "text": "For anything that comes off, gets pulled on, or takes hard hits.",
+                    "goodFor": "A few times as strong as any of these rivets, and comes apart",
+                    "costs": "Both sides have to be reached, and screws are heavier",
                     "examples": [
                         {
                             "title": "The same gusset, bolted",

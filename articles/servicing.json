@@ -1,7 +1,13 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Putting the robot together and fixing it",
     "intro": "Everything on a robot gets put together once, and much of it is taken apart again, sometimes with a match in ten minutes. Both are decided while you're still in CAD.",
+    "picture": {
+        "model": {
+            "robot": "2910-2025",
+            "file": "Drivetrain.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "order",
