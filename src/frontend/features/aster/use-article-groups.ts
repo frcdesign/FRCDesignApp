@@ -1,11 +1,12 @@
 import { type FirstTeam, teamLabel } from "@backend/features/teams/contract";
 import type { ArticleSummary } from "@backend/features/aster/articles-contract";
 import { m } from "../../paraglide/messages";
-import { groupArticles, groupName } from "./article-groups";
+import { groupArticles, groupDescription, groupName } from "./article-groups";
 import { useArticlesQuery } from "./queries";
 
 interface ArticleGroupShown {
     name: string;
+    description?: string;
     articles: (ArticleSummary & { topic: string })[];
 }
 
@@ -23,6 +24,7 @@ export function useArticleGroups(): ArticleGroupShown[] {
         ...teams.values(),
         ...groupArticles(data?.articles ?? []).map(({ group, articles }) => ({
             name: groupName(group),
+            description: groupDescription(group),
             articles
         }))
     ];

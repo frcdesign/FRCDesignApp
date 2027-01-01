@@ -6490,6 +6490,9 @@ describe("what's outside the frame", () => {
         expect(() => starts({}, { startingPose: "Gone" })).toThrow(
             "startingPose is Gone, which isn't one of its poses"
         );
+        expect(() => starts({}, { shownPose: "Gone" })).toThrow(
+            "shownPose is Gone, which isn't one of its poses"
+        );
         // A plate bolted flat on the frame is part of what's measured, and so is what barely sticks out of it
         const side = { zAxis: [0, 1, 0], xAxis: [1, 0, 0] };
         const against = {
