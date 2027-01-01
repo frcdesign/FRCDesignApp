@@ -7,7 +7,9 @@ import {
     within
 } from "@testing-library/react";
 import {
+    BoxGeometry,
     CylinderGeometry,
+    EdgesGeometry,
     type LineSegments,
     OrthographicCamera,
     Raycaster,
@@ -61,6 +63,7 @@ import {
     isSameGeometry
 } from "../tagged-geometry";
 import { DetailPicker } from "../detail";
+import { edgeOpacity } from "../assembly-stage";
 import { buildSimplePart, loadSimplifier, SimpleMesh } from "../simple-part";
 import { plateAlone } from "../plate-look";
 import { platesOf } from "../plates";
@@ -2389,6 +2392,12 @@ describe("what a motor turns", () => {
         expect(hit.faceIndex).toBeLessThan(whole);
         const [behind] = ray.intersectObject(clear);
         expect(behind.faceIndex).toBe(hit.faceIndex! + whole);
+    });
+
+    it("fades a part's edges only once it's drawn small", () => {
+        const edges = new EdgesGeometry(new BoxGeometry(0.1, 0.1, 0.1));
+        expect(edgeOpacity(edges, 0.1 / 20)).toBe(1);
+        expect(edgeOpacity(edges, 0.1 / 2)).toBeLessThan(0.5);
     });
 
     it("draws less when it can't keep up, and doesn't go back to what was too much", () => {

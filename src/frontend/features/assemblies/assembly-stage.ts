@@ -160,6 +160,10 @@ const SEEN_MS = 100;
 const SEEN_LAYER = 2;
 /** How far a train's fastest part turns before every gear's teeth are between the next one's, in radians. */
 const CLOCKED = Math.PI;
+/** How much of a part its edges may cover before they fade. */
+const MOST_COVERED = 0.8;
+/** Fainter than this and they aren't drawn. */
+const FAINTEST_EDGE = 0.1;
 /** The most of a frame spent drawing parts another way, in ms, for the view to still turn meanwhile. */
 const REDRAWING_MS = 25;
 /** That on a slow computer, whose frames would otherwise be mostly spent drawing what's there so far. */
@@ -710,6 +714,7 @@ export class AssemblyStage {
     private readonly dress = (placed: PlacedPart) => {
         const { part, bodies, own } = placed;
         own.clear();
+        this.thinnedAt = undefined;
         // It could be on what's drawn over
         this.markHovered(undefined);
         placed.links?.dispose();
@@ -1313,6 +1318,7 @@ export class AssemblyStage {
             metersPerPixel,
             this.direction()
         );
+        this.thinEdges(metersPerPixel / this.renderer.getPixelRatio());
         this.renderer.render(this.scene, this.camera);
         this.drawOutline();
         const up = new Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
@@ -1321,6 +1327,30 @@ export class AssemblyStage {
         }
         this.placePins();
     };
+
+    /** How large a pixel was when its edges were last thinned out. */
+    private thinnedAt?: number;
+
+    /** Fades each part's edges as it's drawn smaller, or they'd cover it. */
+    private thinEdges(pixel: number): void {
+        if (pixel === this.thinnedAt) return;
+        this.thinnedAt = pixel;
+        const done = new Set<Material>();
+        for (const { own } of this.parts) {
+            for (const [child, material] of own) {
+                if (child instanceof LineSegments === false) continue;
+                // One for all that are of its model
+                if (done.has(material)) continue;
+                done.add(material);
+                material.opacity = edgeOpacity(
+                    child.geometry as BufferGeometry,
+                    pixel
+                );
+                material.transparent = material.opacity < 1;
+                material.visible = material.opacity > FAINTEST_EDGE;
+            }
+        }
+    }
 
     private drawOutline(): void {
         const { highlighted, under, shown } = this;
@@ -2099,6 +2129,30 @@ function clear(mark: Mesh): void {
 function faceOf(triangles = new Float32Array()): BufferGeometry {
     const points = new BufferAttribute(triangles, 3);
     return new BufferGeometry().setAttribute("position", points);
+}
+
+/** How strongly a shape's edges are drawn, with how large a pixel is. */
+export function edgeOpacity(geometry: BufferGeometry, pixel: number): number {
+    return Math.min(1, (MOST_COVERED / edgeCover(geometry) / pixel) ** 2);
+}
+
+/** How long a shape's edges are for what it covers from a typical side, which times a pixel's size is the share they'd cover. */
+function edgeCover(geometry: BufferGeometry): number {
+    const { userData } = geometry as { userData: { edgeCover?: number } };
+    if (userData.edgeCover === undefined) {
+        const at = geometry.getAttribute("position");
+        const [from, to] = [new Vector3(), new Vector3()];
+        let long = 0;
+        for (let i = 0; i < at.count; i += 2) {
+            from.fromBufferAttribute(at, i);
+            long += from.distanceTo(to.fromBufferAttribute(at, i + 1));
+        }
+        geometry.computeBoundingBox();
+        const { x, y, z } = geometry.boundingBox!.getSize(new Vector3());
+        // Half the edges are behind it, and half of a box's sides
+        userData.edgeCover = long / (x * y + y * z + z * x);
+    }
+    return userData.edgeCover;
 }
 
 /** A part's edges, two points to a piece. */

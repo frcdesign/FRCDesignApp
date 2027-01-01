@@ -244,7 +244,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   screws and pulleys are most of a robot's triangles, and swerves a tenth, so blocks for the few parts that have one would save
   little. It works for imported and already published robots too. What's clicked, tagged and measured is still the part's exact shape.
 - **Edges and colors are the same at every detail**, as a robot is hard to read without them. Low draws the edges in fewer pieces,
-  and saves its time on shapes, decals and links.
+  and saves its time on shapes, decals and links. At any detail, a part drawn so small that they'd cover it has
+  them faded.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks, and `check` does in block CAD, which has few parts and
   where it decides the layout. A sequence's game piece is always followed, since it's one small part against what's near it.

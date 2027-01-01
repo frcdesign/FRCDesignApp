@@ -29,7 +29,6 @@ import {
 import { PreviewImageCard } from "../../thumbnails/components/thumbnail";
 import { SavePopover } from "../../saved-parts/components/save-popover";
 import { MenuButton } from "../../../components/app-menu";
-import { GetAppCallout } from "../../../components/get-app";
 import { AutoAssemblyCallout } from "../../auto-assembly/components/auto-assembly-callout";
 import { SuggestedFeatureScriptCallout } from "../../featurescripts/components/suggested-featurescript-callout";
 import { InsertableMenuItems } from "../../library/components/insertable-card";
@@ -303,8 +302,6 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                             ]}
                         />
                     )}
-                    {/* A generated part downloads without the app. */}
-                    {!insertable.isGenerated && <GetAppCallout />}
                     <AutoAssemblyCallout
                         insertableId={insertable.id}
                         onOpen={() => modal.close()}

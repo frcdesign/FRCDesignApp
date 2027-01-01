@@ -21,6 +21,7 @@ import {
     StatusColor
 } from "../lib/style-constants";
 import styles from "../lib/styles.module.css";
+import navbarStyles from "./app-navbar.module.css";
 import {
     PropsWithChildren,
     ReactNode,
@@ -38,8 +39,8 @@ import { DotIndicator } from "./dot-indicator";
 import { LibraryStatusBadge } from "./library-status-badge";
 import { MenuSection } from "./app-menu";
 import { NavbarMenu } from "./navbar-menu";
-import { useHasRoomForControls } from "./navbar-room";
-import { useSettingsActions } from "./settings-actions";
+import { CONTROL_WIDTH, useFittingCount } from "./navbar-room";
+import { type NavbarAction, useSettingsActions } from "./settings-actions";
 import { VendorMenu } from "../features/settings/components/vendor-filters";
 import { getUiState, updateUiState, useUiState } from "../lib/ui-state";
 import { getLibraryName, useLibraryId } from "../lib/library";
@@ -139,8 +140,6 @@ export function AppNavbar(): ReactNode {
         !isFrcShaper &&
         !isAboutAster;
     const workspace = useTargetWorkspace();
-    const hasRefresh = isVersionManager && workspace !== undefined;
-    const hasRoomForControls = useHasRoomForControls(hasRefresh);
 
     return (
         <Stack gap={0}>
@@ -150,13 +149,13 @@ export function AppNavbar(): ReactNode {
                     <ProgramSelect />
                     <PagePicker />
                 </Group>
-                <Group gap="xs" ml="auto" className={styles.noShrink}>
+                <Group gap="xs" className={navbarStyles.end}>
                     <EnvironmentMenu />
                     <SignInButton />
                     {isVersionManager && workspace && (
                         <VersionManagerRefreshButton workspace={workspace} />
                     )}
-                    <SettingsControls isFolded={!hasRoomForControls} />
+                    <FittedSettingsControls />
                 </Group>
             </NavbarRow>
             {isLibrary && (
@@ -412,30 +411,56 @@ function PagePicker(): ReactNode {
 interface SettingsControlsProps {
     /** Off on the feedback page, which is the form itself. @default true */
     hasFeedback?: boolean;
-    /** One menu in place of the icons, where they don't fit. @default false */
-    isFolded?: boolean;
 }
 
 /** The theme toggle, the team, feedback and settings, flush: a row of icons, not separate controls. */
 export function SettingsControls(props: SettingsControlsProps): ReactNode {
-    const { hasFeedback, isFolded = false } = props;
-    const actions = useSettingsActions(hasFeedback);
-    if (isFolded) return <NavbarMenu groups={[actions]} />;
+    const actions = useSettingsActions(props.hasFeedback);
     return (
         <Group gap={0}>
-            {actions.map(({ label, icon: ControlIcon, onClick }) => (
-                <ActionIcon
-                    key={label}
-                    title={label}
-                    my="auto"
-                    // Matches the filter button.
-                    size="input-sm"
-                    onClick={onClick}
-                >
-                    <ControlIcon size={IconSize.CONTROL} />
-                </ActionIcon>
+            {actions.map((action) => (
+                <ControlButton key={action.label} {...action} />
             ))}
         </Group>
+    );
+}
+
+/** The same, with those that don't fit in a menu. Goes in a group with the `end` class. */
+export function FittedSettingsControls(): ReactNode {
+    const actions = useSettingsActions();
+    const { ref, count } = useFittingCount(actions.length);
+    // The menu takes a button's place
+    const shown = count < actions.length ? Math.max(count - 1, 0) : count;
+    const folded = actions.slice(shown);
+    return (
+        <Group
+            ref={ref}
+            gap={0}
+            justify="flex-end"
+            className={navbarStyles.fitted}
+            style={{ flexBasis: actions.length * CONTROL_WIDTH }}
+            miw={CONTROL_WIDTH}
+        >
+            {actions.slice(0, shown).map((action) => (
+                <ControlButton key={action.label} {...action} />
+            ))}
+            {folded.length > 0 && <NavbarMenu groups={[folded]} />}
+        </Group>
+    );
+}
+
+function ControlButton(props: NavbarAction): ReactNode {
+    const { label, icon: ControlIcon, onClick } = props;
+    return (
+        <ActionIcon
+            title={label}
+            my="auto"
+            // Matches the filter button.
+            size={CONTROL_WIDTH}
+            onClick={onClick}
+        >
+            <ControlIcon size={IconSize.CONTROL} />
+        </ActionIcon>
     );
 }
 
