@@ -14,6 +14,7 @@ import {
     Tooltip
 } from "@mantine/core";
 import { FloppyDiskIcon, PlusIcon } from "@phosphor-icons/react";
+import { GetAppCallout } from "../../../components/get-app";
 import {
     AppModalBody,
     AppModalFooter,
@@ -302,6 +303,8 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                             ]}
                         />
                     )}
+                    {/* A generated part downloads without the app. */}
+                    {!insertable.isGenerated && <GetAppCallout />}
                     <AutoAssemblyCallout
                         insertableId={insertable.id}
                         onOpen={() => modal.close()}

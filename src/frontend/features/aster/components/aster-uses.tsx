@@ -1,5 +1,6 @@
-import { AspectRatio, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { SimpleGrid, Stack, Text, Title } from "@mantine/core";
 import { type ReactNode } from "react";
+import { LoopingClip } from "../../../components/looping-clip";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import blocks from "../film/blocks.mp4";
@@ -64,20 +65,7 @@ function Use(props: UseProps): ReactNode {
     const { clip, still, title, description } = props;
     return (
         <Stack gap="xs">
-            <AspectRatio
-                ratio={CLIP_RATIO}
-                bdrs="md"
-                style={{ overflow: "hidden" }}
-            >
-                <video
-                    src={clip}
-                    poster={still}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                />
-            </AspectRatio>
+            <LoopingClip clip={clip} still={still} ratio={CLIP_RATIO} />
             <Stack gap={2}>
                 <Text fw={FontWeight.BOLD}>{title}</Text>
                 <Text c={StatusColor.DIMMED}>{description}</Text>

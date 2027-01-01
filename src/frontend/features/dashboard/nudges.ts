@@ -113,11 +113,6 @@ export const NUDGES: readonly Nudge[] = [
     },
     // On staging: give each its day when it reaches main.
     {
-        feature: AppFeature.MASS_ANALYSIS,
-        kind: NudgeKind.SPLASH_SCREEN,
-        change: NudgeChange.ADDED
-    },
-    {
         feature: AppFeature.FRCSHAPER,
         kind: NudgeKind.DOT,
         change: NudgeChange.ADDED

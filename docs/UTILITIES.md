@@ -47,14 +47,16 @@ Onshape says so itself (step 5), so the picker never hides a page.
 
 ## 4. Add it to the splash screen
 
-The splash screen (`src/frontend/components/splash-screen.tsx`) is where a new
-user picks a page to start in.
+The splash screen (`src/frontend/features/tour/splash-screen.tsx`) shows what the
+app has besides parts, and is where a new user picks a page to start in. It
+features only what most teams would use: ask before adding one.
 
-- Add the tab to `UTILITIES`, in the page picker's order.
-- Add a case to `describeUtility`: one short line saying what it does, as a
-  message `splashScreen<Feature>Description`.
-- Add its name to the "offers every utility" case in
-  `src/frontend/components/splash-screen.test.tsx`.
+- Add the tab to `TOOLS`, in the page picker's order, with one short line saying
+  what it does, as a message `splashScreen<Feature>Description`.
+- Draw its clip, a few seconds long, in `features/tour/film/film.ts`, and run
+  `scripts/tour-film.ts`.
+- Add its name to the "shows the tools" case in
+  `src/frontend/features/tour/splash-screen.test.tsx`.
 
 ## 5. Give it zero states
 
