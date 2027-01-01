@@ -107,6 +107,7 @@ const { teamContextQueryKey } = await import("../../teams/queries");
 const { commentsQueryKey, designQueryKey, designsQueryKey } =
     await import("../queries");
 const { ArticlePage } = await import("./article-page");
+const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
 const { RobotAbout } = await import("./robot-about");
 const { agentsQueryKey } = await import("../../agents/queries");
@@ -1748,6 +1749,20 @@ describe("articles", () => {
         );
         await userEvent.hover(screen.getByText("Rivet nuts"));
         await screen.findByText(/something to thread into/);
+    });
+
+    it("show what a component is in Claude's replies, by any of its names", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const reply = "Note the long bolt. It bolts to the arm.";
+        renderWithProviders(
+            <p>
+                <WordsWithCards>{reply}</WordsWithCards>
+            </p>,
+            client(true, AccessLevel.USER)
+        );
+        expect(screen.getByText(/^Note the/).textContent).toBe(reply);
+        await userEvent.hover(screen.getByText("bolt"));
+        await screen.findByText(/^Clamps parts together/);
     });
 
     it("color the words for what an example picks out, which point at it", async () => {

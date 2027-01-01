@@ -173,8 +173,6 @@ interface PartModelProps {
     className?: string;
 }
 
-/** Only some parts, to turn. */
-
 /** A part by itself, as it's made, to turn. */
 export function PartModel(props: PartModelProps): ReactNode {
     const { className, ...shown } = props;

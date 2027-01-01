@@ -509,14 +509,13 @@
         "Gas Spring": {
             "step": "../../../robots/citrus-2022/step/4138T525_Gas Spring.step",
             "color": "#2b2b2e",
-            "at": [0.0, 270.0, 0.0],
-            "zAxis": [-0.81395, 0, 0.58093],
-            "xAxis": [0.58093, 0, 0.81395]
+            "at": [0.0, 270.0, 0.0]
         },
         "Gas Spring Rod": {
             "step": "../../../robots/citrus-2022/step/4138T525_Gas Spring 2.step",
             "color": "#8c9199",
-            "at": [-11.757, 270.3718, -2.8964]
+            "at": [0, 0, 1.4186],
+            "on": "Gas Spring"
         },
         "Reamer": {
             "step": "step/Reamer.step",

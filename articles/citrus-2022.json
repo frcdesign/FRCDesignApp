@@ -391,14 +391,14 @@
             "examples": [
                 {
                     "title": "One arm at a time",
-                    "text": "Each tube slides out and back in on its own motor.",
+                    "text": "One tube slides in while the other holds.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Climber.assembly.json",
                         "parts": ["Left Arm/Tube", "Right Arm/Tube"]
                     },
                     "around": ["Left Arm", "Right Arm", "Base"],
-                    "moves": "all"
+                    "moves": "Left Arm/Tube"
                 },
                 {
                     "title": "The gearbox and its spool",
@@ -414,8 +414,7 @@
                             "Left Arm/Lower 20t Gear",
                             "Left Arm/Upper 20t Gear",
                             "Left Arm/Spool/52t Gear",
-                            "Left Arm/Spool/String Spool",
-                            "Left Arm/String"
+                            "Left Arm/Spool/String Spool"
                         ]
                     },
                     "labels": [
@@ -437,10 +436,6 @@
                         {
                             "name": "Spool",
                             "parts": ["Left Arm/Spool/String Spool"]
-                        },
-                        {
-                            "name": "String",
-                            "parts": ["Left Arm/String"]
                         }
                     ],
                     "around": [
@@ -448,13 +443,13 @@
                         "Left Arm/Second Shaft",
                         "Left Arm/Spool/Spool Shaft",
                         "Left Arm/Inside Gearbox Plate",
-                        "Left Arm/String Roller"
+                        "Left Arm/String Roller",
+                        "Left Arm/String"
                     ],
                     "faint": [
                         "Left Arm/Outside Gearbox Plate",
                         "Left Arm/Outer Tube"
-                    ],
-                    "moves": "Left Arm/Tube"
+                    ]
                 },
                 {
                     "title": "Gas springs lean the arms",

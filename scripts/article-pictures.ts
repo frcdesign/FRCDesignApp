@@ -23,7 +23,7 @@ import {
     pointFrom,
     type Vec3
 } from "../skill/src/assembly/frames.ts";
-import { ARTICLES } from "../skill/src/assembly/articles.ts";
+import { ARTICLES, LESSON_IDS } from "../skill/src/assembly/articles.ts";
 import {
     type PackedMesh,
     unpackMeshes
@@ -93,7 +93,6 @@ function draw(
         {
             isOnRobot: !LESSON_IDS.includes(model.robot),
             parts: model.parts,
-            view: model.view,
             pose: model.pose,
             around: example.around,
             faint: example.faint,
