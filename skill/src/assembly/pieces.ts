@@ -1,4 +1,4 @@
-import { isGamePiece, type Assembly } from "./load.ts";
+import { isGamePiece, type Assembly, type Part } from "./load.ts";
 import { isWheel } from "./names.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
@@ -21,7 +21,7 @@ export function checkPieces(
     for (const pose of whole.poses) {
         const frames = whole.placed(pose);
         const worlds = worldsIn(assembly, start, pose).filter(
-            (each) => !isGrip(each)
+            ({ part }) => !isGrip(part)
         );
         const here = pieces
             .filter(({ part }) => !whole.isLeftOut(part, pose))
@@ -59,7 +59,8 @@ function folderOf(id: string): string {
     return id.slice(0, id.lastIndexOf("/") + 1);
 }
 
-function isGrip({ part }: World): boolean {
+/** Whether a part is there to press on a game piece. */
+export function isGrip(part: Part): boolean {
     const { entry } = part.entry;
     return "around" in entry || "links" in entry || isWheel(part);
 }

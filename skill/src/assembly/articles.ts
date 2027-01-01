@@ -157,6 +157,8 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "loose-plug": "frames#joints",
     "motor-load": "arm-pivot#holding",
     "on-the-way": "architecture#check",
+    "piece-path": "architecture#check",
+    "piece-squeeze": "wheels#squeeze",
     "plate-dips": "plates#outline",
     "plate-flimsy": "plates#solid",
     "plate-pockets": "plates#ribs",

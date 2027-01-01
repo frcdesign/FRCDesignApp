@@ -169,7 +169,7 @@ function focusOnParts(
     };
     const focus = focusOn(scene, view, colorOf);
     if (focus) {
-        const { shown, middle, tints, rigging } = focus;
+        const { shown, middle, tints, rigging, sequence } = focus;
         const cords = rigging?.cords ?? [];
         const carriers = new Map(
             cords.flatMap(({ wheels }) =>
@@ -186,6 +186,8 @@ function focusOnParts(
                 ),
                 tints,
                 centeredOn: middle,
+                sequence,
+                moved: sequence?.stops[0],
                 playing:
                     moves === ALL_MOVES
                         ? playFocus(scene, focus, amounts)

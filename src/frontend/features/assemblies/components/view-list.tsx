@@ -1,20 +1,28 @@
 import { Accordion, Box, Checkbox } from "@mantine/core";
-import { GearSixIcon, type Icon, SpiralIcon } from "@phosphor-icons/react";
+import {
+    GearSixIcon,
+    type Icon,
+    PathIcon,
+    SpiralIcon
+} from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import { m } from "../../../paraglide/messages";
+import type { Moved } from "../assembly-stage";
 import type { Focus } from "../focus";
 import { CordList } from "./cord-list";
 import { DetailSwitch } from "./detail-switch";
 import { MovementList } from "./movement-list";
+import { SequenceList } from "./sequence-list";
 
 /** One that draws only some of the robot. */
 export type DrawnView = Exclude<ViewId, "plates">;
 
 const ICONS: Record<DrawnView, Icon> = {
     mechanisms: GearSixIcon,
-    rigging: SpiralIcon
+    rigging: SpiralIcon,
+    sequences: PathIcon
 };
 
 interface ViewListProps {
@@ -27,14 +35,17 @@ interface ViewListProps {
     isHighlighted: boolean;
     onHighlight: (isHighlighted: boolean) => void;
     onView: (view: ViewId | undefined) => void;
-    onMovement: (movement: string) => void;
+    /** One movement or sequence of the open view, by its id. */
+    onMovement: (view: DrawnView, movement: string) => void;
     onWheel: (part: string) => void;
+    /** Goes to one of a sequence's poses. */
+    onPose: (at: Moved) => void;
 }
 
 /** Ways to look at only some of a robot. The open one is what's drawn, and closing it draws everything. */
 export function ViewList(props: ViewListProps): ReactNode {
     const { scene, views, view, focus, onView, onMovement, onWheel } = props;
-    const { isHighlighted, onHighlight } = props;
+    const { isHighlighted, onHighlight, onPose } = props;
     return (
         <>
             <Accordion
@@ -57,7 +68,19 @@ export function ViewList(props: ViewListProps): ReactNode {
                                         scene={scene}
                                         mechanisms={focus.moving.mechanisms}
                                         movement={focus.moving.movement.id}
-                                        onPick={onMovement}
+                                        onPick={(id) => onMovement(each, id)}
+                                    />
+                                )}
+                                {each === "sequences" && focus?.sequence && (
+                                    <SequenceList
+                                        sequences={scene.sequences ?? []}
+                                        sequence={focus.sequence}
+                                        isSeeThrough={isHighlighted}
+                                        onSeeThrough={onHighlight}
+                                        onPick={(name) =>
+                                            onMovement(each, name)
+                                        }
+                                        onPose={onPose}
                                     />
                                 )}
                                 {each === "rigging" && focus?.rigging && (
@@ -97,5 +120,7 @@ function viewName(view: DrawnView): string {
             return m.assemblyViewerMechanisms();
         case "rigging":
             return m.assemblyViewerRigging();
+        case "sequences":
+            return m.assemblyViewerSequences();
     }
 }
