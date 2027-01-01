@@ -9,6 +9,7 @@ import {
 import { useIsDashboard } from "../../dashboard/dashboard-nav";
 import { ASTER_URL, useIsAster } from "../../aster/navigation";
 import { showAsterPopupAgain } from "../../aster/aster-popup-again";
+import { useCadHost } from "../../../lib/cad-host";
 import { StatusColor } from "../../../lib/style-constants";
 import { ReactNode, useState } from "react";
 import {
@@ -100,6 +101,7 @@ export function SettingsMenuContent(): ReactNode {
 function UserSettings(): ReactNode {
     const libraryId = useLibraryId();
     const isConnected = useIsConnectedToOnshape();
+    const cadHost = useCadHost();
     const isDashboard = useIsDashboard();
     const isAster = useIsAster();
 
@@ -137,8 +139,8 @@ function UserSettings(): ReactNode {
                 </InputRow>
             )}
             {/* Only worth offering to somebody who is not already running the
-                app, which inside Onshape's panel they are. */}
-            {!isConnected && (
+                app, which inside a CAD program's panel they are. */}
+            {!isConnected && !cadHost && (
                 <InputRow label={m.settingsGetApp()}>
                     <OpenUrlButton
                         text={m.settingsInstructions()}

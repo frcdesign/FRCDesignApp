@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renderHook, screen } from "@testing-library/react";
+import { act, renderHook, screen } from "@testing-library/react";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import {
     useOnshapeLaunch,
     useTargetElement
 } from "../../../lib/onshape-params";
 import { setEmulatedElementType } from "../../../lib/onshape-emulation";
+import { useCadLaunch } from "../../../lib/cad-host";
+import { CadHost } from "@backend/features/cad/contract";
 import { EnvironmentKind } from "@backend/features/environments/environment";
 import { type EnvironmentInfo } from "@backend/features/environments/contract";
 import { ENVIRONMENT_QUERY_KEY } from "../../environments/queries";
@@ -170,6 +172,24 @@ describe("the admin settings", () => {
         renderSettings({}, AccessLevel.USER);
 
         expect(screen.queryByText("Admin settings")).toBeNull();
+    });
+});
+
+describe("getting the app", () => {
+    afterEach(() => useCadLaunch.setState({ launch: undefined }));
+
+    it("is offered in a browser, and not inside SOLIDWORKS or Fusion", () => {
+        renderSettings({}, AccessLevel.USER);
+        expect(screen.getByText("Get the FRCDesignApp")).toBeTruthy();
+
+        for (const host of Object.values(CadHost)) {
+            act(() => {
+                useCadLaunch.setState({
+                    launch: { host, installId: "install", version: 1 }
+                });
+            });
+            expect(screen.queryByText("Get the FRCDesignApp")).toBeNull();
+        }
     });
 });
 
