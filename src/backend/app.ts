@@ -63,7 +63,7 @@ import { asterUploadRoutes } from "./features/aster/upload-routes";
 import { asterProposalRoutes } from "./features/aster/proposal-routes";
 import { asterVersionRoutes } from "./features/aster/version-routes";
 import { logger } from "hono/logger";
-import { cacheMiddleware } from "./lib/cache";
+import { cacheMiddleware, uncachedUnlessSaid } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
 import { errorHandler } from "./lib/errors";
 import { type Feature, telemetryMiddleware } from "./lib/telemetry";
@@ -156,6 +156,8 @@ export function createApp(resolveAuth: AuthResolver) {
             features.get(`${method} ${path}`)
         )
     );
+
+    app.use("*", uncachedUnlessSaid);
 
     app.use("*", bindAuth(resolveAuth));
 

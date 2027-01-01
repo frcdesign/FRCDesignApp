@@ -40,6 +40,8 @@ endpoint for about a day ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)), so a
 - A failed `/api` response always carries `{ kind, message }`, and only
   `handled`, `forbidden` and `sign-in-required` messages reach the user verbatim.
 - A cached `/api` url always includes its version.
+- An answer that names no `Cache-Control` is sent as `private, no-store`
+  (`uncachedUnlessSaid`): Workers Caching keeps one without it for two hours.
 - A `PUBLIC_CACHE` route answers every caller the same: the edge keys it by url
   alone.
 - A client's cache versions never move back.

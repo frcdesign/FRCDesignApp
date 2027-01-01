@@ -36,6 +36,18 @@ export function setCache(response: Response, policy: CachePolicy): Response {
     return response;
 }
 
+/** Workers Caching keeps an answer that says nothing of caching for two hours. */
+export const uncachedUnlessSaid: MiddlewareHandler<AppContextEnv> = async (
+    c,
+    next
+) => {
+    await next();
+    const isUpgrade = c.res.status === HttpStatus.SWITCHING_PROTOCOLS;
+    if (!isUpgrade && !c.res.headers.has("Cache-Control")) {
+        c.header("Cache-Control", NO_STORE);
+    }
+};
+
 /** Declares how a route's response may be cached, and enforces what that takes. */
 export function cacheMiddleware(
     policy: CachePolicy = CachePolicy.NO_CACHE
