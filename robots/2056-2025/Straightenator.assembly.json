@@ -58,14 +58,8 @@
     "Top Panel": [
       "Left Panel Standoff 1",
       "Left Panel Standoff 2",
-      "Left Panel Standoff 3",
-      "Left Panel Standoff 4",
-      "Left Panel Standoff 5",
       "Right Panel Standoff 1",
       "Right Panel Standoff 2",
-      "Right Panel Standoff 3",
-      "Right Panel Standoff 4",
-      "Right Panel Standoff 5",
       "Top Panel",
       "Cross Stiffener",
       "Coral Guide"
@@ -3704,54 +3698,6 @@
         "length": "IN_0_75"
       },
       "at": [
-        -8.10924,
-        -5.2331,
-        5.48
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Left Panel Standoff 2": {
-      "part": "spacers/standoff",
-      "choices": {
-        "vendor": "MCMASTER",
-        "shape": "HEX",
-        "outside": "IN_0_375",
-        "length": "IN_0_75"
-      },
-      "at": [
-        -7.01339,
-        -5.69985,
-        5.48
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Left Panel Standoff 3": {
-      "part": "spacers/standoff",
-      "choices": {
-        "vendor": "MCMASTER",
-        "shape": "HEX",
-        "outside": "IN_0_375",
-        "length": "IN_0_75"
-      },
-      "at": [
         -4.91561,
         -6.60671,
         5.48
@@ -3767,31 +3713,7 @@
         0
       ]
     },
-    "Left Panel Standoff 4": {
-      "part": "spacers/standoff",
-      "choices": {
-        "vendor": "MCMASTER",
-        "shape": "HEX",
-        "outside": "IN_0_375",
-        "length": "IN_0_75"
-      },
-      "at": [
-        -7.96428,
-        -6.41339,
-        5.48
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Left Panel Standoff 5": {
+    "Left Panel Standoff 2": {
       "part": "spacers/standoff",
       "choices": {
         "vendor": "MCMASTER",
@@ -5584,54 +5506,6 @@
         "length": "IN_0_75"
       },
       "at": [
-        8.10924,
-        -5.2331,
-        5.48
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Right Panel Standoff 2": {
-      "part": "spacers/standoff",
-      "choices": {
-        "vendor": "MCMASTER",
-        "shape": "HEX",
-        "outside": "IN_0_375",
-        "length": "IN_0_75"
-      },
-      "at": [
-        7.01339,
-        -5.69985,
-        5.48
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Right Panel Standoff 3": {
-      "part": "spacers/standoff",
-      "choices": {
-        "vendor": "MCMASTER",
-        "shape": "HEX",
-        "outside": "IN_0_375",
-        "length": "IN_0_75"
-      },
-      "at": [
         4.91561,
         -6.60671,
         5.48
@@ -5647,31 +5521,7 @@
         0
       ]
     },
-    "Right Panel Standoff 4": {
-      "part": "spacers/standoff",
-      "choices": {
-        "vendor": "MCMASTER",
-        "shape": "HEX",
-        "outside": "IN_0_375",
-        "length": "IN_0_75"
-      },
-      "at": [
-        7.96428,
-        -6.41339,
-        5.48
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Right Panel Standoff 5": {
+    "Right Panel Standoff 2": {
       "part": "spacers/standoff",
       "choices": {
         "vendor": "MCMASTER",
@@ -5700,8 +5550,8 @@
       "color": "#dfe7ea",
       "at": [
         0,
-        -5.482,
-        6.26
+        -6.104,
+        6.23
       ],
       "zAxis": [
         0,
