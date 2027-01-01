@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "sections": [
