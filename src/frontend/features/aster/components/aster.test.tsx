@@ -54,6 +54,7 @@ import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { compareScenes } from "../compare-scene";
 import { placeComments } from "../place-comments";
 import { withSafeLinks } from "../safe-links";
+import { ARTICLES_URL } from "../navigation";
 
 const mocks = vi.hoisted(() => ({
     apiPost: vi.fn(),
@@ -82,7 +83,9 @@ vi.mock("../../../lib/api-client", () => ({
 }));
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+    Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
+        <a href={to}>{children}</a>
+    ),
     useNavigate: () => mocks.navigate,
     useCanGoBack: () => true,
     useRouter: () => ({ history: { back: mocks.back } }),
@@ -533,6 +536,9 @@ it("shows the examples to somebody signed out, and asks them to sign in for the 
     screen.getByText("Robot a");
     screen.getByText("Sign in to see your team's robots");
     screen.getByRole("button", { name: "Sign in" });
+    expect(screen.getByText("Wiki").closest("a")!.getAttribute("href")).toBe(
+        ARTICLES_URL
+    );
     expect(screen.queryByText("New robot")).toBeNull();
 });
 
@@ -1419,7 +1425,11 @@ describe("articles", () => {
             <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
             client()
         );
-        screen.getByText("HXL or another large tube");
+        screen.getByRole("heading", { name: "HXL or another large tube" });
+        const { sections } = ARTICLES["arm-pivot"]!;
+        expect(screen.getAllByTitle("Copy link")).toHaveLength(
+            sections.length + 1
+        );
         expect(
             screen
                 .getAllByText("View on robot")
@@ -1523,7 +1533,7 @@ describe("articles", () => {
         renderWithProviders(page, client(true, AccessLevel.ADMIN));
         const [{ id, title }] = article.sections;
         const heading = screen.getByRole("heading", { name: title });
-        fireEvent.click(within(heading.parentElement!).getByRole("button"));
+        fireEvent.click(within(heading.parentElement!).getByTitle("Comment"));
         await userEvent.type(
             screen.getByPlaceholderText("What do you want to change or ask?"),
             "Too long{Enter}"
@@ -1546,7 +1556,9 @@ describe("articles", () => {
         const comment = (index: number) => {
             const name = article.sections[index].title;
             const heading = screen.getByRole("heading", { name });
-            fireEvent.click(within(heading.parentElement!).getByRole("button"));
+            fireEvent.click(
+                within(heading.parentElement!).getByTitle("Comment")
+            );
         };
         const input = () =>
             screen.getByPlaceholderText("What do you want to change or ask?");
@@ -1686,7 +1698,9 @@ describe("articles", () => {
 
         const comment = (title: string) => {
             const heading = screen.getByRole("heading", { name: title });
-            fireEvent.click(within(heading.parentElement!).getByRole("button"));
+            fireEvent.click(
+                within(heading.parentElement!).getByTitle("Comment")
+            );
             const input = screen.getByPlaceholderText(
                 "What do you want to change or ask?"
             );
@@ -1734,6 +1748,41 @@ describe("articles", () => {
         );
         await userEvent.hover(screen.getByText("Rivet nuts"));
         await screen.findByText(/to give it a strong thread/);
+    });
+
+    it("color the words for what an example picks out, which point at it", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const [section] = ARTICLES["arm-pivot"]!.sections;
+        const example = {
+            title: "A stage",
+            text: "The blue belt turns the pulleys.",
+            model: { robot: "citrus-2023", parts: ["Belt", "Pulley"] },
+            labels: [
+                { name: "Belt", parts: ["Belt"] },
+                { name: "Driven", names: ["pulley"], parts: ["Pulley"] }
+            ]
+        };
+        const article = articleSchema.parse({
+            ...ARTICLES["arm-pivot"]!,
+            sections: [
+                {
+                    id: section.id,
+                    title: "One",
+                    text: ["Some words."],
+                    examples: [example]
+                }
+            ]
+        });
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client()
+        );
+        const words = screen.getByText("pulleys");
+        expect(words.style.color).not.toBe(
+            screen.getByText("belt").style.color
+        );
+        await userEvent.click(words);
+        expect(screen.getByText("pulleys")).toBe(words);
     });
 
     it("warn in an alert with a title, and frame an example to copy or avoid", () => {

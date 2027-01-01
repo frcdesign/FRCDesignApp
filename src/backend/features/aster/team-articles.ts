@@ -1,7 +1,10 @@
 /** Articles a team adds, which only its members read. Any of them changes one, as a change can be undone. */
 import { count, desc, eq, inArray, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
-import type { Article } from "../../../../skill/src/assembly/articles.ts";
+import {
+    type Article,
+    commentableIn
+} from "../../../../skill/src/assembly/articles.ts";
 import type { Db } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import { type FirstTeam, TeamRole } from "../teams/contract";
@@ -133,16 +136,12 @@ export async function deleteTeamArticle(db: Db, id: string): Promise<void> {
 /** One as what comments are on: with each section in place of an assembly. */
 export function commentedTeamArticle(
     { id, teamId }: TeamArticleRow,
-    { sections }: Article
+    article: Article
 ): Commented {
     return {
         id,
         teamId,
         isArticle: true,
-        manifest: {
-            documents: sections.map((section) => ({
-                file: `${id}#${section.id}`
-            }))
-        }
+        manifest: { documents: commentableIn(id, article) }
     };
 }

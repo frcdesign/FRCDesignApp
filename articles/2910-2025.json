@@ -1,7 +1,7 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Spectre, FRC 2910's 2025 robot",
-    "intro": "Spectre does nearly everything with one arm that turns and telescopes, and one intake on the arm's end. This is how Jack in the Bot laid the robot out, why the team chose that, and what they said they learned. The reasons are theirs, from their tech binder and release thread.",
+    "intro": "Spectre does nearly everything with one arm that turns and telescopes, and one intake on the arm's end.",
     "sections": [
         {
             "id": "layout",
@@ -458,15 +458,6 @@
                 "You don't need this robot to use what they learned. Most of the lessons are about deciding early and leaving room to be wrong.",
                 "Size motors for under 20 A each, and 0.25 to 0.5 s for each movement. Something used once a match, like a climber, can take 40 to 50 A.",
                 "Taking a motor off late in the season is easier than adding one. They say the arm would have worked with two motors instead of three. One of the rules they work by: a wrong choice early beats the right one too late. They plan to release their CAD at the end of week 4 and to be driving by week 7."
-            ]
-        },
-        {
-            "id": "weigh",
-            "title": "Before you copy this robot",
-            "text": [
-                "Spectre won, but is a hard robot to build. Ask these first.",
-                "Can you, or a sponsor, mill long tubes and bearing blocks? Their bearing blocks took six setups each. Could you make a second arm? Their plan for repairs depends on one.",
-                "Have you built an arm before? This was their second of this kind in three years. Do you need one mechanism to score everywhere? They'd made that a requirement for this game."
             ]
         }
     ],

@@ -68,8 +68,11 @@ export interface ArticleAlert {
 
 export interface ArticleWay {
     title: string;
-    goodFor: string;
-    costs: string;
+    /** What it is, where its title doesn't say. */
+    text?: string;
+    /** Its pros. Left out, as its cons are, where there's nothing real to say. */
+    goodFor?: string;
+    costs?: string;
     /** Robots built this way. */
     examples?: ArticleExample[];
 }
@@ -106,6 +109,8 @@ export interface ArticleExample {
 
 export interface ArticleLabel {
     name: string;
+    /** What else its example's words call them, without an "s". */
+    names?: string[];
     /** Of the model's own `parts`. */
     parts: string[];
 }
@@ -191,6 +196,22 @@ export function excerptOf(part: ArticlePart): Excerpt | undefined {
     const article = ARTICLES[topic];
     const section = article?.sections.find((each) => each.id === id);
     return article && section && { topic, article, section };
+}
+
+/** What comes before an article's sections, as a comment on it names it. */
+export const INTRO_ID = "intro";
+
+/** What of an article can be commented on, as files are of a robot. */
+/** The page that lists the articles, which is commented on as its introduction. */
+export const FRONT_PAGE = "wiki";
+
+export function commentableIn(
+    topic: string,
+    { sections }: Pick<Article, "sections">
+): { file: string }[] {
+    return [INTRO_ID, ...sections.map(({ id }) => id)].map((id) => ({
+        file: `${topic}#${id}`
+    }));
 }
 
 export function articlePath(topic: string, section?: string): string {

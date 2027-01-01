@@ -2,6 +2,7 @@ import {
     ActionIcon,
     Badge,
     Box,
+    Button,
     Center,
     Checkbox,
     Group,
@@ -13,7 +14,13 @@ import {
     Tooltip,
     useMantineTheme
 } from "@mantine/core";
-import { CornersOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
+import {
+    CornersOutIcon,
+    EyeSlashIcon,
+    MinusIcon,
+    PlusIcon,
+    SelectionIcon
+} from "@phosphor-icons/react";
 import { useInViewport } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
@@ -21,14 +28,15 @@ import {
     type ArticleLabel,
     LESSON_IDS
 } from "../../../../../skill/src/assembly/articles.ts";
+import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import {
     FILLED_SHADE,
     IconSize,
-    RENDER_BACKGROUND,
-    StatusColor
+    RENDER_BACKGROUND
 } from "../../../lib/style-constants";
+import { SectionError } from "../../../components/app-notice";
 import { m } from "../../../paraglide/messages";
 import {
     AssemblyCanvas,
@@ -41,6 +49,8 @@ import {
 import { partsOf } from "../../assemblies/comments";
 import {
     focusOnExample,
+    labelColor,
+    pointOut,
     type RestShown,
     showRest
 } from "../../assemblies/example-focus";
@@ -51,10 +61,12 @@ import {
     usePackQueries,
     useSceneQuery
 } from "../queries";
+import { pointingAt } from "../pointing";
 import styles from "./example-model.module.css";
 
 const NO_GUIDES: GuidesShown = { hasOrigin: false, hasLimits: false };
 const NO_PINS: never[] = [];
+const NONE: ReadonlySet<string> = new Set();
 const ZOOM_STEP = 1.5;
 const ignore = () => undefined;
 
@@ -81,6 +93,9 @@ interface ExampleModelProps {
     moves?: string;
     /** Which side it's seen from. */
     from?: Vec3;
+    /** The label that's pointed at, whose parts stand out. */
+    pointed?: ArticleLabel;
+    onPoint?: (label: ArticleLabel | undefined) => void;
     /** Picks what's held, beside how the rest is drawn. */
     children?: ReactNode;
 }
@@ -148,20 +163,39 @@ export function ExampleModel(props: ExampleModelProps): ReactNode {
     );
 }
 
+const PART_LOOK: Look = { rest: "hidden", isHighlighted: false };
+
+interface PartModelProps {
+    robot: string;
+    parts: string[];
+    className?: string;
+}
+
+/** A part by itself, as it's made, to turn. */
+export function PartModel(props: PartModelProps): ReactNode {
+    const { className, ...shown } = props;
+    return (
+        <Box bg={RENDER_BACKGROUND} className={className}>
+            <LoadedModel {...shown} look={PART_LOOK} />
+        </Box>
+    );
+}
+
 interface LoadedModelProps extends ExampleModelProps {
     look: Look;
 }
 
 function LoadedModel(props: LoadedModelProps): ReactNode {
     const { robot, file } = props;
-    const { data: document, isError } = useExampleDocumentQuery(robot, file);
+    const { data: document, error } = useExampleDocumentQuery(robot, file);
     const sceneQuery = useSceneQuery(robot, undefined, document);
     const scene = sceneQuery.data?.scene;
     if (scene) return <Model {...props} scene={scene} />;
+    const failure = error ?? sceneQuery.error;
     return (
         <Center h="100%">
-            {isError || sceneQuery.isError ? (
-                <Text c={StatusColor.DIMMED}>{m.asterRobotFailed()}</Text>
+            {failure && !sceneQuery.isFetching ? (
+                <SectionError title={m.asterRobotFailed()} error={failure} />
             ) : (
                 <Loader />
             )}
@@ -176,13 +210,24 @@ interface ModelProps extends LoadedModelProps {
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, labels, around: near, faint, scene } = props;
     const { held, heldHidden, view, pose, from: side, moves, look } = props;
+    const { pointed, onPoint } = props;
     const { rest, isHighlighted } = look;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
-    const [isPlaying, setIsPlaying] = useState(true);
+    // A whole robot can reach far past where it rests, which it's framed for until it's played
+    const [hasPlayed, setHasPlayed] = useState(Boolean(parts?.length || view));
+    const [isPlaying, setIsPlaying] = useState(hasPlayed);
+    const [picked, setPicked] = useState<string>();
+    /** What was hidden by hand. */
+    const [putAway, setPutAway] = useState<ReadonlySet<string>>(NONE);
+    const putAwayOnly = (ids: Iterable<string>) => {
+        setPutAway(new Set(ids));
+        setPicked(undefined);
+    };
     const close = useMemo(() => {
         const example = {
+            isOnRobot: !LESSON_IDS.includes(robot),
             parts,
             labels,
             around: near,
@@ -195,6 +240,7 @@ function Model(props: ModelProps): ReactNode {
         };
         return focusOnExample(scene, example, colorFrom(colors));
     }, [
+        robot,
         scene,
         parts,
         labels,
@@ -212,14 +258,40 @@ function Model(props: ModelProps): ReactNode {
         [scene, close, rest, isHighlighted, colors]
     );
     const { around, from, legend } = focus;
-    const shown = useMemo(() => {
-        if (!heldHidden?.length) return focus.shown;
-        const left = partsOf(scene.parts, heldHidden).map(({ id }) => id);
+    const settled = useMemo(() => {
+        const left = partsOf(scene.parts, heldHidden ?? []);
         return {
             ...focus.shown,
-            hidden: new Set([...focus.shown.hidden, ...left])
+            playing: hasPlayed ? focus.shown.playing : undefined,
+            selected: new Set(picked ? [picked] : []),
+            hidden: new Set([
+                ...focus.shown.hidden,
+                ...left.map(({ id }) => id),
+                ...putAway
+            ])
         };
-    }, [scene, focus, heldHidden]);
+    }, [scene, focus, hasPlayed, heldHidden, picked, putAway]);
+    const tags = useMemo(() => {
+        const tints = [...(close.shown.tints ?? [])];
+        return close.legend.map(
+            ({ name = "", color }, i): ArticleLabel =>
+                labels?.[i] ?? {
+                    name,
+                    parts: tints.flatMap(([id, tint]) =>
+                        tint.color === color ? [id] : []
+                    )
+                }
+        );
+    }, [close, labels]);
+    const shown = useMemo(() => {
+        if (!pointed) return settled;
+        const colorOf = colorFrom(colors);
+        const color =
+            close.legend[tags.indexOf(pointed)]?.color ??
+            labelColor(0, colorOf);
+        const on = { names: pointed.parts, color };
+        return pointOut(scene, settled, on, colorOf);
+    }, [scene, settled, pointed, close, tags, colors]);
     const drawn = useMemo(() => {
         const { hidden } = shown;
         return new Set(
@@ -228,18 +300,92 @@ function Model(props: ModelProps): ReactNode {
     }, [scene, shown]);
     const { packs } = usePackQueries(robot, undefined, scene, drawn);
     useEffect(() => canvasRef.current?.fit(around, from), [around, from]);
-    const { playing } = shown;
+    useEffect(() => {
+        if (hasPlayed) canvasRef.current?.fit(around);
+    }, [hasPlayed, around]);
+    const { playing } = focus.shown;
     const slide = (moved: Parameters<CanvasHandle["slideTo"]>[0]) => {
+        setHasPlayed(true);
         setIsPlaying(false);
         canvasRef.current?.slideTo(moved);
     };
     return (
         <Stack gap={0} h="100%">
+            <Box pos="relative" flex={1}>
+                <AssemblyCanvas
+                    ref={canvasRef}
+                    scene={scene}
+                    packs={packs}
+                    shown={shown}
+                    mouse={DEFAULT_MOUSE_CONTROLS}
+                    guides={NO_GUIDES}
+                    pins={NO_PINS}
+                    isInPage
+                    onPick={setPicked}
+                    onDoubleTap={ignore}
+                    onMenu={ignore}
+                    onMove={ignore}
+                    onPlaced={(moved) => playBarRef.current?.follow(moved)}
+                />
+                <ZoomButtons
+                    onZoom={(times) => canvasRef.current?.zoomBy(times)}
+                    onFit={() => canvasRef.current?.fit(around, from)}
+                />
+            </Box>
+            {(picked || putAway.size > 0) && (
+                <Group gap="xs" p="sm" pb={0} wrap="wrap">
+                    {picked && (
+                        <PickedPart
+                            id={picked}
+                            onHide={() => putAwayOnly([...putAway, picked])}
+                            onIsolate={() =>
+                                putAwayOnly(
+                                    scene.parts.flatMap(({ id }) =>
+                                        id === picked ? [] : [id]
+                                    )
+                                )
+                            }
+                        />
+                    )}
+                    {putAway.size > 0 && (
+                        <Button
+                            size="compact-sm"
+                            variant="default"
+                            onClick={() => putAwayOnly([])}
+                        >
+                            {m.assemblyViewerShowAll()}
+                        </Button>
+                    )}
+                </Group>
+            )}
+            {playing && (
+                <Group p="sm" justify="center">
+                    <PlayBar
+                        ref={playBarRef}
+                        stops={playing.stops}
+                        isPlaying={isPlaying}
+                        onPlay={(isOn) => {
+                            setHasPlayed(true);
+                            setIsPlaying(isOn);
+                            canvasRef.current?.slideTo(
+                                isOn ? undefined : canvasRef.current.moved()
+                            );
+                        }}
+                        onSlide={slide}
+                        onSlid={slide}
+                    />
+                </Group>
+            )}
             {legend.length > 0 && (
                 <Group gap="xs" p="sm" wrap="wrap">
-                    {legend.map(({ name, color }) => (
+                    {legend.map(({ name, color }, i) => (
                         <Badge
                             key={color + name}
+                            {...pointingAt(
+                                tags[i],
+                                onPoint,
+                                pointed === tags[i]
+                            )}
                             color={color}
                             size="lg"
                             tt="none"
@@ -251,45 +397,39 @@ function Model(props: ModelProps): ReactNode {
                     ))}
                 </Group>
             )}
-            <Box pos="relative" flex={1}>
-                <AssemblyCanvas
-                    ref={canvasRef}
-                    scene={scene}
-                    packs={packs}
-                    shown={shown}
-                    mouse={DEFAULT_MOUSE_CONTROLS}
-                    guides={NO_GUIDES}
-                    pins={NO_PINS}
-                    isInPage
-                    onPick={ignore}
-                    onDoubleTap={ignore}
-                    onMenu={ignore}
-                    onMove={ignore}
-                    onPlaced={(moved) => playBarRef.current?.follow(moved)}
-                />
-                <ZoomButtons
-                    onZoom={(times) => canvasRef.current?.zoomBy(times)}
-                    onFit={() => canvasRef.current?.fit(around, from)}
-                />
-            </Box>
-            {playing && (
-                <Group p="sm" justify="center">
-                    <PlayBar
-                        ref={playBarRef}
-                        stops={playing.stops}
-                        isPlaying={isPlaying}
-                        onPlay={(isOn) => {
-                            setIsPlaying(isOn);
-                            canvasRef.current?.slideTo(
-                                isOn ? undefined : canvasRef.current.moved()
-                            );
-                        }}
-                        onSlide={slide}
-                        onSlid={slide}
-                    />
-                </Group>
-            )}
         </Stack>
+    );
+}
+
+interface PickedPartProps {
+    id: string;
+    onHide: () => void;
+    onIsolate: () => void;
+}
+
+/** The part that was tapped, to take it out of the way or see it by itself. */
+function PickedPart(props: PickedPartProps): ReactNode {
+    const { id, onHide, onIsolate } = props;
+    return (
+        <>
+            <Text>{labelOf(id)}</Text>
+            <Button
+                size="compact-sm"
+                variant="default"
+                leftSection={<EyeSlashIcon />}
+                onClick={onHide}
+            >
+                {m.assemblyViewerHide()}
+            </Button>
+            <Button
+                size="compact-sm"
+                variant="default"
+                leftSection={<SelectionIcon />}
+                onClick={onIsolate}
+            >
+                {m.assemblyViewerIsolate()}
+            </Button>
+        </>
     );
 }
 
