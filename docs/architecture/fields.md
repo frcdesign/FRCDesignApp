@@ -12,6 +12,8 @@ Lets a robot be posed against what it scores on or climbs. `fields/<season>/` ho
 - What a robot touches is exact: where it is, its size, and what's near it. The rest is only close enough to look right.
 - Every part of one is a `gamePiece`, so it's never weighed, ordered or counted as the robot's.
 - An element's origin is on the carpet, in the middle of it, with Z up.
+- A library robot shown on the field has the elements in its own file, hidden in every pose but that one. A second copy of a robot
+  would take the build another 4 GB.
 - Where a pose is worked out from a guess, such as where a robot's weight is, whoever is shown it is told so.
 
 ## Adding a game

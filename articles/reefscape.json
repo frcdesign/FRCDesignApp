@@ -2,6 +2,24 @@
     "version": 1,
     "title": "Reefscape, the 2025 game",
     "intro": "In 2025, robots put white pipes called coral on the branches of a reef, pulled big rubber balls called algae out of the way, and hung from a cage at the end. This is the game, the robots here that played it, and how each one solved the hard parts.",
+    "picture": {
+        "model": {
+            "robot": "reefscape-lessons",
+            "file": "Reef With Pieces.assembly.json",
+            "parts": [
+                "Coral On L1",
+                "Coral On L2",
+                "Coral On L3",
+                "Coral On L4"
+            ]
+        },
+        "around": ["Algae 1", "Algae 2", "Algae 3", "Algae 4", "Algae 5"],
+        "held": {
+            "name": "reef",
+            "parts": ["Reef"]
+        },
+        "from": [1, -0.6, 0.45]
+    },
     "sections": [
         {
             "id": "match",
