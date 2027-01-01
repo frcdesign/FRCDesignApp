@@ -7491,6 +7491,40 @@ describe("a robot's layout", () => {
         expect(arm({ ...low, ...high })).toEqual([]);
     });
 
+    it("says when a mechanism's stage has no stop, or a stop has nothing to meet", () => {
+        const stops = (more: object) =>
+            of(
+                "hard-stop",
+                {
+                    Base: box([1, 1, 30], [0, 0, 0]),
+                    Foot: box([4, 1, 1], [1.5, 0, -1]),
+                    Stage: box([1, 1, 30], [1.25, 0, 0], {
+                        moves: { type: "slide", range: [0, 20] }
+                    }),
+                    ...more
+                },
+                { kind: "mechanism" }
+            );
+        // What stops it can be on another mechanism
+        const Arm = box([4, 1, 1], [20, 0, 0], {
+            moves: { type: "slide", range: [0, 20] }
+        });
+        expect(stops({ Arm })).toMatchObject([
+            { message: "Nothing solid stops Stage at 20 in." }
+        ]);
+        const plate = (z: number) => ({
+            "Hard Stop Plate": box([3, 1, 0.5], [1.5, 0, z])
+        });
+        expect(stops(plate(50.2))).toEqual([]);
+        expect(stops(plate(53))).toMatchObject([
+            { message: "Nothing solid stops Stage at 20 in." },
+            {
+                parts: ["Hard Stop Plate"],
+                message: "Hard Stop Plate never stops anything."
+            }
+        ]);
+    });
+
     it("says when the battery can't come out", () => {
         const battery = {
             ...wheels,
