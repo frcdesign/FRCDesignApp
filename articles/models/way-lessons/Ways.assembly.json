@@ -106,6 +106,18 @@
         "Colson Wheel": {
             "assembly": "Colson Wheel.assembly.json",
             "at": [0, 60, 0]
+        },
+        "Kraken X60": {
+            "assembly": "Kraken X60.assembly.json",
+            "at": [12, 60, 0]
+        },
+        "Kraken X44": {
+            "assembly": "Kraken X44.assembly.json",
+            "at": [24, 60, 0]
+        },
+        "NEO Motor": {
+            "assembly": "NEO Motor.assembly.json",
+            "at": [36, 60, 0]
         }
     }
 }

@@ -2,6 +2,8 @@ name: CI
 
 on:
     pull_request:
+    # Staging's merge queue, which tests each pull request with what's ahead of it
+    merge_group:
 
 # A new push to a pull request replaces the last one's run
 concurrency:
@@ -14,3 +16,13 @@ jobs:
             contents: read
             actions: read
         uses: ./.github/workflows/checks.yml
+
+    # The one check staging's ruleset requires. A required check that's skipped passes, so this always runs.
+    passed:
+        needs: checks
+        if: always()
+        runs-on: ubuntu-latest
+        steps:
+            - run: '[ "$RESULT" = success ]'
+              env:
+                  RESULT: ${{ needs.checks.result }}
