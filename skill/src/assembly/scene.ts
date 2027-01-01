@@ -84,6 +84,8 @@ export interface SceneTrain {
     motorTurns?: number;
     /** What it moves, by index, and how far its fastest part turns for each of that one's amount, in radians. */
     mover?: { index: number; turns: number };
+    /** What else slides on the same belt. Each adds to how far that turns. */
+    also?: { index: number; turns: number }[];
 }
 
 export interface SceneSpin {
