@@ -10,7 +10,7 @@ import {
     type UseQueryResult
 } from "@tanstack/react-query";
 import { HttpStatus } from "http-status-ts";
-import { useEffect, useId, useMemo } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import type {
     ArticleChangeOut,
     ArticleChangesOut,
@@ -48,7 +48,11 @@ import {
     type UploadKeyOut,
     type VersionNameIn
 } from "@backend/features/aster/contract";
-import { PushType } from "@backend/features/push/contract";
+import {
+    robotsVersion,
+    wikiVersion
+} from "@backend/features/cache-versions/contract";
+import { type AgentPresence, PushType } from "@backend/features/push/contract";
 import { type DesignRecord } from "@backend/features/aster/records-contract";
 import {
     type Article,
@@ -61,7 +65,6 @@ import {
     isArticleId,
     summarizeArticle
 } from "../../../../skill/src/assembly/read-article.ts";
-import { needsReply } from "../../../../skill/src/assembly/comment.ts";
 import {
     type PackedMesh,
     unpackMeshes
@@ -101,6 +104,12 @@ import {
 import type { CommentReply, Unread } from "../assemblies/comments";
 import { useAccessData } from "../auth/access-level";
 import { withSafeLinks } from "./safe-links";
+import {
+    applyVersionPush,
+    keptQuery,
+    readVersionsAgain,
+    useAsterVersions
+} from "./versions";
 
 const DESIGNS_KEY = "designs";
 
@@ -127,68 +136,123 @@ export function useDesignsQuery() {
     const { isPending } = useAccessData();
     return useQuery({
         queryKey: designsQueryKey,
-        queryFn: () => apiGet<DesignsOut>("/designs"),
+        ...keptQuery(
+            (cacheId) => apiGet<DesignsOut>("/designs", { cacheId }),
+            robotsVersion
+        ),
         enabled: !isPending
     });
 }
 
-/** Read once a visit, and again only when it changes or a file it names is gone. */
 export function useDesignQuery(designId: string, link: string | undefined) {
     const { isPending } = useAccessData();
     return useQuery({
         queryKey: designQueryKey(designId, link),
-        queryFn: ({ client, queryKey }) => {
-            const isOpen = client.getQueryData(queryKey) !== undefined;
-            return apiGet<DesignOut>(toDesignPath(designId), {
-                query: {
-                    ...linkQuery(link),
-                    // Counted as an opening without it
-                    ...(isOpen && { again: "" })
-                }
-            });
-        },
-        enabled: !isPending,
-        staleTime: Infinity
+        ...keptQuery((cacheId) =>
+            apiGet<DesignOut>(toDesignPath(designId), {
+                query: linkQuery(link),
+                cacheId
+            })
+        ),
+        enabled: !isPending
     });
 }
 
-/** Keeps a robot's page as the robot now is, for as long as it's open. */
-export function useDesignPushes(designId: string): void {
-    const queryClient = useQueryClient();
+/** Counts a visit to a robot, once it has opened. */
+export function useCountOpening(
+    designId: string,
+    link: string | undefined,
+    isOpen: boolean
+): void {
     useEffect(() => {
-        // One under way when it changes could have read it from before
-        const readAgain = () =>
+        if (!isOpen) return;
+        apiPost(`${toDesignPath(designId)}/opened`, {
+            query: linkQuery(link)
+        }).catch((error: unknown) =>
+            console.warn("An opening wasn't counted", error)
+        );
+    }, [designId, link, isOpen]);
+}
+
+/** Has whatever a change made here changed read again. */
+function useReadAgain(): () => Promise<void> {
+    const queryClient = useQueryClient();
+    return () => readVersionsAgain(queryClient);
+}
+
+/** Has a robot read again as it is now, and not as the browser kept it. */
+async function readDesignAgain(
+    client: QueryClient,
+    designId: string
+): Promise<void> {
+    await readVersionsAgain(client);
+    await client.invalidateQueries(
+        {
+            queryKey: [DESIGNS_KEY, designId],
+            // A file's never changes
+            predicate: ({ queryKey: [, , what] }) =>
+                !FILE_KEYS.includes(what as string)
+        },
+        { cancelRefetch: false }
+    );
+}
+
+interface AsterPage {
+    /** The robot it shows. */
+    robotId?: string;
+    /** What comments on its articles are under. */
+    articlesId?: string;
+}
+
+/** Keeps every page of Aster's as what it shows now is, for as long as it's open. */
+export function useAsterPushes({ robotId, articlesId }: AsterPage): void {
+    const queryClient = useQueryClient();
+    useAsterVersions();
+    const designId = robotId ?? articlesId;
+    useEffect(() => {
+        const readAgentsAgain = () =>
+            designId !== undefined &&
             void queryClient.invalidateQueries({
-                queryKey: [DESIGNS_KEY, designId],
-                // A file's never changes
-                predicate: ({ queryKey: [, , what] }) =>
-                    !FILE_KEYS.includes(what as string)
+                queryKey: agentPresenceQueryKey(designId)
             });
+        // Whoever is on its team is told of its versions. Anyone else is only told that it changed.
+        const isVisited = () =>
+            robotId !== undefined &&
+            !queryClient
+                .getQueriesData<Partial<DesignOut>>({
+                    queryKey: [DESIGNS_KEY, robotId]
+                })
+                .some(([, data]) => data?.canComment);
+        const readAgain = () =>
+            void (robotId !== undefined && isVisited()
+                ? readDesignAgain(queryClient, robotId)
+                : readVersionsAgain(queryClient));
         const stops = [
             subscribePushes((message) => {
-                if (
-                    message.type === PushType.DESIGN &&
-                    message.designId === designId
-                ) {
-                    readAgain();
-                }
-                if (
-                    message.type === PushType.DESIGN_AGENTS &&
-                    message.designId === designId
-                ) {
-                    void queryClient.invalidateQueries({
-                        queryKey: commentsQueryKey(designId)
-                    });
+                switch (message.type) {
+                    case PushType.CACHE_VERSION:
+                        applyVersionPush(queryClient, message);
+                        break;
+                    case PushType.DESIGN:
+                        if (message.designId === robotId && isVisited()) {
+                            readAgain();
+                        }
+                        break;
+                    case PushType.DESIGN_AGENTS:
+                        if (message.designId === designId) readAgentsAgain();
+                        break;
                 }
             }),
             // It could have changed before this was listening
             subscribePushConnection((isConnected) => {
-                if (isConnected) readAgain();
+                if (!isConnected) return;
+                readAgain();
+                readAgentsAgain();
             }),
-            connectPushes({ designId })
+            connectPushes({ designId, isReader: true })
         ];
         return () => stops.forEach((stop) => stop());
-    }, [queryClient, designId]);
+    }, [queryClient, robotId, designId]);
 }
 
 function isGone(error: unknown): boolean {
@@ -205,22 +269,17 @@ const EXAMPLES_KEY = [DESIGNS_KEY, "examples"];
 async function readFile<Value>(
     client: QueryClient,
     designId: string,
-    link: string | undefined,
     read: () => Promise<Value>
 ): Promise<Value> {
     try {
         return await read();
     } catch (error) {
         if (isGone(error)) {
-            for (const queryKey of [
-                designQueryKey(designId, link),
-                EXAMPLES_KEY
-            ]) {
-                await client.invalidateQueries(
-                    { queryKey },
-                    { cancelRefetch: false }
-                );
-            }
+            await readDesignAgain(client, designId);
+            await client.invalidateQueries(
+                { queryKey: EXAMPLES_KEY },
+                { cancelRefetch: false }
+            );
         }
         throw error;
     }
@@ -255,7 +314,7 @@ export function useSceneQuery(
         ],
         queryFn: document
             ? async ({ signal, client }): Promise<ShownDocument> => {
-                  const scene = await readFile(client, designId, link, () =>
+                  const scene = await readFile(client, designId, () =>
                       apiGet<AssemblyScene>(
                           `${toDesignPath(designId)}/files/${document.scene}`,
                           {
@@ -289,7 +348,7 @@ export function useComponentPicture(id: string): string | undefined {
     return hash && articlePicturePath(hash);
 }
 
-/** An example robot's assembly, or the whole robot without a file. Not counted as opening it, as `useDesignQuery` is. */
+/** An example robot's assembly, or the whole robot without a file. */
 export function useExampleDocumentQuery(robotId: string, file?: string) {
     const choose = (documents: DesignDocument[] = []) =>
         documents.find((each) => each.file === file) ?? documents.at(0);
@@ -306,9 +365,9 @@ export function useExampleDocumentQuery(robotId: string, file?: string) {
     // A team's article can show the team's own robot
     const hosted = useQuery({
         queryKey: [DESIGNS_KEY, robotId, "shown"],
-        queryFn: () =>
-            // Reading an article isn't opening its robots
-            apiGet<DesignOut>(toDesignPath(robotId), { query: { again: "" } }),
+        ...keptQuery((cacheId) =>
+            apiGet<DesignOut>(toDesignPath(robotId), { cacheId })
+        ),
         enabled: examples.isSuccess && !example
     });
     return {
@@ -331,7 +390,9 @@ export function useArticlesQuery() {
     const { isPending } = useAccessData();
     return useQuery({
         queryKey: [...ARTICLES_KEY, "list"],
-        queryFn: () => apiGet<ArticlesOut>(ARTICLES_PATH),
+        ...keptQuery((cacheId) =>
+            apiGet<ArticlesOut>(ARTICLES_PATH, { cacheId })
+        ),
         // Whose teams' it lists isn't known before
         enabled: !isPending,
         placeholderData: {
@@ -346,10 +407,12 @@ export function useArticlesQuery() {
 export function useArticleSearch(query: string) {
     return useQuery({
         queryKey: [...ARTICLES_KEY, "search", query],
-        queryFn: () =>
+        ...keptQuery((cacheId) =>
             apiGet<ArticleHitsOut>(`${ARTICLES_PATH}/search`, {
-                query: { q: query }
-            }),
+                query: { q: query },
+                cacheId
+            })
+        ),
         enabled: query !== "",
         placeholderData: keepPreviousData
     });
@@ -363,7 +426,10 @@ function toArticlePath(topic: string): string {
 export function useArticleQuery(topic: string) {
     return useQuery({
         queryKey: articleQueryKey(topic),
-        queryFn: () => apiGet<Article>(toArticlePath(topic)),
+        ...keptQuery(
+            (cacheId) => apiGet<Article>(toArticlePath(topic), { cacheId }),
+            isArticleId(topic) ? wikiVersion : undefined
+        ),
         placeholderData: isArticleId(topic) ? ARTICLES[topic] : undefined
     });
 }
@@ -375,8 +441,11 @@ export function articleQueryKey(topic: string) {
 export function useArticleChangesQuery(topic: string, isEnabled: boolean) {
     return useQuery({
         queryKey: [DESIGNS_KEY, commentedIdOf(topic), "changes", topic],
-        queryFn: () =>
-            apiGet<ArticleChangesOut>(`${toArticlePath(topic)}/changes`),
+        ...keptQuery((cacheId) =>
+            apiGet<ArticleChangesOut>(`${toArticlePath(topic)}/changes`, {
+                cacheId
+            })
+        ),
         enabled: isEnabled
     });
 }
@@ -384,27 +453,18 @@ export function useArticleChangesQuery(topic: string, isEnabled: boolean) {
 export function useArticleChangeQuery(topic: string, number: number) {
     return useQuery({
         queryKey: [DESIGNS_KEY, commentedIdOf(topic), "change", topic, number],
-        queryFn: () =>
+        ...keptQuery((cacheId) =>
             apiGet<ArticleChangeOut>(
-                `${toArticlePath(topic)}/changes/${number}`
+                `${toArticlePath(topic)}/changes/${number}`,
+                { cacheId }
             )
+        )
     });
-}
-
-/** Has an article read again, and the lists its title is in. */
-function useReadArticlesAgain(topic: string) {
-    const queryClient = useQueryClient();
-    return () =>
-        Promise.all(
-            [ARTICLES_KEY, [DESIGNS_KEY, commentedIdOf(topic)]].map(
-                (queryKey) => queryClient.invalidateQueries({ queryKey })
-            )
-        );
 }
 
 /** Puts back what a change to an article replaced. */
 export function useUndoArticleMutation(topic: string) {
-    const readAgain = useReadArticlesAgain(topic);
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (body: UndoArticleIn) =>
             apiPost<Article>(`${toArticlePath(topic)}/undo`, { body }),
@@ -420,7 +480,9 @@ const reviewsQueryKey = [DESIGNS_KEY, ARTICLES_ID, "reviews"];
 export function useArticleReviewsQuery(isEnabled: boolean) {
     return useQuery({
         queryKey: reviewsQueryKey,
-        queryFn: () => apiGet<ArticleReviewsOut>(`${ARTICLES_PATH}/reviews`),
+        ...keptQuery((cacheId) =>
+            apiGet<ArticleReviewsOut>(`${ARTICLES_PATH}/reviews`, { cacheId })
+        ),
         enabled: isEnabled
     });
 }
@@ -428,6 +490,7 @@ export function useArticleReviewsQuery(isEnabled: boolean) {
 /** Marks some of an article, or keeps a changed piece's mark. Whoever does says that it failed. */
 export function useMarkArticleMutation(topic: string) {
     const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (body: MarkArticleIn | SeenArticleIn) =>
             apiPut<ReviewedPiece[]>(
@@ -442,17 +505,20 @@ export function useMarkArticleMutation(topic: string) {
                 (old) => ({ reviews: { ...old?.reviews, [topic]: pieces } })
             );
         },
-        onError: (error) => console.error(error)
+        onError: (error) => console.error(error),
+        onSettled: readAgain
     });
 }
 
 export function useSinceMarkedQuery(topic: string, piece: string) {
     return useQuery({
         queryKey: [DESIGNS_KEY, ARTICLES_ID, "since", topic, piece],
-        queryFn: () =>
+        ...keptQuery((cacheId) =>
             apiGet<SinceMarkedOut>(`${toArticlePath(topic)}/since`, {
-                query: { piece }
+                query: { piece },
+                cacheId
             })
+        )
     });
 }
 
@@ -463,20 +529,19 @@ interface AddArticleIn {
 
 /** Adds a team's own from its JSON file. The server says what's wrong with one. */
 export function useAddArticleMutation() {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: async ({ teamId, file }: AddArticleIn) => {
             const body: NewArticleIn = { teamId, content: await file.text() };
             return apiPost<NewArticleOut>(ARTICLES_PATH, { body });
         },
         onError: (error) => handleAppError(error, m.asterArticleAddFailed()),
-        onSettled: () =>
-            queryClient.invalidateQueries({ queryKey: ARTICLES_KEY })
+        onSettled: readAgain
     });
 }
 
 export function useReplaceArticleMutation(topic: string, base: number) {
-    const readAgain = useReadArticlesAgain(topic);
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: async (file: File) => {
             const body: ReplaceArticleIn = { base, content: await file.text() };
@@ -489,12 +554,11 @@ export function useReplaceArticleMutation(topic: string, base: number) {
 }
 
 export function useDeleteArticleMutation(topic: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: () => apiDelete(toArticlePath(topic)),
         onError: (error) => handleAppError(error, m.asterArticleDeleteFailed()),
-        onSettled: () =>
-            queryClient.invalidateQueries({ queryKey: ARTICLES_KEY })
+        onSettled: readAgain
     });
 }
 
@@ -537,7 +601,7 @@ export function usePackQueries(
             queryFn: async ({ signal, client }: QueryFunctionContext) => {
                 const meshes = await inTurn(async () =>
                     unpackMeshes(
-                        await readFile(client, designId, link, () =>
+                        await readFile(client, designId, () =>
                             apiGetGzipped(
                                 `${toDesignPath(designId)}/packs/${pack}`,
                                 { query: linkQuery(link), signal }
@@ -575,7 +639,7 @@ export function useReportQuery(
     return useQuery({
         queryKey: [DESIGNS_KEY, designId, "report", document.report],
         queryFn: ({ signal, client }) =>
-            readFile(client, designId, link, () =>
+            readFile(client, designId, () =>
                 apiGet<Report>(
                     `${toDesignPath(designId)}/files/${document.report}`,
                     { query: linkQuery(link), cacheId: document.report, signal }
@@ -585,10 +649,8 @@ export function useReportQuery(
     });
 }
 
-/** How often a page left open looks for what teammates and agents wrote. */
-const COMMENTS_REFRESH_MS = 60_000;
-/** The same, while an AI is on one or could soon be. */
-const WAITING_REFRESH_MS = 15_000;
+/** How soon comments that couldn't be read are asked for again. */
+const COMMENTS_RETRY_MS = 15_000;
 
 export function commentsQueryKey(designId: string) {
     return [DESIGNS_KEY, designId, "comments"];
@@ -600,15 +662,53 @@ export function commentPictureUrl(designId: string, commentId: string): string {
 
 /** For the robot's team alone. */
 export function useCommentsQuery(designId: string, isEnabled: boolean) {
-    return useQuery({
+    const [now, setNow] = useState(Date.now);
+    const query = useQuery({
         queryKey: commentsQueryKey(designId),
-        queryFn: () =>
-            apiGet<DesignCommentsOut>(`${toDesignPath(designId)}/comments`),
+        ...keptQuery((cacheId) =>
+            apiGet<DesignCommentsOut>(`${toDesignPath(designId)}/comments`, {
+                cacheId
+            })
+        ),
         enabled: isEnabled,
-        refetchInterval: ({ state }) =>
-            !state.data || state.data.comments.some(needsReply)
-                ? WAITING_REFRESH_MS
-                : COMMENTS_REFRESH_MS
+        refetchInterval: ({ state }) => !state.data && COMMENTS_RETRY_MS,
+        select: useCallback(
+            ({ comments }: DesignCommentsOut) => ({
+                comments: comments.map((comment) => ({
+                    ...comment,
+                    isWorking: (comment.workingUntil ?? 0) > now || undefined
+                }))
+            }),
+            [now]
+        )
+    });
+    // An AI that stops says nothing, so nothing is pushed either
+    const workingUntil = query.data?.comments.flatMap((comment) =>
+        comment.isWorking && comment.workingUntil ? comment.workingUntil : []
+    );
+    const next = workingUntil?.length ? Math.min(...workingUntil) : undefined;
+    useEffect(() => {
+        if (next === undefined) return;
+        const timer = setTimeout(
+            () => setNow(Date.now()),
+            next - Date.now() + 1
+        );
+        return () => clearTimeout(timer);
+    }, [next]);
+    return query;
+}
+
+export function agentPresenceQueryKey(designId: string) {
+    return [DESIGNS_KEY, designId, "agents"];
+}
+
+/** What agents are doing about a robot's comments, for its team alone. Pushed as it changes. */
+export function useAgentPresenceQuery(designId: string, isEnabled: boolean) {
+    return useQuery({
+        queryKey: agentPresenceQueryKey(designId),
+        queryFn: () =>
+            apiGet<AgentPresence>(`${toDesignPath(designId)}/comments/agents`),
+        enabled: isEnabled
     });
 }
 
@@ -631,6 +731,7 @@ export function useUnread({
 /** Adds a comment, or a reply to the one named. Whoever sends it says that it failed. */
 export function useSendCommentMutation(designId: string) {
     const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     const queryKey = commentsQueryKey(designId);
     return useMutation({
         // Each answers with every comment, so an earlier one's mustn't come last
@@ -644,7 +745,8 @@ export function useSendCommentMutation(designId: string) {
             // One asked for before it was saved would hide it again
             await queryClient.cancelQueries({ queryKey });
             queryClient.setQueryData(queryKey, comments);
-        }
+        },
+        onSettled: readAgain
     });
 }
 
@@ -653,17 +755,13 @@ type SentComment =
     | { to: string; body: CommentReply };
 
 export function useCreateDesignMutation() {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (body: CreateDesignIn) =>
             apiPost<UploadKeyOut>("/designs", { body }),
         onError: (error) =>
             showReportableErrorToast(m.asterCreateFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({
-                queryKey: designsQueryKey,
-                exact: true
-            })
+        onSettled: readAgain
     });
 }
 
@@ -674,7 +772,7 @@ interface ImportRobotIn {
 
 /** Goes on after its form closes, and says how far it is in a toast. */
 export function useImportRobotMutation(onOpen: (designId: string) => void) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     const toastId = useId();
     return useMutation({
         mutationFn: async ({ from, robot }: ImportRobotIn) => {
@@ -697,8 +795,7 @@ export function useImportRobotMutation(onOpen: (designId: string) => void) {
             ),
         onError: (error) =>
             handleAppError(error, m.asterImportFailed(), toastId),
-        onSettled: () =>
-            queryClient.invalidateQueries({ queryKey: designsQueryKey })
+        onSettled: readAgain
     });
 }
 
@@ -729,6 +826,7 @@ export function useDesignSettingsMutation(
     link: string | undefined
 ) {
     const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (body: DesignSettingsIn) =>
             apiPost<DesignOut>(`${toDesignPath(designId)}/settings`, { body }),
@@ -736,11 +834,7 @@ export function useDesignSettingsMutation(
             queryClient.setQueryData(designQueryKey(designId, link), design),
         onError: (error) =>
             showReportableErrorToast(m.asterSaveFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({
-                queryKey: designsQueryKey,
-                exact: true
-            })
+        onSettled: readAgain
     });
 }
 
@@ -753,16 +847,12 @@ export function useNewUploadKeyMutation(designId: string) {
 }
 
 export function useDeleteDesignMutation(designId: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: () => apiDelete(toDesignPath(designId)),
         onError: (error) =>
             showReportableErrorToast(m.asterDeleteFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({
-                queryKey: designsQueryKey,
-                exact: true
-            })
+        onSettled: readAgain
     });
 }
 
@@ -778,7 +868,9 @@ function toVersionsPath(designId: string): string {
 export function useVersionsQuery(designId: string, isEnabled = true) {
     return useQuery({
         queryKey: versionsQueryKey(designId),
-        queryFn: () => apiGet<DesignVersionsOut>(toVersionsPath(designId)),
+        ...keptQuery((cacheId) =>
+            apiGet<DesignVersionsOut>(toVersionsPath(designId), { cacheId })
+        ),
         enabled: isEnabled
     });
 }
@@ -787,8 +879,11 @@ export function useVersionsQuery(designId: string, isEnabled = true) {
 export function useVersionQuery(designId: string, number: number) {
     return useQuery({
         queryKey: [...versionsQueryKey(designId), number],
-        queryFn: () =>
-            apiGet<DesignVersionOut>(`${toVersionsPath(designId)}/${number}`)
+        ...keptQuery((cacheId) =>
+            apiGet<DesignVersionOut>(`${toVersionsPath(designId)}/${number}`, {
+                cacheId
+            })
+        )
     });
 }
 
@@ -812,7 +907,7 @@ export function useComparedQuery(designId: string, from?: number, to?: number) {
 }
 
 export function useNameVersionMutation(designId: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: ({ number, name }: { number: number } & VersionNameIn) =>
             apiPut<DesignVersionsOut>(`${toVersionsPath(designId)}/${number}`, {
@@ -820,16 +915,13 @@ export function useNameVersionMutation(designId: string) {
             }),
         onError: (error) =>
             showReportableErrorToast(m.asterVersionRenameFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({
-                queryKey: versionsQueryKey(designId)
-            })
+        onSettled: readAgain
     });
 }
 
 /** Makes an earlier version the robot's newest again, under the same name. */
 export function useRestoreVersionMutation(designId: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (number: number) =>
             apiPost<DesignVersionsOut>(toVersionsPath(designId), {
@@ -838,22 +930,18 @@ export function useRestoreVersionMutation(designId: string) {
         onError: (error) =>
             showReportableErrorToast(m.asterVersionRestoreFailed(), error),
         // The robot itself, its versions, and the list's picture of it
-        onSettled: () =>
-            queryClient.invalidateQueries({ queryKey: designsQueryKey })
+        onSettled: readAgain
     });
 }
 
 export function useDeleteVersionMutation(designId: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (number: number) =>
             apiDelete(`${toVersionsPath(designId)}/${number}`),
         onError: (error) =>
             showReportableErrorToast(m.asterVersionDeleteFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({
-                queryKey: versionsQueryKey(designId)
-            })
+        onSettled: readAgain
     });
 }
 
@@ -861,16 +949,18 @@ export function useDeleteVersionMutation(designId: string) {
 export function useProposalsQuery(designId: string, isEnabled = true) {
     return useQuery({
         queryKey: [DESIGNS_KEY, designId, "proposals"],
-        queryFn: () =>
-            apiGet<DesignProposalsOut>(`${toDesignPath(designId)}/proposals`),
-        enabled: isEnabled,
-        refetchInterval: COMMENTS_REFRESH_MS
+        ...keptQuery((cacheId) =>
+            apiGet<DesignProposalsOut>(`${toDesignPath(designId)}/proposals`, {
+                cacheId
+            })
+        ),
+        enabled: isEnabled
     });
 }
 
 /** Makes a proposal its robot's newest version. */
 export function useMergeProposalMutation(proposalId: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: () =>
             apiPost<DesignProposalsOut>(
@@ -879,13 +969,12 @@ export function useMergeProposalMutation(proposalId: string) {
         onError: (error) =>
             showReportableErrorToast(m.asterProposalMergeFailed(), error),
         // Not waited for, as the robot opens on success
-        onSettled: () =>
-            void queryClient.invalidateQueries({ queryKey: designsQueryKey })
+        onSettled: () => void readAgain()
     });
 }
 
 export function useProposalStatusMutation(proposalId: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (status: ProposalStatusIn["status"]) =>
             apiPost<DesignProposalsOut>(
@@ -894,19 +983,17 @@ export function useProposalStatusMutation(proposalId: string) {
             ),
         onError: (error) =>
             showReportableErrorToast(m.asterSaveFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({ queryKey: designsQueryKey })
+        onSettled: readAgain
     });
 }
 
 export function useDeleteProposalMutation(proposalId: string) {
-    const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: () => apiDelete(toDesignPath(proposalId)),
         onError: (error) =>
             showReportableErrorToast(m.asterProposalDeleteFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({ queryKey: designsQueryKey })
+        onSettled: readAgain
     });
 }
 
@@ -916,6 +1003,7 @@ export function useSaveRecordMutation(
     link: string | undefined
 ) {
     const queryClient = useQueryClient();
+    const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (body: DesignRecord) =>
             apiPut<DesignOut>(`${toDesignPath(designId)}/record`, { body }),
@@ -923,10 +1011,6 @@ export function useSaveRecordMutation(
             queryClient.setQueryData(designQueryKey(designId, link), design),
         onError: (error) =>
             showReportableErrorToast(m.asterSaveFailed(), error),
-        onSettled: () =>
-            queryClient.invalidateQueries({
-                queryKey: designsQueryKey,
-                exact: true
-            })
+        onSettled: readAgain
     });
 }

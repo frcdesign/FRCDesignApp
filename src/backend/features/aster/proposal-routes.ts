@@ -26,6 +26,7 @@ import {
     mergeProposal,
     propose
 } from "./proposals";
+import { readerCache } from "./reader-cache";
 import type { DesignRow } from "./store";
 
 export const asterProposalRoutes = getApp();
@@ -45,6 +46,7 @@ const track = async (
 
 asterProposalRoutes.get(
     `${designRoute()}/proposals`,
+    readerCache,
     requireViewerMiddleware,
     async (c) => list(c, (await requireTeamDesign(c)).id)
 );

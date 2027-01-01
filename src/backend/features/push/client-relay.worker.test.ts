@@ -3,7 +3,13 @@ import { env } from "cloudflare:workers";
 import { describe, expect, it, vi } from "vitest";
 import { createTestApp } from "../../../__test_utils__";
 import { LibraryId } from "../library/library-id";
-import { PUSH_ROUTE, type PushMessage, PushType } from "./contract";
+import {
+    PUSH_PING,
+    PUSH_PONG,
+    PUSH_ROUTE,
+    type PushMessage,
+    PushType
+} from "./contract";
 import { getClientRelay } from "./client-relay";
 
 /** A client connected for what it shows, collecting what it is sent. */
@@ -21,6 +27,7 @@ async function connect(shown: Record<string, string>) {
     socket.accept();
     const received: PushMessage[] = [];
     socket.addEventListener("message", (event) => {
+        if (event.data === PUSH_PONG) return;
         received.push(JSON.parse(event.data as string) as PushMessage);
     });
     return { socket, received };
@@ -33,6 +40,16 @@ describe("the push hub", () => {
     it("wants a WebSocket upgrade", async () => {
         const res = await createTestApp().request(`/api${PUSH_ROUTE}`, {}, env);
         expect(res.status).toBe(426);
+    });
+
+    it("answers a client that asks whether it's still there", async () => {
+        const { socket } = await connect({});
+        const answer = new Promise((resolve) =>
+            socket.addEventListener("message", ({ data }) => resolve(data))
+        );
+        socket.send(PUSH_PING);
+        expect(await answer).toBe(PUSH_PONG);
+        socket.close();
     });
 
     it("sends a library's messages to its viewers alone", async () => {

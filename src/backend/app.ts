@@ -58,10 +58,12 @@ import { asterImportRoutes } from "./features/aster/import-routes";
 import { asterJobRoutes } from "./features/aster/job-routes";
 import { asterMcpRoutes } from "./features/aster/mcp-routes";
 import { asterRecordRoutes } from "./features/aster/record-routes";
+import { asterVersionRoute } from "./features/aster/reader-cache";
 import { asterRoutes } from "./features/aster/routes";
 import { asterUploadRoutes } from "./features/aster/upload-routes";
 import { asterProposalRoutes } from "./features/aster/proposal-routes";
 import { asterVersionRoutes } from "./features/aster/version-routes";
+import { pushVersionsAfterWrites } from "./features/cache-versions/store";
 import { logger } from "hono/logger";
 import { cacheMiddleware, uncachedUnlessSaid } from "./lib/cache";
 import { bindAuth, getApp, type AuthResolver } from "./lib/context";
@@ -114,6 +116,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["teams", teamRoutes],
     ["teams", teamFavoriteRoutes],
     ["teams", teamInviteRoutes],
+    ["aster", asterVersionRoute],
     ["aster", asterRoutes],
     ["aster", asterUploadRoutes],
     ["aster", asterImportRoutes],
@@ -160,6 +163,8 @@ export function createApp(resolveAuth: AuthResolver) {
     app.use("*", uncachedUnlessSaid);
 
     app.use("*", bindAuth(resolveAuth));
+
+    app.use("/api/*", pushVersionsAfterWrites);
 
     for (const [feature, routes] of apiRoutes) {
         mount("/api", feature, routes);

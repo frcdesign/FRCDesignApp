@@ -1,10 +1,9 @@
 import { useInterval } from "@mantine/hooks";
 import { useReducer } from "react";
-import type { DesignCommentsOut } from "@backend/features/aster/contract";
 import type { AgentPresence } from "@backend/features/push/contract";
 import { formatTimeAgo, formatTimeUntil } from "../../lib/format-time";
 import { m } from "../../paraglide/messages";
-import { useCommentsQuery } from "../aster/queries";
+import { useAgentPresenceQuery, useCommentsQuery } from "../aster/queries";
 import { useIsIdentified } from "../auth/access-level";
 import { useAgentsQuery } from "./queries";
 
@@ -46,17 +45,27 @@ export function useAiStatus(
     const agentsQuery = useAgentsQuery(isIdentified);
     // The robot's page reads them
     const commentsQuery = useCommentsQuery(designId ?? "", false);
+    const presenceQuery = useAgentPresenceQuery(designId ?? "", false);
     const [, tick] = useReducer((count: number) => count + 1, 0);
     useInterval(tick, MINUTE_MS, { autoInvoke: true });
-    if (!isIdentified || !agentsQuery.data || commentsQuery.isLoading) {
+    if (
+        !isIdentified ||
+        !agentsQuery.data ||
+        commentsQuery.isLoading ||
+        presenceQuery.isLoading
+    ) {
         return undefined;
     }
     const hasOwn = agentsQuery.data.agents.length > 0;
-    const { data } = commentsQuery;
-    const state = stateOf(hasOwn, data);
+    const agents = presenceQuery.data;
+    const state = stateOf(
+        hasOwn,
+        agents,
+        commentsQuery.data?.comments.some(({ isWorking }) => isWorking)
+    );
     return {
         label: labelOf(state),
-        detail: detailOf(state, data?.agents),
+        detail: detailOf(state, agents),
         isConnected: state !== "none",
         isHearing: state === "listening" || state === "working",
         isIdle: state === "idle" || state === "checked"
@@ -65,18 +74,13 @@ export function useAiStatus(
 
 function stateOf(
     hasOwn: boolean,
-    comments: DesignCommentsOut | undefined
+    agents: AgentPresence | undefined,
+    isOnComment = false
 ): AiState {
-    const agents = comments?.agents;
     if (agents) {
         const { isListening, checkedAt = 0, nextCheckAt = 0 } = agents;
         const { workingUntil = 0 } = agents;
-        if (
-            workingUntil > Date.now() ||
-            comments.comments.some(({ isWorking }) => isWorking)
-        ) {
-            return "working";
-        }
+        if (workingUntil > Date.now() || isOnComment) return "working";
         if (isListening) return "listening";
         if (nextCheckAt > Date.now()) return "scheduled";
         if (Date.now() - checkedAt < CHECKED_MS) return "checked";

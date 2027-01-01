@@ -28,11 +28,7 @@ import { ArticleSearch } from "../../../features/aster/components/article-nav";
 import { ReviewCounts } from "../../../features/aster/components/review-counts";
 import { CardPicture } from "../../../features/aster/components/card-picture";
 import { openNewArticle } from "../../../features/aster/open-modals";
-import {
-    commentedIdOf,
-    useArticlesQuery,
-    useDesignPushes
-} from "../../../features/aster/queries";
+import { useArticlesQuery } from "../../../features/aster/queries";
 import {
     useReviews,
     useUnreadReviews
@@ -57,7 +53,6 @@ function ArticleList(): ReactNode {
     const hasRoom = useHasRoom(1000);
     const { isPlaceholderData } = useArticlesQuery();
     const commenting = useCommenting(FRONT_PAGE);
-    useDesignPushes(commentedIdOf(FRONT_PAGE));
     const reviews = useReviews();
     const unreadReviews = useUnreadReviews();
     const pageRef = useRef<HTMLDivElement>(null);

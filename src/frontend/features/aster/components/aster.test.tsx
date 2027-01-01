@@ -25,10 +25,21 @@ import {
 } from "@backend/features/auth/access-level";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
+import {
+    type AsterVersionsOut,
+    SHARED_SCOPE,
+    WIKI_SCOPE
+} from "@backend/features/cache-versions/contract";
 import { type AgentsOut, allowPath } from "@backend/features/agents/contract";
-import type { AgentPresence } from "@backend/features/push/contract";
+import {
+    type AgentPresence,
+    PUSH_PING,
+    PUSH_PONG,
+    PushType
+} from "@backend/features/push/contract";
 import type {
     DesignCommentsOut,
+    HostedComment,
     OpenedProposal,
     DesignOut,
     DesignsOut,
@@ -107,8 +118,16 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
 }));
 
 const { teamContextQueryKey } = await import("../../teams/queries");
-const { commentsQueryKey, designQueryKey, designsQueryKey } =
-    await import("../queries");
+const {
+    agentPresenceQueryKey,
+    commentsQueryKey,
+    designQueryKey,
+    designsQueryKey,
+    useAsterPushes,
+    useCommentsQuery,
+    useSendCommentMutation
+} = await import("../queries");
+const { asterVersionsKey } = await import("../versions");
 const { ArticlePage } = await import("./article-page");
 const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
@@ -162,6 +181,9 @@ function client(signedIn = true, maxAccessLevel = AccessLevel.USER) {
             seenHints: []
         });
     }
+    queryClient.setQueryData<AsterVersionsOut>(asterVersionsKey, {
+        versions: { [WIKI_SCOPE]: 0, [SHARED_SCOPE]: 0 }
+    });
     return queryClient;
 }
 
@@ -437,9 +459,13 @@ describe("the navbar's AI button", () => {
             agents: [{ id: "a", name: "Laptop", lastUsedAt: 0 }]
         });
         queryClient.setQueryData<DesignCommentsOut>(commentsQueryKey("one"), {
-            comments: [{ isWorking } as PlacedComment],
-            agents
+            comments: [
+                {
+                    workingUntil: isWorking ? Date.now() + 60_000 : undefined
+                } as HostedComment
+            ]
         });
+        queryClient.setQueryData(agentPresenceQueryKey("one"), agents);
         renderWithProviders(<AiButton designId="one" />, queryClient);
         screen.getByTitle(label);
     });
@@ -863,6 +889,152 @@ it("replies to a comment on a hosted robot, for its team alone", async () => {
         body: { text: "Done", status: "resolved" }
     });
     await screen.findByText("Resolved");
+});
+
+describe("what's kept of a robot", () => {
+    class TestSocket {
+        static opened: TestSocket[] = [];
+        onopen?: () => void;
+        onclose?: () => void;
+        onmessage?: (event: { data: string }) => void;
+        send = vi.fn();
+        close = vi.fn();
+        constructor(readonly url: string) {
+            TestSocket.opened.push(this);
+        }
+    }
+    const reads = (path: string) =>
+        mocks.apiGet.mock.calls.filter(([read]) => read === path);
+
+    let server: AsterVersionsOut;
+    let texts: string[];
+
+    /** A robot's comments, listening as its page does. */
+    function Comments() {
+        useAsterPushes({ robotId: "one" });
+        const { data } = useCommentsQuery("one", true);
+        const send = useSendCommentMutation("one");
+        return (
+            <>
+                {data?.comments.map(({ id }) => (
+                    <p key={id}>{id}</p>
+                ))}
+                <button
+                    onClick={() =>
+                        send.mutate({
+                            file: "a.json",
+                            text: "Mine",
+                            parts: []
+                        } as never)
+                    }
+                >
+                    Send
+                </button>
+            </>
+        );
+    }
+
+    const comments = () => ({
+        comments: texts.map((text) => comment({ id: text }))
+    });
+
+    async function renderComments() {
+        TestSocket.opened = [];
+        vi.stubGlobal("WebSocket", TestSocket);
+        onTestFinished(() => void vi.unstubAllGlobals());
+        server = {
+            reader: { id: "me", isAdmin: false },
+            versions: { wiki: 1, shared: 1, "team:a": 1, "user:me": 1 }
+        };
+        texts = ["Thicker"];
+        mocks.apiGet.mockImplementation((path) =>
+            path === "/aster-versions"
+                ? Promise.resolve(server)
+                : path.endsWith("/comments")
+                  ? Promise.resolve(comments())
+                  : new Promise(() => undefined)
+        );
+        const queryClient = client();
+        queryClient.removeQueries({ queryKey: asterVersionsKey });
+        queryClient.setQueryData(designQueryKey("one", undefined), {
+            canComment: true
+        });
+        renderWithProviders(<Comments />, queryClient);
+        await screen.findByText("Thicker");
+        const [socket] = TestSocket.opened;
+        act(() => socket.onopen?.());
+        await waitFor(() => expect(queryClient.isFetching()).toBe(1));
+        mocks.apiGet.mockClear();
+        return socket;
+    }
+
+    const push = (socket: TestSocket, scope: string, version: number) =>
+        act(() => {
+            server = {
+                ...server,
+                versions: { ...server.versions, [scope]: version }
+            };
+            const message = { type: PushType.CACHE_VERSION, scope, version };
+            socket.onmessage?.({ data: JSON.stringify(message) });
+        });
+
+    it("is read again once its version goes up, and not for what it doesn't hold", async () => {
+        const socket = await renderComments();
+        push(socket, "shared", 2);
+        push(socket, "team:a", 1);
+        texts = ["Thicker", "Thinner"];
+        push(socket, "team:a", 2);
+        await screen.findByText("Thinner");
+        expect(reads("/designs/one/comments")).toEqual([
+            [
+                "/designs/one/comments",
+                expect.objectContaining({ cacheId: "me-2-1-1" })
+            ]
+        ]);
+        expect(reads("/aster-versions")).toEqual([]);
+    });
+
+    it("is read again after a change here whose push never came, with the change shown from the start", async () => {
+        await renderComments();
+        texts = ["Thicker", "Mine"];
+        mocks.apiPost.mockImplementation(() => {
+            server = {
+                ...server,
+                versions: { ...server.versions, "team:a": 2 }
+            };
+            return Promise.resolve(comments());
+        });
+        let answer: (value: unknown) => void = () => undefined;
+        mocks.apiGet.mockImplementation((path) =>
+            path === "/aster-versions"
+                ? Promise.resolve(server)
+                : new Promise((resolve) => (answer = resolve))
+        );
+        await userEvent.click(screen.getByText("Send"));
+        await screen.findByText("Mine");
+        await waitFor(() =>
+            expect(reads("/designs/one/comments")).toHaveLength(1)
+        );
+        screen.getByText("Mine");
+        act(() => answer(comments()));
+        await screen.findByText("Mine");
+    });
+
+    it("is asked after again when a connection that had gone quiet is made anew", async () => {
+        const socket = await renderComments();
+        vi.useFakeTimers();
+        onTestFinished(() => void vi.useRealTimers());
+        // Any message starts the quiet while again, on the timers held here
+        act(() => socket.onmessage?.({ data: PUSH_PONG }));
+        act(() => void vi.advanceTimersByTime(30_000));
+        expect(socket.send).toHaveBeenCalledWith(PUSH_PING);
+        act(() => void vi.advanceTimersByTime(11_000));
+        expect(socket.close).toHaveBeenCalled();
+        const next = TestSocket.opened[1];
+        expect(reads("/aster-versions")).toEqual([]);
+        act(() => next.onopen?.());
+        expect(reads("/aster-versions")).toHaveLength(1);
+    });
 });
 
 describe("what an AI changed", () => {
@@ -1600,7 +1772,8 @@ describe("articles", () => {
         expect(screen.queryByText("Mechanisms")).toBeNull();
         await screen.findByText("Weight, low");
         expect(mocks.apiGet).toHaveBeenLastCalledWith("/articles/search", {
-            query: { q: "brass" }
+            query: { q: "brass" },
+            cacheId: "visitor-0"
         });
     });
 

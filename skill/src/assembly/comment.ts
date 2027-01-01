@@ -122,6 +122,11 @@ export function isStillWorking(since: Date): boolean {
     return since > workingSince();
 }
 
+/** When one that said so then is taken to have stopped. */
+export function stopsWorking(since: Date): Date {
+    return new Date(since.getTime() + WORKING_MINUTES * 60_000);
+}
+
 /** One that said so by then has stopped. */
 export function workingSince(): Date {
     return new Date(Date.now() - WORKING_MINUTES * 60_000);

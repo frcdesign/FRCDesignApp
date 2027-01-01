@@ -48,6 +48,12 @@ endpoint for about a day ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)), so a
 - A url under `/assets/` is never answered with `index.html`: what is cached
   there for a year is the file it names.
 - A push carries no data a viewer isn't already allowed to fetch.
+- **What Aster reads is kept for good under a version, and only by whoever it's for**, in their own browser. The server
+  says an answer may be kept only if its url has the caller's own current version (`keepWhileCurrent`), read before the
+  answer is, so none outlasts its caller's access. A visitor to a shared robot keeps nothing.
+- **A version goes up in the same write as what it covers**, by a trigger in D1 and never by a route. Every table that
+  Aster reads from has its triggers. A migration that rebuilds one drops them, so it makes them again.
+- Joining or leaving a team, or a new role on it, raises the person's own version as well as the team's.
 
 ## Decisions
 
@@ -56,6 +62,15 @@ endpoint for about a day ([ONSHAPE.md](../ONSHAPE.md#calling-the-api)), so a
   hold for a year with no revalidating and nothing to purge. ETags would
   revalidate each response, reading its version from D1 each time. Pushes move
   open tabs, but a cold start or a tab that was offline still needs `/versions`.
+- **Cache versions have a scope**: the wiki, the robots shared with everyone, each team and each person
+  (`features/cache-versions/`). A team has one version for all it reads, so a change to one robot has its members read
+  again only what their page shows, and nobody has to work out what a change touched.
+- **Versions are pushed after any write**, whatever raised them, to the sockets of the people they're for. The
+  next write sends any that none pushed, such as a nightly job's. They're also read at each visit, on returning to
+  the page and once a lost socket is back, and a socket is asked every 30 s whether it's still there.
+- **A query's key has no version.** What's shown stays, with what was just added to it, until the next has come.
+- **A team's data isn't kept on Cloudflare's edge.** The edge knows a url and not its caller, and an answer there is given
+  before the Worker can check who's asking.
 - **Retries at the step, not the request.** A workflow step's retry is durable
   and visible; a retry inside `fetch` would hide attempts inside one step's
   timeout.

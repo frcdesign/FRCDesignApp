@@ -16,7 +16,7 @@ import {
     TeamTool
 } from "./team-setup-contract";
 import { env as bindings } from "cloudflare:workers";
-import { eq } from "drizzle-orm";
+import { eq, getTableName } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
     createTestApp,
@@ -61,11 +61,15 @@ import {
 } from "./contract";
 import { listComments } from "./comments";
 import { filesOf, listFiles } from "./files";
+import { readerVersion } from "../cache-versions/contract";
 import { getClientRelay } from "../push/client-relay";
+import { type PushMessage, PushType } from "../push/contract";
 import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
 import { addJob } from "./jobs";
 import type { JobAnswer, JobRequest, NextJobOut } from "./jobs-contract";
+import * as asterSchema from "./schema";
 import {
+    designCommenters,
     designCommentMessages,
     designComments,
     designJobs,
@@ -223,6 +227,8 @@ const settings = (userId: string, id: string, body: object) =>
         env
     );
 
+const open = (userId: string, id: string) =>
+    as(userId).request(`/api/designs/${id}/opened`, { method: "POST" }, env);
 const post = (userId: string, path: string, body: object) =>
     as(userId).request(`/api${path}`, jsonRequest("POST", body), env);
 
@@ -356,6 +362,7 @@ describe("a robot", () => {
         ).json();
         expect(context.teams).toEqual([]);
         expect(context.current).toBeUndefined();
+        await open("loner", id);
         expect(loggedEvents().map(({ teamId }) => teamId)).toEqual([
             null,
             null
@@ -407,8 +414,8 @@ describe("a robot", () => {
         const { id, uploadKey } = await create();
         await publish(uploadKey);
         await settings("maker", id, { isPublic: true });
-        await status("member", `/designs/${id}`);
-        await status("outsider", `/designs/${id}`);
+        await open("member", id);
+        await open("outsider", id);
         const events = loggedEvents().map(({ type, userId, teamId }) => [
             type,
             userId,
@@ -1020,8 +1027,10 @@ describe("an AI agent", () => {
         const workOn = async (key = "key") =>
             (await ask(key, `agent/${route}/working`, { method: "POST" }))
                 .status;
-        const isWorking = async () =>
-            (await commentsFor("maker", id))[0].isWorking;
+        const isWorking = async () => {
+            const [{ workingUntil = 0 }] = await commentsFor("maker", id);
+            return workingUntil > Date.now() || undefined;
+        };
 
         expect(await isWorking()).toBeUndefined();
         expect(await workOn("theirs")).toBe(404);
@@ -2525,6 +2534,248 @@ describe("an example", () => {
     });
 });
 
+describe("what's read in Aster", () => {
+    const KEPT = "private, max-age=31536000, immutable";
+    const comment = { file: "Robot.yaml", text: "Move it", parts: ["Plate"] };
+
+    /** What someone's own reads are kept under now. */
+    async function versionFor(userId: string, accessLevel = AccessLevel.USER) {
+        const app = createTestApp({ userId, accessLevel });
+        const response = await app.request("/api/aster-versions", {}, env);
+        expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+        return readerVersion(await response.json());
+    }
+
+    async function read(userId: string, path: string, version: string) {
+        const response = await createTestApp({
+            userId,
+            accessLevel: AccessLevel.USER
+        }).request(`/api${path}?v=build.${version}`, {}, env);
+        return {
+            status: response.status,
+            cached: response.headers.get("Cache-Control")
+        };
+    }
+
+    it("is kept for good by whoever is on the team, under their version alone", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const mine = await versionFor("member");
+        const own = await addOwnArticle("member");
+        for (const path of [
+            `/designs/${id}`,
+            `/designs/${id}/comments`,
+            `/designs/${id}/versions`,
+            `/designs/${id}/versions/1`,
+            `/designs/${id}/proposals`,
+            `/articles/${own}`,
+            "/articles",
+            "/team-setups"
+        ]) {
+            const now = await versionFor("member");
+            expect(await read("member", path, now), path).toEqual({
+                status: 200,
+                cached: KEPT
+            });
+            // One that's over, a teammate's and one yet to come
+            const others = [mine, await versionFor("maker"), `${now}1`, ""];
+            for (const other of others) {
+                expect(await read("member", path, other), path).toEqual({
+                    status: 200,
+                    cached: "private, no-store"
+                });
+            }
+        }
+    });
+
+    it("is never kept by a visitor, whose browser can't be told it's private now", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await settings("maker", id, { isPublic: true });
+        const path = `/designs/${id}`;
+        const theirs = await versionFor("outsider");
+        expect(await read("outsider", path, theirs)).toEqual({
+            status: 200,
+            cached: "private, no-store"
+        });
+        await settings("maker", id, { isPublic: false });
+        expect((await read("outsider", path, theirs)).status).toBe(404);
+    });
+
+    it("isn't asked for as before by someone who has left the team, or joined one", async () => {
+        const before = await versionFor("member");
+        await db.delete(teamMembers).where(eq(teamMembers.userId, "member"));
+        const left = await versionFor("member");
+        expect(left).not.toBe(before);
+        await seedTeam("team-b", { member: TeamRole.MEMBER });
+        const joined = await versionFor("member");
+        expect([before, left]).not.toContain(joined);
+    });
+
+    it("differs for a reader who becomes the wiki's admin", async () => {
+        expect(await versionFor("member", AccessLevel.ADMIN)).not.toBe(
+            await versionFor("member")
+        );
+    });
+
+    it("is read again after anything the team changes, and after nothing another team does", async () => {
+        await seedTeam("team-b", { stranger: TeamRole.ADMIN });
+        const { id, uploadKey } = await create();
+        const article = await addOwnArticle("maker");
+        const path = `/designs/${id}`;
+        const changes: Record<string, () => unknown> = {
+            publish: () => publish(uploadKey),
+            comment: () => post("maker", `${path}/comments`, comment),
+            reply: async () => {
+                const [{ id: to }] = await commentsFor("maker", id);
+                return post("maker", `${path}/comments/${to}`, { text: "No" });
+            },
+            settings: () => settings("maker", id, { name: "Renamed" }),
+            "version's name": () =>
+                as("maker").request(
+                    `/api${path}/versions/1`,
+                    jsonRequest("PUT", { name: "First" }),
+                    env
+                ),
+            setup: () =>
+                as("maker").request(
+                    "/api/team-setups",
+                    jsonRequest("PUT", {
+                        teamId: TEAM,
+                        setup: { tools: [TeamTool.LASER] }
+                    }),
+                    env
+                ),
+            "article's comment": () =>
+                post("maker", `/designs/${article}/comments`, {
+                    ...comment,
+                    file: `${article}#layout`
+                }),
+            "someone's role": () =>
+                db
+                    .update(teamMembers)
+                    .set({ role: TeamRole.ADMIN })
+                    .where(eq(teamMembers.userId, "maker")),
+            "someone's name": () =>
+                db
+                    .insert(designCommenters)
+                    .values({ userId: "maker", name: "Ada" })
+        };
+        const stranger = await versionFor("stranger");
+        for (const [name, change] of Object.entries(changes)) {
+            const before = await versionFor("member");
+            const response = await change();
+            if (response instanceof Response) {
+                expect(response.ok, name).toBe(true);
+            }
+            expect(await versionFor("member"), name).not.toBe(before);
+        }
+        expect(await versionFor("stranger")).toBe(stranger);
+
+        const before = await versionFor("member");
+        await as("admin").request(`/api${path}`, { method: "DELETE" }, env);
+        expect(await versionFor("member")).not.toBe(before);
+    });
+
+    // A change to one without them would never be seen by whoever had read it
+    it("is on tables that all raise a version as they change", async () => {
+        const { results } = await env.DB.prepare(
+            "SELECT name FROM sqlite_master WHERE type = 'trigger'"
+        ).all<{ name: string }>();
+        const triggers = results.map(({ name }) => name);
+        const tables = [...Object.values(asterSchema), teamMembers].map(
+            getTableName
+        );
+        const missing = tables.flatMap((table) =>
+            ["insert", "update", "delete"]
+                .map((change) => `${table}_${change}_version`)
+                .filter((name) => !triggers.includes(name))
+        );
+        expect(missing).toEqual([
+            // Only ever asked for by the tab that does it
+            "design_jobs_insert_version",
+            "design_jobs_update_version",
+            "design_jobs_delete_version"
+        ]);
+    });
+
+    it("keeps Aster's own articles for everyone, under no version but the wiki's own", async () => {
+        const admin = createTestApp({ userId: "admin" });
+        const visitor = createTestApp({ signedIn: false });
+        const cached = async (version: number) => {
+            const response = await visitor.request(
+                `/api/articles/frames?v=build.${version}`,
+                {},
+                env
+            );
+            expect(response.status).toBe(200);
+            return response.headers.get("Cache-Control");
+        };
+        expect(await cached(0)).toBe("public, max-age=31536000, immutable");
+        // Or anyone could have the next one's readers given this one
+        expect(await cached(1)).toBe("private, no-store");
+        const { version }: Article = await (
+            await admin.request("/api/articles/frames", {}, env)
+        ).json();
+        const marked = await admin.request(
+            "/api/articles/frames/mark",
+            jsonRequest("PUT", { version, target: "*", mark: "green" }),
+            env
+        );
+        expect(marked.status).toBe(200);
+        expect(await cached(1)).toBe("public, max-age=31536000, immutable");
+        expect(await cached(0)).toBe("private, no-store");
+    });
+
+    it("has its new version pushed to the team's open pages, and nobody else's", async () => {
+        const listen = async (userId: string) => {
+            const response = await as(userId).request(
+                // What a client says of itself isn't believed
+                "/api/push?reader&user=maker",
+                { headers: { Upgrade: "websocket" } },
+                env
+            );
+            const socket = response.webSocket!;
+            socket.accept();
+            const heard: PushMessage[] = [];
+            socket.addEventListener("message", ({ data }) => {
+                heard.push(JSON.parse(data as string) as PushMessage);
+            });
+            return heard;
+        };
+        const member = await listen("member");
+        const outsider = await listen("outsider");
+        await create();
+        await vi.waitFor(() =>
+            expect(member).toContainEqual({
+                type: PushType.CACHE_VERSION,
+                scope: `team:${TEAM}`,
+                version: expect.any(Number) as number
+            })
+        );
+        expect(
+            outsider.filter(
+                (each) => "scope" in each && each.scope === `team:${TEAM}`
+            )
+        ).toEqual([]);
+    });
+});
+
+/** Adds the team an article with one section, and gives its id. */
+async function addOwnArticle(userId: string): Promise<string> {
+    const response = await post(userId, "/articles", {
+        teamId: TEAM,
+        content: JSON.stringify({
+            title: "Ours",
+            intro: "How we do it",
+            sections: [{ id: "layout", title: "Layout", text: ["As it is"] }],
+            links: []
+        })
+    });
+    expect(response.status).toBe(200);
+    return (await response.json<NewArticleOut>()).id;
+}
+
 describe("a team's own article", () => {
     const content = (title: string, sections = ["layout"]) =>
         JSON.stringify({
@@ -3057,8 +3308,7 @@ it("says which robots were imported, and counts one as an import once", async ()
     expect(published?.isImported).toBe(true);
     expect(loggedEvents().map(({ type }) => type)).toEqual([
         EventType.ASTER_IMPORT,
-        EventType.ASTER_PUBLISH,
-        EventType.ASTER_OPEN
+        EventType.ASTER_PUBLISH
     ]);
 });
 
