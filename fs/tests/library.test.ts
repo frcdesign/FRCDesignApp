@@ -159,6 +159,8 @@ describe("library groups", () => {
         const elsewhere = { ...moved!, partSet: { ...moved!.partSet, frontend: config.backendDocument } as PartSet };
         expect(strandedTabs([elsewhere], [], new Set())).toEqual([expect.stringContaining("bushings leaves tabs behind")]);
         expect(strandedTabs([elsewhere], [], new Set(["bushings"]))).toEqual([]);
+        const raised = { ...moved!, partSet: { ...moved!.partSet, edition: 99 } as PartSet };
+        expect(strandedTabs([raised], [], new Set())).toEqual([expect.stringContaining("bushings's edition was raised")]);
     });
 
     it("every part set in fs.toml is released into a library group", () => {

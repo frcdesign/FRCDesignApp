@@ -61,6 +61,8 @@ scratch studios, are never loaded: the app knows only the tabs a record names.
 - Only the Onshape workflow on `staging` and `main` writes the backend. A
   branch writes only its contributor's document.
 - `fs` never merges a workspace, in any document.
+- A part cut to a new tab keeps its insertable, so its saved parts stay, and its
+  usage moves with it. Its record names its former tabs, which stay known as it.
 - The app calls Onshape for nothing about a release. A part's renders come
   from its render source, as today.
 - `POST /api/releases` accepts only the environment's `RELEASE_TOKEN`, which

@@ -1213,6 +1213,32 @@ describe("part sets", () => {
         expect(capsys.readouterr().out).toContain("Version the frontend document (parts-frontend)");
     });
 
+    it("a part set of a raised edition is released into new tabs, its old ones kept as they were", async () => {
+        await partSet();
+        const raise = () =>
+            fs.writeFileSync(`${repo}/fs.toml`, read(`${repo}/fs.toml`).replace('folder = "Parts"\n', 'folder = "Parts"\nedition = 2\n'));
+        const recorded = () => JSON.parse(read(local("Parts/partTables.studios.json")));
+        await run(onshape, "release", "parts", "--minor", "--hard", "-y");
+        const old = recorded().elements.screw;
+        const [oldStudio, { code }] = [...onshape.studios(PART_FRONTEND, "lw")][0]!;
+        raise();
+        capsys.readouterr();
+
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(capsys.readouterr().out).toContain("and leave them as they are");
+        const tabs = ["DEPRECATED Screw", "DEPRECATED partMaker.fs", "Screw", "partMaker.fs"];
+        expect(await tabNames(PART_FRONTEND)).toEqual(tabs);
+        expect(onshape.studios(PART_FRONTEND, "lw").get(oldStudio)).toMatchObject({ name: "DEPRECATED partMaker.fs", code });
+        expect(recorded()).toMatchObject({ edition: 2, former: { screw: [old] } });
+        expect(recorded().elements.screw).not.toBe(old);
+
+        // The next release stays in the new tabs
+        const cut = recorded();
+        expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        expect(await tabNames(PART_FRONTEND)).toEqual(tabs);
+        expect(recorded()).toEqual(cut);
+    });
+
     it("a release removes the tabs of a studio its set dropped, but not one another set took", async () => {
         await twoPartSets();
         const both = PART_TABLES.replace("export const STUDIOS = {", "const OLD = {").replace(

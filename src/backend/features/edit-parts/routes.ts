@@ -21,6 +21,7 @@ import { recordInserts } from "../analytics/tracking";
 import { UseSource } from "../analytics/usage";
 import { requireSignInMiddleware } from "../auth/guards";
 import { type SelectedEntity } from "../auto-assembly/contract";
+import { isFromStudio } from "../auto-assembly/assembly";
 import { getFastenerSet } from "../auto-assembly/fastener-set";
 import { FastenerKind } from "../auto-assembly/studios";
 import { entitySchema, MAX_SELECTIONS } from "../auto-assembly/picked";
@@ -30,6 +31,7 @@ import {
 } from "../configurations/selection";
 import { encodeConfiguration } from "../configurations/utils";
 import { selectionSchema } from "../library/insertables/read-selection";
+import { currentTabs } from "../releases/store";
 import { type EditCheckOut, type EditPartsOut } from "./contract";
 import { planEdit, topInstance } from "./targets";
 
@@ -65,6 +67,7 @@ async function findPart(
     if (!instance?.documentId || !instance.elementId) {
         return undefined;
     }
+    const current = await currentTabs(db, [instance.documentId]);
     const row = await db
         .select({
             id: insertables.id,
@@ -85,7 +88,10 @@ async function findPart(
         .where(
             and(
                 eq(insertables.documentId, instance.documentId),
-                eq(insertables.elementId, instance.elementId)
+                eq(
+                    insertables.elementId,
+                    current.get(instance.elementId) ?? instance.elementId
+                )
             )
         )
         .get();
@@ -102,11 +108,8 @@ async function findFastener(
     const set = instance && (await getFastenerSet(db));
     return (
         set &&
-        Object.values(FastenerKind).find(
-            (kind) =>
-                set.studios[kind]?.location.documentId ===
-                    instance.documentId &&
-                set.studios[kind]?.location.elementId === instance.elementId
+        Object.values(FastenerKind).find((kind) =>
+            isFromStudio(instance, set.studios[kind]?.location)
         )
     );
 }

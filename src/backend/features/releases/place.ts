@@ -30,6 +30,7 @@ import {
     MateLocation
 } from "../library/insertables/fasten";
 import type { LibraryId } from "../library/library-id";
+import { moveUsage } from "../analytics/move-usage";
 import type { Vendor } from "../library/vendors";
 import { ElementType } from "../../lib/onshape/element-type";
 import type { ElementPath } from "../../lib/onshape/path";
@@ -71,6 +72,8 @@ interface PlacementTarget extends TabPlace {
     set: string;
     track: ReleaseTrackName;
     studioKey: string;
+    /** The tab its row was placed from, where this release moves it to another. */
+    previousElementId?: string;
 }
 
 interface PlacementPlan {
@@ -253,7 +256,11 @@ export async function planPlacement(
                 track,
                 studioKey,
                 sortOrder,
-                folder
+                folder,
+                ...(row !== undefined &&
+                    row.elementId !== studio.elementId && {
+                        previousElementId: row.elementId
+                    })
             });
         } else if (row.sortOrder !== sortOrder || row.folder !== folder) {
             plan.moved.push({ insertableId, sortOrder, folder });
@@ -337,8 +344,8 @@ async function placeStudio(
         sortOrder: target.sortOrder,
         folder: target.folder ?? undefined
     };
-    await ctx.step.do(`place-save-${insertableId}`, () =>
-        saveInsertable(
+    await ctx.step.do(`place-save-${insertableId}`, async () => {
+        await saveInsertable(
             getDb(ctx.env.DB),
             insertableTarget,
             {
@@ -360,8 +367,16 @@ async function placeStudio(
                 sortOrder: target.sortOrder,
                 folder: target.folder
             }
-        )
-    );
+        );
+        if (target.previousElementId !== undefined) {
+            await moveUsage(
+                getDb(ctx.env.DB),
+                group.libraryId,
+                target.previousElementId,
+                placed.elementPath.elementId
+            );
+        }
+    });
 }
 
 /**

@@ -194,6 +194,24 @@ and Auto Assembly reads the record's catalog, so a release needs no change there
 `fs release` refuses a part set's FeatureScript by name (`fs release fasteners.fs`): name the part set, which releases
 it with its Part Studios.
 
+## Replacing released parts
+
+A release updates parts in place: documents using them get the change when they update. One that would break mates, such as
+renaming what a face is made from, goes to new tabs instead. Raise the set's `edition` in `fs.toml`, and ask for a release:
+
+```toml
+[parts.fasteners]
+edition = 2
+```
+
+- The release renames the set's tabs in its frontend `DEPRECATED <tab>`, its Feature Studio too, and changes nothing else in
+  them, so documents using them keep their parts as they were, and keep updating. It builds every Part Studio again in new tabs.
+- `<definition>.studios.json` records the edition, and the old tabs under `former`. Never delete them: FRCDesignApp knows
+  by them that a part someone placed before is the same one, so Auto Assembly and Edit parts still work on it.
+- In FRCDesignApp each part stays the same part. People's saved parts and its usage go with it, and it's inserted from its
+  new tab once published.
+- A set is replaced whole, as its Part Studios share a Feature Studio. Nobody's document moves to the new parts by itself.
+
 ## Moving parts between sets
 
 When a set changes its `frontend`, or drops a studio (as when it's split), its next release cleans up after it:
