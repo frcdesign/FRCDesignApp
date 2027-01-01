@@ -7523,6 +7523,18 @@ describe("a robot's layout", () => {
                 message: "Hard Stop Plate never stops anything."
             }
         ]);
+        // A carriage tied to the stage stops both where it meets the stage's top
+        const tied = (ratio: number) => ({
+            moves: { type: "slide", follows: { part: "Stage", ratio } }
+        });
+        const carriage = (ratio: number) => ({
+            "Top Rail": box([1, 1, 1], [2.5, 0, 30], tied(1)),
+            Carriage: box([1, 1, 8], [2.5, 0, 1.9], tied(ratio))
+        });
+        expect(stops(carriage(2))).toEqual([]);
+        expect(stops(carriage(1.5))).toMatchObject([
+            { message: "Nothing solid stops Stage at 20 in." }
+        ]);
     });
 
     it("says when the battery can't come out", () => {

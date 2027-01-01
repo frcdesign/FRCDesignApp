@@ -144,26 +144,6 @@
             },
             "on": ["Left Upright.right1#76", "Left Upright.right3#76"]
         },
-        "Left Stop Bolts": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_1_25"
-            },
-            "on": ["Left Upright.right1#59", "Left Upright.right3#59"]
-        },
-        "Left Stop Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": ["Left Upright.left1#59", "Left Upright.left3#59"]
-        },
         "Left End Block": {
             "shape": "plate",
             "category": "print",
@@ -619,26 +599,6 @@
                 "type": "NYLOCK"
             },
             "on": ["Right Upright.right1#76", "Right Upright.right3#76"]
-        },
-        "Right Stop Bolts": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_1_25"
-            },
-            "on": ["Right Upright.right1#59", "Right Upright.right3#59"]
-        },
-        "Right Stop Nuts": {
-            "part": "fasteners/nut",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "type": "NYLOCK"
-            },
-            "on": ["Right Upright.left1#59", "Right Upright.left3#59"]
         },
         "Right End Block": {
             "shape": "plate",
@@ -1312,16 +1272,6 @@
             "parts": ["Top Shaft"],
             "why": "The kit's shaft, and the chains pull on it right beside its bearings",
             "state": "381e880c"
-        },
-        {
-            "check": "screw-alone",
-            "parts": ["Left Stop Bolts", "Left Upright"],
-            "why": "The second stage's bearing block stops against its nuts"
-        },
-        {
-            "check": "screw-alone",
-            "parts": ["Right Stop Bolts", "Right Upright"],
-            "why": "The second stage's bearing block stops against its nuts"
         }
     ]
 }
