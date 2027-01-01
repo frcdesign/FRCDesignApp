@@ -29,6 +29,10 @@ import {
     type ArticleSection,
     type ArticleWay
 } from "../../../../../skill/src/assembly/articles.ts";
+import {
+    INTRO_PIECE,
+    pieceId
+} from "../../../../../skill/src/assembly/article-marks.ts";
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
 import {
     heldIn,
@@ -50,9 +54,12 @@ import { robotOf } from "../article-groups";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { useArticlesQuery } from "../queries";
 import { useCommenting } from "../use-commenting";
+import { ReviewProvider, useReview } from "../use-review";
 import { ArticleCommenting } from "./article-comments";
 import { CommentButton, CommentsButton } from "./comment-buttons";
 import { ArticleMenu } from "./article-menu";
+import { MarkButton } from "./mark-button";
+import { ReviewBar } from "./review-bar";
 import {
     ArticleWords,
     PointingProvider,
@@ -76,6 +83,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
     const { topic, article } = props;
     const { title, intro, sections, links } = article;
     const commenting = useCommenting(topic);
+    const review = useReview(topic, article.version);
     const robot = robotOf(topic);
     const articleRef = useRef<HTMLDivElement>(null);
     // The comments take its place
@@ -99,6 +107,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             miw={0}
             className={styles.words}
         >
+            {review && <ReviewBar review={review} />}
             <Stack gap="sm" id={INTRO_ID} component="section">
                 <Group justify="space-between" wrap="nowrap">
                     <Group gap="xs">
@@ -111,6 +120,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                                 }
                             />
                         )}
+                        <MarkButton target={INTRO_PIECE} />
                     </Group>
                     <Group gap="xs" flex="none" wrap="nowrap">
                         {commenting && (
@@ -154,17 +164,19 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
         </Stack>
     );
     return (
-        <Group align="start" gap="xl" wrap="nowrap">
-            {words}
-            {aside}
-            {commenting && (
-                <ArticleCommenting
-                    commenting={commenting}
-                    article={article}
-                    articleRef={articleRef}
-                />
-            )}
-        </Group>
+        <ReviewProvider value={review}>
+            <Group align="start" gap="xl" wrap="nowrap">
+                {words}
+                {aside}
+                {commenting && (
+                    <ArticleCommenting
+                        commenting={commenting}
+                        article={article}
+                        articleRef={articleRef}
+                    />
+                )}
+            </Group>
+        </ReviewProvider>
     );
 }
 
@@ -277,27 +289,36 @@ function Section(props: SectionProps): ReactNode {
                 <Title order={3}>{title}</Title>
                 <CopyLinkButton path={articlePath(topic, id)} />
                 {onComment && <CommentButton onComment={() => onComment()} />}
+                <MarkButton target={pieceId(id)} />
             </Group>
             {[...text, ...points].map((each) => (
                 <ArticleWords key={each}>{each}</ArticleWords>
             ))}
-            {ways && <Ways ways={ways} onComment={onComment} />}
+            {ways && <Ways ways={ways} section={id} onComment={onComment} />}
             {alerts?.map((alert) => (
                 <SectionAlert key={alert.title} alert={alert} />
             ))}
-            {examples && <Examples examples={examples} onComment={onComment} />}
+            {examples && (
+                <Examples
+                    examples={examples}
+                    section={id}
+                    onComment={onComment}
+                />
+            )}
         </Stack>
     );
 }
 
 interface WaysProps {
     ways: ArticleWay[];
+    /** The one they're in. */
+    section: string;
     onComment?: OnComment;
 }
 
 /** What there is to choose from, a section each. */
 function Ways(props: WaysProps): ReactNode {
-    const { ways, onComment } = props;
+    const { ways, section, onComment } = props;
     return ways.map(({ title, text, goodFor, costs, examples }) => (
         <Stack key={title} gap="sm">
             <Title order={4}>
@@ -308,7 +329,13 @@ function Ways(props: WaysProps): ReactNode {
                 <WayPoint name={m.asterArticlePros()}>{goodFor}</WayPoint>
             )}
             {costs && <WayPoint name={m.asterArticleCons()}>{costs}</WayPoint>}
-            {examples && <Examples examples={examples} onComment={onComment} />}
+            {examples && (
+                <Examples
+                    examples={examples}
+                    section={section}
+                    onComment={onComment}
+                />
+            )}
         </Stack>
     ));
 }
@@ -334,11 +361,12 @@ function WayPoint(props: WayPointProps): ReactNode {
 
 interface ExamplesProps {
     examples: ArticleExample[];
+    section: string;
     onComment?: OnComment;
 }
 
 function Examples(props: ExamplesProps): ReactNode {
-    const { examples, onComment } = props;
+    const { examples, section, onComment } = props;
     return (
         <Stack gap="lg">
             {inRows(examples).map((row) => (
@@ -351,6 +379,7 @@ function Examples(props: ExamplesProps): ReactNode {
                         <Example
                             key={example.title}
                             example={example}
+                            section={section}
                             onComment={onComment}
                         />
                     ))}
@@ -407,6 +436,8 @@ function SectionAlert(props: SectionAlertProps): ReactNode {
 
 interface ExampleProps {
     example: ArticleExample;
+    /** Absent outside its article, where it isn't marked. */
+    section?: string;
     onComment?: OnComment;
 }
 
@@ -425,7 +456,7 @@ export function Example(props: ExampleProps): ReactNode {
         from,
         links = []
     } = props.example;
-    const { onComment } = props;
+    const { section, onComment } = props;
     const [pointed, setPointed] = useState<ArticleLabel>();
     const pointing = useMemo(
         () => labels && { labels, pointed, onPoint: setPointed },
@@ -489,6 +520,7 @@ export function Example(props: ExampleProps): ReactNode {
                     {onComment && (
                         <CommentButton onComment={() => onComment(title)} />
                     )}
+                    {section && <MarkButton target={pieceId(section, title)} />}
                 </Group>
                 <PointingProvider value={pointing}>
                     <ArticleWords>{text}</ArticleWords>

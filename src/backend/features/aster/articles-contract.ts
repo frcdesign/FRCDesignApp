@@ -3,6 +3,10 @@ import type {
     Article,
     ArticleId
 } from "../../../../skill/src/assembly/articles.ts";
+import type {
+    Mark,
+    ReviewedPiece
+} from "../../../../skill/src/assembly/article-marks.ts";
 import type { ArticleHit } from "../../../../skill/src/assembly/read-article.ts";
 import type { Author } from "../../../../skill/src/assembly/comment.ts";
 import type { FirstTeam } from "../teams/contract";
@@ -66,6 +70,39 @@ export interface ArticleChangeOut {
 /** `POST /api/articles/:topic/undo`: puts back what a change replaced, as a new version. */
 export interface UndoArticleIn {
     number: number;
+}
+
+/** `GET /api/articles/reviews`, for admins: Aster's own articles by topic, in pieces. */
+export interface ArticleReviewsOut {
+    reviews: Partial<Record<ArticleId, ReviewedPiece[]>>;
+}
+
+/** `PUT /api/articles/:topic/mark`, for admins. Answered with the article's pieces. */
+export interface MarkArticleIn {
+    /** The version that was looked at. */
+    version: number;
+    /** A piece, a section with its cards, or `WHOLE_ARTICLE`. */
+    target: string;
+    /** Null to take the mark away. */
+    mark: Mark | null;
+}
+
+/** `PUT /api/articles/:topic/seen`, for admins: a piece that changed since it was marked keeps its mark as it is now. Answered as a mark is. */
+export interface SeenArticleIn {
+    version: number;
+    piece: string;
+}
+
+/** `GET /api/articles/:topic/since?piece=`, for admins: a piece as it was marked, and as it is. */
+export interface SinceMarkedOut {
+    /** Absent for one that's new. */
+    before?: object;
+    after: object;
+}
+
+/** `GET /api/articles/green`, for anyone: the pieces no change may touch unasked, which pull requests are checked against. */
+export interface GreenPiecesOut {
+    green: Partial<Record<ArticleId, string[]>>;
 }
 
 /** `POST /api/articles`: a team's own. */

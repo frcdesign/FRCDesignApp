@@ -9,6 +9,8 @@ import { robotOf } from "../article-groups";
 import { useArticleSearch } from "../queries";
 import { robotTeamLine } from "../record-values";
 import { useArticleGroups } from "../use-article-groups";
+import { useReviews } from "../use-review";
+import { ReviewState } from "./review-counts";
 import { RobotThumbnail } from "./robot-thumbnail";
 import styles from "./article-nav.module.css";
 
@@ -25,6 +27,7 @@ export function ArticleNav(): ReactNode {
 
 function ArticleGroups(): ReactNode {
     const { topic: open } = useParams({ strict: false });
+    const reviews = useReviews();
     return useArticleGroups().map(({ name, articles }) => (
         <div key={name}>
             <Text size="xs" c={StatusColor.DIMMED} fw={FontWeight.SEMI_BOLD}>
@@ -38,6 +41,7 @@ function ArticleGroups(): ReactNode {
                         active={topic === open}
                         label={robot?.name ?? title}
                         leftSection={robot && <RobotThumbnail topic={topic} />}
+                        rightSection={<ReviewState pieces={reviews?.[topic]} />}
                         description={
                             robot && robotTeamLine(undefined, robot.record)
                         }

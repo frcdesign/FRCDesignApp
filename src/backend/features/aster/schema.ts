@@ -14,6 +14,10 @@ import type {
     NewComment,
     ReplyExtras
 } from "../../../../skill/src/assembly/comment.ts";
+import type {
+    Mark,
+    Pieces
+} from "../../../../skill/src/assembly/article-marks.ts";
 import type { Article } from "../../../../skill/src/assembly/articles.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import { teams } from "../../db/schema";
@@ -222,6 +226,22 @@ export const articleVersions = sqliteTable(
         createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull()
     },
     (t) => [primaryKey({ columns: [t.topic, t.number] })]
+);
+
+/** What the wiki's admins think of Aster's own articles, a piece at a time; see `article-marks.ts`. */
+export const articleMarks = sqliteTable(
+    "article_marks",
+    {
+        topic: text("topic").notNull(),
+        // A piece, a section with its cards, or the whole article.
+        target: text("target").notNull(),
+        mark: text("mark").$type<Mark>().notNull(),
+        // What it said then, to tell what changed since.
+        seen: text("seen", { mode: "json" }).$type<Pieces>().notNull(),
+        markedBy: text("marked_by").notNull(),
+        markedAt: integer("marked_at", { mode: "timestamp_ms" }).notNull()
+    },
+    (t) => [primaryKey({ columns: [t.topic, t.target] })]
 );
 
 /** What a robot that was built and played did. */

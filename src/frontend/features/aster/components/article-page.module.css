@@ -11,3 +11,9 @@
     flex: none;
     width: 13rem;
 }
+
+.review {
+    position: sticky;
+    top: var(--mantine-spacing-xs);
+    z-index: 2;
+}

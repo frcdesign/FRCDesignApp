@@ -1,11 +1,6 @@
 import { ClockCounterClockwiseIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
-import {
-    AccessLevel,
-    isWithinAccessLevel
-} from "@backend/features/auth/access-level";
 import { ARTICLES_ID } from "@backend/features/aster/contract";
-import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
 import { FRONT_PAGE } from "../../../../skill/src/assembly/articles.ts";
 import { AppModalBody } from "../../components/app-modal";
 import { AppTitle } from "../../components/app-title";
@@ -14,7 +9,6 @@ import { IconSize } from "../../lib/style-constants";
 import { m } from "../../paraglide/messages";
 import { useNotHeard } from "../agents/use-not-heard";
 import type { CommentStore } from "../assemblies/comments";
-import { useEveryLibraryAccess } from "../auth/access-level";
 import { ArticleChangePanel } from "./components/article-change";
 import {
     commentedIdOf,
@@ -23,6 +17,7 @@ import {
     useCommentsQuery,
     useSendCommentMutation
 } from "./queries";
+import { useIsWikiAdmin } from "./use-review";
 
 const NONE: never[] = [];
 
@@ -38,11 +33,7 @@ export type ArticleCommentStore = Omit<CommentStore, "add"> & {
 export function useArticleComments(
     topic: string
 ): ArticleCommentStore | undefined {
-    const access = useEveryLibraryAccess()[DEFAULT_LIBRARY];
-    // Whatever it's viewed as, as on an example robot
-    const isAdmin =
-        access.signedIn &&
-        isWithinAccessLevel(AccessLevel.ADMIN, access.maxAccessLevel);
+    const isAdmin = useIsWikiAdmin();
     const commentedId = commentedIdOf(topic);
     const canComment = commentedId !== ARTICLES_ID || isAdmin;
     const { data } = useCommentsQuery(commentedId, canComment);

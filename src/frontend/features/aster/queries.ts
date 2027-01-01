@@ -15,10 +15,14 @@ import type {
     ArticleChangeOut,
     ArticleChangesOut,
     ArticleHitsOut,
+    ArticleReviewsOut,
     ArticlesOut,
+    MarkArticleIn,
     NewArticleIn,
     NewArticleOut,
     ReplaceArticleIn,
+    SeenArticleIn,
+    SinceMarkedOut,
     UndoArticleIn
 } from "@backend/features/aster/articles-contract";
 import {
@@ -52,6 +56,7 @@ import {
     type ArticleId,
     ARTICLES
 } from "../../../../skill/src/assembly/articles.ts";
+import type { ReviewedPiece } from "../../../../skill/src/assembly/article-marks.ts";
 import {
     isArticleId,
     summarizeArticle
@@ -406,6 +411,45 @@ export function useUndoArticleMutation(topic: string) {
         onError: (error) =>
             showReportableErrorToast(m.asterArticleUndoFailed(), error),
         onSettled: readAgain
+    });
+}
+
+const reviewsQueryKey = [DESIGNS_KEY, ARTICLES_ID, "reviews"];
+
+/** How much of each of Aster's own articles is marked, for admins. */
+export function useArticleReviewsQuery(isEnabled: boolean) {
+    return useQuery({
+        queryKey: reviewsQueryKey,
+        queryFn: () => apiGet<ArticleReviewsOut>(`${ARTICLES_PATH}/reviews`),
+        enabled: isEnabled
+    });
+}
+
+/** Marks some of an article, or keeps a changed piece's mark. */
+export function useMarkArticleMutation(topic: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (body: MarkArticleIn | SeenArticleIn) =>
+            apiPut<ReviewedPiece[]>(
+                `${toArticlePath(topic)}/${"piece" in body ? "seen" : "mark"}`,
+                { body }
+            ),
+        onSuccess: (pieces) =>
+            queryClient.setQueryData<ArticleReviewsOut>(
+                reviewsQueryKey,
+                (old) => ({ reviews: { ...old?.reviews, [topic]: pieces } })
+            ),
+        onError: (error) => handleAppError(error, m.asterMarkFailed())
+    });
+}
+
+export function useSinceMarkedQuery(topic: string, piece: string) {
+    return useQuery({
+        queryKey: [DESIGNS_KEY, ARTICLES_ID, "since", topic, piece],
+        queryFn: () =>
+            apiGet<SinceMarkedOut>(`${toArticlePath(topic)}/since`, {
+                query: { piece }
+            })
     });
 }
 

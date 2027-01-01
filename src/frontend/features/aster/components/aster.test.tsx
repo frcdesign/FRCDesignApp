@@ -1664,6 +1664,50 @@ describe("articles", () => {
         );
     });
 
+    it("are marked by admins, who see what changed since", async () => {
+        const article = ARTICLES["arm-pivot"]!;
+        const [{ id, title }] = article.sections;
+        mocks.apiGet.mockImplementation((path) =>
+            path === "/articles/reviews"
+                ? Promise.resolve({
+                      reviews: {
+                          "arm-pivot": [
+                              { id: "intro", mark: "red", isOwn: true },
+                              {
+                                  id,
+                                  mark: "green",
+                                  isOwn: true,
+                                  since: "changed"
+                              }
+                          ]
+                      }
+                  })
+                : new Promise(() => undefined)
+        );
+        mocks.apiPut.mockResolvedValue([
+            { id: "intro", mark: "red", isOwn: true },
+            { id, mark: "yellow", isOwn: true }
+        ]);
+        const page = <ArticlePage topic="arm-pivot" article={article} />;
+        const { unmount } = renderWithProviders(page, client());
+        expect(screen.queryByText("Whole article")).toBeNull();
+        unmount();
+
+        renderWithProviders(page, client(true, AccessLevel.ADMIN));
+        await screen.findByText("1 to review");
+        const heading = screen.getByRole("heading", { name: title });
+        const button = (name: string) =>
+            within(heading.parentElement!).getByRole("button", { name });
+        await userEvent.click(button("Green, changed"));
+        await screen.findByText("See changes");
+        await userEvent.click(screen.getByText("Needs small changes"));
+        expect(mocks.apiPut).toHaveBeenCalledWith("/articles/arm-pivot/mark", {
+            body: { version: article.version, target: id, mark: "yellow" }
+        });
+        await waitFor(() => button("Yellow"));
+        expect(screen.queryByText("1 to review")).toBeNull();
+    });
+
     it("keep a comment that isn't sent, and one started while another is", async () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const article = ARTICLES["arm-pivot"]!;

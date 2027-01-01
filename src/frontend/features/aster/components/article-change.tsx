@@ -17,6 +17,30 @@ interface ArticleChangePanelProps {
     onClose: () => void;
 }
 
+interface ChangedWordsProps {
+    before: object;
+    after: object;
+}
+
+/** Each thing that's different, as it was and as it is. */
+export function ChangedWords(props: ChangedWordsProps): ReactNode {
+    return changedWords(props.before, props.after).map(
+        ({ at, before, after }) => (
+            <Card key={at}>
+                <Text size="xs" c={StatusColor.DIMMED}>
+                    {at}
+                </Text>
+                {before && (
+                    <Text c={StatusColor.ERROR} td="line-through">
+                        {before}
+                    </Text>
+                )}
+                {after && <Text c={StatusColor.SUCCESS}>{after}</Text>}
+            </Card>
+        )
+    );
+}
+
 /** What one change did to an article's words, with a way to undo the newest. */
 export function ArticleChangePanel(props: ArticleChangePanelProps): ReactNode {
     const { topic, number, onClose } = props;
@@ -29,21 +53,7 @@ export function ArticleChangePanel(props: ArticleChangePanelProps): ReactNode {
     if (!data) return <PageLoading title={m.asterSeeChanges()} />;
     return (
         <Stack>
-            {changedWords(data.before, data.after).map(
-                ({ at, before, after }) => (
-                    <Card key={at}>
-                        <Text size="xs" c={StatusColor.DIMMED}>
-                            {at}
-                        </Text>
-                        {before && (
-                            <Text c={StatusColor.ERROR} td="line-through">
-                                {before}
-                            </Text>
-                        )}
-                        {after && <Text c={StatusColor.SUCCESS}>{after}</Text>}
-                    </Card>
-                )
-            )}
+            <ChangedWords {...data} />
             {article?.version === number && (
                 <Group justify="flex-end">
                     <Button
