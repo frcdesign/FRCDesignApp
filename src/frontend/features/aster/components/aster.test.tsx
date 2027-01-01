@@ -1426,7 +1426,7 @@ describe("articles", () => {
             <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
             client()
         );
-        screen.getByRole("heading", { name: "HXL or another large tube" });
+        screen.getByRole("heading", { name: "Bolt a sprocket to the arm" });
         const { sections } = ARTICLES["arm-pivot"]!;
         expect(screen.getAllByTitle("Copy link")).toHaveLength(
             sections.length + 1
