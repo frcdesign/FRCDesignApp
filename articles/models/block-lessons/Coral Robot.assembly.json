@@ -85,13 +85,5 @@
             "Outtake/Coral": 4.614,
             "Coral Station": false
         }
-    },
-    "accept": [
-        {
-            "check": "balance",
-            "parts": [],
-            "why": "It only goes up this far with its bumpers against the reef",
-            "state": "4f53cda1"
-        }
-    ]
+    }
 }
