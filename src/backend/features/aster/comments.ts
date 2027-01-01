@@ -19,7 +19,7 @@ import {
     isStillWorking,
     isTeamsToResolve,
     NOT_OPEN,
-    type PlacedComment,
+    stopsWorking,
     TEAMS_TO_RESOLVE,
     workingSince
 } from "../../../../skill/src/assembly/comment.ts";
@@ -34,6 +34,7 @@ import { handledError } from "../../lib/api-error";
 import {
     MAX_COMMENT_MESSAGES,
     MAX_DESIGN_COMMENTS,
+    type HostedComment,
     type NewDesignComment,
     type DesignManifest
 } from "./contract";
@@ -95,7 +96,7 @@ export async function listComments(
     db: Db,
     design: Commented,
     reader: Author
-): Promise<PlacedComment[]> {
+): Promise<HostedComment[]> {
     const rows = await db
         .select({
             comment: designComments,
@@ -113,7 +114,7 @@ export async function listComments(
         )
         .where(eq(designComments.designId, design.id))
         .orderBy(asc(designCommentMessages.id));
-    const comments = new Map<string, PlacedComment>();
+    const comments = new Map<string, HostedComment>();
     for (const { comment, message, name } of rows) {
         const { id, file, status, type, about, hasPicture, workingAt } =
             comment;
@@ -124,11 +125,13 @@ export async function listComments(
             status,
             type,
             hasPicture,
-            isWorking:
-                (status === "open" &&
-                    workingAt !== null &&
-                    isStillWorking(workingAt)) ||
-                undefined,
+            // People keep what they read, so they're told until when
+            ...(status === "open" &&
+                workingAt !== null &&
+                isStillWorking(workingAt) &&
+                (reader === "ai"
+                    ? { isWorking: true }
+                    : { workingUntil: stopsWorking(workingAt).getTime() })),
             messages: [] as CommentMessage[]
         };
         found.messages.push({

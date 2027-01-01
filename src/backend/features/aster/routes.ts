@@ -5,6 +5,7 @@ import z from "zod";
 import { getDb } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import { runInBackground } from "../../lib/background";
+import { CachePolicy, setCache } from "../../lib/cache";
 import { getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
@@ -12,6 +13,7 @@ import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { requireKnownSignIn } from "../auth/guards";
+import { pushDesignChanged } from "../push/notify";
 import { isIdentified } from "../auth/request-auth";
 import {
     type CreateDesignIn,
@@ -37,6 +39,7 @@ import {
 import { designRecord } from "./record-routes";
 import { saveRecord } from "./records";
 import { requireRobotManager } from "./proposals";
+import { readerCache, robotsCache } from "./reader-cache";
 import { designComments, designs } from "./schema";
 import { serveFile, serveJson } from "./serve-file";
 import {
@@ -52,7 +55,7 @@ export const asterRoutes = getApp();
 const nameType = z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH);
 
 /** GET /api/designs — only the examples for somebody signed out. */
-asterRoutes.get("/designs", async (c) => {
+asterRoutes.get("/designs", robotsCache, async (c) => {
     const robotsInApp = await listExamples(c);
     const robots = (await isIdentified(c))
         ? await listDesigns(getDb(c.env.DB), await c.var.getUserId())
@@ -107,29 +110,55 @@ asterRoutes.post(
     }
 );
 
-asterRoutes.get(designRoute(), requireViewerOrExampleMiddleware, async (c) => {
-    const example = await namedExample(c);
-    if (example) {
-        // Or an admin's comments would be gone until it's read again
-        await requireKnownSignIn(c);
-        await trackAster(
-            c,
-            EventType.ASTER_OPEN,
-            (await isIdentified(c))
-                ? await c.var.getUserId()
-                : SIGNED_OUT_USER_ID,
-            undefined
+asterRoutes.get(
+    designRoute(),
+    readerCache,
+    requireViewerOrExampleMiddleware,
+    async (c) => {
+        const example = await namedExample(c);
+        if (example) {
+            // Or an admin's comments would be gone until it's read again
+            await requireKnownSignIn(c);
+            return c.json(await toExampleOut(c, example));
+        }
+        const { design, access } = await requireDesign(c);
+        const out = c.json(
+            await toDesignOut(
+                getDb(c.env.DB),
+                design,
+                await c.var.getUserId(),
+                access
+            )
         );
-        return c.json(await toExampleOut(c, example));
+        // Nothing tells a visitor's browser once it's private
+        return access.isMember ? out : setCache(out, CachePolicy.NO_CACHE);
     }
-    const { design, access } = await requireDesign(c);
-    const userId = await c.var.getUserId();
-    // A page that's open reads it again when it changes
-    if (design.manifest && c.req.query("again") === undefined) {
-        await trackAster(c, EventType.ASTER_OPEN, userId, design.teamId);
+);
+
+/** POST /api/designs/:designId/opened — apart from reading it, which a browser that has kept it does without asking. */
+asterRoutes.post(
+    `${designRoute()}/opened`,
+    requireViewerOrExampleMiddleware,
+    async (c) => {
+        const userId = (await isIdentified(c))
+            ? await c.var.getUserId()
+            : SIGNED_OUT_USER_ID;
+        if (await namedExample(c)) {
+            await trackAster(c, EventType.ASTER_OPEN, userId, undefined);
+        } else {
+            const { design } = await requireDesign(c);
+            if (design.manifest) {
+                await trackAster(
+                    c,
+                    EventType.ASTER_OPEN,
+                    userId,
+                    design.teamId
+                );
+            }
+        }
+        return c.body(null, HttpStatus.NO_CONTENT);
     }
-    return c.json(await toDesignOut(getDb(c.env.DB), design, userId, access));
-});
+);
 
 const settingsType: z.ZodType<DesignSettingsIn> = z.object({
     name: nameType.optional(),
@@ -161,6 +190,8 @@ asterRoutes.post(
                 linkToken: changed.linkToken
             })
             .where(eq(designs.id, design.id));
+        // So that it closes for whoever may not see it anymore
+        await pushDesignChanged(c.env, design.id);
         return c.json(
             (await toDesignOut(db, changed, await c.var.getUserId(), {
                 isMember: true,
@@ -229,6 +260,7 @@ asterRoutes.delete(designRoute(), requireViewerMiddleware, async (c) => {
         db.delete(designs).where(eq(designs.proposalFor, id)),
         db.delete(designs).where(eq(designs.id, id))
     ]);
+    await pushDesignChanged(c.env, id);
     await runInBackground(c, "delete a robot's files", async () => {
         // A proposal's are among its robot's, which keeps those it needs
         if (isProposal) {

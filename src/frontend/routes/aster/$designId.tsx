@@ -13,7 +13,7 @@ import { useAgentJobs } from "../../features/aster/agent/agent-jobs";
 import { HostedRobot } from "../../features/aster/components/hosted-robot";
 import { SECTIONS } from "../../features/assemblies/section-name";
 import { SignInNotice } from "../../features/aster/components/sign-in-notice";
-import { useDesignPushes, useDesignQuery } from "../../features/aster/queries";
+import { useCountOpening, useDesignQuery } from "../../features/aster/queries";
 import { useAiChanges } from "../../features/aster/use-ai-changes";
 import { AppError } from "../../lib/errors";
 import { IconSize } from "../../lib/style-constants";
@@ -66,7 +66,7 @@ function RobotPage(): ReactNode {
         list
     } = Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
-    useDesignPushes(designId);
+    useCountOpening(designId, link, designQuery.data !== undefined);
     const { canComment = false, isExample } = designQuery.data ?? {};
     useAiChanges(designId, canComment);
     useAgentJobs(designId, canComment && !isExample);

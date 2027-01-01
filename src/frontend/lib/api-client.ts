@@ -14,6 +14,11 @@ export function baseHeaders(): Record<string, string> {
     return isEmulatingOnshape() ? { [EMULATION_HEADER]: "1" } : {};
 }
 
+/** While developing, each load is a build of its own, as the answers' code changes with no deploy. */
+const BUILD_ID = import.meta.env.DEV
+    ? `dev-${Date.now()}`
+    : (import.meta.env.VITE_BUILD_ID ?? "dev");
+
 function getUrl(
     path: string,
     query?: URLSearchParamsInit,
@@ -23,10 +28,7 @@ function getUrl(
     if (cacheId !== undefined) {
         // A cached answer is immutable for a year, so a deploy that changes a
         // response's shape must not be handed the last deploy's.
-        searchParams.append(
-            "v",
-            `${import.meta.env.VITE_BUILD_ID ?? "dev"}.${cacheId}`
-        );
+        searchParams.append("v", `${BUILD_ID}.${cacheId}`);
     }
     return "/api" + path + `?${searchParams}`;
 }

@@ -8,6 +8,7 @@ import { placeComments } from "./place-comments";
 import {
     commentPictureUrl,
     type ShownDocument,
+    useAgentPresenceQuery,
     useCommentsQuery,
     useProposalsQuery,
     useSendCommentMutation,
@@ -27,6 +28,7 @@ export function useHostedComments(
     const canPropose = canComment && team !== undefined && !proposal;
     const navigate = useNavigate();
     const commentsQuery = useCommentsQuery(id, canComment);
+    useAgentPresenceQuery(id, canComment);
     const { mutateAsync } = useSendCommentMutation(id);
     const proposalsQuery = useProposalsQuery(id, canPropose);
     const versionsQuery = useVersionsQuery(id, canComment);

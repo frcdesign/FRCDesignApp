@@ -14,6 +14,7 @@ import { validate } from "../../lib/validate";
 import { requireAgentMiddleware } from "../agents/guards";
 import { getRequiredParam } from "../teams/guards";
 import { requireOwnTeam, requireViewerMiddleware } from "./guards";
+import { readerCache } from "./reader-cache";
 import {
     type AgentTeamsOut,
     MAX_REFERENCE_BYTES,
@@ -166,18 +167,23 @@ export async function getAgentTeams(c: AppContext): Promise<AgentTeamsOut> {
 
 export const teamSetupRoutes = getApp();
 
-teamSetupRoutes.get("/team-setups", requireViewerMiddleware, async (c) => {
-    const userId = await c.var.getUserId();
-    const setups = await listTeamSetups(getDb(c.env.DB), userId);
-    return c.json({
-        setups: setups.map(({ teamId, team, setup, references }) => ({
-            teamId,
-            team,
-            setup,
-            references
-        }))
-    } satisfies TeamSetupsOut);
-});
+teamSetupRoutes.get(
+    "/team-setups",
+    readerCache,
+    requireViewerMiddleware,
+    async (c) => {
+        const userId = await c.var.getUserId();
+        const setups = await listTeamSetups(getDb(c.env.DB), userId);
+        return c.json({
+            setups: setups.map(({ teamId, team, setup, references }) => ({
+                teamId,
+                team,
+                setup,
+                references
+            }))
+        } satisfies TeamSetupsOut);
+    }
+);
 
 teamSetupRoutes.get("/agent/team-setups", requireAgentMiddleware, async (c) =>
     c.json(await getAgentTeams(c))
