@@ -8,6 +8,7 @@ import {
     PartsError
 } from "../../../../../skill/src/library.ts";
 import { buildRobot } from "../../../../../skill/src/assembly/build-robot.ts";
+import { uncheckedReport } from "../../../../../skill/src/assembly/checks.ts";
 import { importStep } from "../../../../../skill/src/assembly/import-step.ts";
 import { Loader } from "../../../../../skill/src/assembly/load.ts";
 import { loadSandbox } from "../../../../../skill/src/assembly/sandbox.ts";
@@ -49,7 +50,7 @@ async function importRobot({ name, step, libraryUrl }: ImportRequest) {
     const { manifest, source, files } = buildRobot(
         new Loader(library, { cache }),
         file,
-        { isChecked: false }
+        uncheckedReport
     );
     reply(
         { robot: { manifest, source, files } },

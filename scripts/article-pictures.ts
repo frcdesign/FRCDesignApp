@@ -6,7 +6,14 @@
  *     npm run aster:pictures
  */
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+    existsSync,
+    mkdirSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { DEFAULT_THEME } from "@mantine/core";
@@ -48,6 +55,7 @@ import {
 import { ARTICLE_COMPONENTS } from "../src/frontend/features/aster/article-components.ts";
 import { focusOnExample } from "../src/frontend/features/assemblies/example-focus.ts";
 import { FILLED_SHADE } from "../src/frontend/lib/style-constants.ts";
+import { hashOfCode } from "./aster-kept.ts";
 
 const WIDTH = 720;
 const HEIGHT = 320;
@@ -61,11 +69,26 @@ function readExampleFile(hash: string): Uint8Array {
     return gunzipSync(readFileSync(inPublic(exampleFilePath(hash))));
 }
 
-function readScene(hash: string): AssemblyScene {
-    return JSON.parse(
-        new TextDecoder().decode(readExampleFile(hash))
-    ) as AssemblyScene;
+/** Reads each file once, as most pictures are of a few robots. */
+function once<T>(read: (hash: string) => T): (hash: string) => T {
+    const known = new Map<string, T>();
+    return (hash) => {
+        const value = known.get(hash) ?? read(hash);
+        known.set(hash, value);
+        return value;
+    };
 }
+
+const readScene = once(
+    (hash) =>
+        JSON.parse(
+            new TextDecoder().decode(readExampleFile(hash))
+        ) as AssemblyScene
+);
+
+const readMeshes = once((hash) =>
+    unpackMeshes(new Uint8Array(readExampleFile(hash)).buffer)
+);
 
 /** An example as the page shows it before it's turned. */
 function draw(
@@ -75,14 +98,6 @@ function draw(
     height = HEIGHT,
     isHighlighted = true
 ): Uint8Array {
-    const packs = new Map<string, PackedMesh[]>();
-    const meshesIn = (hash: string) => {
-        const meshes =
-            packs.get(hash) ??
-            unpackMeshes(new Uint8Array(readExampleFile(hash)).buffer);
-        packs.set(hash, meshes);
-        return meshes;
-    };
     const {
         shown,
         around: fitted,
@@ -106,7 +121,7 @@ function draw(
         if (!at || shown.hidden.has(part.id)) continue;
         const { packed } = scene.models[part.model];
         if (!packed) continue;
-        const mesh = meshesIn(scene.packs![packed[0]])[packed[1]];
+        const mesh = readMeshes(scene.packs![packed[0]])[packed[1]];
         const tint = isHighlighted ? shown.tints?.get(part.id) : undefined;
         const color = tint && colorNamed(tint.color);
         const placed = placeMesh(mesh, frameOf(at), color);
@@ -219,7 +234,34 @@ const examples = JSON.parse(
 const folder = dirname(inPublic(articlePicturePath("")));
 rmSync(folder, { recursive: true, force: true });
 mkdirSync(folder, { recursive: true });
-function write(drawn: Uint8Array): string {
+
+const keptFolder = join(root, ".aster-pictures");
+mkdirSync(keptFolder, { recursive: true });
+const code = await hashOfCode(
+    root,
+    `export { png, render } from "fs/src/cli/raster.ts";
+    export { focusOnExample } from "src/frontend/features/assemblies/example-focus.ts";
+    export { unpackMeshes } from "skill/src/assembly/mesh-pack.ts";`
+);
+const ownCode = readFileSync(import.meta.filename);
+const used = new Set<string>();
+
+/** Draws it, unless the last run drew the same. */
+function picture(
+    scene: string,
+    example: PicturedExample,
+    ...rest: [width?: number, height?: number, isHighlighted?: boolean]
+): string {
+    const key = createHash("sha256")
+        .update(ownCode)
+        .update(JSON.stringify([code, scene, example, rest]))
+        .digest("hex");
+    used.add(key);
+    const kept = join(keptFolder, key);
+    if (!existsSync(kept)) {
+        writeFileSync(kept, draw(readScene(scene), example, ...rest));
+    }
+    const drawn = readFileSync(kept);
     const hash = createHash("sha256").update(drawn).digest("hex");
     writeFileSync(inPublic(articlePicturePath(hash)), drawn);
     return hash;
@@ -240,9 +282,7 @@ for (const article of Object.values(ARTICLES)) {
             `${article.title} shows ${file ?? "all"} of ${robot}, which isn't there`
         );
     }
-    pictures[pictureKey(example)] = write(
-        draw(readScene(document.scene), example)
-    );
+    pictures[pictureKey(example)] = picture(document.scene, example);
 }
 writeFileSync(inPublic(ARTICLE_PICTURES_PATH), JSON.stringify(pictures));
 
@@ -255,7 +295,7 @@ const drawnOf = ({ id }: { id: string }) => {
         throw new Error(`${COMPONENTS} has no ${id}`);
     }
     const model = { robot: COMPONENTS, parts: [id] };
-    return write(draw(scene, { model, around: [] }, 480, 280, false));
+    return picture(components.scene, { model, around: [] }, 480, 280, false);
 };
 writeFileSync(
     inPublic(COMPONENT_PICTURES_PATH),
@@ -265,4 +305,7 @@ writeFileSync(
         )
     )
 );
-console.log(`Drew ${Object.keys(pictures).length} articles' thumbnails`);
+for (const key of readdirSync(keptFolder)) {
+    if (!used.has(key)) rmSync(join(keptFolder, key));
+}
+console.log(`There are ${Object.keys(pictures).length} articles' thumbnails`);
