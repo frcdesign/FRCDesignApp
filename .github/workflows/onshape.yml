@@ -72,6 +72,9 @@ jobs:
                   npm run fs -- push --force --yes
                   git add fs-studios.json
                   git diff --cached --quiet || git commit -m "Record the FeatureScripts' new tabs"
+            # TEMP: remove once it has run
+            - name: Put back the FTC Feature Studios a release wrote over
+              run: npx tsx scripts/restore-ftc-studios.ts
             # Only here, so no test can post
             - name: Make the releases asked for, and post them to staging
               run: npm run fs -- releases --run
