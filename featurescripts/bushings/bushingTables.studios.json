@@ -1,12 +1,18 @@
 {
   "documentId": "836cd26e60025118646fa104",
   "elements": {
-    "bushing": "8f52468cad4f3e2b63793895"
+    "bushing": "701842ace4c0536d33252c80"
   },
   "backend": {
     "documentId": "00dd11dabe44da2db458f898",
     "elements": {
       "bushing": "7fec186341ff9dc8ffcd36d2"
     }
+  },
+  "edition": 2,
+  "former": {
+    "bushing": [
+      "8f52468cad4f3e2b63793895"
+    ]
   }
 }
