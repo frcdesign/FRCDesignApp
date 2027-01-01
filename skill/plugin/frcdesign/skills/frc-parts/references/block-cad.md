@@ -54,9 +54,10 @@ each for what it'll be: `Climber Winch`, not `Box 3`. Give one `connectors` wher
 
 ## Going round quickly
 
-1. **Start from the goals.** List where it picks up and where it scores. Put those field elements and the game piece in first, with a
+1. **Start from the goals**, as agreed in the [brief](brief.md). List where it picks up and where it scores. Put those field elements and the game piece in first, with a
    pose for each: `Loading`, `Score High`, `Climbed`.
 2. **Reuse a drivetrain and bumpers**, from the example or the team's last robot.
+   For each mechanism, start from [one that's proven](brief.md#4-start-from-something-proven), and say what you changed.
 3. **Draw the game piece's path, then what touches it**: its wheels and rollers, the tubes that carry them, then rough plates. Give
    what pivots or slides a joint. Write the path as a [sequence](assemblies.md#sequences), so that `check` follows it and the team
    can play it.
