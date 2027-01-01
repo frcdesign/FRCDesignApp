@@ -7127,11 +7127,12 @@ describe("cutting stock", () => {
     });
 
     it("warns where a window in a tube cuts partway through its holes", () => {
-        const about = (window: object) =>
+        const about = (window: object, more: object = {}) =>
             check(
                 load({
                     Rail: rail({
-                        windows: [{ face: "+y", corner: 0.125, ...window }]
+                        windows: [{ face: "+y", corner: 0.125, ...window }],
+                        ...more
                     })
                 })
             ).findings.filter(({ check }) =>
@@ -7140,6 +7141,11 @@ describe("cutting stock", () => {
         const at = [5.25, 0];
         // Its holes are every half inch, and 0.196 in across
         expect(about({ at, size: [1, 0.5] })).toEqual([]);
+        // One drilled out for a wrench doesn't make the rest bigger
+        const wrench = {
+            holes: { wrench: { face: "+y", at: [[1, 0]], diameter: 0.4 } }
+        };
+        expect(about({ at, size: [1, 0.5] }, wrench)).toEqual([]);
         expect(about({ at, size: [0.5, 0.5] })).toMatchObject([
             {
                 check: "sharp-corner",

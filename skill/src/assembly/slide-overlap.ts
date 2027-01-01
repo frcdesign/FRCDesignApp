@@ -96,43 +96,43 @@ export function checkSlideOverlap(
             })
         );
         if (!rides.length) return;
-        const held = [0, 1]
-            .map((end) =>
-                rides.reduce((a, b) =>
-                    b.overlaps[end] > a.overlaps[end] ? b : a
-                )
-            )
+        const held = [0, 1].map((end) =>
+            rides.reduce((a, b) => (b.overlaps[end] > a.overlaps[end] ? b : a))
+        );
+        const least = held
             .map(({ one, other, overlaps }, end) => ({
-                one,
-                other,
                 parts: [one.part.id, other.part.id],
                 overlap: Math.max(0, overlaps[end]),
-                wanted: Math.min(
-                    Math.max(LEAST_OVERLAP, LEAST_SHARE * one.size),
-                    one.size
-                )
-            }));
+                wanted: wantedOf(one)
+            }))
+            .find(({ overlap, wanted }) => overlap < wanted - 0.05);
         const ridden = blocks.filter(({ on }) => on === joint);
-        const unused = held.map(({ one, other, overlap, wanted }, end) => {
-            if (overlap < held[1 - end].overlap - 1) return overlap - wanted;
-            const at = end ? out : back;
+        const unusedAt = (end: 0 | 1) => {
             const spans = ridden.map(({ i }) =>
-                spanAlong(parts[i], at[i], axis)
+                spanAlong(parts[i], (end ? out : back)[i], axis)
             );
-            const own = [one.ends[end], ...spans];
-            const rail = other.ends[end];
-            return end
-                ? rail.to - Math.max(...own.map(({ to }) => to))
-                : Math.min(...own.map(({ from }) => from)) - rail.from;
-        });
+            // Something long that's only bolted on can go past the rail's end, so the one with the least left counts
+            const along = rides.filter(
+                ({ other }) => other.part === held[end].other.part
+            );
+            return Math.min(
+                ...along.map(({ one, other, overlaps }) => {
+                    if (overlaps[end] < overlaps[1 - end] - 1) {
+                        return overlaps[end] - wantedOf(one);
+                    }
+                    const own = [one.ends[end], ...spans];
+                    const rail = other.ends[end];
+                    return end
+                        ? rail.to - Math.max(...own.map(({ to }) => to))
+                        : Math.min(...own.map(({ from }) => from)) - rail.from;
+                })
+            );
+        };
         stages.push({
             joint,
             ends: [[...back], [...out]],
-            unused: [unused[0], unused[1]]
+            unused: [unusedAt(0), unusedAt(1)]
         });
-        const least = held.find(
-            ({ overlap, wanted }) => overlap < wanted - 0.05
-        );
         if (!least) return;
         const { units } = assembly.file;
         const name = labelOf(id);
@@ -148,6 +148,11 @@ export function checkSlideOverlap(
         });
     });
     return stages;
+}
+
+/** How much of it has to stay in what it slides along, in millimeters. */
+function wantedOf({ size }: Long): number {
+    return Math.min(Math.max(LEAST_OVERLAP, LEAST_SHARE * size), size);
 }
 
 /** Every driver that slides along an axis at the end of its range furthest that way. */

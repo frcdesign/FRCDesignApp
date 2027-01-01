@@ -11,7 +11,7 @@
             "shape": "plate",
             "material": "PETG",
             "thickness": 0.5,
-            "at": [0, 0, 0],
+            "at": [0, 0, 0.1875],
             "outline": [
                 [1.75, 0.0],
                 [1.735, 0.2284],

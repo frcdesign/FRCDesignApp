@@ -28,6 +28,7 @@
         "Arm/Energy Chain | Arm/Energy Chain Pulley/Energy Chain Roller": 0.023,
         "Arm/Energy Chain | Arm/Inner Stage/Energy Chain End": 0.03,
         "Arm/Energy Chain | Arm/Outer Stage/Energy Chain End": 0.03,
+        "Arm/Energy Chain | Arm/Outer Stage/Energy Chain Guide": 0.004,
         "Arm/Inner Stage/Bearing 2 | Arm/Wrist/50t Gear": 0.03,
         "Arm/Inner Stage/Left Wrist Sprocket | Arm/Wrist/Wrist Chain 1": 0.118,
         "Arm/Inner Stage/Low Profile Screw 1 | Arm/Inner Stage/Rear Bearing Block": 0.016,

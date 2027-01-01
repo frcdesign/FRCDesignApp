@@ -42,6 +42,7 @@ import {
     countsOf,
     foundOn,
     inchesOf,
+    limitsOf,
     notOkayed,
     overLimit,
     overlapsOf,
@@ -88,7 +89,7 @@ const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
     record
 }));
 
-/** What articles draw: each of `LESSON_IDS`. */
+/** What articles draw: each of `LESSON_IDS`. Those with a library robot in them have its overlaps, which it's checked for. */
 const LESSONS = [
     {
         id: "plate-lessons",
@@ -130,7 +131,8 @@ const LESSONS = [
         id: "intake-lessons",
         name: "Intakes with game pieces",
         file: "articles/models/intake-lessons/Arm With Cube.assembly.json",
-        isLesson: true as const
+        isLesson: true as const,
+        hasRobot: true as const
     },
     {
         id: "component-lessons",
@@ -148,13 +150,15 @@ const LESSONS = [
         id: "reefscape-lessons",
         name: "Reefscape's field and game pieces",
         file: "articles/models/reefscape-lessons/Scenes.assembly.json",
-        isLesson: true as const
+        isLesson: true as const,
+        hasRobot: true as const
     },
     {
         id: "climb-lessons",
         name: "Climbs",
         file: "fields/2022/Citrus 2022 On Hangar.assembly.json",
-        isLesson: true as const
+        isLesson: true as const,
+        hasRobot: true as const
     }
 ];
 
@@ -166,11 +170,10 @@ const folders = [exampleFilePath(""), partFilePath("")].map((path) =>
     dirname(inPublic(path))
 );
 
-const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
-    ...EXAMPLES,
-    ...LESSONS,
-    ...LIBRARY
-];
+const all: (Omit<DesignExample, "manifest"> & {
+    file: string;
+    hasRobot?: true;
+})[] = [...EXAMPLES, ...LESSONS, ...LIBRARY];
 /** Those that take longest first, so that none is left to finish alone. */
 const LARGEST_FIRST = all.toSorted(
     (a, b) => Number(!!b.record) - Number(!!a.record)
@@ -217,7 +220,8 @@ async function build({
     });
     const robot = loader.load(join(root, file));
     if (record) checkFloating(robot);
-    if (isCompared) compareChecks(id, robot);
+    if (isCompared && record) compareChecks(id, robot);
+    if (isCompared && isLesson) checkLesson(robot);
     if (!isDrawn) return { sources: robot.paths };
     const { files, manifest, source } = buildRobot(
         loader,
@@ -254,6 +258,15 @@ function checkFloating(robot: Assembly): void {
     );
     throw new Error(
         `${robot.file.name} has parts that touch nothing else:\n${names.join("\n")}`
+    );
+}
+
+/** An article's model shows how it's done, so nothing in it clips. */
+function checkLesson(robot: Assembly): void {
+    const overlaps = new Map(foundOn(robot)).get("overlap");
+    if (!overlaps) return;
+    throw new Error(
+        `${robot.file.name} has parts that overlap:\n${overlaps.map(({ message, state }) => `${message} (state ${state})`).join("\n")}\nFix each, or accept it with why.`
     );
 }
 
@@ -359,8 +372,13 @@ async function buildAll(library: PartLibrary, made: string): Promise<Built[]> {
                 (record || isLesson ? unchecked : checked) +
                 JSON.stringify([name, record, isLesson]);
             const kept = keptDrawn.get(id, file, drawnWith);
+            const checkedWith =
+                checked +
+                (record ? JSON.stringify([limitsOf(id), overlapsOf(id)]) : "");
             const isCompared =
-                !!record && !isDeploy && !keptChecked.get(id, file, checked);
+                (!!record || (!!isLesson && !robot.hasRobot)) &&
+                !isDeploy &&
+                !keptChecked.get(id, file, checkedWith);
             const started = Date.now();
             const done =
                 kept && !isCompared
@@ -372,7 +390,9 @@ async function buildAll(library: PartLibrary, made: string): Promise<Built[]> {
                           isCompared
                       });
             if (isCompared) {
-                keptChecked.set(id, file, checked, { sources: done.sources });
+                keptChecked.set(id, file, checkedWith, {
+                    sources: done.sources
+                });
             }
             if ("example" in done && !kept) {
                 keptDrawn.set(id, file, drawnWith, done);

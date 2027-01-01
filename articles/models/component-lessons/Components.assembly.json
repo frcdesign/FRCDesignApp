@@ -548,5 +548,13 @@
             "type": "belt",
             "around": ["Belt Small", "Belt Large"]
         }
-    }
+    },
+    "accept": [
+        {
+            "check": "overlap",
+            "parts": ["Mecanum Hub", "Mecanum Rollers"],
+            "why": "They're one wheel, in two parts so that the rollers have a color of their own",
+            "state": "e8d7db41"
+        }
+    ]
 }

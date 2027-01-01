@@ -1131,16 +1131,6 @@
     },
     "accept": [
         {
-            "check": "overlap",
-            "parts": ["Left Upright", "Left Top Belt Block"],
-            "why": "The hardstops lie flat against the tube"
-        },
-        {
-            "check": "overlap",
-            "parts": ["Right Upright", "Right Top Belt Block"],
-            "why": "The hardstops lie flat against the tube"
-        },
-        {
             "check": "uneven-pair",
             "parts": ["Left Motor", "Right Motor"],
             "why": "Only the motors' wires are off center",

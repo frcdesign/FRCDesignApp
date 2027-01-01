@@ -249,25 +249,30 @@ export function checkWindows(
     }
 }
 
-/** Each of a tube's holes, on the face it's in, in millimeters. One a window cuts is as big as the rest of its row. */
+/** Each of a tube's holes, on the face it's in, in millimeters. One a window cuts is as big as most of its row. */
 function rowsIn({ model }: Part): { at: Frame; radius: number }[] {
     const { holes } = model.geometry;
     return [...model.connectors.values()].flatMap((frames) => {
-        const radius = Math.max(
-            0,
-            ...frames.flatMap(({ origin, z }) =>
-                holes
-                    .filter(({ start, end }) =>
-                        [start, end].every((point) => {
-                            const away = sub(point, origin);
-                            const across = scale(z, dot(away, z));
-                            return norm(sub(away, across)) < ON_HOLE;
-                        })
-                    )
-                    .map((hole) => hole.radius)
-            )
-        );
-        return radius ? frames.map((at) => ({ at, radius })) : [];
+        const found = frames.map(({ origin, z }) => {
+            const there = holes.filter(({ start, end }) =>
+                [start, end].every((point) => {
+                    const away = sub(point, origin);
+                    const across = scale(z, dot(away, z));
+                    return norm(sub(away, across)) < ON_HOLE;
+                })
+            );
+            return there.length
+                ? Math.max(...there.map(({ radius }) => radius))
+                : undefined;
+        });
+        const radii = found
+            .filter((radius) => radius !== undefined)
+            .sort((a, b) => a - b);
+        const usual = radii[Math.floor(radii.length / 2)];
+        return frames.flatMap((at, i) => {
+            const radius = found[i] ?? usual;
+            return radius ? [{ at, radius }] : [];
+        });
     });
 }
 
