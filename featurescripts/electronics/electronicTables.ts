@@ -508,7 +508,7 @@ export const CONTROL_DEVICES: Device[] = [
         wireRoom: [{ name: "power", from: [42, -10, 3], to: [42 + BEND, 10, 17] }],
         decals: {
             label: { art: SPARK_FLEX_LABEL, on: { origin: [0, 25.4, 13.3], across: [-1, 0, 0], out: [0, 1, 0] } },
-            mode: { art: SPARK_FLEX_MODE, on: { origin: [23.78, 17.04, 14.4], across: [-0.5787, 0.8156, 0], out: [0.8156, 0.5787, 0] } }
+            mode: { art: SPARK_FLEX_MODE, touching: [0, 0], on: { origin: [23.78, 17.04, 14.4], across: [-0.57883, 0.81548, 0], out: [0.81548, 0.57883, 0] } }
         }
     },
     {
