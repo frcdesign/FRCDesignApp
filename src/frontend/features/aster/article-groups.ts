@@ -23,10 +23,12 @@ type ArticleGroup = (typeof GROUPS)[number];
 
 /** In the order they're listed. Those in `start` are read in theirs. */
 const GROUP_OF: Record<TopicId, ArticleGroup> = {
+    "robot-parts": "start",
     materials: "start",
     servicing: "start",
     fits: "start",
     shafts: "start",
+    motors: "start",
     architecture: "planning",
     intake: "mechanisms",
     wheels: "mechanisms",

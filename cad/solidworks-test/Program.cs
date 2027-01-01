@@ -31,11 +31,11 @@ namespace FRCDesignApp.SolidWorks
                 const id = crypto.randomUUID();
                 const text = ['ISO-10303-21;', fileKey];
                 const part = { name: 'Bearing 1/2"" hex', partNumber: 'WCP-0027', mass: 0.012 };
-                const decal = (z) => ({
+                const decal = (z, mapping = 1) => ({
                     image: btoa(`image ${z}`), point: [0, 0, z], across: [1, 0, 0], up: [0, 1, 0],
-                    width: 0.03, height: 0.02, mapping: 1
+                    width: 0.03, height: 0.02, mapping
                 });
-                const decals = JSON.stringify([decal(0.01), decal(0.5)]);
+                const decals = JSON.stringify([decal(0.01), decal(0.5), decal(0.02, 0)]);
                 const send = (message) => webview.postMessage(JSON.stringify(message));
                 send({ type: 'insert', id, fileKey, part, chunks: text.length, decalChunks: 2 });
                 [decals.slice(0, 20), decals.slice(20)].forEach((text, index) => send({ type: 'decals', id, index, text }));
@@ -114,10 +114,19 @@ namespace FRCDesignApp.SolidWorks
             passed &= Check(
                 "each part has the decal with a face to go on, with its image beside it",
                 solidworks.Decals.SequenceEqual(
-                    new[] { "abc 1.png = image 0.01, 0.03 wide, on 0.01", "def 1.png = image 0.01, 0.03 wide, on 0.01" }
+                    new[] { "abc", "def" }.SelectMany(
+                        key =>
+                            new[]
+                            {
+                                $"{key} 1.png = image 0.01, 0.03 wide, on 0.01",
+                                // A quarter turn back from the face's middle, whose up is the decal's across
+                                $"{key} 3.png = image 0.02, 0.03 wide, on 0.02, at -0.047, 0.01, turned 90"
+                            }
+                    )
                 )
             );
             passed &= Check("the assembly has all three", solidworks.Placed.Count == 3);
+            passed &= Check("no part's window is left open", solidworks.OpenParts == 0);
             passed &= Check("3D Interconnect is on again", solidworks.HasInterconnect);
             passed &= Check("the part weighs what it should", Math.Abs(solidworks.Density - 6000) < 1);
             Console.WriteLine(string.Join("\n", lines.Concat(files).Concat(solidworks.Placed)));
@@ -160,6 +169,7 @@ namespace FRCDesignApp.SolidWorks
             public List<string> Decals { get; } = new();
             public bool HasInterconnect { get; private set; } = true;
             public double Density { get; private set; } = 1000;
+            public int OpenParts { get; private set; }
 
             public FakeSolidWorks(string folder, Form window)
             {
@@ -173,7 +183,7 @@ namespace FRCDesignApp.SolidWorks
                             // The page's fourth insert is into an assembly nobody has saved
                             "GetPathName" => activeAsked == 4 ? "" : Path.Combine(folder, "Robot.SLDASM"),
                             "GetTitle" => "Robot",
-                            "AddComponent5" => Place((string)args[0], component),
+                            "AddComponents3" => new object[] { Place(((string[])args[0])[0], component) },
                             _ => null
                         },
                     typeof(IAssemblyDoc)
@@ -209,9 +219,16 @@ namespace FRCDesignApp.SolidWorks
                             case "LoadFile4":
                                 if (HasInterconnect) throw new InvalidOperationException("Linked to the STEP file");
                                 _file = File.ReadAllText((string)args[0]);
+                                OpenParts++;
                                 return Part();
                             case "OpenDoc6":
+                                OpenParts++;
                                 return Part();
+                            case "CloseDoc":
+                                OpenParts--;
+                                return null;
+                            case "DocumentVisible":
+                                throw new InvalidOperationException("Decals don't take while a part is hidden");
                             default:
                                 return null;
                         }
@@ -239,6 +256,9 @@ namespace FRCDesignApp.SolidWorks
                 string image = "";
                 double width = 0;
                 object? decalFace = null;
+                var position = new double[3];
+                int mapping = -1;
+                int decalCount = 0;
                 var decal = Fake<RenderMaterial>(
                     (method, args) =>
                     {
@@ -249,6 +269,18 @@ namespace FRCDesignApp.SolidWorks
                                 return null;
                             case "set_Width":
                                 width = (double)args[0];
+                                return null;
+                            case "set_MappingType":
+                                mapping = (int)args[0];
+                                return null;
+                            case "set_XPosition":
+                                position[0] = (double)args[0];
+                                return null;
+                            case "set_YPosition":
+                                position[1] = (double)args[0];
+                                return null;
+                            case "set_RotationAngle":
+                                position[2] = (double)args[0];
                                 return null;
                             case "AddEntity":
                                 decalFace = args[0];
@@ -275,9 +307,17 @@ namespace FRCDesignApp.SolidWorks
                                 double[] on = ((IFace2)decalFace!).GetClosestPointOn(0, 0, 0) as double[] ?? [];
                                 Decals.Add(
                                     $"{Path.GetFileName(image)} = {File.ReadAllText(image)}, {width} wide, on {on[2]}"
+                                        + (
+                                            mapping == 0
+                                                ? $", at {position[0]:0.###}, {position[1]:0.###}, turned {position[2]:0.#}"
+                                                : ""
+                                        )
                                 );
+                                decalCount++;
                                 args[1] = 1;
                                 return true;
+                            case "GetDecalsCount":
+                                return decalCount;
                             case "CreateMassProperty":
                                 return mass;
                             case "GetUserPreferenceDouble":
@@ -305,9 +345,25 @@ namespace FRCDesignApp.SolidWorks
                 );
             }
 
-            /// <summary>Level with one height, and endless.</summary>
-            private static object Face(double height) =>
-                Fake<Face2>((_, args) => new[] { (double)args[0], (double)args[1], height, 0, 0 });
+            /// <summary>
+            /// Level with one height, and endless. Its parameters are an angle on a 30 mm radius, which runs down, and meters
+            /// across.
+            /// </summary>
+            private static object Face(double height)
+            {
+                var surface = Fake<Surface>(
+                    (_, _) => new[] { 0, 0, height, 0, -0.03, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1 }
+                );
+                return Fake<Face2>(
+                    (method, args) =>
+                        method switch
+                        {
+                            "GetSurface" => surface,
+                            "GetUVBounds" => new[] { 2 * Math.PI, 3 * Math.PI, 0, 0.02 },
+                            _ => new[] { (double)args[0], (double)args[1], height, 0, 0.02 }
+                        }
+                );
+            }
         }
 
         private static T Fake<T>(Func<string, object[], object?> answer, params Type[] alsoA) =>

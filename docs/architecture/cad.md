@@ -25,6 +25,8 @@ port of the rest: no fastening, saved parts, utilities or sign-in.
   person, their files or their designs. `/solidworks` and `/fusion` say so:
   change what is recorded only with that text.
 - A decal that can't be put back never costs somebody the part.
+- SOLIDWORKS takes decals only while the part is open in a window. It says it
+  added a hidden part's, and drops them.
 - An add-in never replaces a part file it already made: somebody may have
   edited it.
 - The add-in's GUID and class name in `cad/solidworks/installer.nsi` are
@@ -60,5 +62,4 @@ port of the rest: no fastening, saved parts, utilities or sign-in.
 add-ins workflow runs the SOLIDWORKS one on Windows against a stand-in too, with
 its real web view, then installs it and loads it as SOLIDWORKS would. Neither
 program runs in CI, so try a change to an import in the program itself: on
-staging, the Staging menu inserts a part with flat and round decals. Its two
-round ones wrap in two ways in SOLIDWORKS.
+staging, the Staging menu inserts a part with flat and round decals.

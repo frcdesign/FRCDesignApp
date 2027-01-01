@@ -106,10 +106,13 @@ export function spinsOf(
             !isInOneRun([a, b])
     );
     for (const link of power.links) {
-        const { from, to, ratio, parts, teeth } = link;
+        const { from, to, ratio, parts, teeth, way } = link;
         const [a, b] = parts;
         if (a === b) meet(rotor(from), rotor(to), ratio);
-        else if (!teeth) {
+        else if (way) {
+            const other = teeth ? wayOf(b) : 1;
+            meet(rotor(from), rotor(to), ratio * way * wayOf(a) * other);
+        } else if (!teeth) {
             const run = runs.find(({ id }) => id === b)!;
             const slide = slideWay(
                 byId.get(a)!,
@@ -186,6 +189,23 @@ export function spinsOf(
         );
         const index = nodes.findIndex((node) => speeds.has(rotor(node)));
         const mover = motion.movers.at(index);
+        const moverAt = (i: number) => ({
+            index: i,
+            turns:
+                (sizeOfAmount(motion.movers[i]) * fastest) /
+                speeds.get(rotor(nodes[i]))!
+        });
+        // A belt goes past its pulleys by how far all that slide on it have
+        const also =
+            mover?.type === "slide"
+                ? nodes.flatMap((node, i) =>
+                      i > index &&
+                      speeds.has(rotor(node)) &&
+                      isSlide(rotor(node))
+                          ? [moverAt(i)]
+                          : []
+                  )
+                : [];
         const motor = motors.find(({ part }) => speeds.has(rotor(part.id)));
         const train = trains.length;
         trains.push({
@@ -194,15 +214,8 @@ export function spinsOf(
                 motorTurns:
                     Math.abs(speeds.get(rotor(motor.part.id))!) / fastest
             }),
-            ...(index >= 0 &&
-                mover && {
-                    mover: {
-                        index,
-                        turns:
-                            (sizeOfAmount(mover) * fastest) /
-                            speeds.get(rotor(nodes[index]))!
-                    }
-                })
+            ...(index >= 0 && { mover: moverAt(index) }),
+            ...(also.length && { also })
         });
         const carried = new Set(
             index < 0
@@ -412,6 +425,12 @@ export function spinsOf(
                     if (gap === undefined || first === undefined) return;
                     turnBy(rotor(id), at, first - gap, loop.wheels[i].teeth!);
                 });
+            }
+            const next = [...speeds.keys()].find((each) => !clocked.has(each));
+            if (!isMore && next) {
+                // Only a slide joins it to those
+                clocked.set(next, 0);
+                isMore = true;
             }
         }
         return clocked;
