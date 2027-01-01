@@ -2144,7 +2144,6 @@ describe("an example", () => {
             {
                 id: "reefscape",
                 name: "Reefscape robot",
-                isMadeUp: true,
                 manifest
             },
             {
@@ -2166,7 +2165,6 @@ describe("an example", () => {
             await get("/designs/reefscape")
         ).json();
         expect(design.documents).toEqual(manifest.documents);
-        expect(design.isMadeUp).toBe(true);
         expect(design.manage).toBeUndefined();
         const deleted = await as("admin").request(
             "/api/designs/reefscape",
@@ -2265,7 +2263,7 @@ describe("an example", () => {
             );
             return (await response.json<ArticleHitsOut>()).hits;
         };
-        expect(await search("Brass practice")).toMatchObject([
+        expect(await search("Brass spins")).toMatchObject([
             { topic: "2910-2025", section: "weight" }
         ]);
         expect(await search("tightening")).toContainEqual(

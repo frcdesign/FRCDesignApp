@@ -302,12 +302,6 @@ const OURS: Partial<Record<string, string>> = {
     "thrifty-elevator": join(EXAMPLES, "elevator"),
     "coral-robot": join(EXAMPLES, "coral-robot"),
     ...Object.fromEntries(
-        ["tunnel-runner", "bridge-lift", "anchor-chute"].map((id) => [
-            id,
-            join(ROOT, "src/frontend/features/aster/examples", id)
-        ])
-    ),
-    ...Object.fromEntries(
         LESSON_IDS.map((id) => [id, join(ROOT, "articles/models", id)])
     )
 };
@@ -375,6 +369,22 @@ it("has what each article points to, and an article for each check that names on
         "elevator#holding" as const
     ];
     for (const part of parts) expect(excerptOf(part)).toBeDefined();
+});
+
+it("has every small model in the one that's built for its folder", () => {
+    for (const id of LESSON_IDS) {
+        const folder = OURS[id]!;
+        const files = readdirSync(folder).filter((file) =>
+            file.endsWith(".assembly.json")
+        );
+        const inside = files.map((file) =>
+            readFileSync(join(folder, file), "utf8")
+        );
+        const alone = files.filter(
+            (file) => !inside.some((text) => text.includes(`"${file}"`))
+        );
+        expect({ id, alone }).toEqual({ id, alone: [expect.any(String)] });
+    }
 });
 
 describe("looking at one part", () => {

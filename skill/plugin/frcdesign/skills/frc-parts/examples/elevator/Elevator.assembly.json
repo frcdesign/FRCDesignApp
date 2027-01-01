@@ -17,7 +17,7 @@
         },
         "Carriage": {
             "assembly": "Carriage.assembly.json",
-            "at": [0, 0, 0.625],
+            "at": [0, 0, 0.2],
             "moves": {
                 "type": "slide",
                 "axis": "z",
@@ -32,7 +32,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [-5.27, -3.6283, 32],
+            "at": [-7.52, -3.6283, 32],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -41,7 +41,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [5.27, -3.6283, 32],
+            "at": [7.52, -3.6283, 32],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         }
@@ -72,9 +72,9 @@
             "around": [
                 "Carriage/Left Top Cable Cam.rope",
                 "Carriage/Left Top Cable Screw.rope",
-                "Second Stage/Top Pulleys/Left Pulley",
+                "Second Stage/Left Top Pulley",
                 "Base Stage/Left Clamp Base.rope",
-                "Second Stage/Bottom Pulleys/Left Pulley",
+                "Second Stage/Left Bottom Pulley",
                 "Carriage/Left Bottom Cable Screw.rope",
                 "Carriage/Left Bottom Cable Cam.rope"
             ],
@@ -117,9 +117,9 @@
             "around": [
                 "Carriage/Right Top Cable Cam.rope",
                 "Carriage/Right Top Cable Screw.rope",
-                "Second Stage/Top Pulleys/Right Pulley",
+                "Second Stage/Right Top Pulley",
                 "Base Stage/Right Clamp Base.rope",
-                "Second Stage/Bottom Pulleys/Right Pulley",
+                "Second Stage/Right Bottom Pulley",
                 "Carriage/Right Bottom Cable Screw.rope",
                 "Carriage/Right Bottom Cable Cam.rope"
             ],
@@ -151,7 +151,7 @@
         "Spring Strip": {
             "type": "spring",
             "around": ["Second Stage/Spring", "Carriage/Spring Screw"],
-            "fixedTo": ["Carriage/Spring Spacer"]
+            "fixedTo": ["Carriage/Spring Washer"]
         }
     },
     "accept": [
@@ -161,11 +161,7 @@
                 "Second Stage/Bottom Rail",
                 "Second Stage/Top Rail",
                 "Second Stage/Left Upright",
-                "Second Stage/Right Upright",
-                "Second Stage/Bottom Pulleys/Plate",
-                "Second Stage/Bottom Pulleys/Front Plate",
-                "Second Stage/Top Pulleys/Plate",
-                "Second Stage/Top Pulleys/Front Plate"
+                "Second Stage/Right Upright"
             ],
             "why": "It rides on the bearing blocks, and the chains hold it up"
         },
@@ -173,25 +169,13 @@
             "check": "tool-access",
             "parts": ["Carriage/Block Screws", "Second Stage/Left Upright"],
             "why": "They go in before the stages go together",
-            "state": "8a08fdd7"
+            "state": "cf289c5d"
         },
         {
             "check": "tool-access",
             "parts": ["Carriage/Block Screws", "Second Stage/Right Upright"],
             "why": "They go in before the stages go together",
-            "state": "176e3fb0"
-        },
-        {
-            "check": "loose-plug",
-            "parts": ["Base Stage/Left Rail Plug", "Base Stage/Bottom Rail"],
-            "why": "Its screws go through the frame and belly pan, so they're in the robot",
-            "alone": true
-        },
-        {
-            "check": "loose-plug",
-            "parts": ["Base Stage/Right Rail Plug", "Base Stage/Bottom Rail"],
-            "why": "Its screws go through the frame and belly pan, so they're in the robot",
-            "alone": true
+            "state": "19fe51c0"
         }
     ]
 }

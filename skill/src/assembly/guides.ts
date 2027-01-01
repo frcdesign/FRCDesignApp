@@ -31,7 +31,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Put the pivot's two bearings as far apart as there's room for. The further the arm hangs out past them, the more each has to take.",
             "On a lift, make the carriage and the arm's gearbox one box: sides that run from the lift's bearings out to both gearbox plates. Hold the front plate on from the front, so the gears come out with the carriage still on the lift.",
             "Clamp a pivot tube, its spacers and the arm's plates together with one long bolt down the middle. The tube takes the load, the bolt only squeezes, and one nut lets the arm off.",
-            "Drive a wide arm on both sides, or by one stiff shaft across. A thin one winds up and bends over a long span.",
+            "Drive a wide arm on both sides, or by one stiff shaft across. A thin one twists and bends over a long span.",
             "Put the biggest reduction last, so what's before it carries less. Chain suits it, with a way to take up its slack.",
             "A short chain can do without a tensioner if its sprockets are spaced for a whole, even number of links. Work that out before cutting the plates, as nothing takes up its wear.",
             "Two flanged bearings side by side on one standoff, flanges outward, make an idler for small chain from parts you already have.",

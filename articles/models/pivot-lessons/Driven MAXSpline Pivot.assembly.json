@@ -1,0 +1,435 @@
+{
+    "format": 1,
+    "name": "Driven MAXSpline Pivot",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Base Rail": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 11,
+            "at": [-5.5, 0, 0.5],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "gussets": {
+                    "face": "+z",
+                    "at": [
+                        [0.5, 0],
+                        [2, 0],
+                        [9, 0],
+                        [10.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 7.5,
+            "at": [-5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0],
+            "holes": {
+                "gusset": {
+                    "face": "+z",
+                    "at": [
+                        [0.75, 0],
+                        [2, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "plate": {
+                    "face": "+y",
+                    "at": [
+                        [4.4, -0.6],
+                        [4.4, 0.6],
+                        [6.4, -0.6],
+                        [6.4, 0.6]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5, 1.125, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Front Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5, -1, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Rail Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Left Front Gusset.rail"
+        },
+        "Left Rail Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Back Gusset.rail.back"
+        },
+        "Left Upright Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Left Front Gusset.upright"
+        },
+        "Left Upright Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Back Gusset.upright.back"
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 7.5,
+            "at": [5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "gusset": {
+                    "face": "+z",
+                    "at": [
+                        [0.75, 0],
+                        [2, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "plate": {
+                    "face": "+y",
+                    "at": [
+                        [4.4, -0.6],
+                        [4.4, 0.6],
+                        [6.4, -0.6],
+                        [6.4, 0.6]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [-1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [5, 1.125, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Front Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [-1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [5, -1, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Rail Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Right Front Gusset.rail"
+        },
+        "Right Rail Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Back Gusset.rail.back"
+        },
+        "Right Upright Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Right Front Gusset.upright"
+        },
+        "Right Upright Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Back Gusset.upright.back"
+        },
+        "Left Bearing Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [-5.5, 0, 10],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.85
+                },
+                "mount": {
+                    "at": [
+                        [-0.6, -4.6],
+                        [0.6, -4.6],
+                        [-0.6, -2.6],
+                        [0.6, -2.6]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Left Bearing Plate.mount"
+        },
+        "Left Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Upright.plate.back"
+        },
+        "Left Bearing": {
+            "partNumber": "REV-29-3295",
+            "fixedTo": ["Left Bearing Plate"],
+            "on": "Left Bearing Plate.bearing.back"
+        },
+        "Right Bearing Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [5.5, 0, 10],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.85
+                },
+                "mount": {
+                    "at": [
+                        [-0.6, -4.6],
+                        [0.6, -4.6],
+                        [-0.6, -2.6],
+                        [0.6, -2.6]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Right Bearing Plate.mount"
+        },
+        "Right Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Upright.plate.back"
+        },
+        "Right Bearing": {
+            "partNumber": "REV-29-3295",
+            "fixedTo": ["Right Bearing Plate"],
+            "on": "Right Bearing Plate.bearing.back"
+        },
+        "Turning Arm": {
+            "assembly": "Driven MAXSpline Arm.assembly.json",
+            "at": [0, 0, 10],
+            "moves": {
+                "type": "turn",
+                "axis": "x",
+                "range": [-75, 75]
+            }
+        }
+    },
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Turning Arm/Left Clamp Screws", "Left Bearing"],
+            "state": "40a34ba3",
+            "why": "They're tightened before the shaft goes in the bearings"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Turning Arm/Sprocket Screws",
+                "Right Bearing Plate",
+                "Right Bearing"
+            ],
+            "state": "9313feee",
+            "why": "They're tightened before the shaft goes in the bearings"
+        }
+    ]
+}

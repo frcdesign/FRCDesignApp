@@ -1,0 +1,734 @@
+{
+    "format": 1,
+    "name": "Spring Balanced Arm",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Base Rail": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 11,
+            "at": [-5.5, 0, 0.5],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "gussets": {
+                    "face": "+z",
+                    "at": [
+                        [0.5, 0],
+                        [2, 0],
+                        [9, 0],
+                        [10.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "rear": {
+                    "face": "-y",
+                    "at": [
+                        [4, 0],
+                        [5.5, 0],
+                        [7, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 11.5,
+            "at": [-5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0],
+            "holes": {
+                "gusset": {
+                    "face": "+z",
+                    "at": [
+                        [0.75, 0],
+                        [2, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "shaft": {
+                    "face": "+y",
+                    "at": [9, 0],
+                    "diameter": 1.5
+                },
+                "collar": {
+                    "face": "+y",
+                    "at": [
+                        [8, -0.5],
+                        [8, 0.5],
+                        [10, -0.5],
+                        [10, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5, 1.125, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Front Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5, -1, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Rail Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Left Front Gusset.rail"
+        },
+        "Left Rail Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Back Gusset.rail.back"
+        },
+        "Left Upright Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Left Front Gusset.upright"
+        },
+        "Left Upright Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Back Gusset.upright.back"
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 11.5,
+            "at": [5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "gusset": {
+                    "face": "+z",
+                    "at": [
+                        [0.75, 0],
+                        [2, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "shaft": {
+                    "face": "+y",
+                    "at": [9, 0],
+                    "diameter": 1.5
+                },
+                "collar": {
+                    "face": "+y",
+                    "at": [
+                        [8, -0.5],
+                        [8, 0.5],
+                        [10, -0.5],
+                        [10, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [-1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [5, 1.125, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Front Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [-1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [5, -1, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Rail Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Right Front Gusset.rail"
+        },
+        "Right Rail Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Back Gusset.rail.back"
+        },
+        "Right Upright Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Right Front Gusset.upright"
+        },
+        "Right Upright Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Back Gusset.upright.back"
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "REV-21-2520",
+            "length": 12.2,
+            "at": [-6.1, 0, 10],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Clamp": {
+            "partNumber": "REV-21-2581",
+            "at": [-5.75, 0, 10],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Left Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": "Left Upright.collar",
+            "at": [0, 0, 0.5]
+        },
+        "Left Clamp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Upright.collar.back"
+        },
+        "Right Clamp": {
+            "partNumber": "REV-21-2581",
+            "at": [5.75, 0, 10],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Right Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": "Right Upright.collar",
+            "at": [0, 0, 0.5]
+        },
+        "Right Clamp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Upright.collar.back"
+        },
+        "Arm": {
+            "assembly": "Sprung Arm.assembly.json",
+            "at": [0, 0, 10],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Bearing": {
+            "partNumber": "REV-29-3295",
+            "on": "Arm/Right Plate.bearing"
+        },
+        "Left Bearing": {
+            "partNumber": "REV-29-3295",
+            "on": "Arm/Left Plate.bearing.back"
+        },
+        "Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.55,
+            "bore": 1.395,
+            "length": 2.067,
+            "material": "PETG",
+            "category": "print",
+            "at": [-1.0335, 0, 10],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.55,
+            "bore": 1.395,
+            "length": 3.191,
+            "material": "PETG",
+            "category": "print",
+            "at": [1.309, 0, 10],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.55,
+            "bore": 1.395,
+            "length": 3.191,
+            "material": "PETG",
+            "category": "print",
+            "at": [-4.5, 0, 10],
+            "zAxis": [1, 0, 0]
+        },
+        "Rear Rail": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 6,
+            "at": [0, -1, 0.5],
+            "xAxis": [0, -1, 0],
+            "zAxis": [1, 0, 0],
+            "holes": {
+                "gusset": {
+                    "face": "+y",
+                    "at": [
+                        [0.75, 0],
+                        [2, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "spring": {
+                    "face": "+z",
+                    "at": [
+                        [2.8, 0],
+                        [4.3, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Top Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "corner": 0.25,
+            "outline": {
+                "wall": 0.3,
+                "links": [["base"], ["base#2", "rear#1", "rear#2"]]
+            },
+            "holes": {
+                "base": {
+                    "at": [
+                        [-1.5, 0],
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "rear": {
+                    "at": [
+                        [0, -1.75],
+                        [0, -3]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0, 1],
+            "at": [0, 0, 1]
+        },
+        "Bottom Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "corner": 0.25,
+            "outline": {
+                "wall": 0.3,
+                "links": [["base"], ["base#2", "rear#1", "rear#2"]]
+            },
+            "holes": {
+                "base": {
+                    "at": [
+                        [-1.5, 0],
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "rear": {
+                    "at": [
+                        [0, -1.75],
+                        [0, -3]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0, 1],
+            "at": [0, 0, -0.125]
+        },
+        "Base Joint Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Top Gusset.base"
+        },
+        "Base Joint Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Bottom Gusset.base.back"
+        },
+        "Rear Joint Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Top Gusset.rear"
+        },
+        "Rear Joint Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Bottom Gusset.rear.back"
+        },
+        "Right Spring Plate": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [1, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-3.8, 0.5],
+                        [-5.3, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "axle": {
+                    "at": [-4.55, 2.6],
+                    "diameter": 0.257
+                }
+            }
+        },
+        "Left Spring Plate": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-1.125, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-3.8, 0.5],
+                        [-5.3, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "axle": {
+                    "at": [-4.55, 2.6],
+                    "diameter": 0.257
+                }
+            }
+        },
+        "Spring Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Right Spring Plate.rail"
+        },
+        "Spring Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Spring Plate.rail.back"
+        },
+        "Spring Axle": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_75"
+            },
+            "on": "Right Spring Plate.axle"
+        },
+        "Spring Axle Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Left Spring Plate.axle.back"
+        },
+        "Spring Hub": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.47,
+            "bore": 0.266,
+            "length": 1.26,
+            "material": "PETG",
+            "category": "print",
+            "at": [-0.63, -4.55, 2.6],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Hub Side": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 2.1,
+            "bore": 0.266,
+            "length": 0.355,
+            "material": "PETG",
+            "category": "print",
+            "at": [-0.99, -4.55, 2.6],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Hub Side": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 2.1,
+            "bore": 0.266,
+            "length": 0.355,
+            "material": "PETG",
+            "category": "print",
+            "at": [0.635, -4.55, 2.6],
+            "zAxis": [1, 0, 0]
+        },
+        "Spring": {
+            "partNumber": "ELEV-SPRING-002",
+            "at": [0, -4.55, 2.6],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Spring Strap": {
+            "shape": "plate",
+            "thickness": 0.02,
+            "corner": 0.1,
+            "material": "steel",
+            "at": [0, -5.5, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.625, 3.1],
+                [0.625, 3.1],
+                [0.625, 10.55],
+                [-0.625, 10.55]
+            ],
+            "fixedTo": ["Spring"],
+            "holes": {
+                "end": {
+                    "at": [
+                        [0, 9.75],
+                        [0, 10.25]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Strap Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Spring Strap.end"
+        },
+        "Strap Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Arm/Tail Tube.strap"
+        }
+    },
+    "accept": [
+        {
+            "check": "overlap",
+            "parts": ["Arm/Arm Sprocket", "Shaft"],
+            "why": "The sprocket is bored out to clear it",
+            "state": "db68d604"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Arm/Arm Sprocket", "Right Spacer"],
+            "why": "The sprocket is bored out to clear it",
+            "state": "71f924df"
+        }
+    ]
+}

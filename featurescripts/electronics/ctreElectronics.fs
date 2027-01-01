@@ -424,3 +424,29 @@ export const buildCandle = function(context is Context, id is Id)
             buildPiece(context, id + name, wire[1], [[cylinder(Z_DIRECTION, wire[0], 2.64, -10.8, 0.5)]], millimeter);
         }
     };
+
+/** The CANdi, from CTRE's guide and its CAD: its label up, its CAN and power terminals toward -X and its sensors' toward +X. */
+export const buildCandi = function(context is Context, id is Id)
+    {
+        const HEIGHT = 18.3;
+        const housing = buildHousing(context, id + "housing", [28.84, 13.38], 3, HEIGHT);
+        const label = [
+                [-27, -11.3], [-1.45, -11.3], [-1.45, -11], [1.45, -11, 0, -9.55], [1.45, -11.3], [27, -11.3],
+                [27, 11.3], [1.45, 11.3], [1.45, 11], [-1.45, 11, 0, 9.55], [-1.45, 11.3], [-27, 11.3]
+            ];
+        const screws = [circle([-12.7, 0], 8), circle([12.7, 0], 8)];
+        const input = portAt([-28.84, 0, 9.3], -Y_DIRECTION, -X_DIRECTION);
+        const output = portAt([28.84, 0, 9.3], Y_DIRECTION, X_DIRECTION);
+        cutPorts(context, id + "ports", housing, [
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 1.02, HEIGHT + 1, [label]) },
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 3.302, HEIGHT + 1, mapArray([-12.7, 12.7], x => circle([x, 0], 5.08))) },
+                    { "at" : input, "solid" : portPocket(21.8, 8.45, 7) },
+                    { "at" : output, "solid" : portPocket(21.8, 8.45, 7) }
+                ]);
+        buildPiece(context, id + "label", LABEL, [[prism(Z_DIRECTION, HEIGHT - 1.2, HEIGHT - 0.25, [label])], [prism(Z_DIRECTION, HEIGHT - 2, HEIGHT, screws)]], millimeter);
+        for (var name, at in { "input" : input, "sensor" : output })
+        {
+            buildPushTerminals(context, id + (name ~ "Terminals"), at, 6, 3.5, 8.45, STANDARD_COLORS[StandardColor.LIGHTER_BLACK]);
+            buildLevers(context, id + (name ~ "Levers"), at, 6, 3.5, 8.45, 2);
+        }
+    };

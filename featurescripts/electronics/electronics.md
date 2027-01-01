@@ -10,8 +10,8 @@ Files:
 
 - `electronics.fs`: the feature.
 - `ports.fs`: Ethernet, USB, push-in terminals and pin headers, for any device that has them.
-- `limelightElectronics.fs`, `niElectronics.fs`, `ctreElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`, `sensorElectronics.fs`, `networkElectronics.fs`: a
-  function for each device, building it from its dimensions with `elevatorBlocks/blockShapes.fs`.
+- `limelightElectronics.fs`, `niElectronics.fs`, `ctreElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`, `sensorElectronics.fs`, `networkElectronics.fs`,
+  `thriftyElectronics.fs`: a function for each device, building it from its dimensions with `elevatorBlocks/blockShapes.fs`.
 - `electronicTables.ts`: the devices and their properties. It generates `electronicTables.gen.fs` and FRCDesign's
   manifest (`electronics.gen.json`), and each decal's PNG.
 - `lib/`: the outlines the decals are drawn from.
@@ -74,6 +74,10 @@ messages of its own.
 | WCP ThroughBore | WCP ThroughBore Powered by CANcoder (1/2" Hex) | WCP | WCP-1655 | 26.5 g, assumed | WCP's drawing and STEP file, from [its page](https://wcproducts.com/products/wcp-1655) |
 | Pigeon 2.0 | Pigeon 2.0 IMU | WCP | WCP-1521 | 30 g | [CTRE's guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) |
 | Talon FXS | Talon FXS Motor Controller | WCP | WCP-1692 | 136 g, with its mounting plate | CTRE's guide, and WCP's STEP file |
+| SPARK Flex | SPARK Flex Brushless Motor Controller | REV | REV-11-2159 | 142 g, with its wires | REV's drawing and CAD of it on a NEO Vortex, from [its page](https://www.revrobotics.com/rev-11-2159/) |
+| Thrifty Nova | Thrifty Nova Brushless Motor Controller | The Thrifty Bot | TTB-0100 | 0.225 lb | FRCDesignLib's CAD, and The Thrifty Bot's drawing and pictures |
+| Servo Hub | Servo Hub | REV | REV-11-1855 | 44 g | REV's STEP file, from [its page](https://www.revrobotics.com/rev-11-1855/) |
+| CANdi | CANdi CAN Digital Input Device | WCP | WCP-1698 | 28.1 g, without its wires | FRCDesignLib's CAD, and [CTRE's guide](https://ctre.download/files/user-manual/CANdi%20User%27s%20Guide.pdf) |
 | CANcoder | CANcoder Magnetic Encoder | WCP | WCP-1484 | 32 g, with its wires and magnet | WCP's STEP file, from [its page](https://wcproducts.com/products/wcp-1484) |
 | Magnetic Limit Switch, Limit Switch Magnet | Magnetic Limit Switch, Magnetic Limit Switch Magnet | REV | REV-31-1462 | 7 g and 1.4 g, assumed | REV's drawing and STEP file, from [its page](https://www.revrobotics.com/rev-31-1462/) |
 | Encoder Magnet 1/4 x 1/2 in, Encoder Magnet 6 x 2.5 mm, Encoder Ring Magnet | The same, with their sizes | WCP | WCP-0156, WCP-0035, WCP-0030 | 3 g, 0.53 g and 4.5 g, from their volumes | Their names in WCP's store |
@@ -182,5 +186,11 @@ number, so a robot's parts list counts it twice for a pair.
 - The AndyMark Power Distribution has a breaker in each slot too. Its lettering is left out, as its CAD has none and no picture was found. Its material and colors are assumed.
 - The CANdle's wires to its lights share one mate connector, as which carries what wasn't found.
 - The Orange Pi 5 case is the one with its Zinc-V outside and no vents. It's printed, so it can still be made though Redux is closing.
+- The CANdi is 0.72 in tall, as its guide's drawing and the CAD have it. The guide's table says 0.83 in.
+- The Thrifty Nova's wires are cut short: they come 150 mm long. Its lettering is drawn from pictures, so it may be a little out
+  of place, and its two #6 screws' holes are drawn but not marked as holes.
+- The SPARK Flex is the one that stands by itself. A NEO Vortex with one docked on it isn't a device here. Its label is drawn a
+  little small, to stay on the flat it's on.
+- The Servo Hub's two RS-485 ports and its servo ports have no mate connectors.
 - Left out: breakers and fuses in the other devices' slots, wires past their first few millimeters, and most of the battery's small print.
   The SPARK MAX's data port is open, without its plug.

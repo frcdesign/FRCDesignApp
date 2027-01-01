@@ -22,8 +22,8 @@ export interface LibraryRobot {
 }
 
 export const LIBRARY_ROBOTS = [
-    chillOut2025,
     jackInTheBot2025,
     citrus2023,
-    citrus2022
+    citrus2022,
+    chillOut2025
 ] satisfies LibraryRobot[] as LibraryRobot[];

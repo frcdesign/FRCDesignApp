@@ -42,6 +42,14 @@ const MEASURED: Record<string, Measured> = {
     radio: { low: [-57.57, -27, 0], high: [59.67, 27, 30] },
     // werma-206-x00-00.pdf
     signalLight: { low: [-28.5, -28.5, -34], high: [28.5, 28.5, 53] },
+    // REV's model of it on a NEO Vortex, its wires cut short
+    sparkFlex: { low: [-30, -25.4, 0], high: [41.5, 25.4, 28.2], diameter: 4.039, holes: [[-25.4, 0], [25.4, 0], ...corners(17.96, 17.96)] },
+    // FRCDesignLib's CAD and The Thrifty Bot's drawing, its wires cut short
+    thriftyNova: { low: [-40.5, -27.28, 0], high: [40.25, 27.28, 21.76], diameter: 4.039, holes: [[-12.6, 1.86], [12.8, 1.86]] },
+    // REV-11-1855.STEP
+    servoHub: { low: [-23.81, -45.07, 0], high: [23.81, 42.86, 18.22], diameter: 5, holes: corners(19.05, 38.1) },
+    // FRCDesignLib's CAD and CTRE's guide, its levers standing out
+    candi: { low: [-30.84, -13.38, 0], high: [30.84, 13.38, 18.3], diameter: 3.302, holes: [[-12.7, 0], [12.7, 0]] },
     // WCP-1692.step, with its mounting plate
     talonFxs: {
         low: [-57.15, -18.16, 0],
