@@ -16,12 +16,11 @@ import {
     CaretRightIcon,
     CrosshairIcon
 } from "@phosphor-icons/react";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { CommentView } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { useIsTouchscreen } from "../../../lib/layout";
-import { showErrorToast } from "../../../lib/notifications";
 import {
     FontWeight,
     IconSize,
@@ -34,6 +33,7 @@ import { EMPTY_DRAFT } from "../plate-draft";
 import { plateSummary } from "../plate-summary";
 import { tagName } from "../tag-name";
 import type { PlateReviewState } from "../use-plate-review";
+import { CommentFailed } from "./comment-failed";
 import { CommentInput } from "./comment-input";
 
 interface PlateCommentProps {
@@ -56,6 +56,7 @@ export function PlateComment(props: PlateCommentProps): ReactNode {
     const { text, tagged } = draft;
     const isTouchscreen = useIsTouchscreen();
     const inputRef = useRef<HTMLTextAreaElement>(null);
+    const [hasFailed, setHasFailed] = useState(false);
     const total = plates.length;
     const isFirst = index === 0;
     const isLast = index === total - 1;
@@ -71,6 +72,7 @@ export function PlateComment(props: PlateCommentProps): ReactNode {
         if (!text.trim() || !comments) return;
         // Cleared at once, so that the next can be opened while it's sent
         onDraft(() => EMPTY_DRAFT);
+        setHasFailed(false);
         const isPinned = tagged.length > 0 && names[0] !== undefined;
         try {
             await comments.add({
@@ -84,7 +86,7 @@ export function PlateComment(props: PlateCommentProps): ReactNode {
             });
         } catch (error) {
             console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
+            setHasFailed(true);
             // Ahead of anything written since
             onDraft((since) => ({
                 text: [text, since.text].filter(Boolean).join("\n"),
@@ -204,6 +206,7 @@ export function PlateComment(props: PlateCommentProps): ReactNode {
                         onSubmit={submit}
                         onQuit={close}
                     />
+                    {hasFailed && <CommentFailed />}
                     <Group justify="space-between" wrap="nowrap">
                         <Text size="xs" c={StatusColor.DIMMED}>
                             {!isTouchscreen && m.plateReviewKeys()}

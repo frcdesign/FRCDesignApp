@@ -1708,6 +1708,48 @@ describe("articles", () => {
         expect(screen.queryByText("1 to review")).toBeNull();
     });
 
+    it("say beside the marks that one wasn't saved, or that none were read", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        let reviews = Promise.reject<unknown>(new Error("Down"));
+        mocks.apiGet.mockImplementation((path) =>
+            path === "/articles/reviews"
+                ? reviews
+                : new Promise(() => undefined)
+        );
+        mocks.apiPut.mockRejectedValue(new Error("Down"));
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
+            client(true, AccessLevel.ADMIN)
+        );
+        await screen.findByText("Failed to load marks.");
+        reviews = Promise.resolve({
+            reviews: { "arm-pivot": [{ id: "intro" }] }
+        });
+        await userEvent.click(screen.getByText("Retry"));
+        await userEvent.click(await screen.findByText("Whole article"));
+        await userEvent.click(await screen.findByText("Needs small changes"));
+        await screen.findByText("Failed to save the mark.");
+        expect(screen.queryByText("Failed to load marks.")).toBeNull();
+    });
+
+    it("keep a comment that isn't saved, and say so beside it", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        mocks.apiPost.mockRejectedValue(new Error("Down"));
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
+            client(true, AccessLevel.ADMIN)
+        );
+        fireEvent.click(screen.getAllByTitle("Comment")[0]);
+        const input = screen.getByPlaceholderText(
+            "What do you want to change or ask?"
+        );
+        await userEvent.type(input, "Too long{Enter}");
+        await screen.findByText("Failed to save the comment.");
+        expect(input).toHaveProperty("value", "Too long");
+        expect(screen.queryByText("No comments yet")).toBeNull();
+    });
+
     it("keep a comment that isn't sent, and one started while another is", async () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const article = ARTICLES["arm-pivot"]!;

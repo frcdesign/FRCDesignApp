@@ -5,7 +5,6 @@ import {
     Box,
     Button,
     Card,
-    Center,
     Divider,
     Group,
     Image,
@@ -15,11 +14,7 @@ import {
     Text,
     Tooltip
 } from "@mantine/core";
-import {
-    ArrowClockwiseIcon,
-    GitBranchIcon,
-    LinkBreakIcon
-} from "@phosphor-icons/react";
+import { GitBranchIcon, LinkBreakIcon } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
     needsReply,
@@ -28,11 +23,8 @@ import {
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type { ScenePart } from "../../../../../skill/src/assembly/scene.ts";
-import { Callout, CalloutButton } from "../../../components/callout";
 import { formatShortTimeAgo, formatTimeAgo } from "../../../lib/format-time";
 import { useIsPhone } from "../../../lib/layout";
-import { showErrorToast } from "../../../lib/notifications";
-import { Status } from "../../../lib/status";
 import {
     CATEGORY_COLOR,
     FontWeight,
@@ -43,15 +35,11 @@ import { m } from "../../../paraglide/messages";
 import { tagName } from "../tag-name";
 import { commentTypeName } from "../comment-type-name";
 import { useHover } from "../hovering";
-import {
-    type CommentReply,
-    type CommentStore,
-    isGone,
-    type Unread
-} from "../comments";
+import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
 import { useCommentDraft } from "../use-comment-draft";
 import { useWordCards } from "../word-cards";
+import { CommentFailed, UnreadNotice } from "./comment-failed";
 import { CommentInput } from "./comment-input";
 import styles from "./comments-list.module.css";
 import { ViewerMenu } from "./viewer-menu";
@@ -75,11 +63,14 @@ interface CommentsListProps {
     /** What a comment is about, where that isn't parts. */
     aboutOf?: (comment: PlacedComment) => string | undefined;
     versions?: VersionsShown;
+    /** Whether a change made from elsewhere, such as its menu, wasn't saved. */
+    hasFailed?: boolean;
 }
 
 export function CommentsList(props: CommentsListProps): ReactNode {
     const { store, parts, active, isHighlighted, versions } = props;
     const { onShow, onShowParts, onMenu, menuItems, aboutOf } = props;
+    const { hasFailed } = props;
     const isPhone = useIsPhone();
     const withCards = useWordCards();
     const hover = useHover();
@@ -191,7 +182,19 @@ export function CommentsList(props: CommentsListProps): ReactNode {
 
     return (
         <Stack gap={0}>
-            {store.unread && <UnreadComments {...store.unread} />}
+            {hasFailed && (
+                <Box p="sm">
+                    <CommentFailed />
+                </Box>
+            )}
+            {store.unread && (
+                <Stack p="sm">
+                    <UnreadNotice
+                        {...store.unread}
+                        text={m.assemblyViewerCommentsFailed()}
+                    />
+                </Stack>
+            )}
             {store.comments.length === 0 && !store.unread && (
                 <Text c={StatusColor.DIMMED} m="sm">
                     {m.assemblyViewerNoComments()}
@@ -208,34 +211,6 @@ export function CommentsList(props: CommentsListProps): ReactNode {
             )}
             {resolved.map((comment) => rowOf(comment))}
         </Stack>
-    );
-}
-
-function UnreadComments(props: Unread): ReactNode {
-    const { isFailed, retry } = props;
-    if (!isFailed) {
-        return (
-            <Center p="md">
-                <Loader />
-            </Center>
-        );
-    }
-    return (
-        <Box p="sm">
-            <Callout
-                status={Status.ERROR}
-                text={m.assemblyViewerCommentsFailed()}
-                action={
-                    <CalloutButton
-                        status={Status.ERROR}
-                        icon={<ArrowClockwiseIcon />}
-                        onClick={retry}
-                    >
-                        {m.asterRetry()}
-                    </CalloutButton>
-                }
-            />
-        </Box>
     );
 }
 
@@ -260,6 +235,7 @@ export function Thread(props: ThreadProps): ReactNode {
     const { store, parts, comment, onShowParts, versions, onClose } = props;
     const [text, setText] = useCommentDraft(comment.id, "");
     const [isSending, setIsSending] = useState(false);
+    const [hasFailed, setHasFailed] = useState(false);
     const inputRef = useRef<HTMLTextAreaElement>(null);
     const isOpen = comment.status === "open";
     const [{ version }] = comment.messages;
@@ -277,6 +253,7 @@ export function Thread(props: ThreadProps): ReactNode {
     };
     const send = async (reply: CommentReply) => {
         setIsSending(true);
+        setHasFailed(false);
         try {
             await store.reply(comment, {
                 ...reply,
@@ -285,7 +262,7 @@ export function Thread(props: ThreadProps): ReactNode {
             setText("");
         } catch (error) {
             console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
+            setHasFailed(true);
         } finally {
             setIsSending(false);
         }
@@ -388,6 +365,7 @@ export function Thread(props: ThreadProps): ReactNode {
                 }}
                 onQuit={onClose ?? (() => inputRef.current?.blur())}
             />
+            {hasFailed && <CommentFailed />}
             <Group gap="xs">
                 <Button
                     size="compact-sm"
