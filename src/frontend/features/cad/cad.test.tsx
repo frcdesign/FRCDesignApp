@@ -311,7 +311,7 @@ describe("cadDecals", () => {
             up: close([0, 0, 1]),
             width: expect.closeTo(0.03 * (Math.PI / 2), 5) as number,
             height: expect.closeTo(0.01, 5) as number,
-            mapping: SolidworksMapping.CYLINDRICAL
+            mapping: SolidworksMapping.SURFACE
         });
     });
 
