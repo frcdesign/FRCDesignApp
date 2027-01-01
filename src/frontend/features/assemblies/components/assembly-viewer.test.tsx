@@ -1984,37 +1984,79 @@ describe("a view of some of it", () => {
         expect(drawn("real", false).tints!.size).toBe(0);
     });
 
-    it("is an example on a robot with what's near its parts, unless that covers them", () => {
-        const at = (x: number, y: number, z: number) => ({
-            start: [1, 0, 0, 0, 1, 0, 0, 0, 1, x, y, z]
-        });
-        const [part] = rigged.parts;
-        const scene = {
-            ...rigged,
-            poses: ["start"],
-            models: [
-                {
-                    ...rigged.models[0],
+    describe("on a robot", () => {
+        type Side = [name: string, category: string, size: Vec3];
+        const GEAR: Side = ["40T Gear", "cots", [0.05, 0.05, 0.01]];
+        const PINION: Side = ["12T Pinion", "cots", [0.02, 0.02, 0.01]];
+        const MOTOR: Side = ["Kraken X60 Motor", "cots", [0.06, 0.06, 0.1]];
+        const SHAFT: Side = ["Shaft.step", "stock", [0.013, 0.013, 0.2]];
+        const BEARING: Side = ["Bearing", "cots", [0.028, 0.028, 0.008]];
+        const TUBE: Side = ["2x1 Tube", "stock", [0.05, 0.3, 0.025]];
+        const CAMERA: Side = ["Limelight 4", "cots", [0.08, 0.05, 0.03]];
+        const realOn = (
+            placed: Record<string, [Side, Vec3]>,
+            from: Vec3,
+            isOnRobot = true
+        ) => {
+            const parts = Object.entries(placed);
+            const scene = {
+                ...rigged,
+                poses: ["start"],
+                models: parts.map(([, [[name, , size]]]) => ({
+                    name,
                     bounds: [
-                        [-0.05, -0.05, -0.05],
-                        [0.05, 0.05, 0.05]
+                        size.map((side) => -side / 2),
+                        size.map((side) => side / 2)
                     ]
-                }
-            ],
-            parts: [
-                { ...part, id: "Pulley", model: 0, placed: at(0, 0, 0) },
-                { ...part, id: "Before", model: 0, placed: at(0.1, 0, 0) },
-                { ...part, id: "Behind", model: 0, placed: at(-0.1, 0, 0) },
-                { ...part, id: "Far", model: 0, placed: at(-2, 0, 0) }
-            ]
-        } as unknown as AssemblyScene;
-        const example = { parts: ["Pulley"], from: [1, 0, 0] as Vec3 };
-        const hidden = (isOnRobot: boolean) => [
-            ...focusOnExample(scene, { ...example, isOnRobot }, String).shown
-                .hidden
-        ];
-        expect(hidden(true)).toEqual(["Before", "Far"]);
-        expect(hidden(false)).toEqual(["Before", "Behind", "Far"]);
+                })),
+                parts: parts.map(([id, [[, category], at]], model) => ({
+                    id,
+                    entry: id,
+                    category,
+                    model,
+                    placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, ...at] }
+                }))
+            } as unknown as AssemblyScene;
+            const { hidden } = focusOnExample(
+                scene,
+                { parts: ["Gear"], from, isOnRobot },
+                String
+            ).shown;
+            return parts.flatMap(([id]) => (hidden.has(id) ? [] : [id]));
+        };
+        const gearbox: Record<string, [Side, Vec3]> = {
+            Gear: [GEAR, [0, 0, 0]],
+            Pinion: [PINION, [0.035, 0, 0]],
+            Motor: [MOTOR, [0.062, 0, -0.055]],
+            Shaft: [SHAFT, [0, 0, 0.05]],
+            Bearing: [BEARING, [0, 0, 0.03]]
+        };
+
+        it("is the whole mechanism its parts are in, and not what's only close", () => {
+            const placed = {
+                ...gearbox,
+                Tube: [TUBE, [-0.055, 0, 0]],
+                Camera: [CAMERA, [0, 0.055, 0]],
+                // Nearer than the boxes around them, but round
+                "Other Gear": [GEAR, [-0.04, -0.04, 0]],
+                "Loose Bearing": [BEARING, [-0.03, -0.06, 0]]
+            } as typeof gearbox;
+            const real = Object.keys(gearbox);
+            expect(realOn(placed, [0, 1, 0])).toEqual(real);
+            expect(realOn(placed, [0, 1, 0], false)).toEqual(["Gear"]);
+        });
+
+        it("leaves out what of it would cover its parts", () => {
+            const real = realOn(gearbox, [0.9, 0, -1]);
+            expect(real).not.toContain("Motor");
+            expect(real).toContain("Bearing");
+        });
+
+        it("goes past its parts' sub-assembly only to what touches them", () => {
+            const { Gear, Pinion, Motor } = gearbox;
+            const placed = { Gear, "Arm/Pinion": Pinion, "Arm/Motor": Motor };
+            expect(realOn(placed, [0, 1, 0])).toEqual(["Gear", "Arm/Pinion"]);
+        });
     });
 
     it("is an article's plates from square on, with all of them in the picture", () => {
