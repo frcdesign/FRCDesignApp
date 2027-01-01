@@ -21,6 +21,10 @@ import { withPreviewWorkflows } from "./lib/preview-workflows/runner";
 import { withStagingReads } from "./lib/staging-reads";
 import { recordOnshapeRequest } from "./lib/telemetry";
 import { refreshFirstTeams } from "./features/teams/first-teams";
+import { getDb } from "./db/client";
+import { deleteOldReports } from "./features/feedback/kept-reports";
+import { keepLogs } from "./features/server-logs/keep-logs";
+import { deleteOldLogs } from "./features/server-logs/store";
 
 setOnshapeEmulator(
     emulatesOnshape(toEnvironmentKind(env.ENVIRONMENT))
@@ -29,6 +33,8 @@ setOnshapeEmulator(
 );
 
 setOnshapeObserver((request) => recordOnshapeRequest(env, request));
+
+keepLogs(env.DB, console);
 
 const app = createApp(productionAuth);
 
@@ -39,5 +45,7 @@ export default {
     scheduled: (_controller, env, ctx) => {
         ctx.waitUntil(refreshFirstTeams(env));
         ctx.waitUntil(deleteStaleTransfers(env.BLOB));
+        ctx.waitUntil(deleteOldReports(getDb(env.DB)));
+        ctx.waitUntil(deleteOldLogs(getDb(env.DB)));
     }
 } satisfies ExportedHandler<AppBindings>;

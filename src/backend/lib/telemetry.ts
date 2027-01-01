@@ -35,6 +35,7 @@ export type Feature =
     | "insert-location"
     | "library"
     | "load"
+    | "logs"
     | "mass-analysis"
     | "performance"
     | "push"
@@ -130,7 +131,7 @@ class RequestScope {
 
     constructor(
         private readonly env: TelemetryEnv,
-        private readonly origin: Origin
+        readonly origin: Origin
     ) {}
 
     record(request: OnshapeRequest): void {
@@ -177,6 +178,11 @@ class RequestScope {
 }
 
 const scopes = new AsyncLocalStorage<RequestScope>();
+
+/** What is running just now; undefined outside a route and a workflow. */
+export function currentOrigin(): Origin | undefined {
+    return scopes.getStore()?.origin;
+}
 
 /** Wraps a callback so its Onshape requests count against the scope it was wrapped in. */
 export type BindScope = <Args extends unknown[], T>(

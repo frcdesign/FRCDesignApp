@@ -1565,9 +1565,16 @@ describe("an AI agent", () => {
             const { result } = await (
                 await call("key", "tools/list")
             ).json<{ result: { tools: { name: string }[] } }>();
-            expect(result.tools.map(({ name }) => name)).toContain(
-                "check_change"
-            );
+            const names = result.tools.map(({ name }) => name);
+            expect(names).toContain("check_change");
+            expect(names).not.toContain("read_reports");
+            expect(names).not.toContain("read_logs");
+            for (const name of ["read_reports", "read_logs"]) {
+                expect(await use("key", name, {})).toMatchObject({
+                    isError: true,
+                    text: expect.stringContaining("Only an admin") as string
+                });
+            }
             const started = await ask(
                 "key",
                 "agent/mcp",

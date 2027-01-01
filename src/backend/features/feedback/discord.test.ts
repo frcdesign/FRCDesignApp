@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FeedbackCategory, FeedbackSource, FeedbackTopic } from "./contract";
-import { buildReportMessage, postToDiscord, type Report } from "./discord";
+import { buildReportMessage, postToDiscord } from "./discord";
+import type { Report } from "./report";
 
 const WEBHOOK = "https://discord.com/api/webhooks/1/token";
 

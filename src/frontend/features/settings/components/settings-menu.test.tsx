@@ -45,7 +45,8 @@ vi.mock("../../aster/navigation", () => ({
     useIsAster: () => false
 }));
 vi.mock("../../dashboard/dashboard-nav", () => ({
-    useIsDashboard: () => false
+    useIsDashboard: () => false,
+    REPORTS_URL: "/dashboard/reports"
 }));
 // No router here: the shown library is the test's, and the override is real.
 vi.mock("../../../lib/library", async (importOriginal) => {
@@ -133,6 +134,7 @@ describe("the admin settings", () => {
         await user.click(screen.getByLabelText("Settings for"));
         await user.click(screen.getByRole("option", { name: "FRCDesignApp" }));
         expect(screen.queryByText("Outdated documents")).toBeNull();
+        expect(screen.getByText("Open reports")).toBeTruthy();
         expect(
             screen.getByRole("button", { name: "Open testbench" })
         ).toBeTruthy();
@@ -163,6 +165,7 @@ describe("the admin settings", () => {
         renderSettings(OWNER_EVERYWHERE, AccessLevel.USER);
 
         expect(valueOf("Access level")).toBe("User");
+        expect(screen.queryByText("Open reports")).toBeNull();
         expect(screen.queryByLabelText("Settings for")).toBeNull();
     });
 

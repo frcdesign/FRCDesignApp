@@ -1,9 +1,8 @@
 /** The example robots, which `scripts/aster-examples.ts` puts among the app's static files. */
 import { fetchAsset, readJsonAsset } from "../../lib/assets";
 import type { AppContext } from "../../lib/context";
-import { AccessLevel, isWithinAccessLevel } from "../auth/access-level";
+import { isAppAdmin } from "../auth/guards";
 import { isSignedIn } from "../auth/request-auth";
-import { DEFAULT_LIBRARY } from "../library/library-id";
 import { getRequiredParam } from "../teams/guards";
 import {
     exampleFilePath,
@@ -54,9 +53,8 @@ export function toExampleSummary(example: DesignExample): DesignSummary {
 }
 
 /** The owner and the main library's admins, since an example has no team. */
-export async function canCommentOnExamples(c: AppContext): Promise<boolean> {
-    const level = await c.var.getAccessLevel(DEFAULT_LIBRARY);
-    return isWithinAccessLevel(AccessLevel.ADMIN, level);
+export function canCommentOnExamples(c: AppContext): Promise<boolean> {
+    return isAppAdmin(c);
 }
 
 export async function toExampleOut(
