@@ -6,8 +6,15 @@
  */
 import { fork } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import {
+    existsSync,
+    mkdirSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync
+} from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
 import type { PartLibrary } from "../skill/src/library.ts";
@@ -15,9 +22,11 @@ import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
 import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/build-robot.ts";
+import { check, uncheckedReport } from "../skill/src/assembly/checks.ts";
 import { ModelCache } from "../skill/src/assembly/model-cache.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import { worldOf } from "../skill/src/assembly/world.ts";
+import { type Built, hashOfCode, KeptRobots } from "./aster-kept.ts";
 import {
     commonParts,
     filesOf,
@@ -133,18 +142,45 @@ const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
     ...LESSONS,
     ...LIBRARY
 ];
+/** Those that take longest first, so that none is left to finish alone. */
+const LARGEST_FIRST = all.toSorted(
+    (a, b) => Number(!!b.record) - Number(!!a.record)
+);
 
-interface Built {
-    example: DesignExample;
-    /** The library's parts in it. */
-    parts: LibraryChoice[];
-}
+/** A deploy doesn't compare what the checks find, as its pull request did, and two that each pass can't stop it together. */
+const isDeploy =
+    !!process.env.GITHUB_ACTIONS &&
+    process.env.GITHUB_EVENT_NAME !== "pull_request";
+
+/** Every robot and prebuilt part takes about 2 GB. */
+const MOST_PART_BYTES = 5e9;
 
 /** Holds the parts built for one robot, for the others and for the next build. */
 const keptParts = (made: string) =>
-    ModelCache.in(join(root, ".aster-parts"), made);
+    ModelCache.in(join(root, ".aster-parts"), made, MOST_PART_BYTES);
 
-async function build(id: string, made: string): Promise<Built> {
+const keptDrawn = new KeptRobots<Built>(root, "drawn", ({ files }) =>
+    files.every((hash) => existsSync(inPublic(exampleFilePath(hash))))
+);
+const keptChecked = new KeptRobots<{ sources: string[] }>(root, "checked");
+
+/** What of a robot isn't as it was last built. */
+interface RobotTask {
+    robot: string;
+    made: string;
+    isDrawn: boolean;
+    isCompared: boolean;
+}
+
+/** What it read, and what it drew if it was to. */
+type RobotDone = { sources: string[] } | Built;
+
+async function build({
+    robot: id,
+    made,
+    isDrawn,
+    isCompared
+}: RobotTask): Promise<RobotDone> {
     const { name, file, record, isLesson } = all.find(
         (each) => each.id === id
     )!;
@@ -153,46 +189,52 @@ async function build(id: string, made: string): Promise<Built> {
         cache: keptParts(made)
     });
     const robot = loader.load(join(root, file));
-    if (record) checkImport(id, robot);
-    const { files, manifest, source } = buildRobot(loader, join(root, file), {
-        isChecked: !record && !isLesson
-    });
+    if (record) checkFloating(robot);
+    if (isCompared) compareChecks(id, robot);
+    if (!isDrawn) return { sources: robot.paths };
+    const { files, manifest, source } = buildRobot(
+        loader,
+        join(root, file),
+        record || isLesson ? uncheckedReport : check
+    );
     const sources = new Set(Object.values(source.files));
-    for (const [hash, bytes] of files) {
-        if (sources.has(hash)) continue;
+    const drawn = [...files].filter(([hash]) => !sources.has(hash));
+    for (const [hash, bytes] of drawn) {
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
     return {
         example: { id, name, record, isLesson, manifest },
         parts: robot.parts.flatMap(({ model: { part, choices } }) =>
             part && choices ? [{ part, choices }] : []
-        )
+        ),
+        files: drawn.map(([hash]) => hash),
+        sources: robot.paths
     };
 }
 
-/** Parts that touch nothing mean an import left out what's between, and more for the checks to find means something moved. Visitors see no checks on these, so it stops here. */
-function checkImport(id: string, robot: Assembly): void {
+/** Parts that touch nothing mean an import left out what's between. Visitors see no checks on these, so it stops here. */
+function checkFloating(robot: Assembly): void {
     const at = robot.placed("start");
     const floating = floatingIn(
         robot.parts.map((part, i) => worldOf(part, at[i])),
         robot.runs
     );
-    if (floating.length) {
-        const names = floating.map((group) =>
-            group.map(({ part }) => part.id).join(", ")
-        );
-        throw new Error(
-            `${robot.file.name} has parts that touch nothing else:\n${names.join("\n")}`
-        );
-    }
+    if (!floating.length) return;
+    const names = floating.map((group) =>
+        group.map(({ part }) => part.id).join(", ")
+    );
+    throw new Error(
+        `${robot.file.name} has parts that touch nothing else:\n${names.join("\n")}`
+    );
+}
+
+/** More for the checks to find than before means something moved. */
+function compareChecks(id: string, robot: Assembly): void {
     const more = overLimit(id, countsOf(foundOn(robot)));
     if (!more.length) return;
-    const message = `The checks find more than before:\n${more.join("\n")}\nList them with "npx tsx scripts/aster-check.ts ${id}". Fix what's wrong, or if they're right, keep them with --save.`;
-    // Two changes that each pass can't stop a deploy together
-    if (process.env.GITHUB_EVENT_NAME === "pull_request") {
-        throw new Error(message);
-    }
-    console.warn(message);
+    throw new Error(
+        `The checks find more than before:\n${more.join("\n")}\nList them with "npx tsx scripts/aster-check.ts ${id}". Fix what's wrong, or if they're right, keep them with --save.`
+    );
 }
 
 async function buildParts(
@@ -221,9 +263,7 @@ async function buildParts(
     return parts;
 }
 
-type Task =
-    | { robot: string; made: string }
-    | { parts: Record<string, LibraryChoice>; made: string };
+type Task = RobotTask | { parts: Record<string, LibraryChoice>; made: string };
 
 /** Does it in a process of its own, since one robot alone takes minutes. */
 function apart<T>(task: Task): Promise<T> {
@@ -248,16 +288,95 @@ function apart<T>(task: Task): Promise<T> {
 /** A robot takes over 3 GB, and CI's runners have 16. */
 const AT_ONCE = 3;
 
-async function buildAll(made: string): Promise<Built[]> {
+/** All that decides what's drawn of a robot besides its files: the code, and the library. */
+async function whatDraws(library: PartLibrary) {
+    const { files, parts } = library;
+    const code = (reportOn: string) =>
+        hashOfCode(
+            root,
+            `export { buildRobot } from "skill/src/assembly/build-robot.ts";
+            export { Loader } from "skill/src/assembly/load.ts";
+            export { ${reportOn} } from "skill/src/assembly/checks.ts";`
+        );
+    return {
+        unchecked:
+            (await code("uncheckedReport")) + JSON.stringify([files, parts]),
+        checked: (await code("check")) + JSON.stringify(library)
+    };
+}
+
+async function buildAll(library: PartLibrary, made: string): Promise<Built[]> {
+    const { checked, unchecked } = await whatDraws(library);
     const robots: Built[] = [];
-    const left = all.entries();
+    const left = LARGEST_FIRST.values();
     const work = async () => {
-        for (const [i, { id }] of left) {
-            robots[i] = await apart({ robot: id, made });
+        for (const robot of left) {
+            const { id, file, name, record, isLesson } = robot;
+            const drawnWith =
+                (record || isLesson ? unchecked : checked) +
+                JSON.stringify([name, record, isLesson]);
+            const kept = keptDrawn.get(id, file, drawnWith);
+            const isCompared =
+                !!record && !isDeploy && !keptChecked.get(id, file, checked);
+            const started = Date.now();
+            const done =
+                kept && !isCompared
+                    ? kept
+                    : await apart<RobotDone>({
+                          robot: id,
+                          made,
+                          isDrawn: !kept,
+                          isCompared
+                      });
+            if (isCompared) {
+                keptChecked.set(id, file, checked, { sources: done.sources });
+            }
+            if ("example" in done && !kept) {
+                keptDrawn.set(id, file, drawnWith, done);
+            }
+            robots[all.indexOf(robot)] = kept ?? (done as Built);
+            const took = Math.round((Date.now() - started) / 1000);
+            console.log(
+                done === kept ? `Kept ${id}` : `Built ${id} in ${took} s`
+            );
         }
     };
     await Promise.all(Array.from({ length: AT_ONCE }, work));
     return robots;
+}
+
+const LAST_PARTS = join(root, ".aster-robots", "parts.json");
+/** One that took too little to build to be worth a file. */
+const QUICK = "quick";
+
+interface LastParts {
+    made: string;
+    parts: Record<string, PrebuiltParts["parts"][string] | typeof QUICK>;
+}
+
+/** The last build's parts, if they were made the same way and their files are there. */
+function lastParts(made: string): LastParts["parts"] {
+    if (!existsSync(LAST_PARTS)) return {};
+    const last = JSON.parse(readFileSync(LAST_PARTS, "utf8")) as LastParts;
+    if (last.made !== made) return {};
+    return Object.fromEntries(
+        Object.entries(last.parts).filter(
+            ([, part]) =>
+                part === QUICK ||
+                Object.values(part).every((hash) =>
+                    existsSync(inPublic(partFilePath(hash)))
+                )
+        )
+    );
+}
+
+/** Takes away what an earlier build left that this one's don't use. */
+function keepOnly(pathOf: (hash: string) => string, hashes: string[]): void {
+    const kept = new Set(hashes.map((hash) => basename(pathOf(hash))));
+    const folder = dirname(inPublic(pathOf("")));
+    for (const file of readdirSync(folder)) {
+        if (!kept.has(file)) rmSync(join(folder, file));
+    }
 }
 
 /** Those the examples have, and those most robots do. */
@@ -271,27 +390,44 @@ async function prebuild(
             (choice) => [keyOf(library, choice), choice]
         )
     );
+    const before = lastParts(made);
+    const left = [...choices].filter(([key]) => !(key in before));
+    console.log(`Building ${left.length} of ${choices.size} library parts`);
     // Dealt out, as those of one kind take about as long
     const shares = Array.from({ length: AT_ONCE }, (_, share) =>
-        Object.fromEntries([...choices].filter((_, i) => i % AT_ONCE === share))
+        Object.fromEntries(left.filter((_, i) => i % AT_ONCE === share))
     );
-    const parts = await Promise.all(
-        shares.map((parts) => apart<PrebuiltParts["parts"]>({ parts, made }))
+    const built = await Promise.all(
+        shares
+            .filter((parts) => Object.keys(parts).length)
+            .map((parts) => apart<PrebuiltParts["parts"]>({ parts, made }))
+    );
+    const all: LastParts["parts"] = {
+        ...before,
+        ...Object.fromEntries(built.flatMap((each) => Object.entries(each)))
+    };
+    const parts = Object.fromEntries(
+        [...choices.keys()].map((key) => [key, all[key] ?? QUICK] as const)
+    );
+    writeFileSync(
+        LAST_PARTS,
+        JSON.stringify({ made, parts } satisfies LastParts)
     );
     return {
         made,
         parts: Object.fromEntries(
-            parts.flatMap((share) => Object.entries(share))
+            Object.entries(parts).filter(
+                (each): each is [string, PrebuiltParts["parts"][string]] =>
+                    each[1] !== QUICK
+            )
         )
     };
 }
 
 if (process.argv[2] === CHILD) {
     process.once("message", (task: Task) => {
-        const built =
-            "robot" in task
-                ? build(task.robot, task.made)
-                : buildParts(task.parts, task.made);
+        const built: Promise<unknown> =
+            "robot" in task ? build(task) : buildParts(task.parts, task.made);
         built.then(
             (done) => process.send!(done, () => process.disconnect()),
             (error: unknown) => {
@@ -301,15 +437,20 @@ if (process.argv[2] === CHILD) {
         );
     });
 } else {
-    for (const folder of folders) {
-        rmSync(folder, { recursive: true, force: true });
-        mkdirSync(folder, { recursive: true });
-    }
+    for (const folder of folders) mkdirSync(folder, { recursive: true });
     const library = await partLibrary(root, "examples");
     const made = await whatMakesParts(root, library);
     keptParts(made);
-    const robots = await buildAll(made);
+    const robots = await buildAll(library, made);
     const prebuilt = await prebuild(library, robots, made);
+    keepOnly(
+        exampleFilePath,
+        robots.flatMap(({ files }) => files)
+    );
+    keepOnly(
+        partFilePath,
+        Object.values(prebuilt.parts).flatMap((part) => Object.values(part))
+    );
     const writeJson = (path: string, value: unknown) =>
         writeFileSync(inPublic(path), JSON.stringify(value));
     writeJson(
@@ -319,6 +460,6 @@ if (process.argv[2] === CHILD) {
     writeJson(LIBRARY_PATH, library);
     writeJson(PARTS_PATH, prebuilt);
     console.log(
-        `Built ${robots.length} example robots, and ${Object.keys(prebuilt.parts).length} of the library's parts`
+        `There are ${robots.length} example robots, and ${Object.keys(prebuilt.parts).length} of the library's parts`
     );
 }

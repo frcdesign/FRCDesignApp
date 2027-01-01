@@ -160,6 +160,9 @@ a robot or a proposal for one a design.
 - **A check only measures, and publishing draws.** What's measured takes far less memory. A tab holds only one of the two at once.
 - **The library's slow parts are built by the deploy**, and browsers download them as static files, which costs next to nothing to serve.
   They're those most robots have, and those the examples do. A part that's quicker to build than to download isn't among them.
+- **A build of the app rebuilds only the example robots that changed.** All of them take a quarter of an hour. Each is kept with a hash
+  of its files, the library and the code that draws it (`scripts/aster-kept.ts`), so whatever a robot newly depends on has to be in that.
+  A deploy doesn't compare what the checks find on library robots, as the pull request's build did.
 - **What a browser builds itself it keeps, a few robots' worth**, through deploys that change nothing about how parts are made.
   `whatMakesParts` hashes the code, kernel and library that do, so a changed FeatureScript is never shown as it was. A build of
   the app uses only parts with its own hash.

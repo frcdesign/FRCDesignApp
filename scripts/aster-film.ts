@@ -25,6 +25,7 @@ import { build } from "esbuild";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
 import { buildRobot } from "../skill/src/assembly/build-robot.ts";
+import { uncheckedReport } from "../skill/src/assembly/checks.ts";
 import { Loader } from "../skill/src/assembly/load.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import type { AssemblyScene } from "../skill/src/assembly/scene.ts";
@@ -63,7 +64,7 @@ function buildIntake(folder: string, loader: Loader): string {
     const { files, manifest } = buildRobot(
         loader,
         join(film, folder, "Intake.assembly.json"),
-        { isChecked: false }
+        uncheckedReport
     );
     for (const [hash, bytes] of files) {
         writeFileSync(join(site, "files", `${hash}.bin`), bytes);

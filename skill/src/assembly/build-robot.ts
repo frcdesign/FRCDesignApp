@@ -14,11 +14,11 @@ import {
 import { type SourceFiles, sourceOf } from "../app/working-copy.ts";
 import { pictureOf } from "../get.ts";
 import { PartsError } from "../library.ts";
-import { check, uncheckedReport } from "./checks.ts";
 import type { Assembly, Loader } from "./load.ts";
 import { packMeshes } from "./mesh-pack.ts";
 import { posedMesh } from "./posed-mesh.ts";
 import type { NamedDocument } from "./relink.ts";
+import type { Report } from "./report.ts";
 import { type AssemblyScene, firstPoseOf } from "./scene.ts";
 import { massOf } from "./scene-mass.ts";
 import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
@@ -36,11 +36,11 @@ interface BuiltRobot {
     documents: NamedDocument[];
 }
 
-/** Builds and checks an assembly, and each inside it. An import that's still to be cleaned up needn't be checked. */
+/** Builds an assembly, and each inside it. `reportOn` is `check`, or `uncheckedReport` for an import that's still to be cleaned up. */
 export function buildRobot(
     loader: Loader,
     path: string,
-    { isChecked = true }: { isChecked?: boolean } = {}
+    reportOn: (assembly: Assembly) => Report
 ): BuiltRobot {
     const files = new Map<string, Uint8Array<ArrayBuffer>>();
     const add = (bytes: Uint8Array): string => {
@@ -71,7 +71,7 @@ export function buildRobot(
                 file,
                 name,
                 scene: toScene(assembly, fileOf),
-                report: isChecked ? check(assembly) : uncheckedReport(assembly)
+                report: reportOn(assembly)
             };
         }
     );
