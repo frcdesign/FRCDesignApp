@@ -47,7 +47,7 @@ export function ReviewBar(props: ReviewBarProps): ReactNode {
     };
     return (
         <Paper withBorder shadow="sm" p="xs" className={styles.review}>
-            <Group gap="sm" justify="space-between">
+            <Group gap="sm" justify="space-between" wrap="wrap">
                 <Group gap="sm">
                     <MarkButton target={WHOLE_ARTICLE} />
                     <ReviewCounts pieces={pieces} />

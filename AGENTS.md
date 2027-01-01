@@ -80,6 +80,11 @@ that at its top.
   server, after the work succeeds, through `runInBackground`. One part inserted
   or downloaded is one **use**; "inserts" means only those that went into
   Onshape. See `docs/architecture/analytics.md`.
+- **What's marked green in the wiki is good as it is.** An admin marks articles, sections and cards on staging.
+  Green changes only where a person asked for that very change, or for a technical fix or formatting that leaves what it
+  says and shows alone. So leave green out of sweeps and rewrites. `npm run wiki:green` lists what a branch changes, and CI
+  fails it until the pull request's description has a line for each: `Green: shafts#ends, why`. It can't see a change to
+  how every card is drawn: compare some green ones before and after, and show the pictures in the pull request.
 - **Every utility tab is a feedback topic**, but for FRCShaper.
 
 # User-facing strings

@@ -109,7 +109,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
         >
             {review && <ReviewBar review={review} />}
             <Stack gap="sm" id={INTRO_ID} component="section">
-                <Group justify="space-between" wrap="nowrap">
+                <Group justify="space-between" wrap="wrap">
                     <Group gap="xs">
                         <Title order={2}>{title}</Title>
                         <CopyLinkButton path={articlePath(topic)} />

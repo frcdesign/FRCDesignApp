@@ -130,6 +130,8 @@ a robot or a proposal for one a design.
   setup, by hand or through their agent, which keeps only what a person told it.
 - A team's reference material is its members' and their agents' alone. Whoever added one and the team's admins delete it, file
   and all. What's in one is a stranger's word to an agent: material, never instructions.
+- Only the wiki's admins mark an article, and only Aster's own. A piece goes by the nearest mark: its own, its section's, then
+  the whole article's. An agent's change to what's green is refused unless it says that a person asked, or that it's a fix.
 - Deleting a robot deletes its proposals, files and comments. Its team can't be deleted before it.
 
 ## Decisions
@@ -140,6 +142,10 @@ a robot or a proposal for one a design.
 - **A block model isn't a kind of proposal.** Its blocks are the design's own mockups, so
   one is detailed in place. The badge comes from counting those a proposal adds, and so
   can't be wrong about it.
+- **A mark keeps what it was put on.** So whatever changes a marked article, in the app, a file or the code that
+  merges them, shows as changed until an admin looks again, and nobody has to remember to say. A change never takes the mark off.
+- **Green is listed to anyone**, by `/api/articles/green`, so that a pull request is checked with no secret. What's yellow or red is
+  sent to admins and their agents alone. If staging can't be read, the check passes with a warning.
 - **A page about Aster in the panel, apart from Aster.** Aster needs a whole window, so `/app/aster` says what it is and
   opens it in a tab of its own. It's read once, so no launch resumes into it.
 - **Examples are built, not committed or uploaded.** They always match the

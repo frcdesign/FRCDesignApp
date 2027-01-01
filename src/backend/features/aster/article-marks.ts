@@ -182,7 +182,7 @@ export async function describeMarks(
 ): Promise<({ about: string } & Partial<Record<Mark, string[]>>) | undefined> {
     const pieces = reviewArticle(article, await getMarks(db, topic));
     if (!pieces.some(({ mark }) => mark)) return undefined;
-    const marked = MARKS.map((mark) => [
+    const marked = MARKS.map((mark): [Mark, string[]] => [
         mark,
         pieces.flatMap((each) => (each.mark === mark ? [each.id] : []))
     ]);

@@ -1,5 +1,4 @@
 import {
-    Box,
     Button,
     Card,
     Container,
@@ -84,10 +83,10 @@ function ArticleList(): ReactNode {
                                 icon={BookOpenIcon}
                             />
                         </Card.Section>
-                        <Box mt="md">
+                        <Stack gap="xs" mt="md">
                             <ArticleSummary topic={topic} article={article} />
                             <ReviewCounts pieces={reviews?.[topic]} />
-                        </Box>
+                        </Stack>
                     </Card>
                 ))}
             </SimpleGrid>

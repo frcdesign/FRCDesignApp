@@ -1,5 +1,5 @@
 /** Marking the wiki's own articles green, yellow or red, for its admins. */
-import { createContext, useContext } from "react";
+import { createContext, use } from "react";
 import {
     AccessLevel,
     isWithinAccessLevel
@@ -61,5 +61,5 @@ const ReviewContext = createContext<Review | undefined>(undefined);
 export const ReviewProvider = ReviewContext.Provider;
 
 export function useOpenReview(): Review | undefined {
-    return useContext(ReviewContext);
+    return use(ReviewContext);
 }
