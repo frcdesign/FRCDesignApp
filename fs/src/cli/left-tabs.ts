@@ -10,6 +10,7 @@ import {
     LOCATIONS_SUFFIX,
     locationsPath,
     readBackendLocations,
+    readEditions,
     readLocations
 } from "./configured-studios.ts";
 import type { Config, PartSet } from "./config.ts";
@@ -116,6 +117,46 @@ export async function removeTabs(
     return renamed;
 }
 
+/**
+ * Whether a set's next release to `documentId` cuts a definition's studios to new tabs: its edition was raised since
+ * they were released there.
+ */
+export function cutsTabs(definition: string, partSet: Pick<PartSet, "edition">, documentId: string): boolean {
+    const released = Object.values(readLocations(nodeFiles, definition)).some((location) => location.documentId === documentId);
+    return released && partSet.edition > readEditions(nodeFiles, definition).edition;
+}
+
+/**
+ * Renames the tabs a cut leaves DEPRECATED: a definition's Part Studios, and the Feature Studio they're built from, which
+ * keeps the code it had, so what people made with them doesn't change when they update. The Feature Studio goes first,
+ * so a cut that stopped partway knows by the Part Studios whether the one of its name is the old one.
+ */
+export async function cutTabs(
+    remote: Remote,
+    workspace: InstancePath,
+    definition: string,
+    featureStudio: string,
+    label: string,
+    log: Log
+): Promise<void> {
+    const recorded = new Set(Object.values(readLocations(nodeFiles, definition)).map(({ elementId }) => elementId));
+    const tabs = await remote.frontendTabs(workspace);
+    const parts = tabs.filter((tab) => recorded.has(tab.elementId) && !isDeprecated(tab));
+    if (!parts.length) return;
+    const studios = tabs.filter((tab) => tab.elementType === "FEATURESTUDIO" && tab.name === featureStudio);
+    for (const tab of [...studios, ...parts]) {
+        log(`Renaming ${tab.name} in the ${label} ${deprecatedName(tab.name)}, and leaving it as it is...`);
+        await remote.rename(workspace, tab.elementId, deprecatedName(tab.name));
+    }
+}
+
+/** Each studio's tabs of earlier editions, once a cut leaves those recorded now. */
+export function formerAfterCut(definition: string): Record<string, string[]> {
+    const { former } = readEditions(nodeFiles, definition);
+    const recorded = Object.entries(readLocations(nodeFiles, definition));
+    return { ...former, ...Object.fromEntries(recorded.map(([key, { elementId }]) => [key, [...(former[key] ?? []), elementId]])) };
+}
+
 /** What's wrong with where the part sets' tabs are recorded: tabs no release to come would clean up. No API calls. */
 export function strandedTabs(
     sets: readonly { partSet: PartSet; definitions: readonly (readonly [string, ConfiguredStudio[]])[] }[],
@@ -130,6 +171,9 @@ export function strandedTabs(
     for (const { partSet, definitions } of sets) {
         const documentId = partSet.frontend?.documentId ?? "";
         if (pending.has(partSet.name)) continue;
+        if (definitions.some(([definition]) => cutsTabs(definition, partSet, documentId))) {
+            problems.push(`${partSet.name}'s edition was raised: ask for a release of it in releases/.`);
+        }
         if (definitions.some(([definition, studios]) => leavesTabs(leftTabs(definition, studios, documentId)))) {
             problems.push(`${partSet.name} leaves tabs behind until it's released: ask for it in releases/.`);
         }

@@ -39,6 +39,8 @@ const studioSchema = z.object({
     groups: z.array(z.object({ name: text, driver: text.optional(), inputs: z.array(text) })).optional(),
     /** Its tab in the frontend document. */
     frontendElementId: text,
+    /** The tabs it was in before it was cut to a new one, which people's documents still hold parts from. */
+    formerElementIds: z.array(text).optional(),
     /** Its tab in `source`. */
     elementId: text,
     microversionId: text,

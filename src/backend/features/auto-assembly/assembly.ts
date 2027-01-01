@@ -166,13 +166,16 @@ export function pathKey(path: string[]): string {
 
 /** Whether an occurrence is one of Auto Assembly's own parts, from any release of a studio. */
 export function isFromStudio(
-    occurrence: PartOccurrence,
+    occurrence: { documentId?: string; elementId?: string },
     location: StudioLocation | undefined
 ): boolean {
     return (
         location !== undefined &&
         occurrence.documentId === location.documentId &&
-        occurrence.elementId === location.elementId
+        (occurrence.elementId === location.elementId ||
+            (location.formerElementIds ?? []).some(
+                (former) => former === occurrence.elementId
+            ))
     );
 }
 

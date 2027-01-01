@@ -28,11 +28,12 @@ import {
     LOCATIONS_SUFFIX,
     locationsPath,
     readBackendLocations,
+    readEditions,
     readLocations
 } from "./configured-studios.ts";
 import { writeLocations } from "./configured-studios-node.ts";
 import { type Definition, loadDefinition } from "./definitions.ts";
-import { leftTabs, removeTabs, sharesFeatureStudio, unused } from "./left-tabs.ts";
+import { cutsTabs, cutTabs, formerAfterCut, leftTabs, removeTabs, sharesFeatureStudio, unused } from "./left-tabs.ts";
 import { App, APPS, writeRecords } from "./records.ts";
 import {
     atVersion,
@@ -389,6 +390,12 @@ export async function runPartRelease(
         await removeTabs(workspace.remote, workspace.instance, (tab) => ids.has(tab.elementId), "backend document", log, true);
     }
     const backend = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
+    const cut = new Set(
+        plan.definitions
+            .map(([definition]) => definition)
+            .filter((definition) => cutsTabs(definition, plan.partSet, plan.target.documentId))
+    );
+    for (const definition of cut) await cutTabs(remote, plan.target, definition, name, plan.label, log);
     const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, name, plan.label, log);
     log(`Updating ${name} in the ${plan.label}...`);
     await remote.push(plan.target, targetStudio.elementId, backend.code);
@@ -406,7 +413,7 @@ export async function runPartRelease(
                 studios,
                 pushed,
                 log,
-                knownTabs(plan.target, definition),
+                cut.has(definition) ? undefined : knownTabs(plan.target, definition),
                 // TEMP: also take a tab by its name, for documents whose tabs no record names. Every release since
                 // 2026-11-08 records them, so remove this once none predates it.
                 true
@@ -426,7 +433,11 @@ export async function runPartRelease(
         writeLocations(
             definition,
             { documentId: plan.target.documentId, elements: elements(studios) },
-            { documentId: workspace.instance.documentId, elements: elements(inBackend[definition]!) }
+            { documentId: workspace.instance.documentId, elements: elements(inBackend[definition]!) },
+            {
+                edition: plan.partSet.edition,
+                former: cut.has(definition) ? formerAfterCut(definition) : readEditions(nodeFiles, definition).former
+            }
         );
         for (const exported of await writeExports(definition)) log(`Updated ${basename(exported)}`);
     }
@@ -572,6 +583,7 @@ export async function partSetRecordAt(
 
     const frontendTabs: Record<string, string> = {};
     const sourceTabs: Record<string, string> = {};
+    const formerTabs: Record<string, string[]> = {};
     for (const [definition, studios] of definitions) {
         const located = await locateStudios(
             frontendRemote,
@@ -580,6 +592,7 @@ export async function partSetRecordAt(
             readLocations(nodeFiles, definition)
         );
         Object.assign(frontendTabs, located);
+        Object.assign(formerTabs, readEditions(nodeFiles, definition).former);
         Object.assign(
             sourceTabs,
             app === App.STAGING
@@ -597,6 +610,7 @@ export async function partSetRecordAt(
         const studio: Record<string, unknown> = {
             ...entry,
             frontendElementId: frontendTabs[key],
+            formerElementIds: formerTabs[key],
             elementId,
             microversionId: microversions.get(elementId),
             featureId: await remote.featureIdOf(source, elementId, String(entry.feature)),

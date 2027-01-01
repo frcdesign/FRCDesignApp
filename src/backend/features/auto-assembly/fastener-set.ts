@@ -4,7 +4,11 @@ import { type Db } from "../../db/client";
 import { configurations, insertables } from "../../db/schema";
 import { type GeneratedFeature } from "../generated-parts/manifest";
 import { type LibraryId } from "../library/library-id";
-import { releasedFeatures, releasedPartSet } from "../releases/store";
+import {
+    currentTabs,
+    releasedFeatures,
+    releasedPartSet
+} from "../releases/store";
 import { catalogSchema } from "./catalog";
 import {
     FASTENER_LIBRARY,
@@ -73,19 +77,27 @@ export async function getFastenerSet(
                 inArray(insertables.studioKey, Object.values(FastenerKind))
             )
         );
+    const current = await currentTabs(
+        db,
+        rows.map((row) => row.documentId)
+    );
     const studios: Partial<Record<FastenerKind, FastenerStudio>> = {};
     for (const row of rows) {
         const kind = row.studioKey;
         if (!isKind(kind)) {
             continue;
         }
+        const former = [...current]
+            .filter(([, elementId]) => elementId === row.elementId)
+            .map(([tab]) => tab);
         studios[kind] = {
             insertableId: row.insertableId,
             parameters: row.parameters ?? [],
             location: {
                 documentId: row.documentId,
                 versionId: row.versionId,
-                elementId: row.elementId
+                elementId: row.elementId,
+                ...(former.length > 0 && { formerElementIds: former })
             },
             mateConnectorId: row.fastenInfo?.mateConnectorId,
             topMateConnectorId: topConnectorId(

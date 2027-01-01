@@ -1557,10 +1557,13 @@ async function releasePartSet(workspace: Workspace, partSet: PartSet, document: 
             plan.definitions.map(([definition]) => basename(definition)).join(", ") +
             ", and write their exports again"
     ];
-    const { leavesTabs, leftTabs } = await import("./left-tabs.ts");
+    const { cutsTabs, leavesTabs, leftTabs } = await import("./left-tabs.ts");
     const { DEPRECATED } = await import("./release.ts");
     if (plan.definitions.some(([path, studios]) => leavesTabs(leftTabs(path, studios, document.documentId)))) {
         steps.push(`Delete the tabs it no longer uses, or rename them ${DEPRECATED}... where a frontend's version holds them`);
+    }
+    if (plan.definitions.some(([path]) => cutsTabs(path, partSet, document.documentId))) {
+        steps.splice(2, 0, `Rename its tabs in the ${plan.label} ${DEPRECATED}..., and leave them as they are: the steps below make new ones`);
     }
     if (args.hard) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
     steps.push(`Write its release record${args.hard ? "s" : ""} to ${RECORDS_FOLDER}/`);

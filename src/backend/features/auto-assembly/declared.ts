@@ -26,6 +26,7 @@ import {
     toSelection
 } from "../configurations/selection";
 import { encodeConfiguration } from "../configurations/utils";
+import { currentTabs } from "../releases/store";
 import { type PartOccurrence, pathKey } from "./assembly";
 import { type MateEdge } from "./planner";
 import { DeclaredPartStatus, type DeclaredPart } from "./contract";
@@ -131,6 +132,13 @@ export async function findProducts(
     if (wanted.size === 0) {
         return new Map();
     }
+    // A FeatureScript released before a part was cut to a new tab declares the old one
+    const current = await currentTabs(
+        db,
+        declarations.map((declaration) => declaration.documentId)
+    );
+    const currentTab = ({ elementId }: { elementId: string }) =>
+        current.get(elementId) ?? elementId;
     const rows = await db
         .select({
             insertableId: insertables.id,
@@ -152,7 +160,7 @@ export async function findProducts(
                 ...[...wanted.values()].map((declaration) =>
                     and(
                         eq(insertables.documentId, declaration.documentId),
-                        eq(insertables.elementId, declaration.elementId)
+                        eq(insertables.elementId, currentTab(declaration))
                     )
                 )
             )
@@ -178,6 +186,14 @@ export async function findProducts(
                 ? { mateConnectorId: fasten.mateConnectorId }
                 : {})
         });
+    }
+    for (const [key, { documentId, ...declared }] of wanted) {
+        const product = products.get(
+            productKey({ documentId, elementId: currentTab(declared) })
+        );
+        if (product) {
+            products.set(key, product);
+        }
     }
     return products;
 }
