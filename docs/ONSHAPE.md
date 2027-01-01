@@ -361,6 +361,11 @@ errors.
   token, or an API key pair signed with an HMAC for scripts — _documented_. An
   expired access token answers 401, and the refresh token gets a new one —
   _documented_.
+- **An access token lasts an hour** (`expires_in` is 3600), and a refresh token
+  as long as the user's grant — _documented_
+  (<https://onshape-public.github.io/docs/auth/oauth>). Whether a refresh token
+  still works once it has been used is _unverified_: the page says a refresh
+  returns an updated one to use next, and says nothing of the old.
 - **Rate limits** answer 429 — _documented_ — usually with `Retry-After`,
   which is sometimes absent — _observed_. Calls also count against the account's API
   allocation, which a full library reload spends a lot of — _documented_.
