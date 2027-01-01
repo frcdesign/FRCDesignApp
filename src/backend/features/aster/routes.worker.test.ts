@@ -24,7 +24,16 @@ import {
     loggedEvents
 } from "../../../__test_utils__";
 import { getDb } from "../../db/client";
-import { teamMembers, teams } from "../../db/schema";
+import {
+    recentInserts,
+    savedParts,
+    teamFavorites,
+    teamInvitedMembers,
+    teamInvites,
+    teamMembers,
+    teamRecentInserts,
+    teams
+} from "../../db/schema";
 import { OnshapeApiError } from "../../lib/onshape/client";
 import { ElementType } from "../../lib/onshape/element-type";
 import * as TranslationEndpoints from "../../lib/onshape/endpoints/translations";
@@ -61,7 +70,7 @@ import {
 } from "./contract";
 import { listComments } from "./comments";
 import { filesOf, listFiles } from "./files";
-import { readerVersion } from "../cache-versions/contract";
+import { readerVersion, wikiVersion } from "../cache-versions/contract";
 import { getClientRelay } from "../push/client-relay";
 import { type PushMessage, PushType } from "../push/contract";
 import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
@@ -2541,7 +2550,7 @@ describe("what's read in Aster", () => {
     /** What someone's own reads are kept under now. */
     async function versionFor(userId: string, accessLevel = AccessLevel.USER) {
         const app = createTestApp({ userId, accessLevel });
-        const response = await app.request("/api/aster-versions", {}, env);
+        const response = await app.request("/api/reader-versions", {}, env);
         expect(response.headers.get("Cache-Control")).toBe("private, no-store");
         return readerVersion(await response.json());
     }
@@ -2683,9 +2692,16 @@ describe("what's read in Aster", () => {
             "SELECT name FROM sqlite_master WHERE type = 'trigger'"
         ).all<{ name: string }>();
         const triggers = results.map(({ name }) => name);
-        const tables = [...Object.values(asterSchema), teamMembers].map(
-            getTableName
-        );
+        const tables = [
+            ...Object.values(asterSchema),
+            teamMembers,
+            teamInvitedMembers,
+            teamInvites,
+            teamFavorites,
+            teamRecentInserts,
+            savedParts,
+            recentInserts
+        ].map(getTableName);
         const missing = tables.flatMap((table) =>
             ["insert", "update", "delete"]
                 .map((change) => `${table}_${change}_version`)
@@ -2702,6 +2718,14 @@ describe("what's read in Aster", () => {
     it("keeps Aster's own articles for everyone, under no version but the wiki's own", async () => {
         const admin = createTestApp({ userId: "admin" });
         const visitor = createTestApp({ signedIn: false });
+        const wiki = async () => {
+            const response = await visitor.request(
+                "/api/reader-versions",
+                {},
+                env
+            );
+            return Number(wikiVersion(await response.json()));
+        };
         const cached = async (version: number) => {
             const response = await visitor.request(
                 `/api/articles/frames?v=build.${version}`,
@@ -2723,7 +2747,12 @@ describe("what's read in Aster", () => {
             env
         );
         expect(marked.status).toBe(200);
-        expect(await cached(1)).toBe("public, max-age=31536000, immutable");
+        const raised = await wiki();
+        // The time, as one that came up again would be given what was kept under it
+        expect(raised).toBeGreaterThan(Date.now() - 60_000);
+        expect(await cached(raised)).toBe(
+            "public, max-age=31536000, immutable"
+        );
         expect(await cached(0)).toBe("private, no-store");
     });
 

@@ -108,8 +108,8 @@ import {
     applyVersionPush,
     keptQuery,
     readVersionsAgain,
-    useAsterVersions
-} from "./versions";
+    useReaderVersions
+} from "../../lib/reader-versions";
 
 const DESIGNS_KEY = "designs";
 
@@ -207,7 +207,7 @@ interface AsterPage {
 /** Keeps every page of Aster's as what it shows now is, for as long as it's open. */
 export function useAsterPushes({ robotId, articlesId }: AsterPage): void {
     const queryClient = useQueryClient();
-    useAsterVersions();
+    useReaderVersions();
     const designId = robotId ?? articlesId;
     useEffect(() => {
         const readAgentsAgain = () =>

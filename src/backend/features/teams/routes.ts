@@ -16,6 +16,8 @@ import {
 } from "../auth/guards";
 import { isSignedIn } from "../auth/request-auth";
 import { toDayKey } from "../analytics/day";
+import { ScopeKind } from "../cache-versions/contract";
+import { teamPartsCache } from "../cache-versions/reader";
 import { Vendor } from "../library/vendors";
 import { resolveTeamContext } from "./context";
 import {
@@ -393,11 +395,11 @@ teamRoutes.post(
     }
 );
 
-/** GET /api/teams/:teamId/recents/library/:libraryId */
+/** GET /api/teams/:teamId/recents/library/:libraryId?v= */
 teamRoutes.get(
     teamRoute() + "/recents" + libraryRoute(),
     requireTeamMemberMiddleware,
-    cacheMiddleware(),
+    teamPartsCache(ScopeKind.TEAM_RECENTS),
     async (c) =>
         c.json(
             await getTeamRecents(

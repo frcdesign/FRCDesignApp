@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
 import { queryClient } from "../../../../lib/query-client";
+import { getReaderVersionsQuery } from "../../../../lib/reader-versions";
 import { prefetchSavedParts } from "../../../../features/saved-parts/queries";
 import { prefetchRecents } from "../../../../features/recents/queries";
 import {
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/app/library/$libraryId")({
     },
     loader: async ({ params }) => {
         const { libraryId } = params;
+        void queryClient.prefetchQuery(getReaderVersionsQuery());
         // The only awaited fetch: everything below keys its url off the version.
         const cacheVersion = await ensureLibraryVersion(libraryId);
         void queryClient.prefetchQuery(

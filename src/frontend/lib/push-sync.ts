@@ -19,6 +19,11 @@ import {
     jobStatusQueryKey,
     versionJobQueryKey
 } from "./query-keys";
+import {
+    applyVersionPush,
+    readVersionsAgain,
+    useReaderVersions
+} from "./reader-versions";
 import { useRefreshLibrary } from "./refresh";
 import { setFeatureScriptsVersion } from "./versions";
 
@@ -31,12 +36,13 @@ export function usePushSync(): void {
     // Non-editors would otherwise show spinners for work they can't see.
     const showsJobs = signedIn && hasEditorAccess(currentAccessLevel);
     const hasConnected = useRef(false);
+    useReaderVersions();
 
     // Tagged with the workspace too, so a push or pull started in it reaches
     // everyone in that document and nobody else.
     const key = workspace && workspaceKey(workspace);
     useEffect(
-        () => connectPushes({ libraryId, workspaceKey: key }),
+        () => connectPushes({ libraryId, workspaceKey: key, isReader: true }),
         [libraryId, key]
     );
 
@@ -75,6 +81,9 @@ export function usePushSync(): void {
                         });
                     }
                     break;
+                case PushType.CACHE_VERSION:
+                    applyVersionPush(queryClient, message);
+                    break;
                 case PushType.FEATURESCRIPTS:
                     setFeatureScriptsVersion(message.version);
                     break;
@@ -104,6 +113,7 @@ export function usePushSync(): void {
                 if (!connected) {
                     return;
                 }
+                void readVersionsAgain(queryClient);
                 if (hasConnected.current) {
                     // Refetches every version, the FeatureScripts' too.
                     void refreshLibrary();

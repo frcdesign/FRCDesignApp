@@ -1,6 +1,10 @@
 import { queryOptions, useMutation, useQuery } from "@tanstack/react-query";
 import { notifications } from "@mantine/notifications";
-import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
+import { apiDelete, apiPost } from "../../lib/api-client";
+import {
+    partsVersion,
+    ScopeKind
+} from "@backend/features/cache-versions/contract";
 import {
     cleanSavedPartName,
     getSavedPartsFor,
@@ -27,13 +31,18 @@ import {
     showSuccessToast
 } from "../../lib/notifications";
 import { patchQuery } from "../../lib/query-cache";
+import { keptLibraryQuery } from "../../lib/reader-versions";
 import { useRefreshSavedParts } from "../../lib/refresh";
 import { useSavedPartsEditing } from "./editing";
 
 function getSavedPartsQuery(libraryId: LibraryId) {
-    return queryOptions<SavedPartsData>({
+    return queryOptions({
         queryKey: savedPartsQueryKey(libraryId),
-        queryFn: () => apiGet("/saved-parts/library/" + libraryId)
+        ...keptLibraryQuery<SavedPartsData>(
+            libraryId,
+            "/saved-parts" + toLibraryPath(libraryId),
+            (versions) => partsVersion(versions, ScopeKind.SAVED)
+        )
     });
 }
 

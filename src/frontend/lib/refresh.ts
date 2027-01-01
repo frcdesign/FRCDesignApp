@@ -9,6 +9,7 @@ import {
     versionsQueryKey
 } from "./query-keys";
 import { useLibraryId } from "./library";
+import { readKeptAgain } from "./reader-versions";
 import { setLibraryVersion } from "./versions";
 
 interface RefreshLibraryOptions {
@@ -32,15 +33,13 @@ export function useRefreshLibrary(): (
             discardPatches = false,
             version
         }: RefreshLibraryOptions = {}) => {
-            if (version !== undefined) {
-                setLibraryVersion(libraryId, version);
-            }
+            // First, as saved parts and recents are kept under it too, and the loaders below read it.
+            await (version === undefined
+                ? queryClient.invalidateQueries({
+                      queryKey: versionsQueryKey()
+                  })
+                : setLibraryVersion(libraryId, version));
             await Promise.all([
-                // Awaited, so the loaders below read the new version.
-                version === undefined &&
-                    queryClient.invalidateQueries({
-                        queryKey: versionsQueryKey()
-                    }),
                 queryClient.invalidateQueries({
                     queryKey: libraryQueryKey(libraryId),
                     predicate: (query) =>
@@ -57,14 +56,12 @@ export function useRefreshLibrary(): (
     );
 }
 
-/** Refreshes just the current user's saved parts, which aren't version-keyed. */
+/** Refreshes just the current user's saved parts. */
 export function useRefreshSavedParts(): () => Promise<void> {
     const router = useRouter();
     const libraryId = useLibraryId();
     return useCallback(async () => {
-        await queryClient.invalidateQueries({
-            queryKey: savedPartsQueryKey(libraryId)
-        });
+        await readKeptAgain(queryClient, savedPartsQueryKey(libraryId));
         await router.invalidate();
     }, [router, libraryId]);
 }

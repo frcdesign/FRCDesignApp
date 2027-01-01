@@ -9,7 +9,8 @@ import {
     teamInvites,
     teamMembers,
     teamOrganizations,
-    teams
+    teams,
+    users
 } from "../../db/schema";
 import * as Companies from "../../lib/onshape/endpoints/companies";
 import * as Documents from "../../lib/onshape/endpoints/documents";
@@ -26,7 +27,8 @@ import {
     createTestApp,
     jsonRequest,
     loggedEvents,
-    seedPartStudio
+    seedPartStudio,
+    seedSavedPart
 } from "../../../__test_utils__";
 import { ParameterRole, ParameterType } from "../configurations/contract";
 import { Vendor } from "../library/vendors";
@@ -59,6 +61,16 @@ import { refreshFirstTeams, upsertTeams } from "./first-teams";
 import { getTeamsById } from "./store";
 import { toDayKey } from "../analytics/day";
 import type { RecentsData } from "../recents/contract";
+import { writeRecentInsert } from "../recents/store";
+import {
+    partsVersion,
+    type ReaderVersionsOut,
+    ScopeKind,
+    teamVersion,
+    withLibraryVersion
+} from "../cache-versions/contract";
+import type { VersionsOut } from "../library/contract";
+import { bumpLibraryVersion } from "../library/db";
 
 const db = getDb(env.DB);
 const COMPANY = "company-1";
@@ -767,6 +779,163 @@ describe("team favorites and recents", () => {
             env
         );
         expect(outsider.status).toBe(403);
+    });
+});
+
+describe("what the panel reads of someone's parts and team", () => {
+    const LIBRARY = `/library/${TEST_LIBRARY_ID}`;
+
+    /** What they'd ask for it under now. */
+    async function versionsFor(userId: string, teamId: string) {
+        const request = async <Value>(path: string) =>
+            (
+                await createTestApp({ userId }).request(`/api${path}`, {}, env)
+            ).json<Value>();
+        const own = await request<ReaderVersionsOut>("/reader-versions");
+        const { libraries } = await request<VersionsOut>("/versions");
+        const inLibrary = (version: string) =>
+            withLibraryVersion(version, libraries[TEST_LIBRARY_ID]);
+        return {
+            [`/saved-parts${LIBRARY}`]: inLibrary(
+                partsVersion(own, ScopeKind.SAVED)
+            ),
+            [`/recents${LIBRARY}`]: inLibrary(
+                partsVersion(own, ScopeKind.RECENTS)
+            ),
+            [`/teams/${teamId}/favorites${LIBRARY}`]: inLibrary(
+                teamVersion(own, ScopeKind.TEAM_SAVED, teamId)
+            ),
+            [`/teams/${teamId}/recents${LIBRARY}`]: inLibrary(
+                teamVersion(own, ScopeKind.TEAM_RECENTS, teamId)
+            ),
+            [`/teams/${teamId}/members`]: teamVersion(
+                own,
+                ScopeKind.TEAM,
+                teamId
+            )
+        };
+    }
+
+    /** Which of them a browser would keep, or the status of one that's refused. */
+    async function kept(userId: string, versions: Record<string, string>) {
+        const out: (string | number)[] = [];
+        for (const [path, version] of Object.entries(versions)) {
+            const { status, headers } = await createTestApp({
+                userId
+            }).request(`/api${path}?v=build.${version}`, {}, env);
+            const cached = headers.get("Cache-Control");
+            if (status !== 200) out.push(status);
+            else if (cached === "private, max-age=31536000, immutable") {
+                out.push(path);
+            } else expect(cached).toBe("private, no-store");
+        }
+        return out;
+    }
+
+    async function seed() {
+        await seedPartStudio(db);
+        const teamId = await seedTeam({ admins: ["ada", "ben"] });
+        const versions = await versionsFor("ada", teamId);
+        const [saved, recents, teamSaved, teamRecents, members] =
+            Object.keys(versions);
+        return {
+            teamId,
+            versions,
+            paths: { saved, recents, teamSaved, teamRecents, members }
+        };
+    }
+
+    it("is kept until it changes, and by nobody else", async () => {
+        const { teamId, versions, paths } = await seed();
+        const all = Object.values(paths);
+        const insert = {
+            libraryId: TEST_LIBRARY_ID,
+            insertableId: TEST_PART_STUDIO_ID,
+            selection: undefined,
+            parameters: []
+        };
+        expect(await kept("ada", versions)).toEqual(all);
+        expect(await kept("ben", versions)).toEqual([]);
+
+        const changes: [() => unknown, string[]][] = [
+            [
+                async () => {
+                    await db
+                        .insert(users)
+                        .values({ id: "ada", libraryId: TEST_LIBRARY_ID });
+                    await seedSavedPart(db, TEST_PART_STUDIO_ID, "ada");
+                },
+                [paths.saved]
+            ],
+            [
+                () => writeRecentInsert(db, "ada", insert, new Date()),
+                [paths.recents]
+            ],
+            [
+                () =>
+                    writeTeamRecentInsert(
+                        db,
+                        teamId,
+                        "ben",
+                        insert,
+                        new Date()
+                    ),
+                [paths.teamRecents]
+            ],
+            [
+                () =>
+                    createTestApp({ userId: "ben" }).request(
+                        `/api${paths.teamSaved}?insertableId=${TEST_PART_STUDIO_ID}&id=fav-1`,
+                        jsonRequest("POST", {}),
+                        env
+                    ),
+                [paths.teamSaved]
+            ],
+            [
+                () =>
+                    createTestApp({ userId: "ben" }).request(
+                        `/api/teams/${teamId}/invite`,
+                        { method: "PUT" },
+                        env
+                    ),
+                [paths.members]
+            ],
+            // Its parts' names and options are in all but the members
+            [
+                () => bumpLibraryVersion(db, TEST_LIBRARY_ID),
+                all.filter((path) => path !== paths.members)
+            ]
+        ];
+        for (const [change, changed] of changes) {
+            const before = await versionsFor("ada", teamId);
+            await change();
+            expect(await kept("ada", before)).toEqual(
+                all.filter((path) => !changed.includes(path))
+            );
+            expect(await kept("ada", await versionsFor("ada", teamId))).toEqual(
+                all
+            );
+        }
+    });
+
+    it("isn't asked for as before once someone has left, and is refused", async () => {
+        const { teamId, versions, paths } = await seed();
+        await db.delete(teamMembers).where(eq(teamMembers.userId, "ada"));
+        const after = await versionsFor("ada", teamId);
+        for (const path of [
+            paths.teamSaved,
+            paths.teamRecents,
+            paths.members
+        ]) {
+            expect(after[path]).not.toBe(versions[path]);
+        }
+        expect(await kept("ada", after)).toEqual([
+            paths.saved,
+            paths.recents,
+            403,
+            403,
+            403
+        ]);
     });
 });
 
