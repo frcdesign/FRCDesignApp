@@ -1845,6 +1845,19 @@ describe("articles", () => {
         expect(screen.getByText("pulleys")).toBe(words);
     });
 
+    it("draw a plate a step at a time, but only once it's played", async () => {
+        const plates = ARTICLES.plates!;
+        const drawn = { title: "By step", text: "A plate.", drawing: "plate" };
+        const article = articleSchema.parse({
+            ...plates,
+            sections: [{ ...plates.sections[0], examples: [drawn] }]
+        });
+        renderWithProviders(<ArticlePage topic="plates" article={article} />);
+        const drawing = screen.getByText(/^5\. /).parentElement!;
+        await userEvent.click(within(drawing).getByRole("button"));
+        expect(within(drawing).queryByText(/^1\. /)).not.toBeNull();
+    });
+
     it("warn in an alert with a title, and frame an example to copy or avoid", () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const [section] = ARTICLES["arm-pivot"]!.sections;

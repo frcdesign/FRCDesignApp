@@ -43,6 +43,7 @@ dist-ssr
 # Paraglide's compiled messages (`npm run messages`) and inlang's own files
 src/frontend/paraglide/
 skill/src/assembly/articles.gen.ts
+src/frontend/features/aster/plate-drawing.gen.ts
 project.inlang/*
 !project.inlang/settings.json
 
