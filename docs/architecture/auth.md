@@ -61,6 +61,10 @@ declared in `wrangler.jsonc` per environment and typed in `AppBindings`. Run
   sends an older one first and `getCookie` reads the first, so one would hide
   the session: the caller signs in and still reads as signed out.
 - A session is only created by a completed sign-in, with a fresh id.
+- Only Onshape refusing a refresh, or there being no session, reads as signed
+  out. A session that can't be read or refreshed just then fails the request, so
+  the app asks again. Requests side by side each refresh: one that's refused uses
+  what another saved.
 - A Preview never holds a refresh token or the OAuth client secret. Its
   session holds an access token and staging's handle (`stagingHandle`), and
   `getOnshapeApiFromSessionId` refreshes it from staging

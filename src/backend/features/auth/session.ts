@@ -42,7 +42,10 @@ export interface Session extends AuthTokens {
     featureScriptDocumentId?: string;
 }
 
-const sessions = kvStore<Session>("session", { ttlSeconds: SESSION_TTL });
+const sessions = kvStore<Session>("session", {
+    ttlSeconds: SESSION_TTL,
+    throwsOnFailedRead: true
+});
 
 export async function endSession(c: AppContext): Promise<void> {
     const sessionId = getCookie(c, SESSION_COOKIE);
@@ -61,7 +64,8 @@ async function deleteSession(kv: KVNamespace, sessionId: string) {
 
 /** Someone signed in by email, under the same cookie. Kept apart, so that nothing takes it for an Onshape session. */
 const accountSessions = kvStore<{ accountId: string }>("account-session", {
-    ttlSeconds: SESSION_TTL
+    ttlSeconds: SESSION_TTL,
+    throwsOnFailedRead: true
 });
 
 /** Minted here, so a session is only replaced by a sign-in that finished. */
