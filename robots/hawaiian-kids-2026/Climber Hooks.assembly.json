@@ -244,16 +244,26 @@
       ]
     },
     "Clamp Slider Standoff": {
-      "shape": "box",
-      "size": [
-        0.875,
-        0.3125,
-        0.3125
-      ],
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "shape": "ROUND",
+        "outside": "IN_0_3125"
+      },
       "at": [
-        0.0,
-        0.0,
-        0.09375
+        -0.4375,
+        0,
+        0.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
       ]
     },
     "Clamp Slider Screw": {

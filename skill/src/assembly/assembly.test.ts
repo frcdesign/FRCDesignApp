@@ -10343,6 +10343,18 @@ describe("a STEP file of a whole assembly", () => {
         ).toEqual(["Bolt"]);
     });
 
+    it("draws a rod end's ball no wider than the rod end", () => {
+        const name = "2440K55_High-Strength Fully Threaded Rod End Bolt.step";
+        writeFileSync(
+            join(folder, "Rod End.step"),
+            readFileSync(join(ROOT, "robots/2910-2025/step", name))
+        );
+        const [rod] = load({ Rod: { step: "Rod End.step" } }).parts;
+        const [low, high] = rod.model.geometry.bounds;
+        expect(high[0] - low[0]).toBeCloseTo(0.5 * 25.4, 1);
+        expect(high[1] - low[1]).toBeCloseTo((5 / 16) * 25.4, 1);
+    });
+
     it("puts a roughly drawn motor where its bolt holes are", () => {
         const motor = loader.modelOf({
             part: "blockMotors/blockMotor",

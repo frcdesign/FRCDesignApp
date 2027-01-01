@@ -2375,26 +2375,28 @@
       ]
     },
     "Button Head Screw 7": {
-      "shape": "box",
-      "size": [
-        0.361,
-        0.851,
-        0.361
-      ],
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
       "at": [
-        -2.35955,
-        -0.53691,
-        -1.69871
+        -2.684,
+        -0.58799,
+        -1.52559
       ],
       "zAxis": [
+        -1,
         0,
-        -0.28298362,
-        0.95912474
+        0
       ],
       "xAxis": [
         0,
-        -0.95912474,
-        -0.28298362
+        1,
+        0
       ]
     },
     "Low Profile Screw 2": {
@@ -2596,25 +2598,27 @@
       }
     },
     "Button Head Screw 8": {
-      "shape": "box",
-      "size": [
-        0.361,
-        0.851,
-        0.361
-      ],
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
       "at": [
-        -2.35955,
+        -2.684,
         -0.99488,
-        1.07017
+        1.25067
       ],
       "zAxis": [
+        -1,
         0,
-        0,
-        1
+        0
       ],
       "xAxis": [
         0,
-        -1,
+        1,
         0
       ]
     },
@@ -3030,26 +3034,28 @@
       }
     },
     "Button Head Screw 4": {
-      "shape": "box",
-      "size": [
-        0.361,
-        0.851,
-        0.361
-      ],
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
       "at": [
-        -2.35955,
-        1.6889,
-        0.05121
+        -2.684,
+        1.61288,
+        0.21492
       ],
       "zAxis": [
+        -1,
         0,
-        -0.42115358,
-        0.90698934
+        0
       ],
       "xAxis": [
         0,
-        -0.90698934,
-        -0.42115358
+        1,
+        0
       ]
     },
     "Socket Head Screw 27": {
@@ -3119,26 +3125,28 @@
       ]
     },
     "Button Head Screw 10": {
-      "shape": "box",
-      "size": [
-        0.361,
-        0.851,
-        0.361
-      ],
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
       "at": [
-        -2.35955,
-        -1.56426,
-        -0.43313
+        -2.684,
+        -1.59288,
+        -0.25491
       ],
       "zAxis": [
+        -1,
         0,
-        -0.15855275,
-        0.98735051
+        0
       ],
       "xAxis": [
         0,
-        -0.98735051,
-        -0.15855275
+        1,
+        0
       ]
     },
     "Shim 6": {
@@ -3216,26 +3224,28 @@
       ]
     },
     "Button Head Screw 6": {
-      "shape": "box",
-      "size": [
-        0.361,
-        0.851,
-        0.361
-      ],
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
       "at": [
-        -2.35955,
-        0.6856,
-        1.32263
+        -2.684,
+        0.60799,
+        1.48559
       ],
       "zAxis": [
+        -1,
         0,
-        -0.42995673,
-        0.90284949
+        0
       ],
       "xAxis": [
         0,
-        -0.90284949,
-        -0.42995673
+        1,
+        0
       ]
     },
     "Button Head Screw 9": {
@@ -3822,26 +3832,28 @@
       ]
     },
     "Button Head Screw 5": {
-      "shape": "box",
-      "size": [
-        0.361,
-        0.851,
-        0.361
-      ],
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
       "at": [
-        -2.35955,
-        1.08188,
-        -1.45828
+        -2.684,
+        1.01489,
+        -1.29067
       ],
       "zAxis": [
+        -1,
         0,
-        -0.37115374,
-        0.92857143
+        0
       ],
       "xAxis": [
         0,
-        -0.92857143,
-        -0.37115374
+        1,
+        0
       ]
     },
     "Socket Head Screw 13": {
