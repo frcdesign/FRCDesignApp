@@ -22,7 +22,14 @@ namespace FRCDesignApp.SolidWorks
             "FRCDesignApp"
         );
 
+        /// <summary>Counts up with each message the page can send: an older add-in ignores a newer one.</summary>
+        private const int Version = 2;
+
+        /// <summary>Characters of an exported robot in each message.</summary>
+        private const int PieceLength = 4 * 1024 * 1024;
+
         private readonly PartInserter _inserter;
+        private readonly RobotExporter _exporter;
         private readonly WebView2 _browser = new() { Dock = DockStyle.Fill };
         private readonly JavaScriptSerializer _json = new()
         {
@@ -39,9 +46,10 @@ namespace FRCDesignApp.SolidWorks
             public string?[] Decals { get; } = new string?[insert.decalChunks];
         }
 
-        public AppPane(PartInserter inserter)
+        public AppPane(PartInserter inserter, RobotExporter exporter)
         {
             _inserter = inserter;
+            _exporter = exporter;
             Controls.Add(_browser);
         }
 
@@ -76,7 +84,7 @@ namespace FRCDesignApp.SolidWorks
                     args.Handled = true;
                     OpenExternally(args.Uri);
                 };
-                core.Navigate($"{AppOrigin}/solidworks?install={InstallId()}");
+                core.Navigate($"{AppOrigin}/solidworks?install={InstallId()}&version={Version}");
             }
             catch (WebView2RuntimeNotFoundException)
             {
@@ -157,6 +165,9 @@ namespace FRCDesignApp.SolidWorks
                         () => Answer(message.id!, arriving)
                     );
                     break;
+                case "export":
+                    BeginInvoke(() => Export(message.id!, message.url!));
+                    break;
                 case "open-url":
                     OpenExternally(message.url!);
                     break;
@@ -167,40 +178,75 @@ namespace FRCDesignApp.SolidWorks
 
         private void Answer(string id, Arriving arriving)
         {
-            object reply;
+            Reply(id, () => Insert(id, arriving));
+        }
+
+        /// <summary>Opens the page that takes it first, so the person can sign in while SOLIDWORKS is busy.</summary>
+        private void Export(string id, string url) =>
+            Reply(
+                id,
+                () =>
+                {
+                    OpenRobot robot = _exporter.Open();
+                    OpenExternally($"{url}&name={Uri.EscapeDataString(robot.Name)}");
+                    string file = Convert.ToBase64String(_exporter.Export(robot));
+                    int pieces = (file.Length + PieceLength - 1) / PieceLength;
+                    for (int index = 0; index < pieces; index++)
+                    {
+                        int start = index * PieceLength;
+                        string text = file.Substring(
+                            start,
+                            Math.Min(PieceLength, file.Length - start)
+                        );
+                        Post(new { type = "robot", id, index, pieces, text });
+                    }
+                }
+            );
+
+        private void Insert(string id, Arriving arriving)
+        {
+            PageMessage insert = arriving.Insert;
+            string decals = string.Concat(arriving.Decals);
+            var part = new PartToInsert(
+                insert.fileKey!,
+                insert.part!,
+                decals.Length > 0 ? _json.Deserialize<PartDecal[]>(decals) : []
+            );
+            string? decalProblem = _inserter.Insert(part, string.Concat(arriving.Steps));
+            Post(
+                decalProblem == null
+                    ? new { type = "inserted", id }
+                    : new { type = "inserted", id, decalProblem }
+            );
+        }
+
+        /// <summary>Does what the page asked, or says why it can't be done.</summary>
+        private void Reply(string id, Action action)
+        {
             try
             {
-                PageMessage insert = arriving.Insert;
-                string decals = string.Concat(arriving.Decals);
-                var part = new PartToInsert(
-                    insert.fileKey!,
-                    insert.part!,
-                    decals.Length > 0 ? _json.Deserialize<PartDecal[]>(decals) : []
-                );
-                string? decalProblem = _inserter.Insert(
-                    part,
-                    string.Concat(arriving.Steps)
-                );
-                reply = decalProblem == null
-                    ? new { type = "inserted", id }
-                    : new { type = "inserted", id, decalProblem };
+                action();
             }
             catch (InsertProblem problem)
             {
-                reply = new { type = "problem", id, problem = problem.Message };
+                Post(new { type = "problem", id, problem = problem.Message });
             }
             catch (Exception error)
             {
-                reply = new
-                {
-                    type = "problem",
-                    id,
-                    problem = "failed",
-                    detail = error.Message
-                };
+                Post(
+                    new
+                    {
+                        type = "problem",
+                        id,
+                        problem = "failed",
+                        detail = error.Message
+                    }
+                );
             }
-            _browser.CoreWebView2.PostWebMessageAsString(_json.Serialize(reply));
         }
+
+        private void Post(object message) =>
+            _browser.CoreWebView2.PostWebMessageAsString(_json.Serialize(message));
     }
 
     /// <summary>Any of the page's messages, with the fields its type has.</summary>

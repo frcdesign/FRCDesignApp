@@ -9,6 +9,7 @@ export { PartRenderer } from "./features/generated-parts/renderer-container";
 import { env } from "cloudflare:workers";
 import { createApp } from "./app";
 import { productionAuth } from "./features/auth/request-auth";
+import { deleteStaleTransfers } from "./features/cad/transfer-routes";
 import {
     emulatesOnshape,
     toEnvironmentKind
@@ -37,5 +38,6 @@ export default {
     // The only cron, nightly; see `wrangler.jsonc`.
     scheduled: (_controller, env, ctx) => {
         ctx.waitUntil(refreshFirstTeams(env));
+        ctx.waitUntil(deleteStaleTransfers(env.BLOB));
     }
 } satisfies ExportedHandler<AppBindings>;

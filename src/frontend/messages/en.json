@@ -1991,6 +1991,7 @@
     "asterImport": "Import",
     "asterImportTakes": "A whole robot takes a few minutes. Keep this page open.",
     "asterImportExporting": "Exporting from Onshape. Keep this page open.",
+    "asterImportReceiving": "Waiting for SOLIDWORKS. Keep this page open.",
     "asterImportReading": "Reading the file. Keep this page open.",
     "asterImportMatching": "Finding library parts. Keep this page open.",
     "asterImportBuilding": "Building the robot. Keep this page open.",
@@ -2308,6 +2309,14 @@
     "cadInsertTestPart": "Insert a test part",
     "cadTestPart": "the test part",
     "cadTestPartProblem": "Inserted {name}, but not all its decals: {problem}",
+    "cadSendToAster": "Send to Aster",
+    "cadExporting": "Exporting from {program}",
+    "cadFinishInBrowser": "Finish in your browser.",
+    "cadSentToAster": "Sent to Aster.",
+    "cadSendFailed": "Failed to send to Aster",
+    "cadUpdateAddIn": "Update the add-in first.",
+    "cadTransferTimedOut": "Nobody finished in time. Send it again.",
+    "cadTransferTooLarge": "That robot is too large to send.",
     "cadLibraryEmpty": "No parts for {program} here yet",
     "cadSetupTitle": "FRCDesignApp for {program}",
     "cadSetupDescription": "Insert FRCDesignLib parts without leaving {program}.",
@@ -2319,5 +2328,5 @@
     "cadSetupFusionAdd": "In Fusion, press Shift+S, add the FRCDesignApp folder from your device, and run it.",
     "cadSetupFusionInsert": "Open a design, and pick FRCDesignApp in the Insert menu.",
     "cadSetupRecordedTitle": "What we record",
-    "cadSetupRecorded": "The parts you insert, their configurations, and a random ID for your copy of the add-in. Never your name, files or designs."
+    "cadSetupRecorded": "The parts you insert, their configurations, and a random ID for your copy of the add-in. Never your name, files or designs, but for a robot you send to Aster."
 }

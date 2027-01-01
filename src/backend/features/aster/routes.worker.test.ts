@@ -28,6 +28,7 @@ import * as TranslationEndpoints from "../../lib/onshape/endpoints/translations"
 import { OnshapeTranslationState } from "../../lib/onshape/endpoints/translations";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
+import { deleteStaleTransfers } from "../cad/transfer-routes";
 import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
 import {
     AGENT_KEY_DAYS,
@@ -2822,6 +2823,51 @@ describe("a past robot", () => {
         expect(loggedEvents()).toContainEqual(
             expect.objectContaining({ type: EventType.ASTER_RECORD })
         );
+    });
+});
+
+describe("receiving a robot from a CAD program", () => {
+    const ID = "3f0e8a52-7c1b-4f7e-9a5d-2b6c1d0e4f33";
+    const send = (userId: string, method: string, path = "", body?: BodyInit) =>
+        as(userId).request(
+            `/api/cad-transfer/${ID}${path}`,
+            {
+                method,
+                body,
+                headers: body ? { "Content-Length": "4" } : undefined
+            },
+            env
+        );
+    const state = async () => (await send("panel", "GET")).json();
+
+    it("takes a file only once someone asked for it, and hands it to them alone", async () => {
+        const first = "/pieces/0?pieces=2";
+        expect((await send("panel", "PUT", first, "ab12")).status).toBe(404);
+        expect(await state()).toEqual({ isClaimed: false });
+
+        expect((await send("maker", "POST", "/claim")).status).toBe(200);
+        expect((await send("other", "POST", "/claim")).status).toBe(403);
+        await send("panel", "PUT", first, "ab12");
+        expect(await state()).toEqual({ isClaimed: true });
+        await send("panel", "PUT", "/pieces/1?pieces=2", "cd34");
+        expect(await state()).toEqual({ isClaimed: true, pieces: 2 });
+
+        expect((await send("other", "GET", "/pieces/0")).status).toBe(403);
+        expect(await (await send("maker", "GET", "/pieces/1")).text()).toBe(
+            "cd34"
+        );
+        expect((await send("other", "DELETE")).status).toBe(403);
+        await send("maker", "DELETE");
+        expect(await state()).toEqual({ isClaimed: false });
+    });
+
+    it("deletes what nobody came back for after a day", async () => {
+        await send("maker", "POST", "/claim");
+        await deleteStaleTransfers(env.BLOB);
+        expect(await state()).toEqual({ isClaimed: true });
+        const day = 24 * 60 * 60 * 1000;
+        await deleteStaleTransfers(env.BLOB, Date.now() + day + 1000);
+        expect(await state()).toEqual({ isClaimed: false });
     });
 });
 

@@ -17,16 +17,21 @@ import { renderWithProviders } from "../../../__test_utils__/render";
 import { useCadLaunch } from "../../lib/cad-host";
 import { QuickInsertButton } from "../insert/components/quick-insert-button";
 import { CadProblem, type CadAnswer, type CadMessage } from "./bridge";
+import { SendToAsterButton } from "./components/send-to-aster-button";
 import { cadDecals, type FusionDecal, SolidworksMapping } from "./decals";
 import { onlyGenerated } from "./library";
 
-const { apiPost, renderMissing } = vi.hoisted(() => ({
+const { apiGet, apiPost, apiPutFile, renderMissing } = vi.hoisted(() => ({
+    apiGet: vi.fn(),
     apiPost: vi.fn(),
+    apiPutFile: vi.fn(),
     renderMissing: vi.fn()
 }));
 vi.mock("../../lib/api-client", async (importOriginal) => ({
     ...(await importOriginal<typeof import("../../lib/api-client")>()),
-    apiPost
+    apiGet,
+    apiPost,
+    apiPutFile
 }));
 vi.mock("../../lib/library", async (importOriginal) => ({
     ...(await importOriginal<object>()),
@@ -181,7 +186,9 @@ function fakeSolidworks(reply: Reply) {
 
 /** Toasts are kept by part, past a test's end, so each test names its own. */
 function renderInsert(host: CadHost, id: string = host) {
-    useCadLaunch.setState({ launch: { host, installId: INSTALL_ID } });
+    useCadLaunch.setState({
+        launch: { host, installId: INSTALL_ID, version: 1 }
+    });
     renderWithProviders(
         <>
             <Notifications />
@@ -281,6 +288,80 @@ describe("inserting into another CAD program", () => {
             await screen.findByText("Save the assembly first.")
         ).toBeTruthy();
         expect(recorded()).toEqual([]);
+    });
+});
+
+describe("sending a robot to Aster", () => {
+    // Cleaning alone leaves the app believing its toast is still up
+    afterEach(() => {
+        notifications.hide("send-to-aster");
+    });
+
+    /** SOLIDWORKS's end, answering an export with each of these. */
+    const sendFrom = async (version: number, answers: object[]) => {
+        let listener: (event: MessageEvent<string>) => void = () => undefined;
+        const asked: CadMessage[] = [];
+        window.chrome = {
+            webview: {
+                addEventListener: (_type, added) => {
+                    listener = added;
+                },
+                postMessage: (data) => {
+                    const message = JSON.parse(data) as CadMessage;
+                    asked.push(message);
+                    if (message.type !== "export") return;
+                    for (const answer of answers) {
+                        const sent = { id: message.id, ...answer };
+                        const event = { data: JSON.stringify(sent) };
+                        listener(new MessageEvent("message", event));
+                    }
+                }
+            }
+        };
+        const host = CadHost.SOLIDWORKS;
+        renderWithProviders(
+            <>
+                <Notifications />
+                <SendToAsterButton
+                    launch={{ host, installId: INSTALL_ID, version }}
+                />
+            </>
+        );
+        const button = screen.getByRole("button", { name: "Send to Aster" });
+        await userEvent.click(button);
+        return asked;
+    };
+
+    it("sends the exported file once a browser is ready for it", async () => {
+        apiGet.mockResolvedValue({ isClaimed: true });
+        const robot = { type: "robot", pieces: 2 };
+        const [asked] = await sendFrom(2, [
+            { ...robot, index: 1, text: btoa("zip") },
+            { ...robot, index: 0, text: btoa("gun") }
+        ]);
+        expect(await screen.findByText("Sent to Aster.")).toBeTruthy();
+        const { url } = asked as { url: string };
+        const id = new URL(url).searchParams.get("transfer");
+        const [path, file] = apiPutFile.mock.calls[0] as [string, Blob];
+        expect(path).toBe(`/cad-transfer/${id}/pieces/0`);
+        expect(file.size).toBe(6);
+    });
+
+    it("says when nothing is open to send", async () => {
+        const problem = CadProblem.NO_DOCUMENT;
+        await sendFrom(2, [{ type: "problem", problem }]);
+        expect(await screen.findByText("Open an assembly first.")).toBeTruthy();
+        expect(apiPutFile).not.toHaveBeenCalled();
+    });
+
+    it("opens the download for an add-in too old to export", async () => {
+        const asked = await sendFrom(1, []);
+        expect(asked).toMatchObject([
+            { type: "open-url", url: expect.stringMatching(/\/solidworks$/) }
+        ]);
+        expect(
+            await screen.findByText("Update the add-in first.")
+        ).toBeTruthy();
     });
 });
 

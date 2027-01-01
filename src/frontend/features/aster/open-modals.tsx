@@ -14,13 +14,21 @@ import { m } from "../../paraglide/messages";
 import { RobotAboutPanel } from "./components/robot-about-panel";
 import { AddReferenceForm } from "./components/add-reference-form";
 import { NewArticleForm } from "./components/new-article-form";
-import { NewRobotForm, type RobotStart } from "./components/new-robot-form";
+import {
+    NewRobotForm,
+    type RobotStart,
+    type RobotTransfer
+} from "./components/new-robot-form";
 import { ProposalList } from "./components/proposal-list";
 import { SharePanel } from "./components/share-panel";
 import { VersionList } from "./components/version-list";
 import { MODAL_SIZE } from "./open-upload-key";
 
-export function openNewRobot(teams: MyTeam[], start?: RobotStart): void {
+export function openNewRobot(
+    teams: MyTeam[],
+    start?: RobotStart,
+    transfer?: RobotTransfer
+): void {
     openAppModal({
         title: (
             <AppTitle
@@ -29,7 +37,13 @@ export function openNewRobot(teams: MyTeam[], start?: RobotStart): void {
             />
         ),
         size: MODAL_SIZE,
-        children: <NewRobotForm teams={teams} initialStart={start} />
+        children: (
+            <NewRobotForm
+                teams={teams}
+                initialStart={start}
+                transfer={transfer}
+            />
+        )
     });
 }
 

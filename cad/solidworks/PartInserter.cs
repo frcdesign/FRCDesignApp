@@ -25,6 +25,9 @@ namespace FRCDesignApp.SolidWorks
         private const string PartsFolder = "FRCDesignApp";
         private const string DecalsFolder = "decals";
 
+        /// <summary>The custom property that says which configuration a part is.</summary>
+        private const string KeyProperty = "FRCDesignApp";
+
         /// <summary>`IRenderMaterial.MappingType`: wraps a face as a label does.</summary>
         private const int SurfaceMapping = 0;
 
@@ -44,15 +47,16 @@ namespace FRCDesignApp.SolidWorks
                 PartsFolder
             );
             Directory.CreateDirectory(folder);
-            string file =
-                Find(folder, part)
-                ?? Path.Combine(folder, $"{FileName(part.Info.name)} {part.FileKey}.SLDPRT");
-
-            if (File.Exists(file))
+            string plain = Path.Combine(folder, $"{FileName(part.Info.name)}.SLDPRT");
+            string? made = Find(folder, plain, part.FileKey);
+            if (made != null)
             {
-                Place(assembly, file);
+                Place(assembly, made);
                 return null;
             }
+            string file = IsTaken(plain)
+                ? Path.Combine(folder, $"{FileName(part.Info.name)} {part.FileKey}.SLDPRT")
+                : plain;
             Import(step, file);
             string? decalProblem = Finish(part, file);
             int activated = 0;
@@ -66,12 +70,53 @@ namespace FRCDesignApp.SolidWorks
             return decalProblem;
         }
 
-        /// <summary>The file already made of this configuration, whatever it was called then.</summary>
-        private static string? Find(string folder, PartToInsert part) =>
-            Directory
-                .EnumerateFiles(folder, $"* {part.FileKey}.SLDPRT")
+        /// <summary>The file already made of this configuration.</summary>
+        private string? Find(string folder, string plain, string fileKey)
+        {
+            string? coded = Directory
+                .EnumerateFiles(folder, $"* {fileKey}.SLDPRT")
                 // SOLIDWORKS keeps a lock file of this name beside each open one
                 .FirstOrDefault(file => !Path.GetFileName(file).StartsWith("~$"));
+            if (coded != null) return coded;
+            return File.Exists(plain) && ReadKey(plain) == fileKey ? plain : null;
+        }
+
+        /// <summary>SOLIDWORKS takes two open files of one name for the same part, wherever they are.</summary>
+        private bool IsTaken(string file)
+        {
+            if (File.Exists(file)) return true;
+            object? open = app.GetDocuments();
+            return (open as object[] ?? [])
+                .OfType<IModelDoc2>()
+                .Any(document =>
+                    string.Equals(
+                        Path.GetFileName(document.GetPathName()),
+                        Path.GetFileName(file),
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                );
+        }
+
+        private string ReadKey(string file)
+        {
+            if (app.GetOpenDocumentByName(file) is IModelDoc2 open) return KeyOf(open);
+            const int part = (int)swDocumentTypes_e.swDocPART;
+            app.DocumentVisible(false, part);
+            try
+            {
+                IModelDoc2 document = OpenPart(file);
+                string key = KeyOf(document);
+                app.CloseDoc(document.GetTitle());
+                return key;
+            }
+            finally
+            {
+                app.DocumentVisible(true, part);
+            }
+        }
+
+        private static string KeyOf(IModelDoc2 document) =>
+            document.Extension.get_CustomPropertyManager("").Get(KeyProperty);
 
         private static string FileName(string name)
         {
@@ -145,15 +190,11 @@ namespace FRCDesignApp.SolidWorks
             }
         }
 
-        /// <summary>Adds what a STEP file leaves out.</summary>
-        /// <returns>Why any of its decals are missing.</returns>
-        private string? Finish(PartToInsert part, string file)
+        private IModelDoc2 OpenPart(string file)
         {
             int errors = 0;
             int warnings = 0;
-            // In a window: SOLIDWORKS drops a hidden part's decals, and says it added them
-            IModelDoc2 document =
-                app.OpenDoc6(
+            return app.OpenDoc6(
                     file,
                     (int)swDocumentTypes_e.swDocPART,
                     (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
@@ -164,11 +205,19 @@ namespace FRCDesignApp.SolidWorks
                 ?? throw new InvalidOperationException(
                     $"SOLIDWORKS didn't open the part ({errors})."
                 );
+        }
+
+        /// <summary>Adds what a STEP file leaves out.</summary>
+        /// <returns>Why any of its decals are missing.</returns>
+        private string? Finish(PartToInsert part, string file)
+        {
+            // In a window: SOLIDWORKS drops a hidden part's decals, and says it added them
+            IModelDoc2 document = OpenPart(file);
             try
             {
                 string folder = Path.GetDirectoryName(file)!;
                 string? problem = AddDecals(document, part.Decals, folder, part.FileKey);
-                Describe(document, part.Info);
+                Describe(document, part);
                 return problem;
             }
             finally
@@ -318,12 +367,12 @@ namespace FRCDesignApp.SolidWorks
         }
 
         /// <summary>Its part number, supplier and mass. The part is worth having without them.</summary>
-        private static void Describe(IModelDoc2 document, PartInfo info)
+        private static void Describe(IModelDoc2 document, PartToInsert part)
         {
             try
             {
-                SetProperties(document, info);
-                SetMass(document, info.mass);
+                SetProperties(document, part);
+                SetMass(document, part.Info.mass);
                 int errors = 0;
                 int warnings = 0;
                 document.Save3(
@@ -338,10 +387,12 @@ namespace FRCDesignApp.SolidWorks
             }
         }
 
-        private static void SetProperties(IModelDoc2 document, PartInfo info)
+        private static void SetProperties(IModelDoc2 document, PartToInsert part)
         {
+            PartInfo info = part.Info;
             ICustomPropertyManager properties =
                 document.Extension.get_CustomPropertyManager("");
+            Set(KeyProperty, part.FileKey);
             Set("Description", info.name);
             Set("Vendor", info.vendor);
             Set("PartNumber", info.partNumber);

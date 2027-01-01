@@ -5,7 +5,8 @@
 An add-in for each program shows the app in a side panel, and puts the parts
 picked there into the open assembly or design. It offers FeatureScript parts
 alone, whose files the app draws itself, so nobody needs Onshape. It is not a
-port of the rest: no fastening, saved parts, utilities or sign-in.
+port of the rest: no fastening, saved parts, utilities or sign-in. SOLIDWORKS's
+also sends the open robot to Aster.
 
 `/solidworks` and `/fusion` serve both ends. An add-in opens its own with
 `?install=`; an ordinary browser gets the page that offers the add-in.
@@ -16,10 +17,13 @@ port of the rest: no fastening, saved parts, utilities or sign-in.
 - What the page and an add-in say to each other
   (`src/frontend/features/cad/bridge.ts`) only gains fields and types. People
   don't update an add-in, and the page is always the newest.
+- The server stores a robot being sent only once somebody signed in asked for it,
+  gives it to them alone, and deletes it once they have it, or in a day.
 - An add-in takes messages only from the app, and opens any other site in the
   person's browser.
-- A `fileKey` names one configuration of one part in every release. Files in
-  people's folders are named by it.
+- A `fileKey` names one configuration of one part in every release. SOLIDWORKS
+  parts hold theirs in a property, and in their file name where another part has
+  the plain one.
 - An insert is recorded once the add-in says the part is in, with the part, its
   selection, the program and the add-in's random id, and nothing about the
   person, their files or their designs. `/solidworks` and `/fusion` say so:
@@ -43,6 +47,10 @@ port of the rest: no fastening, saved parts, utilities or sign-in.
 - **The add-in puts decals back.** A STEP file holds no images, only its colors.
   The page places each from the part's mesh, in the program's own units, so a
   placement that reads wrong is put right without a new add-in.
+- **A robot goes to Aster through the person's own browser.** They're signed in
+  there, and Google refuses to sign anybody in inside an add-in. The browser
+  builds the robot, as it does from any STEP file.
+- **An add-in says its version**, so the page offers only what it can do.
 - **A random id, not an account.** Without one, everybody in these programs
   reads as one person. Somebody who also uses the app in Onshape counts twice.
 - **SOLIDWORKS parts are files beside the assembly**, in a `FRCDesignApp`
