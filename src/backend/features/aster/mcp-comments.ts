@@ -43,7 +43,7 @@ const PUBLISHING =
     "Publish each change yourself once its check agrees, without asking, with publish_change and this comment's id. The comment then shows its team what changed, with a way to undo it. Then answer. Only a proposal's changes stay off the robot until a person merges them.";
 
 const PUBLISHING_ARTICLES =
-    "These are on an article, not a robot: file is the topic#section, or topic#intro for its introduction, and quote the words it's about, or the title of the example. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. One on wiki#intro is about the page that lists the articles, which only its code can change: tell your person, and answer once it has. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
+    "These are on an article, not a robot: file is the topic#section, or topic#intro for its introduction, and quote the words it's about, or the title of the example. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. One on wiki#intro is about the page that lists the articles, which only its code can change: tell your person, and answer once it has. A small fix changes only the words or the example it's about, and a large update can rewrite its section. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
 
 const commentId = z.string().describe("Its id, from read_comments");
 const text = z.string().trim().min(1).max(10_000);
@@ -206,7 +206,12 @@ export const COMMENT_TOOLS = {
                 .optional()
                 .describe("The assembly it's on. The whole robot without"),
             parts: parts.default([]),
-            type: z.enum(COMMENT_TYPES).optional()
+            type: z
+                .enum(COMMENT_TYPES)
+                .optional()
+                .describe(
+                    "What it asks of the team's agents once a person replies: change is a small fix, update a large one, idea ways to choose from, and proposal an experiment in a copy"
+                )
         }),
         run: async (c, { robot, file, ...said }) => {
             const design = await requireCommentedDesign(c, robot);
