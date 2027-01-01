@@ -69,7 +69,10 @@ export function summarizeArticle({ title, intro, sections }: Article) {
 }
 
 /** An example that's drawn. */
-export type PicturedExample = Pick<ArticleExample, "around" | "held"> & {
+export type PicturedExample = Pick<
+    ArticleExample,
+    "around" | "faint" | "held" | "from"
+> & {
     model: NonNullable<ArticleExample["model"]>;
 };
 
@@ -83,7 +86,8 @@ export function picturedIn({ sections }: Article): PicturedExample | undefined {
 }
 
 /** The same for examples that look the same. */
-export function pictureKey({ model, around, held }: PicturedExample): string {
+export function pictureKey(example: PicturedExample): string {
+    const { model, around, faint, from } = example;
     const { robot, file, parts, view } = model;
     return JSON.stringify([
         robot,
@@ -91,7 +95,9 @@ export function pictureKey({ model, around, held }: PicturedExample): string {
         parts,
         view,
         around,
-        heldIn({ held })[0]?.parts
+        faint,
+        from,
+        heldIn(example)[0]?.parts
     ]);
 }
 

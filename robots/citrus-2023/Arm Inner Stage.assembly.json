@@ -557,6 +557,102 @@
         0
       ]
     },
+    "Left Idler Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "finish": "BLACK",
+        "type": "OD_1_2_X_0_049"
+      },
+      "at": [
+        -1.249,
+        2.57429,
+        -6.44976
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Idler Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_3"
+      },
+      "at": [
+        -1.3,
+        2.57429,
+        -6.44976
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Idler Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "finish": "BLACK",
+        "type": "OD_1_2_X_0_049"
+      },
+      "at": [
+        1.2505,
+        2.57429,
+        -6.44976
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Idler Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        1.301,
+        2.57429,
+        -6.44976
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
     "Round Bearing": {
       "part": "bearings/bearing",
       "choices": {

@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Belts and chain",
     "intro": "Belts and chain carry a motor's turning to somewhere gears can't reach. Belts are light and need little care, but skip when they're overloaded. Chain takes far more, but gets longer as it wears, so plan how you'll tighten the chain before you cut a plate.",
     "sections": [
@@ -14,8 +14,9 @@
             "ways": [
                 {
                     "title": "Belt, 5 mm HTD",
-                    "goodFor": "Rollers, flywheels and light joints. Quiet, light and fast, and hardly gets longer",
-                    "costs": "A belt skips when a hit is too hard, most of all on small pulleys. Comes in set lengths, and a closed loop only goes on over the end of a shaft",
+                    "text": "The usual choice for rollers and flywheels, and for light joints.",
+                    "goodFor": "Quiet, light and fast, and hardly gets longer",
+                    "costs": "Skips when a hit is too hard, most of all on small pulleys. Comes in set lengths",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: the belt they kept",
@@ -41,17 +42,19 @@
                 },
                 {
                     "title": "Belt, 3 mm GT2",
-                    "goodFor": "First stages, flywheels and encoders. The smaller teeth fit smaller pulleys",
+                    "text": "Smaller teeth suit encoders, flywheels and the fast first stage of a gearbox.",
+                    "goodFor": "Fits smaller pulleys",
                     "costs": "Carries less than 5 mm HTD"
                 },
                 {
                     "title": "Chain, #25",
-                    "goodFor": "Most arms, wrists and elevators. Can be any length, and opens anywhere",
-                    "costs": "Gets longer with wear and has some slop, so needs a way to be tightened",
+                    "text": "The usual choice for arms, wrists and elevators.",
+                    "goodFor": "Can be any length, and opens anywhere",
+                    "costs": "Gets longer with wear, so needs a way to be tightened",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: a wrist that outgrew belts",
-                            "text": "The intake's first version had two 15 mm belts, which skipped often in practice when the wrist stopped with an algae in the intake. They changed to two #25 chains side by side. Those skipped a few times too, while the sprockets had cut-down teeth to fit where the belts had been. Full teeth fixed that.",
+                            "text": "The intake's first version had two belts, which skipped when the wrist stopped with an algae in the intake. They changed to two #25 chains side by side. Those skipped a few times too, while the sprockets had cut-down teeth to fit where the belts had been. Full teeth fixed that.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "Arm.assembly.json",
@@ -92,13 +95,15 @@
                 },
                 {
                     "title": "Chain, #35",
-                    "goodFor": "Heavy arms and climbers. Rated for almost three times what #25 is: 419 lb against 154 lb",
+                    "text": "For heavy arms and climbers.",
+                    "goodFor": "Almost three times as strong as #25",
                     "costs": "More than twice the weight, and bigger sprockets for the same teeth"
                 },
                 {
                     "title": "Gears",
-                    "goodFor": "Shafts close together, with little slop and nothing to tighten",
-                    "costs": "They only reach as far as they're big, and their spacing has to be right. See [Designing a gearbox](/aster/articles/gearbox)"
+                    "text": "For shafts close together. [Designing a gearbox](/aster/articles/gearbox) covers them.",
+                    "goodFor": "Little slop and nothing to tighten",
+                    "costs": "Only reach as far as they're big, and their spacing has to be right"
                 }
             ]
         },
@@ -114,7 +119,7 @@
             "examples": [
                 {
                     "title": "FRC 1678, 2022: rollers placed by their belts",
-                    "text": "Each roller is 154.99 mm from the next, which suits a 90 tooth belt between 28 tooth pulleys. Nothing tightens them.",
+                    "text": "The rollers are spaced to suit a belt that's sold, so nothing has to tighten them.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Intake.assembly.json",
@@ -161,13 +166,15 @@
             "ways": [
                 {
                     "title": "None, with sprockets spaced for the links",
-                    "goodFor": "Short chains and rollers. There's nothing to come loose",
-                    "costs": "Nothing makes up for wear, so you change the chain instead. The plates have to be cut accurately"
+                    "text": "Space the sprockets for a whole number of links. This suits short chains and rollers.",
+                    "goodFor": "Nothing to come loose",
+                    "costs": "Nothing makes up for wear, and the plates have to be cut accurately"
                 },
                 {
                     "title": "An idler that slides in slots",
-                    "goodFor": "Almost any chain, with parts you already have",
-                    "costs": "Only the screws' grip holds the idler. The idler also has to stay straight as you tighten",
+                    "text": "Works for almost any chain.",
+                    "goodFor": "Made from parts you already have",
+                    "costs": "Only the clamping force of its screw holds the idler in place",
                     "examples": [
                         {
                             "title": "Press from outside",
@@ -227,7 +234,7 @@
                         },
                         {
                             "title": "FRC 1678, 2023: two bearings as an idler",
-                            "text": "Two flanged bearings sit side by side on one standoff, with their flanges outward to keep the chain between them. The standoff slides in slots 1.5 in long in both plates.",
+                            "text": "Two flanged bearings sit side by side on one standoff, with their flanges outward to keep the chain between them. One long screw clamps the standoff between the plates, and slides along a slot in each.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
@@ -235,7 +242,11 @@
                                     "Inner Stage/Round Bearing",
                                     "Inner Stage/Round Bearing 2",
                                     "Inner Stage/Idler Standoff",
-                                    "Inner Stage/Idler Spacer"
+                                    "Inner Stage/Idler Spacer",
+                                    "Inner Stage/Idler Screw",
+                                    "Inner Stage/Idler Nut",
+                                    "Inner Stage/Left Idler Washer",
+                                    "Inner Stage/Right Idler Washer"
                                 ]
                             },
                             "labels": [
@@ -251,6 +262,15 @@
                                     "parts": [
                                         "Inner Stage/Idler Standoff",
                                         "Inner Stage/Idler Spacer"
+                                    ]
+                                },
+                                {
+                                    "name": "Screw, washers and nut",
+                                    "parts": [
+                                        "Inner Stage/Idler Screw",
+                                        "Inner Stage/Idler Nut",
+                                        "Inner Stage/Left Idler Washer",
+                                        "Inner Stage/Right Idler Washer"
                                     ]
                                 }
                             ],
@@ -269,18 +289,20 @@
                                     "Inner Stage/Right Gearbox Plate"
                                 ]
                             },
-                            "from": [-1, -0.7, 0.3]
+                            "from": [-0.9, 0.5, 1],
+                            "faint": ["Base", "Outer Stage", "Middle Stage"]
                         }
                     ]
                 },
                 {
                     "title": "An idler or shaft on a cam",
+                    "text": "Turning the cam pushes the idler into the chain, and a screw locks it.",
                     "goodFor": "Small, exact changes with one wrench, even on a finished robot",
-                    "costs": "Moves less than a slot does, and has to be locked",
+                    "costs": "Moves less than a slot does",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: three chains, one shaft, two cams",
-                            "text": "A cam at each end pushes one shaft of idlers into all three of the wrist's chains. That works because all three have the same links and the same sprockets, 12 teeth to 38, so they loosen together. The shaft is thick, as a thinner one could bend and let them go slack.",
+                            "text": "A cam at each end pushes one shaft of idlers into all three of the wrist's chains. That works because all three have the same links and sprockets, so they loosen together. The shaft is thick so that it doesn't bend and let one go slack.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "Wrist.assembly.json",
@@ -323,7 +345,7 @@
                         },
                         {
                             "title": "FRC 1778, 2025: an idler on a cam and a screw",
-                            "text": "A 16 tooth idler pushes out on the arm's #25 chain from inside the loop, just past the small sprocket. A cam moves the front of the bolt. In back, a screw through a NutStrip on the side tube pushes the other end, so the bolt isn't pushed at one end only. That's an unusual way to tighten a chain.",
+                            "text": "An idler pushes out on the arm's chain from inside the loop, just past the small sprocket. A cam moves the front of the idler's bolt, and a screw pushes the back, so the bolt stays straight.",
                             "model": {
                                 "robot": "chill-out-2025",
                                 "file": "Elevator.assembly.json",
@@ -377,7 +399,8 @@
                 },
                 {
                     "title": "A tensioner that's part of the chain",
-                    "goodFor": "Elevators, and arms that turn less than once. Needs no room on the plates",
+                    "text": "This suits elevators, and arms that turn less than once.",
+                    "goodFor": "Needs no room on the plates",
                     "costs": "Can't go around a sprocket, so needs a straight stretch as long as the whole travel",
                     "examples": [
                         {
@@ -418,12 +441,13 @@
                 },
                 {
                     "title": "Moving a sprocket's whole shaft",
-                    "goodFor": "Heavy loads. No idler is added to wear or break",
-                    "costs": "What drives that shaft has to move too. Swing the shaft around the one before it, or a gear's spacing changes too",
+                    "text": "This suits heavy loads.",
+                    "goodFor": "No idler to wear or break",
+                    "costs": "What drives that shaft has to move too, or swing around the shaft before it",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: a pivot that slides",
-                            "text": "The arm turns in a block inside each brace, and the block slides in a slot in the brace. Two holes in the cap at the brace's end line up with two in the block, for screws that pull the block up and tighten the #35 chain. The block has 5/16 in left to go. The screws aren't in their CAD, so we added them to match the holes.",
+                            "text": "The arm turns in a block inside each brace, and the block slides in a slot in the brace. Two holes in the cap at the brace's end line up with two in the block, for screws that pull the block up and tighten the #35 chain.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
@@ -474,7 +498,7 @@
                         },
                         {
                             "title": "FRC 2910, 2025: a shaft that swings",
-                            "text": "The arm's 9 tooth sprocket is on plates that swing around the shaft before it, so the gears' spacing never changes. Two long screws on each side pull them toward a fixed shaft, which tightens the #35 chain. Their 2023 arm did the same.",
+                            "text": "The arm's small sprocket is on plates that swing around the shaft before it, so the gears' spacing never changes. Two long screws on each side pull the plates toward a fixed shaft, which tightens the chain.",
                             "model": {
                                 "robot": "2910-2025",
                                 "file": "Pivot.assembly.json",
@@ -575,12 +599,12 @@
             "title": "Tightening a belt",
             "text": [
                 "A belt on the right spacing usually needs nothing. A belt's cords hardly get longer, and the teeth do the gripping, so a belt only has to be snug. Too tight wears the belt and bearings out sooner.",
-                "Slide the motor in slots, if the motor goes on last. That's the simplest tensioner there is. Add an idler when the belt is long, goes around more than two pulleys, or touches too few teeth of one. A smooth one goes on the belt's back, and one with teeth inside the loop."
+                "The simplest tensioner is a motor that slides in slots. Add an idler when the belt is long, goes around more than two pulleys, or touches too few teeth of one. A smooth one goes on the belt's back, and one with teeth inside the loop."
             ],
             "examples": [
                 {
                     "title": "FRC 1678, 2022: an idler between two motors",
-                    "text": "One belt runs from two motors up to the flywheel. Between the motors, an idler pushes the belt's back, so that the belt goes about halfway around each pulley. The idler's screw is in a slot 1.6 in long, which also tightens the belt.",
+                    "text": "One belt runs from two motors up to the flywheel. Between the motors, an idler pushes the belt's back, so that the belt goes about halfway around each pulley. The idler's screw is in a slot, so sliding the idler up tightens the belt.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Shooter.assembly.json",

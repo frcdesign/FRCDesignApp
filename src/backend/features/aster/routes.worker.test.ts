@@ -2263,7 +2263,7 @@ describe("an example", () => {
             );
             return (await response.json<ArticleHitsOut>()).hits;
         };
-        expect(await search("Brass practice")).toMatchObject([
+        expect(await search("Brass spins")).toMatchObject([
             { topic: "2910-2025", section: "weight" }
         ]);
         expect(await search("tightening")).toContainEqual(
