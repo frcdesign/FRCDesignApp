@@ -654,18 +654,16 @@
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
-                    "title": "Thrifty Bot elevator: rivets, and a few screws",
-                    "text": "The gussets where each upright meets the bottom rail have both. The screws go where there's room for a nut, or a plug to screw into.",
+                    "title": "Thriftybot Elevator: rivets, and a few screws",
+                    "text": "The gussets where each upright meets the bottom rail have both. The screws go all the way through the tube, where there's room for a nut.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "file": "Base Stage.assembly.json",
                         "parts": [
                             "Left Bottom Front Gusset",
                             "Left Bottom Front Gusset Rivets",
-                            "Left Bottom Front Gusset Screw",
                             "Left Bottom Back Gusset",
                             "Left Bottom Back Gusset Rivets",
-                            "Left Bottom Back Gusset Screw",
                             "Left Gusset Bolts",
                             "Left Gusset Nuts"
                         ]
