@@ -16,6 +16,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `assembly check <file>`            | The problems found, screws between each pair of parts, mass, and size in each pose                          |
 | `assembly fix <file>`              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check                           |
+| `assembly route <file> [wire...]`  | Finds where wires can be tied and runs them there, in the file. See `cables`                                |
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too                         |
 | `assembly gearing <file>`          | Each pair of gears, belt and chain, its ratio, and the spacings that suit it                                |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
@@ -433,6 +434,14 @@ or its motors are strong enough, isn't checked.
   `steerCan` on a swerve module, `channel0` to `channel23` and `can` on a PDH, `power`, `can0` to `can4` and `ethernet` on a
   SystemCore, and `power` and `ethernet1` to `ethernet4` on a radio.
   A wire needs room to bend, more the thicker it is: a check says where it hasn't.
+  To have a way found, leave out `through` and run `assembly route`. It does every wire with none, or the ones you name, and
+  writes its ties as connectors called `route1` and up, on the part each is around. It uses the ties and holes a part already
+  has first, and a wire still goes through any you put in `through`. To have one go another way, name a place there and route
+  it again. It never moves a part. It's a proposal: show it to the person, say why the wires cross each joint where they do,
+  and let them choose. Then go over what it says with them. `left` are wires with no way. `unheld` are wires with nowhere to
+  be tied before a joint, so they pull on a device's terminals, and the part wants a hole or a tie there. `tight` are holes
+  too small for their wires. `touches` are parts a wire still runs into.
+  A tie with `"holds": true`, as those have, holds the wire the way the tie points, rather than letting it lean.
   On an imported part, give a connector `"hole": { "diameter": 0.75 }` where wires go through it, or `"tie": { "across": 0.25,
   "thickness": 0.125 }` around one of its ribs, and name it in `through` as any other. A motor or swerve module wired with
   `RING_TERMINALS` has a terminal for each lead, and the two wires part a little before them. To choose where, give a connector

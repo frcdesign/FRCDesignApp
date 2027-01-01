@@ -45,6 +45,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `gearing <gears, belt or chain>`   | Pairs sold for a ratio, and how far apart they go                 |
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
 | `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
+| `assembly route <file> [wire]`     | Proposes where wires go and are tied, from what they connect      |
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD               |
 | `assembly drives <file>`           | How each motor is geared, what it has to hold up, and its speed   |
 | `assembly ratio <file> [part]`     | How fast it moves at each ratio, and sold gears for a good one    |

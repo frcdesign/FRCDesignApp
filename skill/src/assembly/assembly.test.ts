@@ -95,6 +95,7 @@ import { wiringOf } from "./wiring.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
+import { routeWires } from "./route-wires.ts";
 import { serveViewer } from "./serve.ts";
 import type { PublishIn } from "../../../src/backend/features/aster/contract.ts";
 import { spinsOf } from "./spins.ts";
@@ -8654,6 +8655,78 @@ describe("a routed wire", () => {
             "wire-route",
             "A zip tie on Pan holds more wires than fit between its holes."
         ]);
+    });
+
+    describe("routed for the person", () => {
+        const unrouted = (parts: object) =>
+            save(
+                "routed.assembly.json",
+                JSON.stringify({
+                    format: 1,
+                    name: "Test",
+                    units: "in",
+                    parts: {
+                        Start: end(0.5, 1),
+                        End: end(18.5, -1),
+                        ...parts
+                    },
+                    cables: {
+                        Wire: {
+                            wire: "power",
+                            gauge: 12,
+                            from: "Start.w",
+                            to: "End.w"
+                        }
+                    }
+                })
+            );
+        const bare = (holes: object = {}) => {
+            return { ...pan({}, holes), ties: undefined };
+        };
+        /** Two rows of holes, with a rib between them to tie to. */
+        const ribbed = bare({
+            row: {
+                at: Array.from({ length: 24 }, (_, i) => [
+                    2.5 + 1.25 * (i % 12),
+                    i < 12 ? 2.2 : 3.8
+                ]),
+                diameter: 1
+            }
+        });
+
+        it("is tied where it lies, in the file, and the same when routed again", () => {
+            const path = unrouted({ Pan: ribbed });
+            const first = routeWires(loader, path, []);
+            expect(first).toMatchObject({ left: [], unheld: [], touches: [] });
+            expect(first.newTies).toBeGreaterThan(0);
+            const written = readFileSync(path, "utf8");
+            const ties = Object.values(
+                (
+                    JSON.parse(written) as {
+                        parts: { Pan: { connectors: object } };
+                    }
+                ).parts.Pan.connectors
+            );
+            expect(ties).toHaveLength(first.newTies);
+            routeWires(loader, path, ["Wire"]);
+            expect(readFileSync(path, "utf8")).toBe(written);
+        });
+
+        it("goes through the zip ties a part already has", () => {
+            const path = unrouted({ Pan: pan({ at: [[10, 3, 0]] }) });
+            const { routed, newTies } = routeWires(loader, path, []);
+            expect(newTies).toBe(0);
+            expect(routed[0].through).toEqual(["Pan.t"]);
+        });
+
+        it("leaves the file alone when it can't", () => {
+            const path = unrouted({ Pan: bare() });
+            const before = readFileSync(path, "utf8");
+            expect(() => routeWires(loader, path, ["Wrie"])).toThrow(
+                "There's no wire called Wrie. They are Wire"
+            );
+            expect(readFileSync(path, "utf8")).toBe(before);
+        });
     });
 
     describe("between things that move apart", () => {

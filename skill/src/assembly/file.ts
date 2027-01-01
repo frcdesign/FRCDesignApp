@@ -64,7 +64,9 @@ const connectors = z
                 .strictObject({
                     across: positive,
                     thickness: positive,
-                    turn: z.number().gt(-90).lt(90).optional()
+                    turn: z.number().gt(-90).lt(90).optional(),
+                    /** Its wires run along its X, as `assembly route` planned them, rather than the way they'd lie. */
+                    holds: z.literal(true).optional()
                 })
                 .optional(),
             /** The opening wires go through here, such as a grommet's, along its Z. */
