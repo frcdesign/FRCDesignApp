@@ -1,5 +1,5 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "Choosing a material",
     "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether the part has to be stiff, survive hits or be light, and one part can rarely be all three.",
     "picture": {
@@ -128,7 +128,7 @@
             "id": "aluminum",
             "title": "Aluminum",
             "text": [
-                "6061 is the usual choice, as it's strong, cheap and easy to cut. 7075 is nearly twice as strong but no stiffer, so it helps a part that would stay bent, not one that flexes too much.",
+                "6061 is the usual choice, as it's strong, cheap and easy to cut. 6063 is cheaper, but weaker and harder to machine. 7075 is nearly twice as strong but no stiffer, so it helps a part that would stay bent, not one that flexes too much.",
                 "Most plates are 1/8 in, and so are the walls of most drivetrain tubes. Gearboxes, pivots and plates that hold bearings are usually 1/4 in, which is stiff, and thick enough to hold a bearing. That's twice the weight until you [cut pockets](/aster/articles/plates).",
                 "Gussets, belly pans and covers can be thinner, from 1/16 to 3/32 in. Sheet that thin dents, and there isn't enough of it to cut threads into."
             ],
@@ -173,8 +173,8 @@
             "alerts": [
                 {
                     "severity": "error",
-                    "title": "Threadlocker cracks polycarbonate",
-                    "text": "Use lock nuts, or Vibra-Tite VC-3, which is safe."
+                    "title": "Most threadlockers crack polycarbonate",
+                    "text": "Use lock nuts, or a threadlocker that's safe on plastic, such as Vibra-Tite VC-3."
                 },
                 {
                     "severity": "error",
