@@ -71,22 +71,17 @@
                             "parts": ["Coral On L4"]
                         }
                     ],
-                    "held": [
-                        {
-                            "name": "reef",
-                            "parts": ["Reef"]
-                        },
-                        {
-                            "name": "algae",
-                            "parts": [
-                                "Algae 1",
-                                "Algae 2",
-                                "Algae 3",
-                                "Algae 4",
-                                "Algae 5"
-                            ]
-                        }
-                    ]
+                    "around": [
+                        "Algae 1",
+                        "Algae 2",
+                        "Algae 3",
+                        "Algae 4",
+                        "Algae 5"
+                    ],
+                    "held": {
+                        "name": "reef",
+                        "parts": ["Reef"]
+                    }
                 }
             ]
         },
