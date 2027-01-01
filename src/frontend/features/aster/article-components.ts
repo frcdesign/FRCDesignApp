@@ -46,6 +46,11 @@ export const ARTICLE_COMPONENTS: readonly ArticleComponent[] = [
         ["shaft collar", "clamping collar", "collar"]
     ),
     component(
+        "Hub",
+        "Fits a shaft, with a flange to bolt a plate, gear or sprocket to, so they turn together.",
+        ["motionx hub", "hub"]
+    ),
+    component(
         "Spacer",
         "A short tube on a shaft or screw that keeps two parts a set distance apart."
     ),

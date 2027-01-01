@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Driving an arm",
     "intro": "An arm is a long lever, so a small force at the end becomes a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without parts bending, twisting or slipping.",
     "sections": [
@@ -153,18 +153,18 @@
                 },
                 {
                     "title": "Turn HXL, MAXSpline or another large tube",
-                    "text": "The arm is clamped to a wide shaft, and the last sprocket turns the shaft. This is the way to turn both sides of a wide arm from one place. Clamp the sprocket and the arm to the shaft, as parts that only slide on leave slop.",
+                    "text": "The arm is fixed to a wide shaft, and the last sprocket turns the shaft. This is the way to turn both sides of a wide arm from one place. Bolt the sprocket and the arm to hubs on HXL, or to clamps on MAXSpline, as parts that only slide on leave slop. See [WCP's hubs for HXL](/aster/articles/pivot-hubs#hubs).",
                     "examples": [
                         {
                             "title": "HXL between two sides",
-                            "text": "The sprocket is screwed to a clamp on the HXL. Each side of the arm is a 2x1 tube on a hub with an HXL hole.",
+                            "text": "The sprocket is screwed to a hub on the HXL. Each side of the arm is a 2x1 tube on a hub of its own.",
                             "model": {
                                 "robot": "pivot-lessons",
                                 "file": "Driven HXL Pivot.assembly.json",
                                 "parts": [
                                     "Turning Arm/Shaft",
                                     "Turning Arm/Arm Sprocket",
-                                    "Turning Arm/Sprocket Clamp",
+                                    "Turning Arm/Sprocket Hub",
                                     "Turning Arm/Left Arm Hub",
                                     "Turning Arm/Right Arm Hub"
                                 ]
@@ -179,12 +179,9 @@
                                     "parts": ["Turning Arm/Arm Sprocket"]
                                 },
                                 {
-                                    "name": "Clamp",
-                                    "parts": ["Turning Arm/Sprocket Clamp"]
-                                },
-                                {
                                     "name": "Hubs",
                                     "parts": [
+                                        "Turning Arm/Sprocket Hub",
                                         "Turning Arm/Left Arm Hub",
                                         "Turning Arm/Right Arm Hub"
                                     ],
@@ -200,7 +197,8 @@
                                 "Base Rail",
                                 "Left Upright",
                                 "Right Upright"
-                            ]
+                            ],
+                            "from": [-1, -1, 0.6]
                         },
                         {
                             "title": "MAXSpline between two sides",

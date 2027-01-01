@@ -218,6 +218,7 @@ function Model(props: ModelProps): ReactNode {
     // A whole robot can reach far past where it rests, which it's framed for until it's played
     const [hasPlayed, setHasPlayed] = useState(Boolean(parts?.length || view));
     const [isPlaying, setIsPlaying] = useState(hasPlayed);
+    const isPlayFittedRef = useRef(hasPlayed);
     const [picked, setPicked] = useState<string>();
     /** What was hidden by hand. */
     const [putAway, setPutAway] = useState<ReadonlySet<string>>(NONE);
@@ -300,8 +301,11 @@ function Model(props: ModelProps): ReactNode {
     }, [scene, shown]);
     const { packs } = usePackQueries(robot, undefined, scene, drawn);
     useEffect(() => canvasRef.current?.fit(around, from), [around, from]);
+    // Once it's first played, from wherever it has been turned to
     useEffect(() => {
-        if (hasPlayed) canvasRef.current?.fit(around);
+        if (!hasPlayed || isPlayFittedRef.current) return;
+        isPlayFittedRef.current = true;
+        canvasRef.current?.fit(around);
     }, [hasPlayed, around]);
     const { playing } = focus.shown;
     const slide = (moved: Parameters<CanvasHandle["slideTo"]>[0]) => {

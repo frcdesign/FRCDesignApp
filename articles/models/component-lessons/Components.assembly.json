@@ -186,6 +186,10 @@
         "Encoder": {
             "partNumber": "REV-11-1271",
             "at": [50, 40, 0]
+        },
+        "Hub": {
+            "partNumber": "WCP-2015",
+            "at": [0, 50, 0]
         }
     }
 }

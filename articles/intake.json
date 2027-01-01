@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Intakes",
     "intro": "An intake picks game pieces up off the floor and hands them to the rest of the robot. The main choices are how the intake gets out to the floor, how wide to make it, which way its rollers face, and how to drive them.",
     "sections": [
@@ -51,7 +51,7 @@
                 },
                 {
                     "title": "Reefscape robot: slapdown",
-                    "text": "Two polycarbonate arms, clamped to one HXL. The rollers are at their tips, so the whole intake comes down in front of the bumper.",
+                    "text": "Two polycarbonate arms, on hubs on one HXL. The rollers are at their tips, so the whole intake comes down in front of the bumper.",
                     "model": {
                         "robot": "reefscape",
                         "file": "Intake.assembly.json",
@@ -79,8 +79,8 @@
                         "Pivot Gearbox",
                         "Left Pivot Plate",
                         "Right Pivot Plate",
-                        "Left Arm Collar",
-                        "Right Arm Collar"
+                        "Left Arm Hub",
+                        "Right Arm Hub"
                     ],
                     "moves": "Pivot Gearbox/Pivot Shaft"
                 }
@@ -368,14 +368,14 @@
             "id": "drive-tube",
             "title": "Turning both arms with one tube",
             "text": [
-                "The other common way is to clamp both arms to one MAXSpline or HXL that turns with them. One chain or gear drives it, anywhere along its length, and the tube also keeps the two arms square.",
+                "The other common way is to fix both arms to one MAXSpline or HXL that turns with them. One chain or gear drives it, anywhere along its length, and the tube also keeps the two arms square.",
                 "The tube carries the whole load, so its hubs matter, and the frame needs big bearings.",
-                "How to clamp an arm to the tube, and the tube to the frame, is in [Turning the arm through the shaft](/aster/articles/pivot-hubs#torque)."
+                "How to bolt an arm to the shaft is in [Turning the arm through the shaft](/aster/articles/pivot-hubs#torque)."
             ],
             "examples": [
                 {
                     "title": "Reefscape robot: one HXL across",
-                    "text": "One chain turns a 36 tooth sprocket on the HXL, near its middle, for about 30:1 in all. A collar clamps the HXL at each end and is screwed to that arm.",
+                    "text": "One chain turns a 36 tooth sprocket on the HXL, near its middle, for about 30:1 in all. Each arm is screwed to a hub on the HXL.",
                     "model": {
                         "robot": "reefscape",
                         "file": "Intake.assembly.json",
@@ -383,8 +383,8 @@
                             "Pivot Gearbox/Pivot Shaft",
                             "Pivot Gearbox/Pivot Sprocket",
                             "Pivot Gearbox/Pivot Chain",
-                            "Left Arm Collar",
-                            "Right Arm Collar"
+                            "Left Arm Hub",
+                            "Right Arm Hub"
                         ]
                     },
                     "labels": [
@@ -400,8 +400,9 @@
                             ]
                         },
                         {
-                            "name": "Collars",
-                            "parts": ["Left Arm Collar", "Right Arm Collar"]
+                            "name": "Hubs",
+                            "names": ["hub"],
+                            "parts": ["Left Arm Hub", "Right Arm Hub"]
                         }
                     ],
                     "around": [
