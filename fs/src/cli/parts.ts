@@ -389,13 +389,14 @@ export async function runPartRelease(
         if (!ids.size) continue;
         await removeTabs(workspace.remote, workspace.instance, (tab) => ids.has(tab.elementId), "backend document", log, true);
     }
-    const backend = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
+    // Before the version, which can't be deleted, so a release that stops here can just run again
     const cut = new Set(
         plan.definitions
             .map(([definition]) => definition)
             .filter((definition) => cutsTabs(definition, plan.partSet, plan.target.documentId))
     );
     for (const definition of cut) await cutTabs(remote, plan.target, definition, name, plan.label, log);
+    const backend = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
     const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, name, plan.label, log);
     log(`Updating ${name} in the ${plan.label}...`);
     await remote.push(plan.target, targetStudio.elementId, backend.code);
