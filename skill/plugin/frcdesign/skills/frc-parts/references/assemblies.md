@@ -300,7 +300,9 @@ on it goes along. People drag these parts in `view`, so give each one its real l
 - `"limits": [{ "while": { "part": "Elevator", "range": [0, 5] }, "range": [-20, 45] }]`: how far it goes while another part
   is in a range of its own, such as a wrist that would hit the arm it's pulled into. Neither can be dragged past it.
 - `"follows": { "part": "Second Stage", "ratio": 2 }`: it goes along with another part, as a cascade elevator's carriage
-  does. Poses then move only the one it follows.
+  does. Poses then move only the one it follows. A continuous elevator's stages need none: put each on the one outside it, with
+  a `range` and no `follows`, and its cord through all of them has them go up from the inside out, whichever one is dragged.
+  A real one usually needs magnets to hold the outer stages down until then, so tell the person.
 
 A loop of parts, such as a four bar, needs one more thing: which connectors its last pivot joins.
 
