@@ -6,7 +6,7 @@ A plate, bracket, pulley or spring for an elevator.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: ThriftyBot | WCP
+    Vendor: ThriftyBot | WCP | AndyMark
     Type:
         | Top bearing plate
         | Planetary mount plate
@@ -24,4 +24,11 @@ Dialog
         | Spring bracket
         | Spring spool
         | Spring retainer
+        | Constant force spring kit
         | Belt in tube hardstop
+        | Climber winch kit (2 in tube)
+        | Climber winch kit (1.5 in tube)
+        | Climber bearing kit (1.5 in into 2 in tube)
+        | Climber bearing kit (1 in into 1.5 in tube)
+        | Climber slider block (1.5 in tube)
+        | Climber hook kit (1 in tube)
