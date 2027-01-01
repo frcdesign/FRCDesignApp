@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Turrets",
     "intro": "A turret turns the shooter without turning the robot, so the robot can shoot while driving any way. The turret needs a bearing wide enough for game pieces to pass through, a motor with little play, and wires that can follow.",
     "picture": {
@@ -23,7 +23,8 @@
                     "costs": "Expensive, and both rings need clamping all the way around",
                     "examples": [
                         {
-                            "title": "FRC 359, 2026: clamped between rings",
+                            "title": "A bearing clamped between rings",
+                            "source": "FRC 359, 2026",
                             "text": "One pair of plates holds the outer ring to the robot. Another holds the inner ring to the turret.",
                             "model": {
                                 "robot": "hawaiian-kids-2026",
@@ -80,7 +81,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 359, 2026: one Kraken X44",
+                    "title": "Turned by one Kraken X44",
+                    "source": "FRC 359, 2026",
                     "text": "The gearbox hangs under the turret plate, and turns the turret at 48.8:1.",
                     "model": {
                         "robot": "hawaiian-kids-2026",
@@ -158,7 +160,8 @@
                     "costs": "Nothing guides the hose but the guides you make, so expect a few tries",
                     "examples": [
                         {
-                            "title": "FRC 359, 2026: 200 degrees each way",
+                            "title": "200 degrees each way",
+                            "source": "FRC 359, 2026",
                             "text": "The hose wraps around the outside of the tray as the turret turns. Printed corners keep the hose from catching on the shooter.",
                             "model": {
                                 "robot": "hawaiian-kids-2026",
@@ -219,7 +222,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 359, 2026: four small motors",
+                    "title": "Four small motors",
+                    "source": "FRC 359, 2026",
                     "text": "The motors sit end to end under the flywheel, inside the side plates.",
                     "model": {
                         "robot": "hawaiian-kids-2026",

@@ -1,5 +1,5 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "3D printing parts",
     "intro": "A 3D printer makes shapes nothing else on the team can, overnight, for very little. The part that comes out is softer than metal and splits along the layers, so design for both.",
     "sections": [
@@ -18,7 +18,8 @@
                     "costs": "Hours for each one, and prints bend, wear and split sooner than metal",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: a rubbery cover",
+                            "title": "A rubbery cover",
+                            "source": "FRC 2910, 2025",
                             "text": "The roboRIO sits in a stretchy cover printed from flexible TPU. The cover keeps metal chips out and softens hits.",
                             "model": {
                                 "robot": "2910-2025",
@@ -32,7 +33,8 @@
                             }
                         },
                         {
-                            "title": "FRC 1778, 2025: teeth that grip a belt",
+                            "title": "Teeth that grip a belt",
+                            "source": "FRC 1778, 2025",
                             "text": "The elevator's belts end in clamps on the carriage. One side of each is aluminum, and the other is printed with the belt's own tooth shape.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -257,7 +259,8 @@
                     "costs": "A few dollars each, and the print needs a thick wall around the insert",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: inserts in the drive pulleys",
+                            "title": "Inserts in the drive pulleys",
+                            "source": "FRC 1778, 2025",
                             "text": "Both of the elevator's 24 tooth pulleys turn on a hex shaft through a metal insert made for prints.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -333,7 +336,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: wheels that slipped",
+                    "title": "Printed wheels that slipped",
+                    "source": "FRC 2910, 2025",
                     "text": "On the first version of their intake, compliant wheels slipped on printed hubs. They changed to wheels with a hex bore of their own for the upright ones.",
                     "links": [
                         {
@@ -392,7 +396,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: a plastic for each job",
+                    "title": "A plastic for each job",
+                    "source": "FRC 2910, 2025",
                     "text": "Spacers beside the gears and sprockets are nylon with carbon fiber. The covers for the battery and roboRIO are 95A TPU.",
                     "model": {
                         "robot": "2910-2025",

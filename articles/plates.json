@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Lightening plates",
     "intro": "Pockets take weight out of a plate where the plate isn't doing much. Most of a good plate is decided before that, by the holes and the outline. Here's how, then plates from real robots by kind.",
     "picture": {
@@ -46,7 +46,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 2910, 2025: around a large axle",
+                    "title": "A plate around a large axle",
+                    "source": "FRC 2910, 2025",
                     "text": "The edge follows the axle's ring of screws in one arc. Straight lines run from there to the other corners.",
                     "model": {
                         "robot": "2910-2025",
@@ -56,7 +57,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 2910, 2025: a small gearbox",
+                    "title": "A small gearbox's plate",
+                    "source": "FRC 2910, 2025",
                     "text": "Two bearings and the screws around them set the whole shape.",
                     "model": {
                         "robot": "2910-2025",
@@ -151,7 +153,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: the arm's gearbox",
+                    "title": "The arm gearbox's plate",
+                    "source": "FRC 2910, 2025",
                     "text": "Ribs run between the bearings, and from them to the screws around the edge.",
                     "model": {
                         "robot": "2910-2025",
@@ -161,7 +164,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 2910, 2025: a row of motors",
+                    "title": "A plate for a row of motors",
+                    "source": "FRC 2910, 2025",
                     "text": "Each large hole in the row is tied to the next, and to screws on both sides.",
                     "model": {
                         "robot": "2910-2025",
@@ -171,7 +175,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 1678, 2023: solid under the motor",
+                    "title": "Solid under the motor",
+                    "source": "FRC 1678, 2023",
                     "text": "The plate stays whole around the motor's ring of screws, with pockets past the ring.",
                     "model": {
                         "robot": "citrus-2023",
@@ -190,7 +195,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: a foot plate",
+                    "title": "A foot plate",
+                    "source": "FRC 2910, 2025",
                     "text": "Four-sided pockets sit where the plate screws to a tube, and a triangle fills the corner between.",
                     "model": {
                         "robot": "2910-2025",
@@ -209,7 +215,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: the wrist's side",
+                    "title": "The wrist's side plate",
+                    "source": "FRC 2910, 2025",
                     "text": "The ribs zigzag up the arm. Lower down, where there are holes, they go from hole to hole.",
                     "model": {
                         "robot": "2910-2025",
@@ -219,7 +226,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 1678, 2023: crossed ribs",
+                    "title": "Crossed ribs",
+                    "source": "FRC 1678, 2023",
                     "text": "With no holes along the middle, the ribs cross in open plate. It's a fair place to make up a point.",
                     "model": {
                         "robot": "citrus-2023",
@@ -229,7 +237,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 2910, 2025: a climber's bracket",
+                    "title": "A climber's bracket",
+                    "source": "FRC 2910, 2025",
                     "text": "Both sides match. The plate stays wide and solid around the bearings, and thins out toward the ends.",
                     "model": {
                         "robot": "2910-2025",
@@ -248,7 +257,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: the belly pan",
+                    "title": "Belly pan",
+                    "source": "FRC 2910, 2025",
                     "text": "A wide grid in 1/8 in plate. About two thirds of the plate is cut away.",
                     "model": {
                         "robot": "2910-2025",
@@ -258,7 +268,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 1678, 2022: the front belly pan",
+                    "title": "Front belly pan",
+                    "source": "FRC 1678, 2022",
                     "text": "A finer grid, in plate only 0.09 in thick.",
                     "model": {
                         "robot": "citrus-2022",
@@ -268,7 +279,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 1678, 2022: the shooter's side",
+                    "title": "The shooter's side plate",
+                    "source": "FRC 1678, 2022",
                     "text": "Here long ribs do that, from one shaft to the next, with long arcs across them.",
                     "model": {
                         "robot": "citrus-2022",
@@ -289,7 +301,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: the end of the arm",
+                    "title": "The end of the arm",
+                    "source": "FRC 2910, 2025",
                     "text": "The pockets stop partway through, and a floor joins the ribs.",
                     "model": {
                         "robot": "2910-2025",

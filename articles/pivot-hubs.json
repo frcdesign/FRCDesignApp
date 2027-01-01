@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Pivot hubs",
     "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs and blocks that fit them.",
     "picture": {
@@ -25,7 +25,8 @@
                     "costs": "Few hubs to buy, so you make the plugs, clamps or plates",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: a wide pipe",
+                            "title": "An arm on a wide round tube",
+                            "source": "FRC 1778, 2025",
                             "text": "A wide pipe bought off the shelf, and sanded until the bearings went on.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -207,7 +208,8 @@
                     "costs": "The plugs are usually made on a lathe, and only the squeeze keeps the pipe from turning",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: plugs and one bolt",
+                            "title": "Plugs and one bolt",
+                            "source": "FRC 2910, 2025",
                             "text": "A plug goes through two of the frame's plates into each end, and a long 1/4-20 screw pulls the two together. With the screw out, the arm comes off.",
                             "model": {
                                 "robot": "2910-2025",
@@ -247,7 +249,8 @@
                     "costs": "Each side has to hold an axle straight alone, and the two have to line up",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: a short axle on each side",
+                            "title": "A short axle on each side",
+                            "source": "FRC 1678, 2023",
                             "text": "Each side has a short axle fixed to the arm. The axle turns in two bronze bushings in a block between the frame's plates, so the middle of the arm stays open.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -398,7 +401,8 @@
                     "costs": "More drag than a ball bearing",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: bronze on the arm's pivot",
+                            "title": "Bronze bushings on the arm's pivot",
+                            "source": "FRC 1678, 2023",
                             "text": "A short, smooth axle on each side turns in bronze bushings.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -493,7 +497,8 @@
                             "from": [-1, -0.8, 0.5]
                         },
                         {
-                            "title": "Reefscape robot: an intake arm on a hub",
+                            "title": "An intake arm on a hub",
+                            "source": "Reefscape robot",
                             "text": "Each polycarbonate arm is screwed to a hub at one end of the HXL. One sprocket in the middle turns both arms.",
                             "model": {
                                 "robot": "reefscape",

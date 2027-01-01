@@ -323,6 +323,15 @@ it("has what each article points to, and an article for each check that names on
         expect(new Set(ids).size).toBe(ids.length);
         const examples = sections.flatMap(examplesOf);
         expect(articleSchema.safeParse(article).error).toBeUndefined();
+        for (const { title } of examples) {
+            expect(title, "its team and year go in source").not.toMatch(
+                /^FRC /
+            );
+        }
+        for (const section of sections) {
+            const titles = examplesOf(section).map(({ title }) => title);
+            expect(new Set(titles).size, section.title).toBe(titles.length);
+        }
         const shown = examples.flatMap((example) => {
             const drawn = example.model;
             if (!drawn) return [];

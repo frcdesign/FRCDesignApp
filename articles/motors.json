@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Motors and gear ratios",
     "intro": "A motor on its own spins very fast and pushes very weakly. Gears trade some of that speed for strength, and the gear ratio says how much. Picking one is the first decision in almost every mechanism.",
     "picture": {
@@ -28,7 +28,8 @@
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: about 50:1 in three steps",
+                    "title": "About 50:1 in three steps",
+                    "source": "Reefscape robot",
                     "text": "The motor's small gear turns a big one, and that happens again on the next shaft. A chain does the last step. The arm ends up with about 50 times the motor's torque and a fiftieth of its speed.",
                     "model": {
                         "robot": "reefscape",
@@ -85,7 +86,8 @@
                     "text": "A shooter's wheels need all the speed they can get, and a ball is light. They keep spinning between shots, so the motor has time to bring them up to speed.",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: 1:1",
+                            "title": "Flywheel at 1:1",
+                            "source": "FRC 1678, 2022",
                             "text": "Two motors turn the flywheel through a belt. All three pulleys have 24 teeth, so the flywheel goes as fast as the motors.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -143,7 +145,8 @@
                     "text": "Intake rollers have to move a little faster than the robot drives, and still pull when a game piece gets stuck.",
                     "examples": [
                         {
-                            "title": "Reefscape robot: 2:1",
+                            "title": "Intake rollers at 2:1",
+                            "source": "Reefscape robot",
                             "text": "A 12 tooth pulley on the motor turns a 24 tooth one. A second belt goes on to the top roller without changing the speed.",
                             "model": {
                                 "robot": "reefscape",
@@ -184,7 +187,8 @@
                     "text": "The ratio depends on the size of the spool, pulley or sprocket at the end, as a bigger one lifts faster with less force.",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: 4:1",
+                            "title": "Elevator at 4:1",
+                            "source": "FRC 1778, 2025",
                             "text": "Two motors with 9 tooth gears each turn a 36 tooth one. The pulleys on the same shafts pull the belts that lift the elevator.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -236,7 +240,8 @@
                     "text": "They turn less than once, and carry their weight far from the pivot. That takes several steps, usually with a chain at the end.",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: 121:1",
+                            "title": "Arm at 121:1",
+                            "source": "FRC 2910, 2025",
                             "text": "Three motors share one big arm. Two steps of gears lead to a chain, which turns the sprocket on the arm itself.",
                             "model": {
                                 "robot": "2910-2025",

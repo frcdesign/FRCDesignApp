@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Intakes",
     "intro": "An intake picks game pieces up off the floor and hands them to the rest of the robot. The main choices are how the intake gets out to the floor, how wide to make it, which way its rollers face, and how to drive them.",
     "sections": [
@@ -22,7 +22,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: slapdown",
+                    "title": "Slapdown intake",
+                    "source": "FRC 1778, 2025",
                     "text": "Two arms on one shaft. The intake turns from up inside the frame, where it hands a coral off, down to the floor.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -50,7 +51,8 @@
                     "moves": "Arm"
                 },
                 {
-                    "title": "Reefscape robot: slapdown",
+                    "title": "Slapdown intake on HXL",
+                    "source": "Reefscape robot",
                     "text": "Two polycarbonate arms, on hubs on one HXL. The rollers are at their tips, so the whole intake comes down in front of the bumper.",
                     "model": {
                         "robot": "reefscape",
@@ -103,7 +105,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: four bar",
+                    "title": "Four bar intake",
+                    "source": "FRC 1678, 2022",
                     "text": "The front plates are driven and the back ones follow. The two pairs differ in length, so the rollers tip as they come out.",
                     "model": {
                         "robot": "citrus-2022",
@@ -145,7 +148,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2023: on an arm",
+                    "title": "Intake on an arm",
+                    "source": "FRC 1678, 2023",
                     "text": "Three rollers reach all the way across a wrist, at the end of an arm that turns and slides out. A cube sits against the outer two, and the same rollers push it out again to score.",
                     "model": {
                         "robot": "intake-lessons",
@@ -216,7 +220,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: three horizontal rollers",
+                    "title": "Three horizontal rollers",
+                    "source": "FRC 1678, 2022",
                     "text": "A ball goes in under the front one and over the bumper. Every wheel turns the same way.",
                     "model": {
                         "robot": "citrus-2022",
@@ -230,7 +235,8 @@
                     "around": ["Rollers", "Crank", "Rocker"]
                 },
                 {
-                    "title": "FRC 2910, 2025: both kinds",
+                    "title": "Horizontal and upright rollers",
+                    "source": "FRC 2910, 2025",
                     "text": "Horizontal rollers take a coral in, and four upright wheels grip it. Each side's wheels have their own motor, so they can also turn it sideways.",
                     "model": {
                         "robot": "2910-2025",
@@ -284,7 +290,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: a chain to each side",
+                    "title": "A chain to each side",
+                    "source": "FRC 1778, 2025",
                     "text": "One Kraken X60, geared 76:1. A hex shaft goes across with a sprocket on each end, and chain turns a larger one bolted to each arm. The arms turn on a shaft that stays still.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -326,7 +333,8 @@
                     "moves": "Arm"
                 },
                 {
-                    "title": "FRC 1678, 2022: the same, for a four bar",
+                    "title": "A chain to each side of a four bar",
+                    "source": "FRC 1678, 2022",
                     "text": "One Falcon 500, geared 30:1, with chain to a sprocket on each of the front plates. The back plates aren't driven.",
                     "model": {
                         "robot": "citrus-2022",
@@ -374,7 +382,8 @@
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: one HXL across",
+                    "title": "One HXL shaft across",
+                    "source": "Reefscape robot",
                     "text": "One chain turns a sprocket on the HXL, near its middle, geared about 30:1. Each arm is screwed to a hub on the HXL.",
                     "model": {
                         "robot": "reefscape",
@@ -426,7 +435,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: belts that skipped",
+                    "title": "Chain in place of belts that skipped",
+                    "source": "FRC 2910, 2025",
                     "text": "Their first version was all belts, which skipped under load. Now the motor turns gears, then a chain to the front roller. Another gear reverses the back roller, which has the only belt left.",
                     "model": {
                         "robot": "2910-2025",
@@ -527,7 +537,8 @@
                     ]
                 },
                 {
-                    "title": "FRC 1678, 2022: belts from roller to roller",
+                    "title": "Belts from roller to roller",
+                    "source": "FRC 1678, 2022",
                     "text": "The motor is on a back plate, near the pivot, and belts carry on from roller to roller. Thin plates over the polycarbonate side plates stiffen them where the rollers sit.",
                     "model": {
                         "robot": "citrus-2022",
@@ -578,7 +589,8 @@
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: a bar in front",
+                    "title": "A bar in front",
+                    "source": "Reefscape robot",
                     "text": "A polycarbonate bar joins the tips of two polycarbonate arms, ahead of the rollers.",
                     "model": {
                         "robot": "reefscape",
@@ -598,7 +610,8 @@
                     "around": ["Top Roller", "Bottom Roller"]
                 },
                 {
-                    "title": "FRC 2910, 2025: 7075 plates",
+                    "title": "7075 aluminum intake plates",
+                    "source": "FRC 2910, 2025",
                     "text": "7075 aluminum takes harder hits than 6061 before it bends. One 1/2 in steel rod across the front takes the load of a hit, after two thinner ones bent.",
                     "model": {
                         "robot": "2910-2025",
@@ -639,7 +652,8 @@
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: centering behind the rollers",
+                    "title": "Centering behind the rollers",
+                    "source": "Reefscape robot",
                     "text": "Two rollers go nearly the full width of the robot. Upright wheels behind them turn toward the middle, so a coral that comes in anywhere ends up in the same place.",
                     "model": {
                         "robot": "reefscape",
@@ -659,7 +673,8 @@
                     }
                 },
                 {
-                    "title": "FRC 1678, 2022: centering inside the frame",
+                    "title": "Centering inside the frame",
+                    "source": "FRC 1678, 2022",
                     "text": "The intake is far wider than the path to the shooter. Two omni wheels, just inside the frame behind the rollers, sweep the balls to the middle.",
                     "model": {
                         "robot": "citrus-2022",
