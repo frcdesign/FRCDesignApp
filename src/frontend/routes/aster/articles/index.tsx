@@ -6,6 +6,7 @@ import {
     Group,
     SimpleGrid,
     Stack,
+    Text,
     Title
 } from "@mantine/core";
 import { BookOpenIcon, PlusIcon } from "@phosphor-icons/react";
@@ -34,6 +35,7 @@ import { useArticleGroups } from "../../../features/aster/use-article-groups";
 import { useNeedsIdentity } from "../../../features/auth/access-level";
 import { useTeamContextQuery } from "../../../features/teams/queries";
 import { useHasRoom } from "../../../lib/layout";
+import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 
 export const Route = createFileRoute("/aster/articles/")({
@@ -51,9 +53,14 @@ function ArticleList(): ReactNode {
     const commenting = useCommenting(FRONT_PAGE);
     useDesignPushes(commentedIdOf(FRONT_PAGE));
     const pageRef = useRef<HTMLDivElement>(null);
-    const groups = useArticleGroups().map(({ name, articles }) => (
+    const groups = useArticleGroups().map(({ name, description, articles }) => (
         <Stack key={name} gap="sm">
-            <Title order={3}>{name}</Title>
+            <div>
+                <Title order={3}>{name}</Title>
+                {description && (
+                    <Text c={StatusColor.DIMMED}>{description}</Text>
+                )}
+            </div>
             <SimpleGrid cols={{ base: 1, sm: 2 }}>
                 {articles.map(({ topic, ...article }) => (
                     <Card

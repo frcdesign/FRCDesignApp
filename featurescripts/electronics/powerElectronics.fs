@@ -47,16 +47,17 @@ export const buildBatteryConnector = function(context is Context, id is Id)
         const SHOULDER = -9.3;
         const wires = [-9.5, 9.5];
         // Two barrels, flat below, joined by a web the holes go through. Loops across Y are [z, x].
-        const barrel = wide => roundedLoop([[0, 3], [2 * HALF, 3], [2 * HALF, 17.55 + wide], [0, 17.55 + wide]], [0, 3, 6.5, 1]);
-        const barrels = (from, to, wide) => bothSides([prism(Y_DIRECTION, from, to, [barrel(wide)])], X_DIRECTION);
+        const barrel = roundedLoop([[0, 3], [2 * HALF, 3], [2 * HALF, 17.55], [0, 17.55]], [0, 3, 6.5, 1]);
+        // Their ends and the nose's sides cross the barrel's round at an angle, as a face that fades into it may not unite
+        const rib = [[1.5, 8], [13.5, 8], [13.5, 17.15], [9.4, 18.4, 11.63, 18.05], [1.5, 18.4]];
 
         buildPiece(context, id + "housing", RED, [
                     concatenateArrays([
-                            barrels(SHOULDER, 24, 0),
-                            mapArray([0.96, 7.3, 13.7, 20], y => barrels(y - 0.7, y + 0.7, 0.85))->concatenateArrays(),
+                            bothSides([prism(Y_DIRECTION, SHOULDER, 24, [barrel])], X_DIRECTION),
+                            mapArray([0.96, 7.3, 13.7, 20], y => bothSides([prism(Y_DIRECTION, y - 0.7, y + 0.7, [rib])], X_DIRECTION))->concatenateArrays(),
                             [
                                 prism(Y_DIRECTION, SHOULDER, 24, [rectangle([0, -3.5], [11, 3.5])]),
-                                prism(Y_DIRECTION, NOSE, SHOULDER + 1, [roundedRectangle([HALF, -17.55], [2 * HALF, 17.55], 0.8)])
+                                prism(Y_DIRECTION, NOSE, SHOULDER + 1, [roundedRectangle([HALF, -17.05], [2 * HALF - 0.4, 17.05], 0.8)])
                             ]
                         ]),
                     // Its nose is open below and in front, where the other's contacts slide in
