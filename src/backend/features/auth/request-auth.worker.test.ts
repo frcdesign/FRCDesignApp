@@ -163,6 +163,15 @@ describe("access from a library's admin team", () => {
     });
 });
 
+const EMPTY_MANIFEST = {
+    documents: [],
+    picture: "a".repeat(64),
+    parts: 0,
+    massGrams: 0,
+    isMassPartial: false,
+    units: "in"
+};
+
 describe("a session whose token has run out", () => {
     afterEach(() => {
         vi.restoreAllMocks();
@@ -176,17 +185,26 @@ describe("a session whose token has run out", () => {
             expiresAt: 0,
             userId: "someone"
         });
-        return (kv: KVNamespace = env.KV) =>
+        return (
+            kv: KVNamespace = env.KV,
+            path = "/access-data/library/frc-design-lib"
+        ) =>
             app.request(
-                "/api/access-data/library/frc-design-lib",
+                `/api${path}`,
                 {
                     headers: {
                         Cookie: `__Host-frc-design-app-session=${sessionId}`
                     }
                 },
-                { ...env, KV: kv }
+                { ...env, KV: kv, ASSETS: { fetch: readExamples } }
             );
     };
+    const readExamples = () =>
+        Promise.resolve(
+            Response.json([
+                { id: "elevator", name: "Elevator", manifest: EMPTY_MANIFEST }
+            ])
+        );
     const answer = (status: number, body: unknown) =>
         vi
             .spyOn(globalThis, "fetch")
@@ -218,6 +236,21 @@ describe("a session whose token has run out", () => {
         expect((await ask()).ok).toBe(false);
         answer(400, { error: "invalid_grant" });
         expect(await (await ask()).json()).toMatchObject({ signedIn: false });
+    });
+
+    it("isn't told that it can't comment on a robot until Onshape refuses it", async () => {
+        const ask = await askAccess();
+        const open = () => ask(undefined, "/designs/elevator");
+        const read = () => ask(undefined, "/designs/elevator/comments");
+        answer(503, {});
+        expect((await open()).status).toBe(503);
+        expect((await read()).status).toBe(503);
+        answer(400, { error: "invalid_grant" });
+        expect(await (await open()).json()).toMatchObject({
+            canComment: false
+        });
+        answer(400, { error: "invalid_grant" });
+        expect((await read()).status).toBe(401);
     });
 });
 

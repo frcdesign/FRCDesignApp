@@ -1587,6 +1587,7 @@
     "assemblyViewerChosen": "Option {option}, because ",
     "assemblyViewerSeeChanges": "See changes since",
     "assemblyViewerCompare": "Compare versions",
+    "assemblyViewerCommentsFailed": "Failed to load comments.",
     "assemblyViewerCommentFailed": "Failed to save the comment",
     "assemblyViewerNewComment": "New comment",
     "assemblyViewerCommentHint": "Click parts to add them",
