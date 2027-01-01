@@ -92,7 +92,7 @@ export class LoopLinks {
                 const mesh = new InstancedMesh(geometry, material, count / 2);
                 return { mesh, from, every: 2 };
             });
-        } else if (loop.joined ?? loop.breaks) {
+        } else if (isChain || (loop.joined ?? loop.breaks)) {
             // Its gaps move, which a band's can't
             const material = new MeshStandardMaterial({
                 color: STEEL,
@@ -107,7 +107,7 @@ export class LoopLinks {
             this.links = [{ mesh, from: 0, every: 1 }];
         } else {
             const material = new MeshStandardMaterial({
-                color: isChain ? STEEL : RUBBER,
+                color: RUBBER,
                 roughness: 0.8,
                 ...BEHIND_EDGES
             });
@@ -125,7 +125,7 @@ export class LoopLinks {
         }
         for (const { mesh } of this.links) {
             this.object.add(mesh);
-            if (isChain && detail !== "low") this.object.add(edgesOn(mesh));
+            if (isChain) this.object.add(edgesOn(mesh));
         }
         const gapOf = (
             ends: Pick<NonNullable<SceneLoop["joined"]>, "from" | "to">
