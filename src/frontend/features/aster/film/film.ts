@@ -1,4 +1,4 @@
-/** Aster's video, drawn at any moment of it: `scripts/aster-film.ts` takes a picture of each. */
+/** The clips on Aster's page, drawn at any moment of them: `scripts/aster-film.ts` takes a picture of each. */
 import {
     Box3,
     BoxGeometry,
@@ -37,10 +37,11 @@ import type {
 import { addLights, buildPart } from "../../generated-parts/part-object";
 
 const FPS = 30;
-const SIZE = 540;
+const WIDTH = 540;
+const HEIGHT = 432;
 const INCH = 0.0254;
 
-/** When each step starts, in seconds. */
+/** The clips are cut from one story. When each part of it starts, in seconds. */
 const BLOCKS = 2;
 const REAL = 9.8;
 const CHECKS = 16.4;
@@ -50,78 +51,58 @@ const COMMENTS = 36.4;
 const ANSWERS = 46;
 /** When the ends are opened. */
 const OPENED = 52.4;
-const END = 61.4;
 const LENGTH = 64;
 
-const STEPS: [number, string][] = [
-    [BLOCKS, "Block CAD"],
-    [REAL, "Real CAD"],
-    [CHECKS, "Checks"],
-    [FIXES, "AI fixes"],
-    [COMMENTS, "Team review"],
-    [ANSWERS, "Redesign"]
-];
+/** When the belt goes, and when its wheels start to come. */
+const BELT_GOES = ANSWERS + 2;
+const WHEELS_COME = ANSWERS + 2.4;
+const ENDS_OPEN = OPENED + 1.6;
+
+/** What each clip shows, a stretch of the story after another. */
+const CLIPS: Record<string, [from: number, to: number][]> = {
+    blocks: [[4.1, 9.6]],
+    real: [[REAL + 0.6, CHECKS]],
+    checks: [
+        [18, 19.6],
+        [27, PASSED + 0.4]
+    ],
+    review: [
+        [41, ANSWERS - 1],
+        [OPENED + 0.7, 58.8]
+    ]
+};
 
 interface Said {
     from: number;
     to: number;
     by: string;
     text: string;
-    isAi?: boolean;
-    /** Typed until then, or there at once. */
-    typedBy?: number;
 }
-
-const CENTER = "Two sensors just to pick a direction? Can it always center?";
-const STICKS_OUT =
-    "A coral hanging out the end hits the plate. Can we open it up?";
 
 const SAID: Said[] = [
     {
-        from: BLOCKS,
+        from: 0,
         to: REAL,
         by: "You",
-        text: "Block out a Reefscape robot that can score on every level.",
-        typedBy: 4
-    },
-    {
-        from: 7,
-        to: REAL,
-        by: "AI",
-        text: "The rollers, tubes and rough plates are in. Is this the layout you want?",
-        isAi: true
+        text: "Block out a Reefscape robot."
     },
     {
         from: REAL,
         to: CHECKS,
         by: "You",
-        text: "We like it. Make the intake real.",
-        typedBy: 11.4
+        text: "We like it. Make the intake real."
     },
     {
-        from: 12.6,
-        to: CHECKS,
-        by: "AI",
-        text: "Same layout, now with real plates, gears and motors.",
-        isAi: true
+        from: COMMENTS,
+        to: ENDS_OPEN,
+        by: "1",
+        text: "Coral hits this plate. Can it open up?"
     },
-    { from: 37.6, to: ANSWERS, by: "1", text: CENTER, typedBy: 39.4 },
-    { from: 41, to: ANSWERS, by: "2", text: STICKS_OUT, typedBy: 42.8 },
-    { from: ANSWERS, to: OPENED, by: "1", text: CENTER },
     {
-        from: ANSWERS + 0.5,
-        to: OPENED,
+        from: ENDS_OPEN,
+        to: LENGTH,
         by: "AI",
-        text: "Swapped the belt for wheels that push it in from both sides.",
-        isAi: true
-    },
-    { from: OPENED, to: END + 0.6, by: "2", text: STICKS_OUT },
-    {
-        from: OPENED + 0.5,
-        to: END + 0.6,
-        by: "AI",
-        text: "Opened both ends, so it can stick out and still slide in.",
-        isAi: true
+        text: "Opened both ends, so it slides in."
     }
 ];
 
@@ -148,11 +129,6 @@ const FOUND = [
 ];
 const [ARMS, SHAFT, ROLLERS] = FOUND;
 
-/** When the belt goes, and when its wheels start to come. */
-const BELT_GOES = ANSWERS + 2;
-const WHEELS_COME = ANSWERS + 2.4;
-const ENDS_OPEN = OPENED + 1.6;
-
 const ARM = /^Intake\/Roller Frame\/(Left|Right) Arm$/;
 const PIVOT_SHAFT = /^Intake\/Pivot Gearbox\/Pivot Shaft$/;
 const PIVOT_ENDS =
@@ -160,7 +136,6 @@ const PIVOT_ENDS =
 const ROLLER = /^Intake\/Roller Frame\/(Top|Bottom) Roller\/(Axle|Wheels)/;
 const HELD =
     /^Intake\/Roller Frame\/((Left|Right) (Top|Bottom) Support$|Middle Bearings|Support Screws|Centering\/.*Middle Strip|(Top|Bottom) Roller\/(Left|Right) Support Spacers)/;
-const SENSOR = /^Intake\/Roller Frame\/Centering\/(Left|Right) Coral Sensor$/;
 const BELT = /^Intake\/Roller Frame\/Centering\/Coral Belt/;
 const CENTER_WHEEL = /^Intake\/Roller Frame\/Centering\/(Flex Wheels|.* Hub$)/;
 const CORAL = "Intake/Roller Frame/Coral";
@@ -299,7 +274,6 @@ interface Given {
     /** The intake before its redesign, and before that, as it was first checked. */
     first: Built;
     draft: Built;
-    flower: string;
 }
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -425,8 +399,8 @@ const END_AT: [number, number, number] = [0.26, -0.5, 0.15];
 
 /** Where the camera is, as it goes from one to the next: degrees around and up, what it looks at, and how far off. */
 const CAMERA: View[] = [
-    [BLOCKS, -64, 24, WHOLE, 4.9],
-    [REAL, -40, 22, WHOLE, 4.9],
+    [BLOCKS, -64, 24, WHOLE, 4.3],
+    [REAL, -40, 22, WHOLE, 4.3],
     [11.6, -66, 20, INTAKE, 2.7],
     [CHECKS, -48, 20, INTAKE, 2.6],
     [ARMS.at, -52, 18, INTAKE, 2.7],
@@ -483,10 +457,10 @@ function open(given: Given) {
     const { today, first, draft } = given;
     const renderer = new WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(2);
-    renderer.setSize(SIZE, SIZE);
+    renderer.setSize(WIDTH, HEIGHT);
     byId("stage").append(renderer.domElement);
     const scene = new Scene();
-    const camera = new PerspectiveCamera(26, 1, 0.05, 60);
+    const camera = new PerspectiveCamera(26, WIDTH / HEIGHT, 0.05, 60);
     camera.up.set(0, 0, 1);
     scene.add(camera);
     addLights(scene, camera, 0.75);
@@ -739,7 +713,7 @@ function open(given: Given) {
 
     const project = (at: Vector3) => {
         const { x, y } = at.clone().project(camera);
-        return [((x + 1) / 2) * SIZE, ((1 - y) / 2) * SIZE];
+        return [((x + 1) / 2) * WIDTH, ((1 - y) / 2) * HEIGHT];
     };
 
     return (t: number): void => {
@@ -854,86 +828,23 @@ function open(given: Given) {
             .add(target);
         camera.lookAt(target);
         // What's said covers the bottom
-        camera.setViewOffset(SIZE, SIZE, 0, 76, SIZE, SIZE);
+        camera.setViewOffset(WIDTH, HEIGHT, 0, 36, WIDTH, HEIGHT);
         renderer.render(scene, camera);
 
-        const step = STEPS.findLastIndex(([at]) => t >= at);
-        byId("steps").innerHTML =
-            step < 0
-                ? ""
-                : STEPS.map(
-                      (_, i) => `<i class="${i === step ? "on" : ""}"></i>`
-                  )
-                      .join("")
-                      .concat(STEPS[step][1]);
-
-        const badge = byId("badge");
-        const isPassed = t > END - 2.4 && t < END + 0.6;
-        const made = drawn.filter(
-            ({ comes, goes }) => t >= comes && t < goes
-        ).length;
-        const isCounted = t > 11.8 && t < CHECKS;
-        badge.hidden = !isCounted && !isPassed;
-        badge.className = isPassed ? "pass" : "";
-        badge.textContent = isPassed ? "✓ All checks pass" : `${made} parts`;
-
-        const checks = byId("checks");
-        checks.hidden = t < CHECKS || t >= COMMENTS;
-        const isPassing = t >= PASSED;
-        const heading =
-            t < ARMS.at - 0.4
-                ? "Running checks…"
-                : t < FIXES
-                  ? "3 things to fix"
-                  : isPassing
-                    ? "All checks pass"
-                    : "AI is fixing them…";
-        checks.className = isPassing ? "pass" : "";
-        checks.innerHTML =
-            `<b>${given.flower}${heading}</b>` +
-            FOUND.map(({ at, problem, fixedAt, fix }) => {
-                const isFixed = t >= fixedAt;
-                const isNow =
-                    (t >= at && t < at + 2.5) ||
-                    (t >= fixedAt - 1.2 && t < fixedAt + 1.4);
-                const come = ease(during(t, at - 0.4, 0.3));
-                return `<p class="${isFixed ? "fixed" : ""} ${isNow && !isPassing ? "now" : ""}" style="opacity:${come}"><i>${isFixed ? "✓" : "!"}</i>${isFixed ? fix : problem}</p>`;
-            }).join("");
-
-        byId("talk").replaceChildren(
-            ...SAID.filter(({ from, to }) => t >= from && t < to).map(
-                (said) => {
-                    const { from, by, text, isAi, typedBy } = said;
-                    const row = document.createElement("div");
-                    row.className = isAi ? "say ai" : "say";
-                    const come = ease(during(t, from, 0.3));
-                    row.style.opacity = String(come);
-                    row.style.transform = `translateY(${(1 - come) * 14}px)`;
-                    const who = document.createElement("span");
-                    who.className = "who";
-                    who.textContent = by;
-                    const words = document.createElement("span");
-                    const typed = typedBy
-                        ? clamp(during(t, from + 0.3, typedBy - from - 0.3))
-                        : 1;
-                    words.textContent = text.slice(
-                        0,
-                        Math.ceil(text.length * typed)
-                    );
-                    if (typedBy && t < typedBy + 0.3) {
-                        const cursor = document.createElement("i");
-                        cursor.className = "cursor";
-                        words.append(cursor);
-                    }
-                    row.append(who, words);
-                    return row;
-                }
-            )
-        );
+        const said = SAID.find(({ from, to }) => t >= from && t < to);
+        const found = FOUND.findLast(({ fixedAt }) => t >= fixedAt - 1.2);
+        const isFixed = found !== undefined && t >= found.fixedAt;
+        const bubble = byId("bubble");
+        bubble.className = said ? "" : isFixed ? "fixed" : "found";
+        byId("by").textContent = said ? said.by : isFixed ? "✓" : "!";
+        byId("words").textContent = said
+            ? said.text
+            : isFixed
+              ? found.fix
+              : (found ?? ARMS).problem;
 
         const pins: [string, RegExp, number, number][] = [
-            ["1", SENSOR, 37.6, BELT_GOES],
-            ["2", ARM, 41, ENDS_OPEN]
+            ["1", ARM, 41, ENDS_OPEN]
         ];
         byId("pins").replaceChildren(
             ...pins
@@ -958,18 +869,16 @@ function open(given: Given) {
                     return pin;
                 })
         );
-
-        const title = byId("title");
-        const closing = ease(during(t, END, 0.6));
-        title.style.opacity = String(
-            t < BLOCKS ? 1 - ease(during(t, BLOCKS - 0.5, 0.5)) : closing
-        );
     };
 }
 
 declare global {
     interface Window {
-        film: { frames: number; fps: number; draw: (frame: number) => void };
+        film: {
+            /** With how many frames each of its stretches has. */
+            clips: { id: string; parts: number[] }[];
+            draw: (id: string, frame: number) => void;
+        };
     }
 }
 
@@ -992,19 +901,27 @@ async function built(hash: string): Promise<Built> {
     return { scene, packs };
 }
 
-const { today, first, draft, ...rest } = (await (
+const { today, first, draft } = (await (
     await fetch("given.json")
-).json()) as Pick<Given, "flower"> &
-    Record<"today" | "first" | "draft", string>;
-byId("title").innerHTML = `${rest.flower}<h1>Aster</h1>`;
+).json()) as Record<keyof Given, string>;
 const drawAt = open({
-    ...rest,
     today: await built(today),
     first: await built(first),
     draft: await built(draft)
 });
+const framesIn = ([from, to]: [number, number]) =>
+    Math.round((to - from) * FPS);
 window.film = {
-    frames: LENGTH * FPS,
-    fps: FPS,
-    draw: (frame) => drawAt(frame / FPS)
+    clips: Object.entries(CLIPS).map(([id, parts]) => ({
+        id,
+        parts: parts.map(framesIn)
+    })),
+    draw: (id, frame) => {
+        let left = frame;
+        for (const part of CLIPS[id]) {
+            const count = framesIn(part);
+            if (left < count) return drawAt(part[0] + left / FPS);
+            left -= count;
+        }
+    }
 };

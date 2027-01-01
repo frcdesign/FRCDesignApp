@@ -1,21 +1,16 @@
 import {
-    Box,
     Button,
     Container,
     Group,
-    List,
     SimpleGrid,
     Stack,
+    Stepper,
     Text,
     Title
 } from "@mantine/core";
 import {
     ArrowSquareOutIcon,
     BookOpenIcon,
-    CheckCircleIcon,
-    GitBranchIcon,
-    type Icon,
-    NutIcon,
     RobotIcon
 } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
@@ -24,27 +19,17 @@ import {
     type DesignSummary
 } from "@backend/features/aster/contract";
 import type { ArticleId } from "../../../../../skill/src/assembly/articles.ts";
-import { AppIcon } from "../../../components/app-icon";
-import {
-    FontWeight,
-    IconSize,
-    PrimaryColor,
-    StatusColor
-} from "../../../lib/style-constants";
+import { StatusColor } from "../../../lib/style-constants";
 import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
 import { ARTICLES_URL, ASTER_URL } from "../navigation";
 import { useArticlesQuery, useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { AboutCard } from "./about-card";
-import asterFilm from "../film/aster-film.mp4";
-import asterFilmStart from "../film/aster-film.webp";
 import { ExampleRobot } from "./example-robot";
 import { SHOWN_EXAMPLE } from "./example-picture";
+import { AsterUses } from "./aster-uses";
 import { MadeExamples } from "./made-examples";
-
-/** Wider than this and it takes the whole window. */
-const FILM_WIDTH = 540;
 
 /** What Aster is, for somebody who hasn't met it. Aster needs a whole window, so everything opens in a new tab. */
 export function AboutAster(): ReactNode {
@@ -53,7 +38,6 @@ export function AboutAster(): ReactNode {
             <Stack gap="xl">
                 <Stack>
                     <Title order={2}>{m.asterTitle()}</Title>
-                    <Film />
                     <Group gap="xs" wrap="wrap">
                         <OpenAsterButton />
                         <Button
@@ -66,61 +50,43 @@ export function AboutAster(): ReactNode {
                         </Button>
                     </Group>
                 </Stack>
+                <AsterUses />
                 <MadeExamples />
                 <ExampleRobot />
-                <SimpleGrid cols={{ base: 1, sm: 3 }}>
-                    <Point
-                        icon={NutIcon}
-                        title={m.asterAboutPartsTitle()}
-                        description={m.asterAboutPartsDescription()}
-                    />
-                    <Point
-                        icon={CheckCircleIcon}
-                        title={m.asterAboutChecksTitle()}
-                        description={m.asterAboutChecksDescription()}
-                    />
-                    <Point
-                        icon={GitBranchIcon}
-                        title={m.asterAboutProposalsTitle()}
-                        description={m.asterAboutProposalsDescription()}
-                    />
-                </SimpleGrid>
                 <Wiki />
                 <PastRobots />
-                <Stack align="flex-start">
-                    <Title order={3}>{m.asterAboutStartTitle()}</Title>
-                    <List type="ordered" spacing="xs">
-                        <List.Item>{m.asterAboutStartSignIn()}</List.Item>
-                        <List.Item>{m.asterAboutStartConnect()}</List.Item>
-                        <List.Item>{m.asterAboutStartAsk()}</List.Item>
-                    </List>
-                    <OpenAsterButton />
-                </Stack>
+                <GetStarted />
             </Stack>
         </Container>
     );
 }
 
-/** From a prompt to a redesigned intake; `scripts/aster-film.ts` draws it. */
-function Film(): ReactNode {
+/** Its first step is done once the reader has a robot. */
+function GetStarted(): ReactNode {
+    const { data } = useDesignsQuery();
+    const hasRobot = data !== undefined && data.mine.length > 0;
     return (
-        <Stack gap={4} maw={FILM_WIDTH} w="100%" mx="auto">
-            <Box
-                component="video"
-                src={asterFilm}
-                poster={asterFilmStart}
-                controls
-                autoPlay
-                muted
-                playsInline
-                display="block"
-                w="100%"
-                bdrs="md"
-                style={{ aspectRatio: 1 }}
-            />
-            <Text size="xs" c={StatusColor.DIMMED}>
-                {m.asterAboutVideoNote()}
-            </Text>
+        <Stack align="flex-start">
+            <Title order={3}>{m.asterAboutStartTitle()}</Title>
+            <Stepper
+                active={hasRobot ? 1 : 0}
+                orientation="vertical"
+                allowNextStepsSelect={false}
+            >
+                <Stepper.Step
+                    label={m.asterAboutStartRobot()}
+                    description={m.asterAboutStartRobotDescription()}
+                />
+                <Stepper.Step
+                    label={m.asterAboutStartConnect()}
+                    description={m.asterAboutStartConnectDescription()}
+                />
+                <Stepper.Step
+                    label={m.asterAboutStartAsk()}
+                    description={m.asterAboutStartAskDescription()}
+                />
+            </Stepper>
+            <OpenAsterButton />
         </Stack>
     );
 }
@@ -149,29 +115,6 @@ function SectionHeading(props: SectionHeadingProps): ReactNode {
             <Title order={3}>{title}</Title>
             <Text c={StatusColor.DIMMED}>{description}</Text>
         </Stack>
-    );
-}
-
-interface PointProps {
-    icon: Icon;
-    title: string;
-    description: string;
-}
-
-function Point(props: PointProps): ReactNode {
-    const { icon, title, description } = props;
-    return (
-        <Group align="flex-start" gap="sm">
-            <AppIcon
-                icon={icon}
-                size={IconSize.CONTROL}
-                color={PrimaryColor.FILLED}
-            />
-            <Stack gap={2} flex={1}>
-                <Text fw={FontWeight.BOLD}>{title}</Text>
-                <Text c={StatusColor.DIMMED}>{description}</Text>
-            </Stack>
-        </Group>
     );
 }
 
