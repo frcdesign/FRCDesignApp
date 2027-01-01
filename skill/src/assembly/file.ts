@@ -883,6 +883,8 @@ const assemblyFile = z.strictObject({
      * that doesn't say. `detailed` without.
      */
     stage: z.enum(["block", "detailed"]).optional(),
+    /** What the team wants it to do, in Markdown, for whoever works on it next. */
+    brief: z.string().max(5000).optional(),
     /** It's as another CAD program had it. Taken out once its parts are swapped and it's been gone through. */
     imported: z.literal(true).optional(),
     parts: z.record(name, entry),
@@ -900,6 +902,8 @@ const assemblyFile = z.strictObject({
         .optional(),
     /** The pose a robot starts a match in, its starting configuration: `start` without. */
     startingPose: poseName.optional(),
+    /** The pose it's first shown in, and drawn in its picture: `startingPose` without. */
+    shownPose: poseName.optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
     /** Each chain that holds wires between two parts as one slides past the other. */
