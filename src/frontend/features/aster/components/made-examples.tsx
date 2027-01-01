@@ -34,6 +34,10 @@ const MADE_EXAMPLES: readonly MadeExample[] = [
     {
         id: "thrifty-elevator",
         description: m.asterMadeElevatorDescription
+    },
+    {
+        id: "wcp-elevator",
+        description: m.asterMadeWcpElevatorDescription
     }
 ];
 

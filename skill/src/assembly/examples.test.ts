@@ -27,6 +27,7 @@ it.each(
     [
         join(EXAMPLES, "robot"),
         join(EXAMPLES, "elevator"),
+        join(EXAMPLES, "wcp-elevator"),
         join(EXAMPLES, "coral-robot"),
         join(ROOT, "articles/models/pivot-lessons")
     ].flatMap((folder) =>

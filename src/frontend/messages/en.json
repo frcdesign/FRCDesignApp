@@ -1916,6 +1916,7 @@
     ],
     "asterMadeCoralRobotDescription": "Scores on L2, L3 and L4",
     "asterMadeElevatorDescription": "A two-stage cascade kit",
+    "asterMadeWcpElevatorDescription": "A two-stage continuous elevator, with belts inside the tubes",
     "asterAboutWikiTitle": "Learn how robots are built",
     "asterAboutWikiDescription": "Aster's wiki compares ways to design each mechanism, with models from real robots.",
     "asterAboutWikiOpen": "Open the wiki",
