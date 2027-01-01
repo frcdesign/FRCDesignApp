@@ -587,6 +587,31 @@ describe("checking a joint", () => {
         expect(found({ ...JOINT, ...changes })).toContain(expected);
     });
 
+    it("lets a screw through a big hole where a sleeve fills it", () => {
+        const parts = {
+            ...JOINT,
+            Top: plate({ on: "Bottom.m#1", by: "m#1.back" }, 0.323)
+        };
+        const sleeve = (across: number, hole: number) => ({
+            shape: "shaft",
+            profile: "round",
+            across,
+            bore: 0.196,
+            length: 0.25,
+            material: "steel",
+            at: [...HOLES[hole], 0.25]
+        });
+        const sleeved = (across: number) =>
+            found({
+                ...parts,
+                "First Sleeve": sleeve(across, 0),
+                "Second Sleeve": sleeve(across, 1)
+            });
+        const loose = "hole-size Screws Top";
+        expect(sleeved(0.3125)).not.toContain(loose);
+        expect(sleeved(0.25)).toContain(loose);
+    });
+
     it("takes a tapped hole for a nut, if it's the screw's thread and deep enough", () => {
         const tapped = (tap: string, thickness: number) => ({
             Bottom: plate({

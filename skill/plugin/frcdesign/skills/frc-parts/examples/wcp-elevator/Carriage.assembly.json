@@ -504,7 +504,7 @@
                     ],
                     "zAxis": [0, 0, 1],
                     "depth": 0.45,
-                    "diameter": 0.196
+                    "diameter": 0.323
                 }
             },
             "at": [-5.3995, -0.45, 6.25],
@@ -517,6 +517,14 @@
                     "xAxis": [1, 0, 0]
                 },
                 "beltGuideFrontSpacers": {
+                    "at": [
+                        [-0.1005, 0.25, -0.4875],
+                        [-0.1005, -0.25, -0.4875]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [1.0, 0.0, 0.0]
+                },
+                "beltGuideSleeves": {
                     "at": [
                         [-0.1005, 0.25, -0.4875],
                         [-0.1005, -0.25, -0.4875]
@@ -538,7 +546,7 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.4875,
             "material": "aluminum",
             "on": "Left Belt Guide Front.beltGuideFrontSpacers"
@@ -615,7 +623,7 @@
                     ],
                     "zAxis": [0, 0, 1],
                     "depth": 0.45,
-                    "diameter": 0.196
+                    "diameter": 0.323
                 }
             },
             "at": [-5.3995, 0.45, 6.25],
@@ -644,10 +652,19 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.4875,
             "material": "aluminum",
             "on": "Left Belt Guide Back.beltGuideBackSpacers"
+        },
+        "Left Belt Guide Sleeves": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.3125,
+            "bore": 0.196,
+            "length": 1.875,
+            "material": "steel",
+            "on": "Left Belt Guide Front.beltGuideSleeves"
         },
         "Left Belt Guide Bolts": {
             "part": "fasteners/screw",
@@ -1359,7 +1376,7 @@
                     ],
                     "zAxis": [0, 0, 1],
                     "depth": 0.45,
-                    "diameter": 0.196
+                    "diameter": 0.323
                 }
             },
             "at": [5.3995, -0.45, 6.25],
@@ -1372,6 +1389,14 @@
                     "xAxis": [1, 0, 0]
                 },
                 "beltGuideFrontSpacers": {
+                    "at": [
+                        [0.1005, 0.25, -0.4875],
+                        [0.1005, -0.25, -0.4875]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [1.0, 0.0, 0.0]
+                },
+                "beltGuideSleeves": {
                     "at": [
                         [0.1005, 0.25, -0.4875],
                         [0.1005, -0.25, -0.4875]
@@ -1393,7 +1418,7 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.4875,
             "material": "aluminum",
             "on": "Right Belt Guide Front.beltGuideFrontSpacers"
@@ -1470,7 +1495,7 @@
                     ],
                     "zAxis": [0, 0, 1],
                     "depth": 0.45,
-                    "diameter": 0.196
+                    "diameter": 0.323
                 }
             },
             "at": [5.3995, 0.45, 6.25],
@@ -1499,10 +1524,19 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.4875,
             "material": "aluminum",
             "on": "Right Belt Guide Back.beltGuideBackSpacers"
+        },
+        "Right Belt Guide Sleeves": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.3125,
+            "bore": 0.196,
+            "length": 1.875,
+            "material": "steel",
+            "on": "Right Belt Guide Front.beltGuideSleeves"
         },
         "Right Belt Guide Bolts": {
             "part": "fasteners/screw",
