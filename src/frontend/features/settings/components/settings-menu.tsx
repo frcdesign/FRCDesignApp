@@ -52,7 +52,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { showSplashScreenAgain } from "../../../components/splash-screen-again";
 import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { ElementType } from "@backend/lib/onshape/element-type";
-import { SETUP_URL } from "../../../lib/url";
 import { useAppModal } from "../../../components/open-app-modal";
 import { m } from "../../../paraglide/messages";
 import {
@@ -133,16 +132,6 @@ function UserSettings(): ReactNode {
                     <OpenUrlButton
                         text={m.settingsOpenAster()}
                         url={ASTER_URL}
-                    />
-                </InputRow>
-            )}
-            {/* Only worth offering to somebody who is not already running the
-                app, which inside Onshape's panel they are. */}
-            {!isConnected && (
-                <InputRow label={m.settingsGetApp()}>
-                    <OpenUrlButton
-                        text={m.settingsInstructions()}
-                        url={SETUP_URL}
                     />
                 </InputRow>
             )}
