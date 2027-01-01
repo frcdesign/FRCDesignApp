@@ -33,6 +33,7 @@ import {
     useSetGroupOrderMutation
 } from "../../../../features/library/queries";
 import { getLibraryName, useLibraryId } from "../../../../lib/library";
+import { getLibraryIcon } from "../../../../lib/tabs";
 import { useCadHost } from "../../../../lib/cad-host";
 import { getCadName } from "../../../../features/cad/names";
 import {
@@ -118,7 +119,13 @@ function useHomeSections(): Section[] {
     const library: Section = {
         value: "library",
         name: getLibraryName(libraryId),
-        icon: <BooksIcon size={IconSize.MEDIUM} color={PrimaryColor.FILLED} />,
+        icon: (
+            <AppIcon
+                icon={getLibraryIcon(libraryId)}
+                size={IconSize.MEDIUM}
+                color={PrimaryColor.FILLED}
+            />
+        ),
         title: <LibraryTitle libraryId={libraryId} />,
         panel: <LibraryList />,
         opened: isLibraryOpen,

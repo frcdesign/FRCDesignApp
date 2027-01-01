@@ -1,6 +1,6 @@
 import { AppLink } from "./app-link";
 import { Group, Stack, Text, UnstyledButton } from "@mantine/core";
-import { ArrowRightIcon, BooksIcon, type Icon } from "@phosphor-icons/react";
+import { ArrowRightIcon, type Icon } from "@phosphor-icons/react";
 import { ReactNode } from "react";
 import { LibraryId } from "@backend/features/library/library-id";
 import { type AppTab, UtilityTab } from "../lib/app-tab";
@@ -11,6 +11,7 @@ import { SectionNotice } from "./app-notice";
 import { FontWeight, IconSize, StatusColor } from "../lib/style-constants";
 import { getLibraryName } from "../lib/library";
 import {
+    getLibraryIcon,
     getUtilityColor,
     getUtilityIcon,
     getUtilityName,
@@ -204,7 +205,7 @@ export function SplashScreen(): ReactNode {
                                 <PageCard
                                     key={libraryId}
                                     tab={libraryId}
-                                    icon={BooksIcon}
+                                    icon={getLibraryIcon(libraryId)}
                                     shade={getLibraryShade(libraryId)}
                                     name={getLibraryName(libraryId)}
                                     description={withRegisteredMarks(

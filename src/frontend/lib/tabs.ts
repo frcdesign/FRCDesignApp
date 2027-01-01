@@ -1,17 +1,22 @@
 /** Where each tab goes, and how it is spelled. */
 import { useNavigate } from "@tanstack/react-router";
 import {
+    BooksIcon,
     GitBranchIcon,
     type Icon,
     PuzzlePieceIcon,
     ScalesIcon,
     ScrewdriverIcon
 } from "@phosphor-icons/react";
-import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
+import {
+    DEFAULT_LIBRARY,
+    LibraryId
+} from "@backend/features/library/library-id";
 import { type AppTab, getTabPath, isLibraryTab, UtilityTab } from "./app-tab";
 import { getLibraryName } from "./library";
 import { AppColor } from "../theme";
 import { FrcShaperLogo } from "../features/frcshaper/components/frcshaper-logo";
+import { ConfigLibLogo } from "../features/library/components/config-lib-logo";
 import { AsterIcon } from "../features/aster/components/aster-icon";
 import { m } from "../paraglide/messages";
 import { getUiState, updateUiState } from "./ui-state";
@@ -59,6 +64,17 @@ export function getUtilityName(tabId: UtilityTab): string {
             return m.frcShaperTabName();
         case UtilityTab.ASTER:
             return m.asterTitle();
+    }
+}
+
+/** A library's own logo, or a book where it has none. */
+export function getLibraryIcon(libraryId: LibraryId): Icon {
+    switch (libraryId) {
+        case LibraryId.CONFIG_LIB:
+            return ConfigLibLogo;
+        case LibraryId.FRC_DESIGN_LIB:
+        case LibraryId.MKCAD:
+            return BooksIcon;
     }
 }
 
