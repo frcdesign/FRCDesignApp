@@ -27,11 +27,18 @@ export function checkHardStops(
     findings: Finding[]
 ): void {
     const { motion, file } = assembly;
+    // Without a range of its own, poses say where it goes, and not where it ends
+    const isStated = new Set(
+        [...assembly.parts.map(({ entry }) => entry), ...assembly.assemblies]
+            .filter(({ entry }) => "moves" in entry && entry.moves?.range)
+            .map(({ id }) => id)
+    );
     const solved = new Set(motion.linkages.flatMap(({ solves }) => solves));
     const solid = start.map((world, i) => isSolid(world, assembly, i));
     motion.movers.forEach((mover, index) => {
         const { id, type, range, follows } = mover;
-        if (!range || follows || solved.has(index)) return;
+        if (!range || !isStated.has(id)) return;
+        if (follows || solved.has(index)) return;
         const size = type === "slide" ? sizeOfAmount(mover) : 1;
         const travel = (range[1] - range[0]) * size;
         if (travel < LEAST_TRAVEL[type]) return;
