@@ -22,7 +22,7 @@ import {
 } from "../../lib/app-params";
 import { parseSearch } from "../../lib/search-params";
 import { AppNavbar } from "../../components/app-navbar";
-import { SplashScreen } from "../../components/splash-screen";
+import { SplashScreen } from "../../features/tour/splash-screen";
 import { AsterPopup } from "../../features/aster/components/aster-popup";
 import { SectionLoading } from "../../components/app-notice";
 import { useMessageListener } from "../../lib/messages";

@@ -10,7 +10,7 @@ import {
     type UseQueryResult
 } from "@tanstack/react-query";
 import { HttpStatus } from "http-status-ts";
-import { useEffect, useId } from "react";
+import { useEffect, useId, useMemo } from "react";
 import type {
     ArticleChangeOut,
     ArticleChangesOut,
@@ -100,7 +100,7 @@ import {
     type ImportProgress,
     importRobot
 } from "./import/import-robot";
-import type { CommentReply } from "../assemblies/comments";
+import type { CommentReply, Unread } from "../assemblies/comments";
 import { useAccessData } from "../auth/access-level";
 import { withSafeLinks } from "./safe-links";
 
@@ -605,10 +605,26 @@ export function useCommentsQuery(designId: string, isEnabled: boolean) {
             apiGet<DesignCommentsOut>(`${toDesignPath(designId)}/comments`),
         enabled: isEnabled,
         refetchInterval: ({ state }) =>
-            state.data?.comments.some(needsReply)
+            !state.data || state.data.comments.some(needsReply)
                 ? WAITING_REFRESH_MS
                 : COMMENTS_REFRESH_MS
     });
+}
+
+/** Keeps comments that weren't read from being taken for none. */
+export function useUnread({
+    data,
+    isError,
+    refetch
+}: ReturnType<typeof useCommentsQuery>): Unread | undefined {
+    const isRead = data !== undefined;
+    return useMemo(
+        () =>
+            isRead
+                ? undefined
+                : { isFailed: isError, retry: () => void refetch() },
+        [isRead, isError, refetch]
+    );
 }
 
 /** Adds a comment, or a reply to the one named. Whoever sends it says that it failed. */

@@ -11,6 +11,7 @@ import {
     useCommentsQuery,
     useProposalsQuery,
     useSendCommentMutation,
+    useUnread,
     useVersionsQuery
 } from "./queries";
 
@@ -25,12 +26,13 @@ export function useHostedComments(
     // An example has no team to decide, and a proposal is changed itself
     const canPropose = canComment && team !== undefined && !proposal;
     const navigate = useNavigate();
-    const { data } = useCommentsQuery(id, canComment);
+    const commentsQuery = useCommentsQuery(id, canComment);
     const { mutateAsync } = useSendCommentMutation(id);
     const proposalsQuery = useProposalsQuery(id, canPropose);
     const versionsQuery = useVersionsQuery(id, canComment);
     const versions = versionsQuery.data?.versions ?? NONE;
-    const comments = data?.comments ?? NONE;
+    const comments = commentsQuery.data?.comments ?? NONE;
+    const unread = useUnread(commentsQuery);
     const notHeard = useNotHeard(id);
     const proposals = proposalsQuery.data?.proposals ?? NONE;
     return useMemo(() => {
@@ -41,6 +43,7 @@ export function useHostedComments(
                 top: documents[0].file,
                 files: new Set(documents.map((each) => each.file))
             }),
+            unread,
             add: async (comment) => {
                 await mutateAsync({ body: { ...comment, file } });
             },
@@ -90,6 +93,7 @@ export function useHostedComments(
         notHeard,
         proposals,
         shown,
+        unread,
         versions
     ]);
 }

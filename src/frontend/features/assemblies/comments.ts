@@ -9,6 +9,8 @@ import type { Plate } from "./plates";
 export interface CommentStore {
     /** The oldest first. */
     comments: PlacedComment[];
+    /** Why there are none to show yet; absent once they've been read. */
+    unread?: Unread;
     /** `picture` is a PNG, in base 64. */
     add: (comment: NewComment & { picture?: string }) => Promise<void>;
     reply: (comment: PlacedComment, reply: CommentReply) => Promise<void>;
@@ -21,6 +23,11 @@ export interface CommentStore {
     proposalsFor?: (comment: PlacedComment) => CommentProposal[];
     /** The versions made for a comment, the oldest first; absent where there are none to look at. */
     changesFor?: (comment: PlacedComment) => CommentChange[];
+}
+
+export interface Unread {
+    isFailed: boolean;
+    retry: () => void;
 }
 
 export interface NotHeard {

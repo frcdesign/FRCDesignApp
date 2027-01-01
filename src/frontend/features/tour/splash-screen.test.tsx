@@ -1,15 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LibraryId } from "@backend/features/library/library-id";
 import { Hint } from "@backend/features/hints/contract";
-import { renderWithProviders } from "../../__test_utils__/render";
-import { apiPost } from "../lib/api-client";
-import { UtilityTab } from "../lib/app-tab";
-import { getUiState, updateUiState } from "../lib/ui-state";
+import { renderWithProviders } from "../../../__test_utils__/render";
+import { apiPost } from "../../lib/api-client";
+import { UtilityTab } from "../../lib/app-tab";
+import { getUiState, updateUiState } from "../../lib/ui-state";
 import { SplashScreen } from "./splash-screen";
+import { usePagePickerPointer } from "./page-picker-pointer";
 import { showSplashScreenAgain } from "./splash-screen-again";
-import { AsterPopup } from "../features/aster/components/aster-popup";
+import { AsterPopup } from "../aster/components/aster-popup";
 
 const { navigateToTab, access } = vi.hoisted(() => ({
     navigateToTab: vi.fn(),
@@ -19,20 +20,20 @@ const { navigateToTab, access } = vi.hoisted(() => ({
         isPending: false
     }
 }));
-vi.mock("../lib/tabs", async (importOriginal) => ({
-    ...(await importOriginal<typeof import("../lib/tabs")>()),
+vi.mock("../../lib/tabs", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../../lib/tabs")>()),
     useNavigateToTab: () => navigateToTab
 }));
-vi.mock("../features/auth/access-level", () => ({
+vi.mock("../auth/access-level", () => ({
     useAccessData: () => access
 }));
-vi.mock("../lib/api-client", () => ({
+vi.mock("../../lib/api-client", () => ({
     apiPost: vi.fn(() => Promise.resolve({})),
     // The popup's picture stays on its way
     apiGet: vi.fn(() => new Promise(() => undefined))
 }));
-vi.mock("../features/aster/navigation", async (importOriginal) => ({
-    ...(await importOriginal<typeof import("../features/aster/navigation")>()),
+vi.mock("../aster/navigation", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../aster/navigation")>()),
     useIsAboutAster: () => false
 }));
 
@@ -60,18 +61,17 @@ describe("the splash screen", () => {
         });
     });
 
-    it("offers every page in the picker's order, and opens the one picked", async () => {
+    it("shows the tools in the picker's order, and opens the one picked", async () => {
         renderWithProviders(<SplashScreen />);
         const names = screen
             .getAllByRole("button")
             .map((button) => button.textContent);
         const order = [
-            "ConfigLib",
             "FeatureScripts",
             "Version Manager",
             "Auto Assembly",
-            "Mass Analysis",
             "Aster",
+            "SOLIDWORKS",
             "FRCShaper"
         ].map((name) => names.findIndex((text) => text?.includes(name)));
         expect(order).not.toContain(-1);
@@ -82,6 +82,18 @@ describe("the splash screen", () => {
 
         expect(navigateToTab).toHaveBeenCalledWith(UtilityTab.AUTO_ASSEMBLY);
         expect(getUiState().tabId).toBe(UtilityTab.AUTO_ASSEMBLY);
+    });
+
+    it("opens how to get the SOLIDWORKS add-in, and stays", async () => {
+        const open = vi.spyOn(window, "open").mockReturnValue(null);
+        renderWithProviders(<SplashScreen />);
+        await userEvent.click(
+            screen.getByRole("button", { name: /SOLIDWORKS/ })
+        );
+
+        expect(open.mock.calls[0][0]).toBe("/solidworks");
+        expect(screen.getByText(TITLE)).toBeTruthy();
+        open.mockRestore();
     });
 
     it("does not offer MKCad", () => {
@@ -194,4 +206,17 @@ it("starts a newcomer who picks Aster in a library next time", async () => {
 
     expect(navigateToTab).toHaveBeenCalledWith(UtilityTab.ASTER);
     expect(getUiState().tabId).toBe(LibraryId.FRC_DESIGN_LIB);
+});
+
+it("points the page picker out after the splash screen, once", () => {
+    const pointer = () =>
+        renderHook(() => usePagePickerPointer()).result.current;
+    updateUiState({ tabId: LibraryId.FRC_DESIGN_LIB });
+    expect(pointer().isShown).toBe(false);
+
+    access.seenHints = [Hint.SAW_SPLASH_SCREEN];
+    const shown = pointer();
+    expect(shown.isShown).toBe(true);
+    act(() => shown.close());
+    expect(pointer().isShown).toBe(false);
 });

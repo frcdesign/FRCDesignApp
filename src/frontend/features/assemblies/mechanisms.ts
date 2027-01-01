@@ -2,6 +2,7 @@ import {
     type Lift,
     Mechanism,
     type Mover,
+    type Place,
     type Position
 } from "../../../../skill/src/assembly/motion.ts";
 import { labelOf } from "../../../../skill/src/assembly/report.ts";
@@ -24,7 +25,7 @@ export interface Movement {
     driver: Mover;
     /** How far it goes from where the first pose has everything. */
     travel: number;
-    /** A continuous elevator's stages, which all go along. `driver` is the innermost. */
+    /** All the stages of the continuous elevator it's one of, which play together. */
     lift?: Lift;
 }
 
@@ -51,9 +52,10 @@ export function mechanismsOf(scene: AssemblyScene): MovingMechanism[] {
         if (!drawn.has(i)) return [];
         const { id } = driver;
         const lift = liftOf(lifts, id);
-        if (lift && lift[0].id !== id) return [];
-        const [from, to] = lift
-            ? mechanism.heightsIn(lift, mechanism.start)
+        // A stage is carried by those outside it
+        const outward = lift?.slice(lift.findIndex((stage) => stage.id === id));
+        const [from, to] = outward
+            ? mechanism.heightsIn(outward, mechanism.start)
             : extentOf(motion, mechanism, i, mechanism.start);
         if (from === to) return [];
         return [{ id, name: labelOf(id), driver, travel: to - from, lift }];
@@ -74,7 +76,7 @@ export function liftOf(lifts: readonly Lift[], id: string): Lift | undefined {
     return lifts.find((lift) => lift.some((stage) => stage.id === id));
 }
 
-/** The parts of a mechanism, and those of them that one of its movements moves. */
+/** The parts of a mechanism, and those of them that one of its movements moves. Of a lift, only the stage's own. */
 export function partsMovedBy(
     { parts, motion }: AssemblyScene,
     { id }: Pick<MovingMechanism, "id">,
@@ -82,18 +84,23 @@ export function partsMovedBy(
 ): { all: string[]; moving: Set<string> } {
     const mechanism = new Mechanism(motion!);
     const { movers } = motion!;
-    const { lift = [movement] } = movement;
-    const drivers = new Set(lift.map(({ id }) => id));
     const own = parts.filter(
         (part) => id === undefined || part.id.startsWith(`${id}/`)
     );
-    const moving = own.filter(
-        ({ place }) =>
-            place &&
-            mechanism
-                .driversOf(place)
-                .some(({ mover }) => drivers.has(movers[mover].id))
-    );
+    const { lift, id: driver } = movement;
+    const isMoved = (place: Place) => {
+        const drivers = mechanism.driversOf(place);
+        if (!lift) {
+            return drivers.some(({ mover }) => movers[mover].id === driver);
+        }
+        // Its belts and spool are every stage's
+        if (!("at" in place)) return false;
+        const on = lift.find(({ joint }) =>
+            drivers.some((each) => each.joint === joint)
+        );
+        return on?.id === driver;
+    };
+    const moving = own.filter(({ place }) => place && isMoved(place));
     return {
         all: own.map((part) => part.id),
         moving: new Set(moving.map((part) => part.id))

@@ -1,12 +1,28 @@
 import type { MiddlewareHandler } from "hono";
-import { forbiddenError, signInRequiredError } from "../../lib/api-error";
+import { HttpStatus } from "http-status-ts";
+import {
+    forbiddenError,
+    internalError,
+    signInRequiredError
+} from "../../lib/api-error";
 import type { AppContext, AppContextEnv } from "../../lib/context";
 import { getLibraryParam } from "../../lib/route-params";
 import { DEFAULT_LIBRARY } from "../library/library-id";
 import { AccessLevel, isWithinAccessLevel } from "./access-level";
 import { isIdentified, isSessionless, isSignedIn } from "./request-auth";
 
+/** Fails what signed out would answer wrongly, when a session is there but couldn't be refreshed: the app asks again, or keeps the answer it has. */
+export async function requireKnownSignIn(c: AppContext): Promise<void> {
+    if (!(await isSignedIn(c)) && c.get("isSignInUnknown")) {
+        throw internalError(
+            "Failed to refresh the session",
+            HttpStatus.SERVICE_UNAVAILABLE
+        );
+    }
+}
+
 export async function requireSignIn(c: AppContext): Promise<void> {
+    await requireKnownSignIn(c);
     if (!(await isSignedIn(c))) {
         throw signInRequiredError(
             "You must be signed in to Onshape to use this functionality."
@@ -24,6 +40,7 @@ export const requireSignInMiddleware: MiddlewareHandler<AppContextEnv> = async (
 
 /** For a route that needs to know who is calling, but not Onshape: an account signed in by email will do. */
 export async function requireIdentified(c: AppContext): Promise<void> {
+    await requireKnownSignIn(c);
     if (!(await isIdentified(c))) {
         throw signInRequiredError(
             "You must be signed in to use this functionality."
