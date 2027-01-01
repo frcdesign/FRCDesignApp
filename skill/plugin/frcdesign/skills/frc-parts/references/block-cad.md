@@ -24,6 +24,8 @@ Put `"stage": "block"` in the robot's file. It goes for every assembly in it, so
 
 - what overlaps in a pose, and what hits on the way to one, which is `on-the-way`;
 - what the game piece and field hit;
+- along each of the robot's [sequences](assemblies.md#sequences), what the game piece hits, where nothing drives it, and which wheels
+  squeeze it too much or miss it;
 - the frame perimeter, starting configuration, height, reach, bumper gap and weight;
 - whether it tips over, and what metal is outside the frame, where it gets hit.
 
@@ -34,7 +36,8 @@ A team's own checks wait too, unless one has `inBlocks: true`: see [checks.md](c
 
 ## What to put in
 
-- **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width.
+- **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width, with
+  `"acts": { "as": "wheel" }`.
 - **The game piece, and each field element it's scored on or picked up from**, with `"gamePiece": true`. `check` can't tell that a
   robot misses a goal that isn't in the file.
 - **Every tube**: the frame, uprights, stages and arms, at their real size. Make each a `tube` with `"mockup": true`.
@@ -55,7 +58,8 @@ each for what it'll be: `Climber Winch`, not `Box 3`. Give one `connectors` wher
    pose for each: `Loading`, `Score High`, `Climbed`.
 2. **Reuse a drivetrain and bumpers**, from the example or the team's last robot.
 3. **Draw the game piece's path, then what touches it**: its wheels and rollers, the tubes that carry them, then rough plates. Give
-   what pivots or slides a joint.
+   what pivots or slides a joint. Write the path as a [sequence](assemblies.md#sequences), so that `check` follows it and the team
+   can play it.
 4. **Show a picture after the first pass**, before you tidy anything, in each pose that matters. Ask the one question that decides the
    most, such as where the arm pivots.
 5. **Change one thing a round**, `check` it, and show it again. Say what it did to the reach, height and weight.

@@ -16,6 +16,7 @@ export type SpringEntry = NonNullable<AssemblyFile["springs"]>[string];
 export type Run = NonNullable<AssemblyFile["runs"]>[string];
 /** A run as a part of its own, which goes where its pulleys are. */
 export type RunEntry = Run & z.infer<z.ZodObject<typeof place>>;
+export type SequenceEntry = NonNullable<AssemblyFile["sequences"]>[string];
 export type EnergyChain = NonNullable<AssemblyFile["energyChains"]>[string];
 /** An energy chain as a part of its own, which goes where its ends are. */
 export type EnergyChainEntry = EnergyChain & z.infer<z.ZodObject<typeof place>>;
@@ -849,6 +850,23 @@ const linkage = z.strictObject({
     solves: z.tuple([z.string(), z.string()])
 });
 
+const sequenceStep = z.strictObject({
+    pose: poseName,
+    /** Where the game piece is: a game piece, whose place it's at, or a connector. Its own place in the pose without. */
+    at: z.string().optional(),
+    /** The connector whose Z the game piece goes around on its way here, as around a flywheel. It goes straight without. */
+    around: z.string().optional(),
+    /** Two connectors kept together on the way here, by the slides the robot is on: a hook, and what it hangs on. */
+    holds: z.tuple([z.string(), z.string()]).optional()
+});
+
+/** What a robot does, one pose after another, such as taking a game piece from the floor to where it scores, or climbing. */
+const sequence = z.strictObject({
+    /** The game piece that's taken along. */
+    piece: z.string().optional(),
+    steps: z.array(z.union([poseName, sequenceStep])).min(2)
+});
+
 const assemblyFile = z.strictObject({
     format: z.literal(1),
     name: z.string(),
@@ -893,6 +911,8 @@ const assemblyFile = z.strictObject({
         .optional(),
     /** The pose a robot starts a match in, its starting configuration: `start` without. */
     startingPose: poseName.optional(),
+    /** What it goes through in order. Each is checked on the way, and can be played. */
+    sequences: z.record(name, sequence).optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
     /** Each chain that holds wires between two parts as one slides past the other. */

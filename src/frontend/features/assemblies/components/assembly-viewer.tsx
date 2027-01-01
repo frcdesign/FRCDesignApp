@@ -59,7 +59,8 @@ import type { Moved, Packs, Pin } from "../assembly-stage";
 import { assembliesAround, partsInside } from "../assemblies-around";
 import { type CommentStore, isGone, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
-import { focusOn, lookAtFocus, plainTints, playFocus, viewsOf } from "../focus";
+import { focusOn, lookAtFocus, playFocus, tintsOf, viewsOf } from "../focus";
+import { poseIn } from "../sequences";
 import { formatMass } from "../format-mass";
 import { HoverContext, Hovering, useHover } from "../hovering";
 import {
@@ -353,7 +354,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
 
     // A saved file can lose the pose being shown
     const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
-    const moved = scene.motion && draggedTo;
+    const sequence = focus?.sequence;
+    const moved = scene.motion && (draggedTo ?? sequence?.stops[0]);
     const running = useMemo(() => playRunning(scene), [scene]);
     const amountsNow = useMemo(
         () => moved ?? scene.motion?.poses[pose] ?? {},
@@ -366,7 +368,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     }, [traveling, focus, running, scene, amountsNow]);
     const playing = isPlaying ? playback : undefined;
     /** Whether its motors do, rather than one part or what a view shows. */
-    const isRunning = isPlaying && !traveling && !focus;
+    const isRunning = isPlaying && !traveling && (!focus || !!sequence);
     const activeTags = comments?.comments.find(
         ({ id }) => id === activeComment
     )?.tagged;
@@ -388,12 +390,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     );
     const tints = useMemo(
         () =>
-            isHighlighted
-                ? focus?.tints
-                : plainTints(
-                      focus?.tints,
-                      (name) => colors[name][FILLED_SHADE]
-                  ),
+            focus &&
+            tintsOf(focus, isHighlighted, (name) => colors[name][FILLED_SHADE]),
         [isHighlighted, focus, colors]
     );
     const shown = useMemo(
@@ -411,6 +409,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             taggedOn: isMeasuring ? NONE : taggedOn,
             tints,
             centeredOn: focus?.middle,
+            sequence,
             isRunning,
             playing,
             reaches: focus && playback?.stops
@@ -427,6 +426,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             isPickingGeometry,
             taggedOn,
             focus,
+            sequence,
             tints,
             isRunning,
             playing,
@@ -446,6 +446,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const picked = parts.filter((part) => selected.has(part.id));
 
     const showPose = (value: string) => {
+        leaveSequence();
         setChosenPose(value);
         setDraggedTo(undefined);
         if (!focus) setIsPlaying(false);
@@ -507,8 +508,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         select([]);
     });
     const setHiddenParts = (ids: string[], isHidden: boolean) => {
-        const others = [...hidden].filter((id) => !ids.includes(id));
-        setHidden(new Set(isHidden ? [...others, ...ids] : others));
+        setHidden((before) => {
+            const others = [...before].filter((id) => !ids.includes(id));
+            return new Set(isHidden ? [...others, ...ids] : others);
+        });
     };
     /** Picks some parts, with the rest see-through so that nothing is in front of them. */
     const pointOut = (names: string[]): ReadonlySet<string> => {
@@ -580,6 +583,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         // One on an assembly inside this has its own poses and axes
         const isHere = comment.file === file;
         if (isHere && comment.pose && scene.poses.includes(comment.pose)) {
+            leaveSequence();
             setChosenPose(comment.pose);
             setDraggedTo(comment.moved);
             if (!focus) setIsPlaying(false);
@@ -673,7 +677,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                 : names,
             pin: isPinned ? touched.at : undefined,
             tagged: tagged.length ? tagged : undefined,
-            pose: draft.pose ?? pose,
+            pose:
+                draft.pose ??
+                (sequence && moved ? poseIn(sequence, moved) : pose),
             moved: draft.pose ? draft.moved : moved,
             view: draft.view ?? canvasRef.current?.view()
         });
@@ -746,6 +752,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         openView(next);
         // Plates are listed by their view alone
         goTo({ view: next, list: next === "plates" ? undefined : list });
+    };
+    /** A sequence has poses of its own, so picking another ends it. */
+    const leaveSequence = () => {
+        if (sequence) showView(undefined);
     };
     // A link to somewhere else in what's already open, or back
     const [asked, setAsked] = useState(place);
@@ -959,8 +969,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             )}
         </Group>
     );
-    // One that was dragged is somewhere no pose says
-    const hasPoses = scene.poses.length > 1 || moved !== undefined;
+    // One that was dragged is somewhere no pose says, and a sequence lists its own
+    const hasPoses =
+        !sequence && (scene.poses.length > 1 || moved !== undefined);
     const posePicker = (
         <PosePicker
             poses={scene.poses}
@@ -1083,8 +1094,13 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                         isHighlighted={isHighlighted}
                                         onHighlight={setIsHighlighted}
                                         onView={showView}
-                                        onMovement={(id) => {
-                                            openView("mechanisms", id);
+                                        onMovement={(view, id) => {
+                                            openView(view, id);
+                                            showDrawing();
+                                        }}
+                                        onPose={(at) => {
+                                            setIsPlaying(false);
+                                            setDraggedTo(at);
                                             showDrawing();
                                         }}
                                         onWheel={(part) => {
@@ -1262,7 +1278,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                         (!focus && canRun(scene))) && (
                                         <PlayBar
                                             // Another's slider starts from where that is
-                                            key={`${only} ${focus?.moving?.movement.id}`}
+                                            key={`${only} ${focus?.moving?.movement.id ?? sequence?.name}`}
                                             ref={playBarRef}
                                             at={amountsNow}
                                             stops={playback?.stops}

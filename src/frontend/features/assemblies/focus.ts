@@ -3,7 +3,11 @@ import {
     type Vec3
 } from "../../../../skill/src/assembly/frames.ts";
 import { Mechanism } from "../../../../skill/src/assembly/motion.ts";
-import type { AssemblyScene } from "../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    ScenePart,
+    SceneSequence
+} from "../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Moved, Playing, Tint } from "./assembly-stage";
@@ -23,8 +27,14 @@ import {
     riggingOf,
     type RiggingView
 } from "./rigging";
+import { playSequence } from "./sequences";
 
 const STILL_COLOR = "gray";
+const DRIVEN_COLOR = "orange";
+/** Much of a robot can be in front of a game piece that's inside it. */
+const AROUND_OPACITY = 0.08;
+/** A wall it's loaded from can be in front of it too. */
+const FIELD_OPACITY = 0.25;
 
 /** What a view shows, with everything else hidden. */
 export interface Focus {
@@ -38,18 +48,20 @@ export interface Focus {
         mechanism: MovingMechanism;
         movement: Movement;
     };
+    sequence?: SceneSequence;
 }
 
 /** The views there's something to see in. */
 export function viewsOf(scene: AssemblyScene): ViewId[] {
     const views: ViewId[] = [];
     if (mechanismsOf(scene).length > 0) views.push("mechanisms");
+    if (scene.sequences?.length) views.push("sequences");
     if (hasRigging(scene)) views.push("rigging");
     if (platesOf(scene).length > 0) views.push("plates");
     return views;
 }
 
-/** What's in a view, by its id. `movement` is the one picked, or the first. */
+/** What's in a view, by its id. `movement` is the movement or sequence picked, or the first. */
 export function focusOn(
     scene: AssemblyScene,
     view: ViewId | undefined,
@@ -67,6 +79,8 @@ export function focusOn(
         }
         case "mechanisms":
             return focusOnMovement(scene, colorOf(STILL_COLOR), movement);
+        case "sequences":
+            return focusOnSequence(scene, colorOf, movement);
     }
 }
 
@@ -94,6 +108,47 @@ function focusOnMovement(
     };
 }
 
+/** The whole robot, see-through around a game piece and what drives it. */
+function focusOnSequence(
+    { sequences = [], parts }: AssemblyScene,
+    colorOf: (name: string) => string,
+    picked: string | undefined
+): Focus | undefined {
+    const sequence =
+        sequences.find(({ name }) => name === picked) ?? sequences.at(0);
+    if (!sequence) return undefined;
+    const { piece } = sequence;
+    const others = new Set(piece?.shownBy.filter((id) => id !== piece.part));
+    const shown = parts.filter(({ id }) => !others.has(id));
+    const around = {
+        color: colorOf(STILL_COLOR),
+        isFaint: true,
+        opacity: AROUND_OPACITY
+    };
+    const driving = { color: colorOf(DRIVEN_COLOR), isFaint: false };
+    const tintOf = ({ id, category }: ScenePart): [string, Tint][] => {
+        if (piece?.touching.includes(id)) return [[id, driving]];
+        if (id === piece?.part) return [];
+        const isField = category === "game-piece";
+        return [[id, isField ? { ...around, opacity: FIELD_OPACITY } : around]];
+    };
+    return {
+        shown: new Set(shown.map(({ id }) => id)),
+        tints: piece && new Map(shown.flatMap(tintOf)),
+        sequence
+    };
+}
+
+/** What's drawn of a view's tints, where someone can turn off what it picks out. */
+export function tintsOf(
+    { tints, sequence }: Focus,
+    isHighlighted: boolean,
+    colorOf: (name: string) => string
+): ReadonlyMap<string, Tint> | undefined {
+    if (isHighlighted) return tints;
+    return sequence ? undefined : plainTints(tints, colorOf);
+}
+
 /** A view's tints without what it picks out in color: what's faint is gray, and the rest is as it's made. */
 export function plainTints(
     tints: ReadonlyMap<string, Tint> | undefined,
@@ -107,9 +162,10 @@ export function plainTints(
 /** What a view plays, with everything else at these amounts. */
 export function playFocus(
     scene: AssemblyScene,
-    { rigging, moving }: Focus,
+    { rigging, moving, sequence }: Focus,
     amounts: Moved
 ): Playing | undefined {
+    if (sequence) return playSequence(sequence);
     if (rigging) return playRigging(scene, amounts);
     if (!moving || !scene.motion) return undefined;
     return playMovement(scene.motion, moving.movement, amounts);

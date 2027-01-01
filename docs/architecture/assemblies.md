@@ -245,7 +245,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   little. It works for imported and already published robots too. What's clicked, tagged and measured is still the part's exact shape.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks, and `check` does in block CAD, which has few parts and
-  where it decides the layout.
+  where it decides the layout. A sequence's game piece is always followed, since it's one small part against what's near it.
+- **A sequence is poses in order, and nothing more.** Where its game piece goes is worked out from places the file already has, so
+  moving a mechanism moves its path. How long a step takes is the viewer's, since the file doesn't know the robot's code.
+- **A climb holds its hooks by moving the robot**, by the two slides it's posed on, so each step only names the hook and its rung.
 - **A motor is checked by what it holds alone.** What holding something up takes is
   known from the file, but not friction or acceleration, so
   the check only speaks up where holding still is too much, and stays quiet where a
