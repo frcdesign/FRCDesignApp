@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "name": "Intake Bar",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Kicker Bar": {
+      "step": "step/Intake Bar.step",
+      "at": [
+        12.125,
+        -7.443,
+        0.0
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Left Pivot Spacer": {
+      "step": "step/Intake Bar Pivot Spacer.step",
+      "at": [
+        0.0,
+        -0.000493,
+        -13.0
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "Right Pivot Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        0.001256,
+        -0.001099,
+        14.191125
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.42355231,
+        0.905871647,
+        0.0
+      ]
+    },
+    "Left Kicker Bar Arm": {
+      "step": "step/Intake Bar Side Plate.step",
+      "at": [
+        0.0,
+        -0.000493,
+        -14.24875
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Right Kicker Bar Arm": {
+      "step": "step/Intake Bar Side Plate.step",
+      "at": [
+        0.0,
+        -0.000493,
+        14.00125
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Right Pivot Spacer": {
+      "step": "step/Intake Bar Pivot Spacer.step",
+      "at": [
+        0.0,
+        -0.000493,
+        13.0
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Left Pivot Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -0.001256,
+        -0.001099,
+        -14.251125
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.42355231,
+        0.905871647,
+        0.0
+      ]
+    }
+  }
+}

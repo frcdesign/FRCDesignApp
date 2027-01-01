@@ -1,0 +1,168 @@
+{
+    "format": 1,
+    "name": "Elevator",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Base Stage": {
+            "assembly": "Base Stage.assembly.json"
+        },
+        "Second Stage": {
+            "assembly": "Second Stage.assembly.json",
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "range": [0, 25.5]
+            }
+        },
+        "Carriage": {
+            "assembly": "Carriage.assembly.json",
+            "on": "Second Stage",
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "range": [0, 19.5]
+            }
+        }
+    },
+    "poses": {
+        "Halfway": {
+            "Carriage": 19.5
+        },
+        "Up": {
+            "Second Stage": 25.5,
+            "Carriage": 19.5
+        }
+    },
+    "runs": {
+        "Left Belt": {
+            "type": "belt",
+            "ends": true,
+            "size": "5mm HTD",
+            "width": 0.7087,
+            "around": [
+                "Carriage/Left Lower Belt Clamp.end",
+                "Carriage/Left Lower Belt Clamp.entry",
+                "Base Stage/Left Smooth Idler.belt",
+                "Base Stage/Left Drive Pulley.belt",
+                "Base Stage/Left Corner Idler.belt",
+                "Base Stage/Left Top Belt Block.belt",
+                "Second Stage/Left Bottom Belt Block.belt",
+                "Second Stage/Left Top Belt Block.belt",
+                "Carriage/Left Belt Idler.belt",
+                "Carriage/Left Upper Belt Clamp.entry",
+                "Carriage/Left Upper Belt Clamp.end"
+            ],
+            "radius": [
+                0, 0, 0.4945, 0.9115, 0.4725, 0.4415, 0.4405, 0.4415, 0.7175, 0,
+                0
+            ],
+            "ways": [
+                "shortest",
+                "shortest",
+                "counterclockwise",
+                "clockwise",
+                "clockwise",
+                "clockwise",
+                "counterclockwise",
+                "clockwise",
+                "counterclockwise",
+                "shortest",
+                "shortest"
+            ],
+            "tensioner": "Carriage/Left Upper Belt Clamp",
+            "fixedTo": [
+                "Carriage/Left Lower Belt Clamp",
+                "Carriage/Left Lower Toothed Plate",
+                "Carriage/Left Upper Belt Clamp",
+                "Carriage/Left Upper Toothed Plate",
+                "Carriage/Left Upper Clamp Plate"
+            ],
+            "buy": {
+                "name": "25' x 18mm Wide Kevlar Backed Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0598"
+            }
+        },
+        "Right Belt": {
+            "type": "belt",
+            "ends": true,
+            "size": "5mm HTD",
+            "width": 0.7087,
+            "around": [
+                "Carriage/Right Lower Belt Clamp.end",
+                "Carriage/Right Lower Belt Clamp.entry",
+                "Base Stage/Right Smooth Idler.belt",
+                "Base Stage/Right Drive Pulley.belt",
+                "Base Stage/Right Corner Idler.belt",
+                "Base Stage/Right Top Belt Block.belt",
+                "Second Stage/Right Bottom Belt Block.belt",
+                "Second Stage/Right Top Belt Block.belt",
+                "Carriage/Right Belt Idler.belt",
+                "Carriage/Right Upper Belt Clamp.entry",
+                "Carriage/Right Upper Belt Clamp.end"
+            ],
+            "radius": [
+                0, 0, 0.4945, 0.9115, 0.4725, 0.4415, 0.4405, 0.4415, 0.7175, 0,
+                0
+            ],
+            "ways": [
+                "shortest",
+                "shortest",
+                "clockwise",
+                "counterclockwise",
+                "counterclockwise",
+                "counterclockwise",
+                "clockwise",
+                "counterclockwise",
+                "clockwise",
+                "shortest",
+                "shortest"
+            ],
+            "tensioner": "Carriage/Right Upper Belt Clamp",
+            "fixedTo": [
+                "Carriage/Right Lower Belt Clamp",
+                "Carriage/Right Lower Toothed Plate",
+                "Carriage/Right Upper Belt Clamp",
+                "Carriage/Right Upper Toothed Plate",
+                "Carriage/Right Upper Clamp Plate"
+            ],
+            "buy": {
+                "name": "25' x 18mm Wide Kevlar Backed Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0598"
+            }
+        }
+    },
+    "accept": [
+        {
+            "check": "loose-part",
+            "parts": [
+                "Carriage/Front Plate",
+                "Carriage/Back Plate",
+                "Carriage/Left Upright",
+                "Carriage/Left Belt Idler",
+                "Carriage/Left Lower Belt Clamp",
+                "Carriage/Left Lower Toothed Plate",
+                "Carriage/Left Upper Belt Clamp",
+                "Carriage/Left Upper Toothed Plate",
+                "Carriage/Left Upper Clamp Plate",
+                "Carriage/Left Tension Bar",
+                "Carriage/Right Upright",
+                "Carriage/Right Belt Idler",
+                "Carriage/Right Lower Belt Clamp",
+                "Carriage/Right Lower Toothed Plate",
+                "Carriage/Right Upper Belt Clamp",
+                "Carriage/Right Upper Toothed Plate",
+                "Carriage/Right Upper Clamp Plate",
+                "Carriage/Right Tension Bar"
+            ],
+            "why": "It rides on the bearing blocks, and the belts hold it up"
+        },
+        {
+            "check": "loose-part",
+            "parts": ["Second Stage"],
+            "why": "It rides on the bearing blocks, and the belts hold it up"
+        }
+    ]
+}

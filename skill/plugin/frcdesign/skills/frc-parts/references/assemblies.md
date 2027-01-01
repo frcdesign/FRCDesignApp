@@ -7,6 +7,8 @@ that say what a part is, and one entry for parts that repeat. Names are capitali
 intake that swings out over them, an elevator and an arm, each a file made of smaller ones. For stages that slide,
 [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) is The Thrifty Bot's two stage
 elevator, with a box tube carriage and its chains, ropes and spring.
+[`examples/wcp-elevator/Elevator.assembly.json`](../examples/wcp-elevator/Elevator.assembly.json) is a continuous one on WCP's
+blocks, whose belts run inside its tubes.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
@@ -128,7 +130,8 @@ always in millimeters and grams.
 
 - `limits`: `frame` (the parts whose outline is the frame perimeter), `perimeter`, `startSize` `[x, y, z]`,
   `startHeight`, `reach` (past the frame, in any pose), `height` (in any pose), `massLb` or `massKg`. Leave out any that
-  don't apply.
+  don't apply. Where the field has a ramp or bump to drive over, `ramp` is `{ "slope": 15, "crest": 30 }`: how steep it is, and
+  how far it bends at its top, which is twice the slope for a peak and without `crest` the same as it, for a flat top.
 - `folders`: parts listed together, only to keep a long list tidy, such as a shaft's spacers. What's built on its own is an
   assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
@@ -166,7 +169,9 @@ Each entry in `parts` is one of:
       `drilled` is straight holes in any direction, such as in the edges of a printed bracket whose side is its outline: each
       has `at` `[x, y, z]` on the face it goes into, `zAxis` the way that face points, `depth`, `diameter` and maybe `tap`.
     - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
-      `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
+      `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more, and `windows`
+      rectangles, such as for a belt to come out through: each a `face`, `at`, `size` `[along, across]` and maybe a `corner`
+      radius. They go through only that face's wall, or both with `"through": true`.
     - `nutStrip`: `length` with `stock`. A bar of tapped holes along X from 0, two rows that cross through it: `top1` with
       `bottom1`, and `left1` with `right1` between them. `drilled` (`holes` such as `["top1#2"]`, and `diameter`) takes the
       threads out of some, for a screw that only passes through.
@@ -290,6 +295,7 @@ With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"
 on it goes along. People drag these parts in `view`, so give each one its real limits:
 
 - `"range": [0, 27.5]`: how far it goes each way from the start. Without it, it's dragged only as far as the poses take it.
+  `check` looks at how much of a slide is still held at each end of it, and in a robot's file, for a hard stop there.
 - `"limits": [{ "while": { "part": "Elevator", "range": [0, 5] }, "range": [-20, 45] }]`: how far it goes while another part
   is in a range of its own, such as a wrist that would hit the arm it's pulled into. Neither can be dragged past it.
 - `"follows": { "part": "Second Stage", "ratio": 2 }`: it goes along with another part, as a cascade elevator's carriage
@@ -428,8 +434,10 @@ trying it with the real piece and a wheel on a board. A roller drawn as a `cylin
   [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
   the carriage, around the screw beside it, whose washer clamps the rope, over the second stage's top pulley, through a clamp on the
   base, and back under the bottom pulley to another screw and cam.
+  A hose of wires to a turret is a `cable` too, in a `color` of its own (`#1c1c1c`). A rope goes less than once around each thing, so for
+  a turret that turns further, tie it halfway: a small part with `follows` at a `ratio` of 0.5, listed between the turret and itself again.
 - A `belt` can have two ends too, such as one clamped to an elevator's carriage: `ends`, `radius`, `ways` and `fixedTo` work as they do for
-  a `cable`, with its `size` and `width`. It's drawn flat on each pulley, and listed by its length.
+  a `cable`, with its `size` and `width`. [`examples/wcp-elevator/Elevator.assembly.json`](../examples/wcp-elevator/Elevator.assembly.json) has one on each side. It's drawn flat on each pulley, and listed by its length.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil. The library's coils know how hard

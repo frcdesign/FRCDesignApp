@@ -21,6 +21,7 @@
     "include": [
         "vite.config.ts",
         "vitest.config.ts",
+        "vitest.fs.config.ts",
         "drizzle.config.ts",
         "openapi-ts.config.ts",
         "scripts/**/*.ts",

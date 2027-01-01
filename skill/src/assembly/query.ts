@@ -11,6 +11,7 @@ const GIVEN = [
     "units",
     "poses",
     "frameMm",
+    "standsOnMm",
     "parts",
     "shafts",
     "bearings",

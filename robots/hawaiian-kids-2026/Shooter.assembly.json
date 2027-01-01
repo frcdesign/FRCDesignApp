@@ -1,0 +1,2233 @@
+{
+  "format": 1,
+  "name": "Shooter",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Wire Guide": {
+      "step": "step/BIGUS Shooter Mount.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Hood Drive Shaft": {
+      "step": "step/1-2- Rounded Hex (7.469- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -11.281896,
+            1.473298,
+            17.284616
+          ],
+          "zAxis": [
+            0.999999991,
+            -0.000135165,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Hood Pinion": {
+      "step": "step/Spur gear (10 teeth).step",
+      "color": "#323232",
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.25,
+            1.3121,
+            18.625
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 10,
+        "pitch": 10,
+        "axis": "axis"
+      },
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Left Shooter Plate": {
+      "step": "step/Left Shooter Plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Flywheel Shaft": {
+      "step": "step/1-2- Rounded Hex (9.25- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -11.499621,
+            9.061474,
+            18.5
+          ],
+          "zAxis": [
+            0.999999991,
+            -0.000135139,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Hood Pinion 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        2.906583,
+        -4.938485,
+        4.625
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        0.000117047,
+        0.866025194,
+        0.50000035
+      ]
+    },
+    "Hood Pinion Shaft": {
+      "step": "step/1-2- Rounded Hex (6.875- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -10.688168,
+            1.312373,
+            18.625
+          ],
+          "zAxis": [
+            0.999999991,
+            -0.000135133,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Hood Drive 18t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM"
+      },
+      "at": [
+        2.906604,
+        -4.777639,
+        3.284616
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.7577e-05,
+        0.500000002,
+        -0.8660254
+      ]
+    },
+    "Shooter Standoff": {
+      "step": "step/Shooter Support Spacer.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Right Shooter Plate": {
+      "step": "step/Right Shooter Plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Hood Motor 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -3.74952,
+        3.553683,
+        1.834597
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000116396,
+        -0.861210606,
+        0.508248245
+      ]
+    },
+    "Flywheel 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        3.96913,
+        2.810644,
+        4.50029
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117047,
+        -0.866025497,
+        0.499999824
+      ]
+    },
+    "Right Upper Shooter Motor 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        3.938174,
+        4.986937,
+        2.97632
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.8692e-05,
+        0.50824824,
+        0.861210614
+      ]
+    },
+    "Right Lower Shooter Motor Spacer": {
+      "step": "step/Shooter Motors Spacer.step",
+      "color": "#323232",
+      "at": [
+        -0.000251,
+        -1.859845,
+        3.144642
+      ],
+      "zAxis": [
+        8.6875e-05,
+        0.642787604,
+        0.766044443
+      ],
+      "xAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ]
+    },
+    "Flywheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -0.99962,
+        2.81079,
+        4.499839
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7577e-05,
+        -0.4999964,
+        0.86602748
+      ]
+    },
+    "Left Upper Shooter Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        -3.37391,
+        4.365008,
+        3.266432
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        0.500044171
+      ]
+    },
+    "Flywheel 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        1.00038,
+        2.811009,
+        4.499839
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.7577e-05,
+        0.4999964,
+        0.86602748
+      ]
+    },
+    "Right Upper Shooter Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        3.37525,
+        5.55035,
+        3.370467
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        -0.500044171
+      ]
+    },
+    "Right Lower Shooter Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        3.374948,
+        3.318145,
+        2.480679
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        -0.500044171
+      ]
+    },
+    "Hood Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        -3.373928,
+        4.231252,
+        1.715006
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        0.500044171
+      ]
+    },
+    "Right Lower Shooter Motor 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        3.93798,
+        3.552644,
+        1.834597
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000116396,
+        -0.861210606,
+        0.508248245
+      ]
+    },
+    "Right Upper Shooter Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        4.533424,
+        4.9869,
+        2.976259
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7581e-05,
+        -0.500032445,
+        -0.866006668
+      ]
+    },
+    "Left Upper Shooter Motor Spacer": {
+      "step": "step/Shooter Motors Spacer.step",
+      "color": "#323232",
+      "at": [
+        -7e-05,
+        -0.519532,
+        2.142669
+      ],
+      "zAxis": [
+        7.7521e-05,
+        0.573576431,
+        -0.819152044
+      ],
+      "xAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ]
+    },
+    "Right Lower Shooter Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        4.53323,
+        3.552624,
+        1.83464
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        0.000117044,
+        0.86600666,
+        -0.500032449
+      ]
+    },
+    "Right Upper Shooter Motor Spacer": {
+      "step": "step/Shooter Motors Spacer.step",
+      "color": "#323232",
+      "at": [
+        0.000314,
+        2.320827,
+        -1.913785
+      ],
+      "zAxis": [
+        -7.7521e-05,
+        -0.573576431,
+        0.819152044
+      ],
+      "xAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ]
+    },
+    "Hood Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        -3.374051,
+        3.319058,
+        2.480428
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        0.500044171
+      ]
+    },
+    "Right Upper Shooter Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        3.063174,
+        4.986973,
+        2.976007
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        7.7521e-05,
+        0.573576431,
+        -0.819152044
+      ]
+    },
+    "Hood Drive 30t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -3.750646,
+        -4.77674,
+        3.284616
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        0.000117044,
+        0.866004246,
+        0.50003663
+      ]
+    },
+    "Hood Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        -3.374079,
+        3.11228,
+        1.307734
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        0.500044171
+      ]
+    },
+    "Left Upper Shooter Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        -3.37375,
+        5.551262,
+        3.370216
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        0.500044171
+      ]
+    },
+    "Hood Drive Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        3.376729,
+        -4.777703,
+        3.284616
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7587e-05,
+        -0.500072195,
+        0.865983715
+      ]
+    },
+    "Right Upper Shooter Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        3.37509,
+        4.364096,
+        3.266683
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        -0.500044171
+      ]
+    },
+    "Left Upper Shooter Motor 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -3.936826,
+        4.987836,
+        2.97632
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.8692e-05,
+        -0.50824824,
+        0.861210614
+      ]
+    },
+    "Flywheel Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        5.00038,
+        2.810224,
+        4.5
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.758e-05,
+        0.500022704,
+        0.866012293
+      ]
+    },
+    "Hood Drive Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -4.031896,
+        -4.776702,
+        3.284616
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.758e-05,
+        0.500022704,
+        -0.866012293
+      ]
+    },
+    "Flywheel 18t Pulley 2": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        4.71913,
+        2.810543,
+        4.50029
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117047,
+        -0.866025497,
+        0.499999824
+      ]
+    },
+    "Right Lower Shooter Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        3.06298,
+        3.553074,
+        1.834515
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        0.000103534,
+        0.766044436,
+        -0.64278761
+      ]
+    },
+    "Hood Pinion Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.378042,
+        -4.937635,
+        4.625
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7587e-05,
+        -0.500072195,
+        -0.865983715
+      ]
+    },
+    "Hood Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        -3.06202,
+        3.553902,
+        1.834515
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        0.000103534,
+        0.766044436,
+        -0.64278761
+      ]
+    },
+    "Left Upper Shooter Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        -3.061826,
+        4.987801,
+        2.976007
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        7.7521e-05,
+        0.573576431,
+        -0.819152044
+      ]
+    },
+    "Flywheel Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -4.24962,
+        2.811474,
+        4.5
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.758e-05,
+        0.500022704,
+        -0.866012293
+      ]
+    },
+    "Left Upper Shooter Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -4.532076,
+        4.987874,
+        2.976259
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.7581e-05,
+        0.500032445,
+        -0.866006668
+      ]
+    },
+    "Hood Drive Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        3.436854,
+        -4.777711,
+        3.284616
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.758e-05,
+        0.500022704,
+        0.866012293
+      ]
+    },
+    "Flywheel 18t Pulley 3": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -3.96837,
+        2.811717,
+        4.49971
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117047,
+        -0.866025497,
+        -0.499999824
+      ]
+    },
+    "Hood Pinion Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        3.376708,
+        -4.938548,
+        4.625
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7587e-05,
+        -0.500072195,
+        0.865983715
+      ]
+    },
+    "Hood Motor Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -4.53227,
+        3.553849,
+        1.834389
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        0.000117044,
+        0.86600666,
+        0.500032449
+      ]
+    },
+    "Flywheel Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        3.377755,
+        2.810444,
+        4.5
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7587e-05,
+        -0.500072195,
+        0.865983715
+      ]
+    },
+    "Shooter Cross Plate": {
+      "step": "step/Static Shooter _1_.step",
+      "color": "#e6e6e6",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Left Cross Plate Mount": {
+      "step": "step/Shooter stiffenator mount plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -2.6e-05,
+        -0.1891,
+        0.5
+      ],
+      "zAxis": [
+        0.000135154,
+        0.999999991,
+        0.0
+      ],
+      "xAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ]
+    },
+    "Right Cross Plate Mount": {
+      "step": "step/Shooter stiffenator mount plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.000192,
+        -1.423313,
+        7.159218
+      ],
+      "zAxis": [
+        0.000126177,
+        0.933580418,
+        0.35836795
+      ],
+      "xAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ]
+    },
+    "Hood Pinion Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        3.436833,
+        -4.938556,
+        4.625
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.758e-05,
+        0.500022704,
+        0.866012293
+      ]
+    },
+    "Left Upper Shooter Motor Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        -3.373818,
+        5.048015,
+        2.290998
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        0.500044171
+      ]
+    },
+    "Hood Drive Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.378021,
+        -4.77679,
+        3.284616
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7587e-05,
+        -0.500072195,
+        -0.865983715
+      ]
+    },
+    "Hood Pinion Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -3.438167,
+        -4.937627,
+        4.625
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        6.758e-05,
+        0.500022704,
+        -0.866012293
+      ]
+    },
+    "Flywheel 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        0.00038,
+        2.810655,
+        4.499839
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7577e-05,
+        -0.4999964,
+        0.86602748
+      ]
+    },
+    "Flywheel Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.376995,
+        2.811356,
+        4.5
+      ],
+      "zAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -6.7587e-05,
+        -0.500072195,
+        -0.865983715
+      ]
+    },
+    "Right Lower Shooter Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        3.375072,
+        4.23034,
+        1.715257
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        -0.500044171
+      ]
+    },
+    "Hood Motor Spacer": {
+      "step": "step/Shooter Motors Spacer.step",
+      "color": "#323232",
+      "at": [
+        0.000179,
+        1.323249,
+        6.938106
+      ],
+      "zAxis": [
+        -8.6875e-05,
+        -0.642787604,
+        -0.766044443
+      ],
+      "xAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ]
+    },
+    "Right Upper Shooter Motor Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        3.375182,
+        5.047103,
+        2.291249
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        -0.500044171
+      ]
+    },
+    "Right Lower Shooter Motor Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_4375"
+      },
+      "at": [
+        3.374921,
+        3.111368,
+        1.307984
+      ],
+      "zAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ],
+      "xAxis": [
+        -0.000117043,
+        -0.865999892,
+        -0.500044171
+      ]
+    },
+    "Back Right Wire Guide Corner": {
+      "step": "step/4piecemainturretplate-wiremanagementtray right motor side.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Wire Hose Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        4.75,
+        -0.000642,
+        0.281
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.719479145,
+        -0.694514046,
+        0.0
+      ]
+    },
+    "Wire Hose Connector": {
+      "step": "step/NOGUS endconnector shooter side.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ],
+      "connectors": {
+        "hoseBend": {
+          "at": [
+            -1.54,
+            5.9,
+            14.863
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hose": {
+          "at": [
+            -1.75,
+            6.25,
+            14.863
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Front Left Wire Guide Corner": {
+      "step": "step/4piecemainturretplate-wiremanagementtray left side.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Wire Tray": {
+      "step": "step/4piecemainturretplate-wiremanagementtray.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ],
+      "connectors": {
+        "hose": {
+          "at": [
+            -7.25,
+            6.25,
+            14.863
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Front Right Wire Guide Corner": {
+      "step": "step/4piecemainturretplate-wiremanagementtray right side.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Back Left Wire Guide Corner": {
+      "step": "step/4piecemainturretplate-wiremanagementtray left motor side.step",
+      "color": "#323232",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Wire Hose Screw": {
+      "shape": "box",
+      "size": [
+        0.3111,
+        0.3111,
+        1.337
+      ],
+      "at": [
+        4.75,
+        -0.000642,
+        0.0375
+      ]
+    },
+    "Wire Tray Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -2.000552,
+        -3.632641,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        3.27243,
+        3.835534,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.988323893,
+        -0.152367587,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -3.573992,
+        -3.46494,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.264089348,
+        0.96449822,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -3.751122,
+        3.130225,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.988323893,
+        -0.152367587,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -3.165455,
+        3.86513,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.264089348,
+        0.96449822,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        3.191084,
+        3.398342,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -3.190287,
+        3.399205,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        0.00043,
+        3.633088,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        3.190165,
+        -3.399028,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        2.00043,
+        3.632818,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -3.191206,
+        -3.398166,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        3.851477,
+        3.095202,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.264089348,
+        0.96449822,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        3.570517,
+        -3.465906,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.264089348,
+        0.96449822,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        2.901553,
+        -3.939174,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.988323893,
+        -0.152367587,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 15": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -1.99957,
+        3.633359,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 16": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -0.000552,
+        -3.632912,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 17": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -2.906994,
+        -3.937389,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.993826109,
+        0.110948926,
+        0.0
+      ]
+    },
+    "Wire Tray Screw 18": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_6_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.999448,
+        -3.633182,
+        0.2815
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.616000093,
+        -0.787746079,
+        0.0
+      ]
+    },
+    "Right Turntable Bracket": {
+      "step": "step/2x 4-piece frame mounts.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.125625,
+        -4.626583,
+        5.198517
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        -0.999999991,
+        0.000135154,
+        0.0
+      ]
+    },
+    "Turntable Plate": {
+      "step": "step/4piecemainplate.step",
+      "color": "#e6e6e6",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Upper Inner Race Clamp": {
+      "step": "step/4piece clamp CNC.step",
+      "color": "#e6e6e6",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "80t Turret Gear": {
+      "step": "step/80T Turret Gear CNC.step",
+      "color": "#e6e6e6",
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.25,
+            6.25,
+            13.5625
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 80,
+        "pitch": 10,
+        "axis": "axis"
+      },
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Lower Inner Race Clamp": {
+      "step": "step/Bottom Inner Race Clamp CNC.step",
+      "color": "#e6e6e6",
+      "at": [
+        7.25,
+        -6.25,
+        -14.0
+      ]
+    },
+    "Left Turntable Bracket": {
+      "step": "step/2x 4-piece frame mounts.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.125625,
+        4.624983,
+        5.198517
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.999999991,
+        -0.000135154,
+        0.0
+      ]
+    }
+  },
+  "folders": {
+    "Flywheel": [
+      "Flywheel Shaft",
+      "Flywheel 18t Pulley",
+      "Flywheel",
+      "Flywheel 2",
+      "Flywheel Shaft End Screw",
+      "Flywheel 18t Pulley 2",
+      "Flywheel Shaft End Screw 2",
+      "Flywheel 18t Pulley 3",
+      "Flywheel Bearing",
+      "Flywheel 3",
+      "Flywheel Bearing 2"
+    ],
+    "Hood Drive Shaft": [
+      "Hood Drive Shaft",
+      "Hood Drive 18t Gear",
+      "Hood Drive 30t Pulley",
+      "Hood Drive Bearing",
+      "Hood Drive Shaft End Screw",
+      "Hood Drive Shaft End Screw 2",
+      "Hood Drive Bearing 2"
+    ],
+    "Hood Motor": [
+      "Hood Motor 18t Pulley",
+      "Hood Motor Screw",
+      "Hood Motor Screw 2",
+      "Hood Motor Screw 3",
+      "Hood Motor",
+      "Hood Motor Screw 4",
+      "Hood Motor Spacer"
+    ],
+    "Hood Pinion Shaft": [
+      "Hood Pinion",
+      "Hood Pinion 36t Gear",
+      "Hood Pinion Shaft",
+      "Hood Pinion Bearing",
+      "Hood Pinion Bearing 2",
+      "Hood Pinion Shaft End Screw",
+      "Hood Pinion Shaft End Screw 2"
+    ],
+    "Left Upper Shooter Motor": [
+      "Left Upper Shooter Motor Screw",
+      "Left Upper Shooter Motor Spacer",
+      "Left Upper Shooter Motor Screw 2",
+      "Left Upper Shooter Motor 18t Pulley",
+      "Left Upper Shooter Motor",
+      "Left Upper Shooter Motor Screw 3",
+      "Left Upper Shooter Motor Screw 4"
+    ],
+    "Right Lower Shooter Motor": [
+      "Right Lower Shooter Motor Spacer",
+      "Right Lower Shooter Motor Screw",
+      "Right Lower Shooter Motor 18t Pulley",
+      "Right Lower Shooter Motor Screw 2",
+      "Right Lower Shooter Motor",
+      "Right Lower Shooter Motor Screw 3",
+      "Right Lower Shooter Motor Screw 4"
+    ],
+    "Right Upper Shooter Motor": [
+      "Right Upper Shooter Motor 18t Pulley",
+      "Right Upper Shooter Motor Screw",
+      "Right Upper Shooter Motor Screw 2",
+      "Right Upper Shooter Motor Spacer",
+      "Right Upper Shooter Motor",
+      "Right Upper Shooter Motor Screw 3",
+      "Right Upper Shooter Motor Screw 4"
+    ],
+    "Shooter Frame": [
+      "Left Shooter Plate",
+      "Shooter Standoff",
+      "Right Shooter Plate",
+      "Shooter Cross Plate",
+      "Left Cross Plate Mount",
+      "Right Cross Plate Mount"
+    ],
+    "Turntable": [
+      "Wire Guide",
+      "Right Turntable Bracket",
+      "Turntable Plate",
+      "Upper Inner Race Clamp",
+      "80t Turret Gear",
+      "Lower Inner Race Clamp",
+      "Left Turntable Bracket"
+    ],
+    "Wire Tray": [
+      "Back Right Wire Guide Corner",
+      "Wire Hose Nut",
+      "Wire Hose Connector",
+      "Front Left Wire Guide Corner",
+      "Wire Tray",
+      "Front Right Wire Guide Corner",
+      "Back Left Wire Guide Corner",
+      "Wire Hose Screw",
+      "Wire Tray Screw",
+      "Wire Tray Screw 2",
+      "Wire Tray Screw 3",
+      "Wire Tray Screw 4",
+      "Wire Tray Screw 5",
+      "Wire Tray Screw 6",
+      "Wire Tray Screw 7",
+      "Wire Tray Screw 8",
+      "Wire Tray Screw 9",
+      "Wire Tray Screw 10",
+      "Wire Tray Screw 11",
+      "Wire Tray Screw 12",
+      "Wire Tray Screw 13",
+      "Wire Tray Screw 14",
+      "Wire Tray Screw 15",
+      "Wire Tray Screw 16",
+      "Wire Tray Screw 17",
+      "Wire Tray Screw 18"
+    ]
+  },
+  "runs": {
+    "55t Belt": {
+      "type": "belt",
+      "around": [
+        "Flywheel 18t Pulley",
+        "Right Lower Shooter Motor 18t Pulley",
+        "Right Upper Shooter Motor 18t Pulley"
+      ],
+      "buy": {
+        "name": "55T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 55
+    },
+    "45t Belt": {
+      "type": "belt",
+      "around": [
+        "Flywheel 18t Pulley 3",
+        "Left Upper Shooter Motor 18t Pulley"
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 45
+    },
+    "110t Belt": {
+      "type": "belt",
+      "around": [
+        "Hood Drive 30t Pulley",
+        "Hood Motor 18t Pulley"
+      ],
+      "buy": {
+        "name": "110T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 110
+    }
+  }
+}

@@ -204,6 +204,11 @@ const buy = z
     })
     .optional();
 
+const color = z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i, "a color is #rrggbb")
+    .optional();
+
 const made = {
     ...place,
     measures,
@@ -241,10 +246,7 @@ const made = {
     buy,
     modified,
     material: z.string().optional(),
-    color: z
-        .string()
-        .regex(/^#[0-9a-f]{6}$/i, "a color is #rrggbb")
-        .optional()
+    color
 };
 
 const plate = z.strictObject({
@@ -428,6 +430,21 @@ const tube = z
                     face: z.enum(["+y", "-y", "+z", "-z"]),
                     /** Through both walls, or only its face's. */
                     through: z.boolean().default(true)
+                })
+            )
+            .optional(),
+        /** Rectangles cut in its faces, such as for a belt to come out through. */
+        windows: z
+            .array(
+                z.strictObject({
+                    face: z.enum(["+y", "-y", "+z", "-z"]),
+                    /** Their middles, as a hole's are. */
+                    at: hole.at,
+                    /** How long each is along the tube, and how wide across it. */
+                    size: z.tuple([positive, positive]),
+                    corner: positive.optional(),
+                    /** Through both walls, or only its face's. */
+                    through: z.boolean().default(false)
                 })
             )
             .optional()
@@ -750,6 +767,8 @@ const plainRun = z.strictObject({
     breaks: z.array(z.tuple([z.string(), z.string()])).optional(),
     /** How wide a cable or elastic is. */
     diameter: positive.optional(),
+    /** A cable's or elastic's, where it isn't rope or tubing, such as a hose of wires. */
+    color,
     /**
      * From the axes of what a cable or a belt with ends goes around to its middle, or a list with each one's: 0 for a point
      * that its end starts at. Without, a cable's are cylinders it lies on.
@@ -885,6 +904,13 @@ const assemblyFile = z.strictObject({
             /** The most it's ever past its frame perimeter, and tall. */
             reach: positive.optional(),
             height: positive.optional(),
+            /** The steepest ramp its robot drives over, in degrees, and how far it bends over the top: twice as far at a peak. */
+            ramp: z
+                .strictObject({
+                    slope: positive.max(45),
+                    crest: positive.max(80).optional()
+                })
+                .optional(),
             massLb: positive.optional(),
             massKg: positive.optional()
         })

@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "Climber",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Base": {
+      "assembly": "Climber Base.assembly.json"
+    },
+    "Hooks": {
+      "assembly": "Climber Hooks.assembly.json",
+      "at": [
+        0.3125,
+        12.25,
+        6.0
+      ],
+      "moves": {
+        "type": "slide",
+        "axis": "z",
+        "range": [
+          0,
+          7
+        ]
+      }
+    }
+  }
+}

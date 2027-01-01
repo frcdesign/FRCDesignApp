@@ -5,6 +5,7 @@ import { roleOf } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
 import { frameOutline } from "./footprint.ts";
 import { dot, norm, pointFrom, scale, sub, type Vec3 } from "./frames.ts";
+import { standsOn } from "./ground-clearance.ts";
 import { Groups } from "./groups.ts";
 import type { Assembly } from "./load.ts";
 import { overlaps } from "./overlap.ts";
@@ -118,6 +119,7 @@ export function factsOf(known: Known): object {
         units: file.units,
         poses,
         frameMm: file.limits?.frame ? frameOutline(assembly) : null,
+        standsOnMm: file.kind === "robot" ? standsOn(worlds) : null,
         parts,
         groups: joined.map(places),
         shafts: places(worlds.filter(isShaft)),

@@ -1,0 +1,1598 @@
+{
+    "format": 1,
+    "name": "Carriage",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Front Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": [
+                [-5, 10.75],
+                [5, 10.75],
+                [5, 16.75],
+                [-5, 16.75]
+            ],
+            "corner": 0.25,
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [-4.5, 11],
+                        [-4.5, 11.5],
+                        [-4.5, 16],
+                        [-4.5, 16.5],
+                        [4.5, 11],
+                        [4.5, 11.5],
+                        [4.5, 16],
+                        [4.5, 16.5]
+                    ],
+                    "diameter": 0.196
+                },
+                "idler": {
+                    "at": [
+                        [-4.407, 13.25],
+                        [4.407, 13.25]
+                    ],
+                    "diameter": 0.257
+                },
+                "lowerClamp": {
+                    "at": [
+                        [-3.4, 11.25],
+                        [-3.4, 11.75],
+                        [3.4, 11.25],
+                        [3.4, 11.75]
+                    ],
+                    "diameter": 0.196
+                },
+                "anchor": {
+                    "at": [
+                        [-2.95, 16.5],
+                        [-3.45, 16.5],
+                        [2.95, 16.5],
+                        [3.45, 16.5]
+                    ],
+                    "diameter": 0.196
+                },
+                "mount": {
+                    "at": [
+                        [-1.5, 12],
+                        [-1.5, 13],
+                        [-1.5, 14],
+                        [-1.5, 15],
+                        [1.5, 12],
+                        [1.5, 13],
+                        [1.5, 14],
+                        [1.5, 15]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "cutouts": [
+                {
+                    "outline": [
+                        [-3.3000000000000003, 14.55],
+                        [-3.1, 14.55],
+                        [-3.1, 15.05],
+                        [-3.3000000000000003, 15.05]
+                    ],
+                    "corner": 0.0975
+                },
+                {
+                    "outline": [
+                        [-3.3000000000000003, 15.05],
+                        [-3.1, 15.05],
+                        [-3.1, 15.55],
+                        [-3.3000000000000003, 15.55]
+                    ],
+                    "corner": 0.0975
+                },
+                {
+                    "outline": [
+                        [3.1, 14.55],
+                        [3.3000000000000003, 14.55],
+                        [3.3000000000000003, 15.05],
+                        [3.1, 15.05]
+                    ],
+                    "corner": 0.0975
+                },
+                {
+                    "outline": [
+                        [3.1, 15.05],
+                        [3.3000000000000003, 15.05],
+                        [3.3000000000000003, 15.55],
+                        [3.1, 15.55]
+                    ],
+                    "corner": 0.0975
+                }
+            ],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.125
+            },
+            "at": [0, -1, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Back Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": [
+                [-5, 10.75],
+                [5, 10.75],
+                [5, 16.75],
+                [-5, 16.75]
+            ],
+            "corner": 0.25,
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [-4.5, 11],
+                        [-4.5, 11.5],
+                        [-4.5, 16],
+                        [-4.5, 16.5],
+                        [4.5, 11],
+                        [4.5, 11.5],
+                        [4.5, 16],
+                        [4.5, 16.5]
+                    ],
+                    "diameter": 0.196
+                },
+                "idler": {
+                    "at": [
+                        [-4.407, 13.25],
+                        [4.407, 13.25]
+                    ],
+                    "diameter": 0.257
+                },
+                "lowerClamp": {
+                    "at": [
+                        [-3.4, 11.25],
+                        [-3.4, 11.75],
+                        [3.4, 11.25],
+                        [3.4, 11.75]
+                    ],
+                    "diameter": 0.196
+                },
+                "anchor": {
+                    "at": [
+                        [-2.95, 16.5],
+                        [-3.45, 16.5],
+                        [2.95, 16.5],
+                        [3.45, 16.5]
+                    ],
+                    "diameter": 0.196
+                },
+                "mount": {
+                    "at": [
+                        [-1.5, 12],
+                        [-1.5, 13],
+                        [-1.5, 14],
+                        [-1.5, 15],
+                        [1.5, 12],
+                        [1.5, 13],
+                        [1.5, 14],
+                        [1.5, 15]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "cutouts": [
+                {
+                    "outline": [
+                        [-3.3000000000000003, 14.55],
+                        [-3.1, 14.55],
+                        [-3.1, 15.05],
+                        [-3.3000000000000003, 15.05]
+                    ],
+                    "corner": 0.0975
+                },
+                {
+                    "outline": [
+                        [-3.3000000000000003, 15.05],
+                        [-3.1, 15.05],
+                        [-3.1, 15.55],
+                        [-3.3000000000000003, 15.55]
+                    ],
+                    "corner": 0.0975
+                },
+                {
+                    "outline": [
+                        [3.1, 14.55],
+                        [3.3000000000000003, 14.55],
+                        [3.3000000000000003, 15.05],
+                        [3.1, 15.05]
+                    ],
+                    "corner": 0.0975
+                },
+                {
+                    "outline": [
+                        [3.1, 15.05],
+                        [3.3000000000000003, 15.05],
+                        [3.3000000000000003, 15.55],
+                        [3.1, 15.55]
+                    ],
+                    "corner": 0.0975
+                }
+            ],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.125
+            },
+            "at": [0, 1.125, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 6,
+            "at": [-4.5, 0, 10.75],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "firstHole": 0.25,
+            "holes": {
+                "idler": {
+                    "face": "+z",
+                    "at": [[2.5, 0.09299999999999997]],
+                    "diameter": 0.257
+                }
+            },
+            "windows": [
+                {
+                    "face": "+y",
+                    "at": [2.5, 0],
+                    "size": [1.7, 1],
+                    "corner": 0.125,
+                    "through": true
+                }
+            ]
+        },
+        "Left Bottom Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "YES"
+            },
+            "at": [-5.25, 0.0, 10.25],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, -1.0]
+        },
+        "Left Top Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "YES"
+            },
+            "at": [-5.25, 0.0, 17.25],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, 1.0]
+        },
+        "Left Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": [
+                "Front Plate.blocks#1",
+                "Front Plate.blocks#2",
+                "Front Plate.blocks#3",
+                "Front Plate.blocks#4",
+                "Back Plate.blocks.back#1",
+                "Back Plate.blocks.back#2",
+                "Back Plate.blocks.back#3",
+                "Back Plate.blocks.back#4"
+            ]
+        },
+        "Left Belt Idler": {
+            "shape": "hub",
+            "category": "print",
+            "material": "Onyx",
+            "at": [-4.407, 0.4432, 13.25],
+            "zAxis": [0, -1, 0],
+            "layers": [
+                {
+                    "across": 1.56,
+                    "length": 0.0632
+                },
+                {
+                    "across": 1.286,
+                    "length": 0.76,
+                    "name": "belt"
+                },
+                {
+                    "across": 1.56,
+                    "length": 0.0632
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.45
+            },
+            "seats": {
+                "across": 0.625,
+                "depth": 0.196
+            },
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.4432],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Belt Idler Front Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [-4.407, -0.4432, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Belt Idler Back Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [-4.407, 0.4432, 13.25],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Belt Idler Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4944,
+            "material": "aluminum",
+            "at": [-4.407, 0.2472, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Belt Idler Front Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4943,
+            "material": "aluminum",
+            "at": [-4.407, -0.4432, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Belt Idler Back Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4943,
+            "material": "aluminum",
+            "at": [-4.407, 0.9375, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Belt Idler Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Front Plate.idler#1"
+        },
+        "Left Belt Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.idler.back#1"
+        },
+        "Left Lower Belt Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.5,
+            "outline": [
+                [-0.995, -0.8],
+                [0.995, -0.8],
+                [0.995, 0.8],
+                [-0.995, 0.8]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "drilled": {
+                "bolts": {
+                    "at": [
+                        [-0.995, -0.25, 0.25],
+                        [-0.995, 0.25, 0.25]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 1.99,
+                    "diameter": 0.196
+                }
+            },
+            "connectors": {
+                "entry": {
+                    "at": [0, 0.75, 0.5765],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "end": {
+                    "at": [0, -0.75, 0.5765],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                }
+            },
+            "at": [-3.15, 0.0, 11.5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Left Lower Toothed Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.85, -0.8],
+                [0.85, -0.8],
+                [0.85, 0.8],
+                [-0.85, 0.8]
+            ],
+            "corner": 0.0625,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.375, -0.6540511811023623],
+                        [0.375, -0.6540511811023623],
+                        [0.375, -0.5270511811023623],
+                        [-0.375, -0.5270511811023623]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.4572007874015748],
+                        [0.375, -0.4572007874015748],
+                        [0.375, -0.3302007874015748],
+                        [-0.375, -0.3302007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.2603503937007874],
+                        [0.375, -0.2603503937007874],
+                        [0.375, -0.1333503937007874],
+                        [-0.375, -0.1333503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.0635],
+                        [0.375, -0.0635],
+                        [0.375, 0.0635],
+                        [-0.375, 0.0635]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.1333503937007874],
+                        [0.375, 0.1333503937007874],
+                        [0.375, 0.2603503937007874],
+                        [-0.375, 0.2603503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.3302007874015748],
+                        [0.375, 0.3302007874015748],
+                        [0.375, 0.4572007874015748],
+                        [-0.375, 0.4572007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.5270511811023623],
+                        [0.375, 0.5270511811023623],
+                        [0.375, 0.6540511811023623],
+                        [-0.375, 0.6540511811023623]
+                    ],
+                    "corner": 0.0627
+                }
+            ],
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "at": [-3.7155, 0.0, 11.5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Left Lower Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Left Lower Belt Clamp.clamp.back"
+        },
+        "Left Lower Clamp Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": ["Front Plate.lowerClamp#1", "Front Plate.lowerClamp#2"]
+        },
+        "Left Lower Clamp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Back Plate.lowerClamp.back#1",
+                "Back Plate.lowerClamp.back#2"
+            ]
+        },
+        "Left Upper Belt Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.5,
+            "outline": [
+                [-0.995, -0.8],
+                [0.995, -0.8],
+                [0.995, 0.8],
+                [-0.995, 0.8]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "drilled": {
+                "bolts": {
+                    "at": [
+                        [-0.995, -0.25, 0.25],
+                        [-0.995, 0.25, 0.25]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 1.99,
+                    "diameter": 0.196
+                },
+                "tension": {
+                    "at": [0, 0.8, 0.25],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.45,
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "connectors": {
+                "entry": {
+                    "at": [0, -0.75, 0.739],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "end": {
+                    "at": [0, 0.75, 0.739],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                }
+            },
+            "at": [-2.95, 0.0, 15.05],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Left Upper Toothed Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.85, -0.9],
+                [0.85, -0.9],
+                [0.85, 0.9],
+                [-0.85, 0.9]
+            ],
+            "corner": 0.0625,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.375, -0.8509015748031497],
+                        [0.375, -0.8509015748031497],
+                        [0.375, -0.7239015748031496],
+                        [-0.375, -0.7239015748031496]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.6540511811023623],
+                        [0.375, -0.6540511811023623],
+                        [0.375, -0.5270511811023623],
+                        [-0.375, -0.5270511811023623]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.4572007874015748],
+                        [0.375, -0.4572007874015748],
+                        [0.375, -0.3302007874015748],
+                        [-0.375, -0.3302007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.2603503937007874],
+                        [0.375, -0.2603503937007874],
+                        [0.375, -0.1333503937007874],
+                        [-0.375, -0.1333503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.0635],
+                        [0.375, -0.0635],
+                        [0.375, 0.0635],
+                        [-0.375, 0.0635]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.1333503937007874],
+                        [0.375, 0.1333503937007874],
+                        [0.375, 0.2603503937007874],
+                        [-0.375, 0.2603503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.3302007874015748],
+                        [0.375, 0.3302007874015748],
+                        [0.375, 0.4572007874015748],
+                        [-0.375, 0.4572007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.5270511811023623],
+                        [0.375, 0.5270511811023623],
+                        [0.375, 0.6540511811023623],
+                        [-0.375, 0.6540511811023623]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.7239015748031496],
+                        [0.375, 0.7239015748031496],
+                        [0.375, 0.8509015748031497],
+                        [-0.375, 0.8509015748031497]
+                    ],
+                    "corner": 0.0627
+                }
+            ],
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [-3.45, 0.0, 15.05],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Left Upper Clamp Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.1875,
+            "outline": [
+                [-0.85, -0.8],
+                [0.85, -0.8],
+                [0.85, 0.8],
+                [-0.85, 0.8]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "at": [-3.76, 0.0, 15.05],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Left Upper Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": "Left Upper Belt Clamp.clamp.back"
+        },
+        "Left Upper Clamp Lower Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "at": [-3.2, -1.19, 14.8],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Upper Clamp Lower Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "at": [-3.2, 1.125, 14.8],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Upper Clamp Upper Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "at": [-3.2, -1.19, 15.3],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Upper Clamp Upper Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "at": [-3.2, 1.125, 15.3],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Tension Bar": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.5,
+            "outline": [
+                [-0.45, -0.995],
+                [0.45, -0.995],
+                [0.45, 0.995],
+                [-0.45, 0.995]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "tension": {
+                    "at": [0, 0],
+                    "diameter": 0.196
+                }
+            },
+            "drilled": {
+                "bolts": {
+                    "at": [
+                        [-0.25, -0.995, 0.25],
+                        [0.25, -0.995, 0.25]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 1.99,
+                    "diameter": 0.196
+                }
+            },
+            "at": [-3.2, 0, 16.25],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Tension Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Left Tension Bar.tension"
+        },
+        "Left Tension Bar Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": ["Front Plate.anchor#1", "Front Plate.anchor#2"]
+        },
+        "Left Tension Bar Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Back Plate.anchor.back#1", "Back Plate.anchor.back#2"]
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 6,
+            "at": [4.5, 0, 10.75],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "firstHole": 0.25,
+            "holes": {
+                "idler": {
+                    "face": "+z",
+                    "at": [[2.5, -0.09299999999999997]],
+                    "diameter": 0.257
+                }
+            },
+            "windows": [
+                {
+                    "face": "+y",
+                    "at": [2.5, 0],
+                    "size": [1.7, 1],
+                    "corner": 0.125,
+                    "through": true
+                }
+            ]
+        },
+        "Right Bottom Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "YES"
+            },
+            "at": [5.25, 0.0, 10.25],
+            "zAxis": [-1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, -1.0]
+        },
+        "Right Top Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "YES"
+            },
+            "at": [5.25, 0.0, 17.25],
+            "zAxis": [-1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, 1.0]
+        },
+        "Right Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": [
+                "Front Plate.blocks#5",
+                "Front Plate.blocks#6",
+                "Front Plate.blocks#7",
+                "Front Plate.blocks#8",
+                "Back Plate.blocks.back#5",
+                "Back Plate.blocks.back#6",
+                "Back Plate.blocks.back#7",
+                "Back Plate.blocks.back#8"
+            ]
+        },
+        "Right Belt Idler": {
+            "shape": "hub",
+            "category": "print",
+            "material": "Onyx",
+            "at": [4.407, 0.4432, 13.25],
+            "zAxis": [0, -1, 0],
+            "layers": [
+                {
+                    "across": 1.56,
+                    "length": 0.0632
+                },
+                {
+                    "across": 1.286,
+                    "length": 0.76,
+                    "name": "belt"
+                },
+                {
+                    "across": 1.56,
+                    "length": 0.0632
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.45
+            },
+            "seats": {
+                "across": 0.625,
+                "depth": 0.196
+            },
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.4432],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Belt Idler Front Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [4.407, -0.4432, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Belt Idler Back Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [4.407, 0.4432, 13.25],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Belt Idler Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4944,
+            "material": "aluminum",
+            "at": [4.407, 0.2472, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Belt Idler Front Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4943,
+            "material": "aluminum",
+            "at": [4.407, -0.4432, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Belt Idler Back Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4943,
+            "material": "aluminum",
+            "at": [4.407, 0.9375, 13.25],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Belt Idler Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Front Plate.idler#2"
+        },
+        "Right Belt Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.idler.back#2"
+        },
+        "Right Lower Belt Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.5,
+            "outline": [
+                [-0.995, -0.8],
+                [0.995, -0.8],
+                [0.995, 0.8],
+                [-0.995, 0.8]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "drilled": {
+                "bolts": {
+                    "at": [
+                        [-0.995, -0.25, 0.25],
+                        [-0.995, 0.25, 0.25]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 1.99,
+                    "diameter": 0.196
+                }
+            },
+            "connectors": {
+                "entry": {
+                    "at": [0, 0.75, 0.5765],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "end": {
+                    "at": [0, -0.75, 0.5765],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                }
+            },
+            "at": [3.15, 0.0, 11.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Lower Toothed Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.85, -0.8],
+                [0.85, -0.8],
+                [0.85, 0.8],
+                [-0.85, 0.8]
+            ],
+            "corner": 0.0625,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.375, -0.6540511811023623],
+                        [0.375, -0.6540511811023623],
+                        [0.375, -0.5270511811023623],
+                        [-0.375, -0.5270511811023623]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.4572007874015748],
+                        [0.375, -0.4572007874015748],
+                        [0.375, -0.3302007874015748],
+                        [-0.375, -0.3302007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.2603503937007874],
+                        [0.375, -0.2603503937007874],
+                        [0.375, -0.1333503937007874],
+                        [-0.375, -0.1333503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.0635],
+                        [0.375, -0.0635],
+                        [0.375, 0.0635],
+                        [-0.375, 0.0635]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.1333503937007874],
+                        [0.375, 0.1333503937007874],
+                        [0.375, 0.2603503937007874],
+                        [-0.375, 0.2603503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.3302007874015748],
+                        [0.375, 0.3302007874015748],
+                        [0.375, 0.4572007874015748],
+                        [-0.375, 0.4572007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.5270511811023623],
+                        [0.375, 0.5270511811023623],
+                        [0.375, 0.6540511811023623],
+                        [-0.375, 0.6540511811023623]
+                    ],
+                    "corner": 0.0627
+                }
+            ],
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "at": [3.7155, 0.0, 11.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Lower Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Lower Belt Clamp.clamp.back"
+        },
+        "Right Lower Clamp Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": ["Front Plate.lowerClamp#3", "Front Plate.lowerClamp#4"]
+        },
+        "Right Lower Clamp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Back Plate.lowerClamp.back#3",
+                "Back Plate.lowerClamp.back#4"
+            ]
+        },
+        "Right Upper Belt Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.5,
+            "outline": [
+                [-0.995, -0.8],
+                [0.995, -0.8],
+                [0.995, 0.8],
+                [-0.995, 0.8]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "drilled": {
+                "bolts": {
+                    "at": [
+                        [-0.995, -0.25, 0.25],
+                        [-0.995, 0.25, 0.25]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 1.99,
+                    "diameter": 0.196
+                },
+                "tension": {
+                    "at": [0, 0.8, 0.25],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.45,
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "connectors": {
+                "entry": {
+                    "at": [0, -0.75, 0.739],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "end": {
+                    "at": [0, 0.75, 0.739],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                }
+            },
+            "at": [2.95, 0.0, 15.05],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Upper Toothed Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.85, -0.9],
+                [0.85, -0.9],
+                [0.85, 0.9],
+                [-0.85, 0.9]
+            ],
+            "corner": 0.0625,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.375, -0.8509015748031497],
+                        [0.375, -0.8509015748031497],
+                        [0.375, -0.7239015748031496],
+                        [-0.375, -0.7239015748031496]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.6540511811023623],
+                        [0.375, -0.6540511811023623],
+                        [0.375, -0.5270511811023623],
+                        [-0.375, -0.5270511811023623]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.4572007874015748],
+                        [0.375, -0.4572007874015748],
+                        [0.375, -0.3302007874015748],
+                        [-0.375, -0.3302007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.2603503937007874],
+                        [0.375, -0.2603503937007874],
+                        [0.375, -0.1333503937007874],
+                        [-0.375, -0.1333503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, -0.0635],
+                        [0.375, -0.0635],
+                        [0.375, 0.0635],
+                        [-0.375, 0.0635]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.1333503937007874],
+                        [0.375, 0.1333503937007874],
+                        [0.375, 0.2603503937007874],
+                        [-0.375, 0.2603503937007874]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.3302007874015748],
+                        [0.375, 0.3302007874015748],
+                        [0.375, 0.4572007874015748],
+                        [-0.375, 0.4572007874015748]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.5270511811023623],
+                        [0.375, 0.5270511811023623],
+                        [0.375, 0.6540511811023623],
+                        [-0.375, 0.6540511811023623]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.375, 0.7239015748031496],
+                        [0.375, 0.7239015748031496],
+                        [0.375, 0.8509015748031497],
+                        [-0.375, 0.8509015748031497]
+                    ],
+                    "corner": 0.0627
+                }
+            ],
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [3.45, 0.0, 15.05],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Upper Clamp Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.1875,
+            "outline": [
+                [-0.85, -0.8],
+                [0.85, -0.8],
+                [0.85, 0.8],
+                [-0.85, 0.8]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.65, -0.6],
+                        [-0.65, 0.6],
+                        [0.65, -0.6],
+                        [0.65, 0.6]
+                    ],
+                    "diameter": 0.159,
+                    "tap": "#10-32"
+                }
+            },
+            "at": [3.76, 0.0, 15.05],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Upper Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": "Right Upper Belt Clamp.clamp.back"
+        },
+        "Right Upper Clamp Lower Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "at": [3.2, -1.19, 14.8],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Upper Clamp Lower Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "at": [3.2, 1.125, 14.8],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Upper Clamp Upper Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "at": [3.2, -1.19, 15.3],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Upper Clamp Upper Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "at": [3.2, 1.125, 15.3],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Tension Bar": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.5,
+            "outline": [
+                [-0.45, -0.995],
+                [0.45, -0.995],
+                [0.45, 0.995],
+                [-0.45, 0.995]
+            ],
+            "corner": 0.0625,
+            "holes": {
+                "tension": {
+                    "at": [0, 0],
+                    "diameter": 0.196
+                }
+            },
+            "drilled": {
+                "bolts": {
+                    "at": [
+                        [-0.25, -0.995, 0.25],
+                        [0.25, -0.995, 0.25]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 1.99,
+                    "diameter": 0.196
+                }
+            },
+            "at": [3.2, 0, 16.25],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Tension Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Right Tension Bar.tension"
+        },
+        "Right Tension Bar Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": ["Front Plate.anchor#3", "Front Plate.anchor#4"]
+        },
+        "Right Tension Bar Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Back Plate.anchor.back#3", "Back Plate.anchor.back#4"]
+        }
+    },
+    "accept": [
+        {
+            "check": "screw-length",
+            "parts": ["Left Block Screws", "Left Bottom Bearing Block"],
+            "why": "The plug's wall is only this thick, and eight screws share the load"
+        },
+        {
+            "check": "screw-length",
+            "parts": ["Left Block Screws", "Left Top Bearing Block"],
+            "why": "The plug's wall is only this thick, and eight screws share the load"
+        },
+        {
+            "check": "screw-length",
+            "parts": ["Right Block Screws", "Right Bottom Bearing Block"],
+            "why": "The plug's wall is only this thick, and eight screws share the load"
+        },
+        {
+            "check": "screw-length",
+            "parts": ["Right Block Screws", "Right Top Bearing Block"],
+            "why": "The plug's wall is only this thick, and eight screws share the load"
+        },
+        {
+            "check": "lookalike",
+            "parts": ["Left Lower Toothed Plate", "Left Upper Toothed Plate"],
+            "why": "Only the lower one's holes are tapped, and the upper one is taller",
+            "state": "5b6e305f"
+        },
+        {
+            "check": "wrong-way",
+            "parts": ["Left Upright", "Right Upright"],
+            "why": "The idler's bolt doesn't line up with the plates if one is turned around",
+            "state": "e76da6dd"
+        }
+    ]
+}

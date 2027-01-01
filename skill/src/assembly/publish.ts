@@ -13,6 +13,7 @@ import { robotUrl } from "../app/versions.ts";
 import { rememberVersion, versionHere } from "../app/working-copy.ts";
 import { PartsError } from "../library.ts";
 import { buildRobot } from "./build-robot.ts";
+import { check } from "./checks.ts";
 import type { Loader } from "./load.ts";
 import { findRenames } from "./relink.ts";
 
@@ -69,7 +70,8 @@ export async function publish(
 
     const { files, manifest, problems, source, folder, documents } = buildRobot(
         loader,
-        path
+        path,
+        check
     );
     // An upload key reads nothing back
     const send = robot === undefined ? undefined : agentSender(app);

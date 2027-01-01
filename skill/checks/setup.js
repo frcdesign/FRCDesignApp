@@ -132,6 +132,7 @@ globalThis.start = (module, facts, retired, isQuery = false) => {
             units: facts.units,
             poses: facts.poses,
             frameMm: facts.frameMm ?? undefined,
+            standsOnMm: facts.standsOnMm ?? undefined,
             parts,
             shafts: sortedOut("shafts"),
             bearings: sortedOut("bearings"),

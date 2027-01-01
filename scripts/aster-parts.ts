@@ -1,9 +1,5 @@
 /** The library's parts that take longest to build, made ahead for browsers to download; see docs/architecture/aster.md. */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
-import { build } from "vite";
 import {
     drawnKey,
     type KeptParts,
@@ -13,6 +9,7 @@ import {
 import { writePart } from "../skill/src/assembly/part-file.ts";
 import { chosen } from "../skill/src/get.ts";
 import { findPart, type PartLibrary, rowsOf } from "../skill/src/library.ts";
+import { hashOfCode } from "./aster-kept.ts";
 
 /** What's quicker to build isn't worth downloading. */
 const SLOW_MS = 100;
@@ -37,37 +34,14 @@ export async function whatMakesParts(
     root: string,
     library: PartLibrary
 ): Promise<string> {
-    const code = await build({
+    const code = await hashOfCode(
         root,
-        configFile: false,
-        logLevel: "warn",
-        publicDir: false,
-        ssr: { noExternal: true },
-        build: {
-            ssr: true,
-            write: false,
-            minify: true,
-            rolldownOptions: {
-                input: [
-                    join(root, "skill/src/assembly/load.ts"),
-                    join(root, "skill/src/assembly/part-file.ts")
-                ],
-                output: { entryFileNames: "[name].js" }
-            }
-        }
-    });
-    const hash = createHash("sha256");
-    const texts = [code]
-        .flat()
-        .flatMap((each) => ("output" in each ? each.output : []))
-        .map((file) => (file.type === "chunk" ? file.code : ""));
-    for (const text of texts.sort()) hash.update(text);
-    const kernel = dirname(
-        createRequire(import.meta.url).resolve("brepkit-wasm")
+        `export { Loader } from "skill/src/assembly/load.ts";
+        export { writePart, readPart } from "skill/src/assembly/part-file.ts";`
     );
-    hash.update(readFileSync(join(kernel, "brepkit_wasm_bg.wasm")));
     const { files, parts } = library;
-    return hash
+    return createHash("sha256")
+        .update(code)
         .update(JSON.stringify({ files, parts }))
         .digest("hex")
         .slice(0, 16);

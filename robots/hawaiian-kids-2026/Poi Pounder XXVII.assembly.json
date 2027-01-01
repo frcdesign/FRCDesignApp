@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "name": "Poi Pounder XXVII",
+  "units": "in",
+  "kind": "robot",
+  "poses": {
+    "Intaking": {
+      "Intake/Slide": 12.0,
+      "Intake/Kicker Bar": 125.0
+    },
+    "Shooting": {
+      "Intake/Slide": 12.0,
+      "Intake/Kicker Bar": 125.0,
+      "Turret/Shooter": -60,
+      "Turret/Hood": 20
+    },
+    "Climbing": {
+      "Intake/Kicker Bar": 125.0,
+      "Climber/Hooks": 7
+    }
+  },
+  "parts": {
+    "Drivetrain": {
+      "assembly": "Drivetrain.assembly.json"
+    },
+    "Bumpers": {
+      "assembly": "Bumpers.assembly.json"
+    },
+    "Intake": {
+      "assembly": "Intake.assembly.json"
+    },
+    "Hopper Rollers": {
+      "assembly": "Hopper Rollers.assembly.json"
+    },
+    "Tunnel": {
+      "assembly": "Tunnel.assembly.json"
+    },
+    "Kicker": {
+      "assembly": "Kicker.assembly.json"
+    },
+    "Turret": {
+      "assembly": "Turret.assembly.json"
+    },
+    "Climber": {
+      "assembly": "Climber.assembly.json"
+    }
+  }
+}

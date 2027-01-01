@@ -84,14 +84,28 @@ jobs:
                       cp -Rn .release-assets/. dist/client/assets/
                   fi
 
+            # Staging's D1 refuses them while a new Preview copies it
+            - name: Apply migrations
+              # Names bash so that a pipe fails with its first command
+              shell: bash
+              run: |
+                  for attempt in $(seq 10); do
+                      npx wrangler d1 migrations apply DB --remote --env "$TARGET" 2>&1 | tee migrations.log && exit 0
+                      grep -q "long-running export" migrations.log || exit 1
+                      sleep 30
+                  done
+                  exit 1
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
             # Also builds and pushes the renderer Container's image
             # (containers/renderer), with the runner's Docker.
-            - name: Apply migrations & deploy
+            - name: Deploy
               uses: cloudflare/wrangler-action@v3
               with:
                   apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  preCommands: wrangler d1 migrations apply DB --remote --env ${{ env.TARGET }}
                   command: deploy
 
             - name: Remember this release's assets for the next deploy
