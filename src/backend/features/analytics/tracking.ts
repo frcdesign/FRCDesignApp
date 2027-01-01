@@ -583,9 +583,7 @@ export function trackAster(
         | EventType.ASTER_RECORD
         | EventType.ASTER_ARTICLE
         | EventType.ASTER_AGENT_CHECK
-        | EventType.ASTER_AGENT_PARTS
-        | EventType.ASTER_SETUP
-        | EventType.ASTER_REFERENCE,
+        | EventType.ASTER_AGENT_PARTS,
     userId: string,
     /** Absent for an example, and for what's of no one robot. Someone on their own counts for no team. */
     teamId: string | undefined

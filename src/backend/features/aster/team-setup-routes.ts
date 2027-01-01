@@ -12,8 +12,6 @@ import {
 import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { requireAgentMiddleware } from "../agents/guards";
-import { trackAster } from "../analytics/tracking";
-import { EventType } from "../analytics/usage";
 import { getRequiredParam } from "../teams/guards";
 import { requireOwnTeam, requireViewerMiddleware } from "./guards";
 import {
@@ -122,7 +120,6 @@ export async function saveSetup(
     const teamId = await requireOwnTeam(c, given, NOT_ON_TEAM);
     const userId = await c.var.getUserId();
     const saved = await saveTeamSetup(getDb(c.env.DB), teamId, setup, userId);
-    await trackAster(c, EventType.ASTER_SETUP, userId, teamId);
     return saved;
 }
 
@@ -147,7 +144,6 @@ export async function addReference(
         hasText,
         createdBy: userId
     });
-    await trackAster(c, EventType.ASTER_REFERENCE, userId, teamId);
     return id;
 }
 
@@ -228,7 +224,6 @@ teamSetupRoutes.post(
             hasText: false,
             createdBy: userId
         });
-        await trackAster(c, EventType.ASTER_REFERENCE, userId, teamId);
         return c.json({ id } satisfies NewReferenceOut);
     }
 );

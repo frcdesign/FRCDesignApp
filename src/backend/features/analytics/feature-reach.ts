@@ -62,9 +62,7 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
         event.type === EventType.ASTER_RECORD ||
         event.type === EventType.ASTER_ARTICLE ||
         event.type === EventType.ASTER_AGENT_CHECK ||
-        event.type === EventType.ASTER_AGENT_PARTS ||
-        event.type === EventType.ASTER_SETUP ||
-        event.type === EventType.ASTER_REFERENCE
+        event.type === EventType.ASTER_AGENT_PARTS
     ) {
         return [AppFeature.ASTER];
     }
