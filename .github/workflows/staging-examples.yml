@@ -12,10 +12,10 @@ on:
 permissions:
     contents: read
 
-# One that's stopped saves what it finished, for the next to carry on from
+# Merges come faster than a full build, so one that's started finishes, and the newest waits
 concurrency:
     group: staging-examples
-    cancel-in-progress: true
+    cancel-in-progress: false
 
 jobs:
     build:

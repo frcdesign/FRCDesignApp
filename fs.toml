@@ -195,6 +195,7 @@ title = "Fasteners"
 folder = "fasteners"
 definition = "fastenerTables.ts"
 frontend = "frcdesignlib-fasteners"
+edition = 2
 
 # FTC's metric fasteners: the same Feature Studio and tables, configured by their own definition, released into ConfigLib
 [parts.ftcFasteners]
@@ -202,6 +203,7 @@ title = "FTC Fasteners"
 folder = "fasteners"
 definition = "ftcFastenerTables.ts"
 frontend = "configlib-fasteners"
+edition = 2
 
 # FRC's e-clips and retaining rings: the fasteners' Retainer feature and tables, released beside the shafts they go on
 [parts.retainers]
@@ -237,6 +239,7 @@ title = "Bearings"
 folder = "bearings"
 definition = "bearingTables.ts"
 frontend = "frcdesignlib-bearings"
+edition = 2
 
 # FTC's bearings: the same Feature Studio and tables, configured by their own definition, released beside FTC's shafts
 [parts.ftcBearings]
@@ -244,6 +247,7 @@ title = "FTC Bearings"
 folder = "bearings"
 definition = "ftcBearingTables.ts"
 frontend = "configlib-shafts"
+edition = 2
 
 # FRCDesign's flanged bushings, released beside the bearings
 [parts.bushings]
@@ -251,6 +255,7 @@ title = "Bushings"
 folder = "bushings"
 definition = "bushingTables.ts"
 frontend = "frcdesignlib-bearings"
+edition = 2
 
 # WCP's, TTB's, AndyMark's and REV's bearing retention and mount plates, whose retention plates Robot bearing
 # retention's COTS hats declare, released beside the shafts
