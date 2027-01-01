@@ -16,6 +16,7 @@
     "bearing-retention": 3,
     "loose-nut": 2,
     "single-screw": 2,
+    "hard-stop": 2,
     "thread": 1,
     "shaft-slide": 1,
     "discontinued": 1,

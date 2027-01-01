@@ -72,6 +72,7 @@ Reading a field that isn't here is an error. What an assembly or part doesn't ha
 - `name`, `kind` (`robot`, `drivetrain`, `mechanism` or `bumpers`) and `units` of the file.
 - `poses`: their names, `start` first.
 - `frameMm`: the frame's outline from above, as `[x, y]` points counterclockwise, where `limits` names a `frame`.
+- `standsOnMm`: for a robot, the outline around where its wheels meet the floor, the same way. Past it, weight tips it over.
 - `parts`: every part, but for game pieces. One entry on three connectors is three parts.
 - `shafts`, `bearings` and `fasteners`: those of `parts`.
 - `runs`: each belt, chain, cable, spring strip and elastic.

@@ -7083,6 +7083,154 @@ describe("a robot that tips", () => {
         expect(tips(5)).toMatchObject([
             { pose: "Raised", message: "Test can tip over in Raised." }
         ]);
+        // Nowhere it's steady enough to drive
+        const tall = { ...base, Mast: { ...base.Mast, at: [0, 0, 5] } };
+        expect(
+            allOf(load(tall, rest(1))).filter(
+                ({ check }) => check === "balance"
+            )
+        ).toMatchObject([
+            {
+                message:
+                    "Test can tip over while it drives, even at its steadiest."
+            }
+        ]);
+    });
+});
+
+describe("a robot's layout", () => {
+    const box = (size: number[], at: number[], more: object = {}) => ({
+        shape: "box",
+        size,
+        massLb: 1,
+        at,
+        ...more
+    });
+    /** Wheels 20 in apart, the floor at their bottoms. */
+    const wheels = Object.fromEntries(
+        [-10, 10].flatMap((x) =>
+            [-10, 10].map((y) => [
+                `Wheel ${x + 11} ${y + 11}`,
+                box([0.5, 0.5, 4], [x, y, 0])
+            ])
+        )
+    );
+    const pan = { Pan: box([20, 20, 0.25], [0, 0, 2]) };
+    const of = (check: string, parts: object, rest: object = {}) =>
+        allOf(load(parts, { kind: "robot", ...rest })).filter(
+            (each) => each.check === check
+        );
+
+    it("says what's low, and what a ramp hits", () => {
+        const ground = (parts: object, limits?: object) =>
+            of("ground-clearance", { ...wheels, ...parts }, { limits });
+        expect(ground(pan)).toEqual([]);
+        expect(ground({ Skid: box([1, 1, 1], [0, 0, 0.25]) })).toMatchObject([
+            { message: "Skid is only 0.25 in off the floor." }
+        ]);
+        // A flat top bends half as far as a peak
+        expect(ground(pan, { ramp: { slope: 15 } })).toEqual([]);
+        expect(ground(pan, { ramp: { slope: 15, crest: 30 } })).toMatchObject([
+            {
+                parts: ["Pan"],
+                message:
+                    "Pan would hit the field's ramp as the robot drives over it."
+            }
+        ]);
+        const nose = { Nose: box([2, 2, 1], [0, -18, 2.2]) };
+        expect(ground(nose, { ramp: { slope: 10 } })).toEqual([]);
+        expect(ground(nose, { ramp: { slope: 15 } })).toHaveLength(1);
+    });
+
+    it("says when a slide hardly overlaps what it's on", () => {
+        const stages = (travel: number) => ({
+            Base: box([1, 1, 30], [0, 0, 0]),
+            Stage: box([1, 1, 30], [1.25, 0, 1], {
+                moves: { type: "slide", range: [0, travel] }
+            })
+        });
+        const overlap = (travel: number) =>
+            of("slide-overlap", stages(travel), { kind: "mechanism" });
+        expect(overlap(24)).toEqual([]);
+        expect(overlap(27)).toMatchObject([
+            {
+                parts: ["Stage", "Base"],
+                message:
+                    "Only 2 in of Stage is still in what it slides along at the end of its travel."
+            }
+        ]);
+        expect(overlap(40)).toMatchObject([
+            { message: "Stage comes out of what it slides along." }
+        ]);
+        // A carriage on that stage goes up with it
+        const carriage = box([1, 1, 8], [2.5, 0, 2], {
+            moves: { type: "slide", range: [0, 46] }
+        });
+        expect(
+            of(
+                "slide-overlap",
+                { ...stages(24), Carriage: carriage },
+                { kind: "mechanism" }
+            )
+        ).toEqual([]);
+    });
+
+    it("says when nothing solid stops what moves", () => {
+        const arm = (stops: object) =>
+            of("hard-stop", {
+                Post: box([1, 1, 4], [0, 0, 0]),
+                Arm: box([10, 1, 1], [6, 0, 4.5], {
+                    moves: { type: "slide", axis: "z", range: [0, 10] }
+                }),
+                ...stops
+            });
+        const low = { Low: box([1, 1, 1], [8, 0, 3.4]) };
+        const high = { High: box([1, 1, 1], [8, 0, 15.6]) };
+        expect(arm({})).toMatchObject([
+            {
+                parts: ["Arm"],
+                message: "Nothing solid stops Arm at either end of its travel."
+            }
+        ]);
+        expect(arm(low)).toMatchObject([
+            { message: "Nothing solid stops Arm at 10 in." }
+        ]);
+        expect(arm({ ...low, ...high })).toEqual([]);
+    });
+
+    it("says when the battery can't come out", () => {
+        const battery = {
+            ...wheels,
+            ...pan,
+            Battery: box([7, 7, 3], [0, 0, 2.3], { electrical: "battery" })
+        };
+        const walls = Object.fromEntries(
+            [
+                [5, 0],
+                [-5, 0],
+                [0, 5],
+                [0, -5]
+            ].map(([x, y]) => [
+                `Wall ${x + 6} ${y + 6}`,
+                box([y ? 11 : 1, x ? 11 : 1, 6], [x, y, 2.3])
+            ])
+        );
+        const lid = { Lid: box([12, 12, 0.25], [0, 0, 8.5]) };
+        const shut = (parts: object, rest?: object) =>
+            of("battery-access", { ...battery, ...parts }, rest);
+        expect(shut({})).toEqual([]);
+        expect(shut(walls)).toEqual([]);
+        expect(shut({ ...walls, ...lid })).toMatchObject([
+            {
+                message:
+                    "Battery can't come out without taking something apart."
+            }
+        ]);
+        // Some pose where it does is enough
+        const opens = { ...lid.Lid, moves: { type: "slide", axis: "z" } };
+        expect(
+            shut({ ...walls, Lid: opens }, { poses: { Open: { Lid: 20 } } })
+        ).toEqual([]);
     });
 });
 

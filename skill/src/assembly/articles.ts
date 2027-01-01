@@ -149,6 +149,7 @@ export const ARTICLES = ARTICLE_FILES as unknown as Partial<
 const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "arm-drive": "arm-pivot#ways",
     "arm-encoder": "arm-pivot#sensing",
+    balance: "architecture#check",
     "bearing-fit": "fits#bearings",
     "bearing-retention": "shafts#bearings",
     "bushing-speed": "shafts#bushings",
@@ -176,6 +177,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "rope-length": "elevator#tension",
     "screw-alone": "servicing#joining",
     "screw-overhang": "shafts#support",
+    "slide-overlap": "elevator#even",
     "shaft-overhang": "shafts#support",
     "shaft-slide": "shafts#ends",
     "shaft-strength": "arm-pivot#across",

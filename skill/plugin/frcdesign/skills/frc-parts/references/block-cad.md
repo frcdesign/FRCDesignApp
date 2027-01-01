@@ -27,7 +27,9 @@ Put `"stage": "block"` in the robot's file. It goes for every assembly in it, so
 - along each of the robot's [sequences](assemblies.md#sequences), what the game piece hits, where nothing drives it, and which wheels
   squeeze it too much or miss it;
 - the frame perimeter, starting configuration, height, reach, bumper gap and weight;
-- whether it tips over, and what metal is outside the frame, where it gets hit.
+- whether it tips over, and what metal is outside the frame, where it gets hit;
+- how much an elevator's or telescoping arm's stages still overlap at the end of their travel, which is `slide-overlap`;
+- what's too low to clear the floor or the field's ramps, and whether the battery comes out.
 
 Its answer has `blockCad` while any of it is blocks: `isWhole` says whether all of it is, but for the `others`. Tell the person
 that the rest hasn't been checked. A clean block robot is a layout that works, not a robot that's ready to build.
@@ -47,7 +49,7 @@ A team's own checks wait too, unless one has `inBlocks: true`: see [checks.md](c
   block swerves in place of its real ones, as [below](#block-swerves).
 - **A `massLb` for each**, as a guess that counts the motors and gears that will go there. Say that it's a guess. A swerve needs one too.
 
-A `box` does for anything else that takes up room, such as the battery. Any other shape can be a mockup with `"mockup": true`. Name
+A `box` does for anything else that takes up room, such as the battery, which also needs `"electrical": "battery"`. Any other shape can be a mockup with `"mockup": true`. Name
 each for what it'll be: `Climber Winch`, not `Box 3`. Give one `connectors` where other things mount.
 
 **Leave out** motors, gears, belts, chains, bearings, screws, pockets, exact plate edges, and all electronics but the battery.
@@ -66,7 +68,13 @@ each for what it'll be: `Climber Winch`, not `Box 3`. Give one `connectors` wher
 5. **Change one thing a round**, `check` it, and show it again. Say what it did to the reach, height and weight.
 6. **Try 2 or 3 layouts where they really differ**, each a copy or a [proposal](publishing.md#proposals) of its own. Compare what they
    score, their weight, how many things move, and the hardest part to build.
-7. **Stop once the layout is settled.** Don't refine blocks that might be thrown away.
+7. **Get these right before any plate or gearbox starts.** Each is cheap to fix now and means starting over later:
+    - It reaches every place it picks up and scores, in a pose for each, and nothing blocks the game piece along its [sequence](assemblies.md#sequences).
+    - It doesn't tip over where its weight is highest or reaches furthest out. Give every block a `massLb`, or this means little.
+    - Every slide has a `range`, and its stages still overlap at the end of it.
+    - It clears the field's ramps, with `ramp` in `limits` if there are any, and the battery comes out in some pose.
+    - There's room for a hard stop at both ends of whatever moves.
+8. **Stop once the layout is settled.** Don't refine blocks that might be thrown away.
 
 `assembly ratio --motor KRAKEN_X60` says how fast an arm or lift of blocks could move, if the team asks, with no motor in the file.
 

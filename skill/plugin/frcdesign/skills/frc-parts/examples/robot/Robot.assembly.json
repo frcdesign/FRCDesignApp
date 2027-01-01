@@ -190,12 +190,6 @@
     ],
     "accept": [
         {
-            "check": "balance",
-            "parts": [],
-            "why": "It only goes up this far beside the reef",
-            "state": "4f53cda1"
-        },
-        {
             "check": "tool-access",
             "parts": [
                 "Elevator/Stages/Base Stage/Left Gusset Bolts",
