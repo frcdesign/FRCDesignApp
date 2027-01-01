@@ -132,6 +132,11 @@ Pull requests merge into `staging`, which deploys to staging. Pushing `staging`
 to `main` deploys production and publishes every soft FeatureScript release on
 it.
 
+Staging merges through GitHub's merge queue, which tests a pull request with the
+newest `staging` and what's ahead of it, then merges it. Add one with
+"Merge when ready". One that fails there leaves the queue: merge `staging` in and
+fix it.
+
 - Before pushing to `main`, list what moves:
   `git log origin/main..origin/staging`. If it holds a feature, migration or soft release
   from other work, stop and ask, naming the commits, even when told to push.
