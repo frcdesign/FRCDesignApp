@@ -278,13 +278,14 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: the end of the arm",
-                    "text": "The wrist hangs from this plate, and the pockets stop partway through.",
+                    "text": "The pockets stop partway through, and a floor joins the ribs.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm Inner Stage.assembly.json",
                         "parts": ["Left Wrist Side Plate"]
                     },
-                    "around": []
+                    "around": [],
+                    "from": [1, -0.7, 0.6]
                 }
             ]
         }

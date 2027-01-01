@@ -242,7 +242,11 @@
                                     "Inner Stage/Round Bearing",
                                     "Inner Stage/Round Bearing 2",
                                     "Inner Stage/Idler Standoff",
-                                    "Inner Stage/Idler Spacer"
+                                    "Inner Stage/Idler Spacer",
+                                    "Inner Stage/Idler Screw",
+                                    "Inner Stage/Idler Nut",
+                                    "Inner Stage/Left Idler Washer",
+                                    "Inner Stage/Right Idler Washer"
                                 ]
                             },
                             "labels": [
@@ -258,6 +262,15 @@
                                     "parts": [
                                         "Inner Stage/Idler Standoff",
                                         "Inner Stage/Idler Spacer"
+                                    ]
+                                },
+                                {
+                                    "name": "Screw, washers and nut",
+                                    "parts": [
+                                        "Inner Stage/Idler Screw",
+                                        "Inner Stage/Idler Nut",
+                                        "Inner Stage/Left Idler Washer",
+                                        "Inner Stage/Right Idler Washer"
                                     ]
                                 }
                             ],
@@ -276,7 +289,8 @@
                                     "Inner Stage/Right Gearbox Plate"
                                 ]
                             },
-                            "from": [-1, -0.7, 0.3]
+                            "from": [-0.9, 0.5, 1],
+                            "faint": ["Base", "Outer Stage", "Middle Stage"]
                         }
                     ]
                 },
