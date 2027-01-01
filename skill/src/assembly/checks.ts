@@ -159,8 +159,6 @@ const BESIDE_BEARING = 0.76;
 const BESIDE_MOTOR = 1.5875;
 /** Less than this, an overlap is only a loose drawing, in millimeters. */
 const BACKWARDS = 0.6;
-/** Parts that lie flat against each other go this far into each other from rounding, in millimeters: 0.002 in. */
-const FLUSH = 0.05;
 /** Gears are drawn with no backlash, so meshing teeth may go this far into each other, in millimeters. */
 const TOOTH_CLASH = 0.3;
 /** 1/32 in: less of a difference in a plate's edge isn't seen. */
@@ -1678,8 +1676,6 @@ function checkOverlaps(
                 }
                 const at = overlap(a.placed, b.placed);
                 if (at === undefined) continue;
-                const deep = depthOf(a.placed, b.placed);
-                if (deep < FLUSH) continue;
                 reported.add(key);
                 if (isOnlyTurned(a, b)) continue;
                 const names = [a, b].map(({ part }) =>
@@ -1692,6 +1688,7 @@ function checkOverlaps(
                     reported.add(both);
                 }
                 const change = changeTo(a.part) ?? changeTo(b.part);
+                const deep = depthOf(a.placed, b.placed);
                 const depth = length(deep, file.units);
                 const by = depth.startsWith("0 ") ? "" : ` by ${depth}`;
                 const backwards =
