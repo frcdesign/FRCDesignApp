@@ -186,7 +186,7 @@
         },
         "Floor Mark": {
             "shape": "cylinder",
-            "diameter": 4,
+            "diameter": 0.1,
             "length": 0.05,
             "color": "#f2b71f",
             "at": [11.337, 0, 0.37],
@@ -198,7 +198,7 @@
         },
         "Height Mark": {
             "shape": "cylinder",
-            "diameter": 0.5,
+            "diameter": 0.1,
             "length": 0.05,
             "color": "#f2b71f",
             "on": "Floor Mark",

@@ -30,8 +30,9 @@ a robot or a proposal for one a design.
 - **The library robots are examples too**: past robots of other teams, in `robots/`, each with a
   `robot.json` of its record, and an article on it. The plugin and the app read those
   from source, so they're there in every environment, signed in or not. Only a robot whose team
-  published its CAD goes in, with a link to where it did.
-- **What we say of a library robot is what its CAD shows, or its team said.** An article says which
+  published its CAD or drawings goes in, with a link to where it did. A robot built from drawings is our own
+  model of them: the team's files stay out of the repository, `cadUrl` is left out, and its article links the drawings.
+- **What we say of a library robot is what its CAD or drawings show, or its team said.** An article says which
   it's read from. A reason nobody gave is left out, or said to be ours.
 - **A library robot's page shows no checks**, but `scripts/aster-check.ts` runs them. A real robot was
   played with, so what they find there is a wrong import, a wrong check or a wrong part until shown

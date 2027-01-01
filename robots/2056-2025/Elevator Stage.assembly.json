@@ -1,0 +1,1108 @@
+{
+  "format": 1,
+  "name": "Elevator Stage",
+  "units": "in",
+  "kind": "mechanism",
+  "folders": {
+    "Tubes": [
+      "Top Cross Member",
+      "Lower Cross Member",
+      "Left Stage Upright",
+      "Left Stage Plug",
+      "Left Stage Bearing Block",
+      "Right Stage Upright",
+      "Right Stage Plug",
+      "Right Stage Bearing Block"
+    ],
+    "Gussets": [
+      "Left Front Gusset",
+      "Left Back Gusset",
+      "Right Front Gusset",
+      "Right Back Gusset"
+    ],
+    "Left Belt Idlers": [
+      "Left Upper Idler",
+      "Left Lower Idler",
+      "Left Upper Idler Bolt",
+      "Left Upper Idler Bearing 1",
+      "Left Upper Idler Bearing 2",
+      "Left Lower Idler Bolt",
+      "Left Lower Idler Bearing 1",
+      "Left Lower Idler Bearing 2"
+    ],
+    "Right Belt Idlers": [
+      "Right Upper Idler",
+      "Right Lower Idler",
+      "Right Upper Idler Bolt",
+      "Right Upper Idler Bearing 1",
+      "Right Upper Idler Bearing 2",
+      "Right Lower Idler Bolt",
+      "Right Lower Idler Bearing 1",
+      "Right Lower Idler Bearing 2"
+    ]
+  },
+  "parts": {
+    "Top Cross Member": {
+      "step": "step/Stage Top Cross Member (OPR25-P313).step",
+      "color": "#b9bec4",
+      "at": [
+        -6.25,
+        0,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Lower Cross Member": {
+      "step": "step/Stage Lower Cross Member (OPR25-P314).step",
+      "color": "#b9bec4",
+      "at": [
+        -5.25,
+        0,
+        5.764
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Stage Upright": {
+      "step": "step/Stage Upright (OPR25-P312).step",
+      "color": "#b9bec4",
+      "at": [
+        -5.75,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Left Stage Plug": {
+      "partNumber": "WCP-2067",
+      "at": [
+        -5.75,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Left Stage Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "SHORT"
+      },
+      "at": [
+        -6.5,
+        0,
+        -0.5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Left Front Gusset": {
+      "shape": "plate",
+      "material": "aluminum",
+      "thickness": 0.125,
+      "outline": [
+        [
+          2.519,
+          0.411
+        ],
+        [
+          2.563,
+          0.331
+        ],
+        [
+          2.563,
+          -0.331
+        ],
+        [
+          2.539,
+          -0.388
+        ],
+        [
+          2.495,
+          -0.425
+        ],
+        [
+          2.454,
+          -0.438
+        ],
+        [
+          0.889,
+          -0.438
+        ],
+        [
+          0.804,
+          -0.455
+        ],
+        [
+          0.687,
+          -0.505
+        ],
+        [
+          0.554,
+          -0.618
+        ],
+        [
+          0.474,
+          -0.754
+        ],
+        [
+          0.441,
+          -0.901
+        ],
+        [
+          0.433,
+          -3.23
+        ],
+        [
+          0.388,
+          -3.288
+        ],
+        [
+          0.333,
+          -3.31
+        ],
+        [
+          -0.333,
+          -3.31
+        ],
+        [
+          -0.395,
+          -3.283
+        ],
+        [
+          -0.44,
+          -3.198
+        ],
+        [
+          -0.44,
+          0.333
+        ],
+        [
+          -0.415,
+          0.391
+        ],
+        [
+          -0.33,
+          0.441
+        ],
+        [
+          2.452,
+          0.441
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              2.248,
+              0.0
+            ],
+            [
+              1.499,
+              0.0
+            ],
+            [
+              0.749,
+              0.0
+            ],
+            [
+              0.001,
+              -2.247
+            ],
+            [
+              0.001,
+              -0.748
+            ],
+            [
+              -0.0,
+              -1.498
+            ],
+            [
+              -0.0,
+              0.0
+            ],
+            [
+              -0.001,
+              -2.996
+            ]
+          ],
+          "diameter": 0.257
+        }
+      },
+      "at": [
+        -5.75,
+        -1,
+        5.764
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Back Gusset": {
+      "shape": "plate",
+      "material": "aluminum",
+      "thickness": 0.125,
+      "outline": [
+        [
+          2.519,
+          0.411
+        ],
+        [
+          2.563,
+          0.331
+        ],
+        [
+          2.563,
+          -0.331
+        ],
+        [
+          2.539,
+          -0.388
+        ],
+        [
+          2.495,
+          -0.425
+        ],
+        [
+          2.454,
+          -0.438
+        ],
+        [
+          0.889,
+          -0.438
+        ],
+        [
+          0.804,
+          -0.455
+        ],
+        [
+          0.687,
+          -0.505
+        ],
+        [
+          0.554,
+          -0.618
+        ],
+        [
+          0.474,
+          -0.754
+        ],
+        [
+          0.441,
+          -0.901
+        ],
+        [
+          0.433,
+          -3.23
+        ],
+        [
+          0.388,
+          -3.288
+        ],
+        [
+          0.333,
+          -3.31
+        ],
+        [
+          -0.333,
+          -3.31
+        ],
+        [
+          -0.395,
+          -3.283
+        ],
+        [
+          -0.44,
+          -3.198
+        ],
+        [
+          -0.44,
+          0.333
+        ],
+        [
+          -0.415,
+          0.391
+        ],
+        [
+          -0.33,
+          0.441
+        ],
+        [
+          2.452,
+          0.441
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              2.248,
+              0.0
+            ],
+            [
+              1.499,
+              0.0
+            ],
+            [
+              0.749,
+              0.0
+            ],
+            [
+              0.001,
+              -2.247
+            ],
+            [
+              0.001,
+              -0.748
+            ],
+            [
+              -0.0,
+              -1.498
+            ],
+            [
+              -0.0,
+              0.0
+            ],
+            [
+              -0.001,
+              -2.996
+            ]
+          ],
+          "diameter": 0.257
+        }
+      },
+      "at": [
+        -5.75,
+        1.125,
+        5.764
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Upper Idler": {
+      "shape": "pulley",
+      "belt": "5mm HTD",
+      "beltWidth": 0.7087,
+      "teeth": 20,
+      "flanges": "medium",
+      "bore": {
+        "profile": "round",
+        "across": 0.625
+      },
+      "material": "onyx",
+      "at": [
+        -5.102,
+        0,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Lower Idler": {
+      "step": "step/Smooth Belt Idler (WCP-1472 Bored, OPR25-P322).step",
+      "color": "#1d1e20",
+      "at": [
+        -5.934,
+        0,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Upper Idler Bolt": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.25,
+      "length": 2.1,
+      "material": "steel",
+      "at": [
+        -5.102,
+        1.05,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Upper Idler Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        -5.102,
+        -0.3,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Upper Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        -5.102,
+        0.3,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Left Lower Idler Bolt": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.25,
+      "length": 2.1,
+      "material": "steel",
+      "at": [
+        -5.934,
+        1.05,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Lower Idler Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        -5.934,
+        -0.4375,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Lower Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        -5.934,
+        0.4375,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Stage Upright": {
+      "step": "step/Stage Upright (OPR25-P312).step",
+      "color": "#b9bec4",
+      "at": [
+        5.75,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Right Stage Plug": {
+      "partNumber": "WCP-2067",
+      "at": [
+        5.75,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Stage Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "SHORT"
+      },
+      "at": [
+        6.5,
+        0,
+        -0.5
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Right Front Gusset": {
+      "shape": "plate",
+      "material": "aluminum",
+      "thickness": 0.125,
+      "outline": [
+        [
+          -2.519,
+          0.411
+        ],
+        [
+          -2.563,
+          0.331
+        ],
+        [
+          -2.563,
+          -0.331
+        ],
+        [
+          -2.539,
+          -0.388
+        ],
+        [
+          -2.495,
+          -0.425
+        ],
+        [
+          -2.454,
+          -0.438
+        ],
+        [
+          -0.889,
+          -0.438
+        ],
+        [
+          -0.804,
+          -0.455
+        ],
+        [
+          -0.687,
+          -0.505
+        ],
+        [
+          -0.554,
+          -0.618
+        ],
+        [
+          -0.474,
+          -0.754
+        ],
+        [
+          -0.441,
+          -0.901
+        ],
+        [
+          -0.433,
+          -3.23
+        ],
+        [
+          -0.388,
+          -3.288
+        ],
+        [
+          -0.333,
+          -3.31
+        ],
+        [
+          0.333,
+          -3.31
+        ],
+        [
+          0.395,
+          -3.283
+        ],
+        [
+          0.44,
+          -3.198
+        ],
+        [
+          0.44,
+          0.333
+        ],
+        [
+          0.415,
+          0.391
+        ],
+        [
+          0.33,
+          0.441
+        ],
+        [
+          -2.452,
+          0.441
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              -2.248,
+              0.0
+            ],
+            [
+              -1.499,
+              0.0
+            ],
+            [
+              -0.749,
+              0.0
+            ],
+            [
+              -0.001,
+              -2.247
+            ],
+            [
+              -0.001,
+              -0.748
+            ],
+            [
+              0.0,
+              -1.498
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.001,
+              -2.996
+            ]
+          ],
+          "diameter": 0.257
+        }
+      },
+      "at": [
+        5.75,
+        -1,
+        5.764
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Back Gusset": {
+      "shape": "plate",
+      "material": "aluminum",
+      "thickness": 0.125,
+      "outline": [
+        [
+          -2.519,
+          0.411
+        ],
+        [
+          -2.563,
+          0.331
+        ],
+        [
+          -2.563,
+          -0.331
+        ],
+        [
+          -2.539,
+          -0.388
+        ],
+        [
+          -2.495,
+          -0.425
+        ],
+        [
+          -2.454,
+          -0.438
+        ],
+        [
+          -0.889,
+          -0.438
+        ],
+        [
+          -0.804,
+          -0.455
+        ],
+        [
+          -0.687,
+          -0.505
+        ],
+        [
+          -0.554,
+          -0.618
+        ],
+        [
+          -0.474,
+          -0.754
+        ],
+        [
+          -0.441,
+          -0.901
+        ],
+        [
+          -0.433,
+          -3.23
+        ],
+        [
+          -0.388,
+          -3.288
+        ],
+        [
+          -0.333,
+          -3.31
+        ],
+        [
+          0.333,
+          -3.31
+        ],
+        [
+          0.395,
+          -3.283
+        ],
+        [
+          0.44,
+          -3.198
+        ],
+        [
+          0.44,
+          0.333
+        ],
+        [
+          0.415,
+          0.391
+        ],
+        [
+          0.33,
+          0.441
+        ],
+        [
+          -2.452,
+          0.441
+        ]
+      ],
+      "holes": {
+        "bolts": {
+          "at": [
+            [
+              -2.248,
+              0.0
+            ],
+            [
+              -1.499,
+              0.0
+            ],
+            [
+              -0.749,
+              0.0
+            ],
+            [
+              -0.001,
+              -2.247
+            ],
+            [
+              -0.001,
+              -0.748
+            ],
+            [
+              0.0,
+              -1.498
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.001,
+              -2.996
+            ]
+          ],
+          "diameter": 0.257
+        }
+      },
+      "at": [
+        5.75,
+        1.125,
+        5.764
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Upper Idler": {
+      "shape": "pulley",
+      "belt": "5mm HTD",
+      "beltWidth": 0.7087,
+      "teeth": 20,
+      "flanges": "medium",
+      "bore": {
+        "profile": "round",
+        "across": 0.625
+      },
+      "material": "onyx",
+      "at": [
+        5.102,
+        0,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Lower Idler": {
+      "step": "step/Smooth Belt Idler (WCP-1472 Bored, OPR25-P322).step",
+      "color": "#1d1e20",
+      "at": [
+        5.934,
+        0,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Upper Idler Bolt": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.25,
+      "length": 2.1,
+      "material": "steel",
+      "at": [
+        5.102,
+        1.05,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Upper Idler Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        5.102,
+        -0.3,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Upper Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        5.102,
+        0.3,
+        36.13
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Lower Idler Bolt": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.25,
+      "length": 2.1,
+      "material": "steel",
+      "at": [
+        5.934,
+        1.05,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Lower Idler Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        5.934,
+        -0.4375,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Lower Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196"
+      },
+      "at": [
+        5.934,
+        0.4375,
+        1.882
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ]
+    }
+  }
+}

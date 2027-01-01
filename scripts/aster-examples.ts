@@ -131,6 +131,12 @@ const LESSONS = [
         name: "Ways to join, mount and cut parts",
         file: "articles/models/way-lessons/Ways.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "climb-lessons",
+        name: "Climbs",
+        file: "fields/2022/Citrus 2022 On Hangar.assembly.json",
+        isLesson: true as const
     }
 ];
 

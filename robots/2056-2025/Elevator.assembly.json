@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "name": "Elevator",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Elevator Frame": {
+      "assembly": "Elevator Frame.assembly.json"
+    },
+    "Elevator Stage": {
+      "assembly": "Elevator Stage.assembly.json",
+      "at": [
+        0,
+        0,
+        4.35
+      ],
+      "moves": {
+        "type": "slide",
+        "range": [
+          0,
+          24
+        ]
+      }
+    },
+    "Elevator Carriage": {
+      "assembly": "Elevator Carriage.assembly.json",
+      "on": "Elevator Stage",
+      "at": [
+        0,
+        0,
+        6.25
+      ],
+      "moves": {
+        "type": "slide",
+        "range": [
+          0,
+          20.9
+        ]
+      }
+    },
+    "Gripper Arm": {
+      "assembly": "Gripper Arm.assembly.json",
+      "on": "Elevator Carriage",
+      "at": [
+        0,
+        4.49,
+        13.1
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          -81.5,
+          180
+        ]
+      }
+    }
+  },
+  "runs": {
+    "Left Elevator Belt": {
+      "type": "belt",
+      "ends": true,
+      "size": "5mm HTD",
+      "width": 0.7087,
+      "around": [
+        "Elevator Carriage/Left Upper Belt Tensioner.belt",
+        "Elevator Stage/Left Upper Idler",
+        "Elevator Stage/Left Lower Idler",
+        "Elevator Frame/Left Upright Idler",
+        "Elevator Frame/Elevator Gearbox/Left Toothed Lower Idler",
+        "Elevator Frame/Elevator Gearbox/Left Smooth Lower Idler",
+        "Elevator Frame/Elevator Gearbox/Left Drive Pulley",
+        "Elevator Carriage/Left Lower Belt Clamp.belt"
+      ],
+      "radius": [
+        0,
+        0.6267,
+        0.406,
+        0.752,
+        0.6267,
+        0.406,
+        0.94,
+        0
+      ],
+      "ways": [
+        "shortest",
+        "counterclockwise",
+        "clockwise",
+        "counterclockwise",
+        "counterclockwise",
+        "clockwise",
+        "counterclockwise",
+        "shortest"
+      ],
+      "fixedTo": [
+        "Elevator Carriage/Left Upper Belt Tensioner",
+        "Elevator Carriage/Left Lower Belt Clamp"
+      ]
+    },
+    "Right Elevator Belt": {
+      "type": "belt",
+      "ends": true,
+      "size": "5mm HTD",
+      "width": 0.7087,
+      "around": [
+        "Elevator Carriage/Right Upper Belt Tensioner.belt",
+        "Elevator Stage/Right Upper Idler",
+        "Elevator Stage/Right Lower Idler",
+        "Elevator Frame/Right Upright Idler",
+        "Elevator Frame/Elevator Gearbox/Right Toothed Lower Idler",
+        "Elevator Frame/Elevator Gearbox/Right Smooth Lower Idler",
+        "Elevator Frame/Elevator Gearbox/Right Drive Pulley",
+        "Elevator Carriage/Right Lower Belt Clamp.belt"
+      ],
+      "radius": [
+        0,
+        0.6267,
+        0.406,
+        0.752,
+        0.6267,
+        0.406,
+        0.94,
+        0
+      ],
+      "ways": [
+        "shortest",
+        "clockwise",
+        "counterclockwise",
+        "clockwise",
+        "clockwise",
+        "counterclockwise",
+        "clockwise",
+        "shortest"
+      ],
+      "fixedTo": [
+        "Elevator Carriage/Right Upper Belt Tensioner",
+        "Elevator Carriage/Right Lower Belt Clamp"
+      ]
+    },
+    "Wrist Chain": {
+      "type": "chain",
+      "around": [
+        "Elevator Carriage/18t Sprocket",
+        "Gripper Arm/Arm Sprocket.chain"
+      ]
+    }
+  },
+  "energyChains": {
+    "Cable Chain": {
+      "from": "Elevator Frame/Cable Chain Bracket.chain",
+      "to": "Elevator Carriage/Cable Chain Mount.chain",
+      "links": 40,
+      "partNumber": "WCP-0157"
+    }
+  },
+  "poses": {
+    "Down": {
+      "Gripper Arm": -81
+    },
+    "Raised": {
+      "Elevator Stage": 24,
+      "Elevator Carriage": 20.9,
+      "Gripper Arm": 60
+    }
+  }
+}

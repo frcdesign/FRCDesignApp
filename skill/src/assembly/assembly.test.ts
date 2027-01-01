@@ -306,7 +306,8 @@ const OURS: Partial<Record<string, string>> = {
     "coral-robot": join(EXAMPLES, "coral-robot"),
     ...Object.fromEntries(
         LESSON_IDS.map((id) => [id, join(ROOT, "articles/models", id)])
-    )
+    ),
+    "climb-lessons": join(ROOT, "fields/2022")
 };
 
 it("has what each article points to, and an article for each check that names one", () => {
