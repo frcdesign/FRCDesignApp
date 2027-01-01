@@ -40,7 +40,7 @@
             "title": "Holes for bearings",
             "text": [
                 "A bearing should push in by hand or with a light tap. Too loose, and the bearing wobbles and wears the hole. Too tight, and the bearing is squeezed and drags.",
-                "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time. FRC 2485 [draws bearing holes about a thousandth over](https://www.chiefdelphi.com/uploads/short-url/mmcLK2J9cJKjAQKPJp6MQleA3A7.pdf) on purpose, and gives each two finishing passes.",
+                "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time. FRC 2485 [cuts bearing holes about a thousandth over](https://www.chiefdelphi.com/uploads/short-url/mmcLK2J9cJKjAQKPJp6MQleA3A7.pdf) on purpose, and gives each two finishing passes.",
                 "In a print, make the hole a little small and then ream it. A reamer looks like a drill with straight edges. It shaves a hole that's already there out to one exact size, and leaves the hole round and smooth."
             ],
             "examples": [
