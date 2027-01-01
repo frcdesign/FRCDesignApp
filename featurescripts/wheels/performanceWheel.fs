@@ -34,6 +34,7 @@ function performanceBody(context is Context, id is Id, model is map) returns Que
     const treadBottom = model.treadCenter - model.treadWidth / 2;
 
     var outline = [vector(0 * meter, model.web)];
+    var names = ["axis"];
     if (model.flange != undefined)
     {
         outline = [
@@ -41,6 +42,7 @@ function performanceBody(context is Context, id is Id, model is map) returns Que
                 vector(model.flange.diameter / 2, model.web + model.flange.depth),
                 vector(model.flange.diameter / 2, model.web)
             ];
+        names = ["axis", "flange", "flangeWall"];
     }
     outline = concatenateArrays([outline, [
                     vector(dish - fillet, model.web),
@@ -56,12 +58,14 @@ function performanceBody(context is Context, id is Id, model is map) returns Que
                     vector(rim, treadTop),
                     vector(rim, model.top)
                 ]]);
+    names = concatenateArrays([names, ["web", "dishFillet", "dish", "rimBottom", "rimBelow", "treadBottom", "tread", "treadTop", "rimAbove"]]);
     if (model.bossDiameter != undefined)
     {
         outline = concatenateArrays([outline, [
                         vector(model.bossDiameter / 2, model.top),
                         vector(model.bossDiameter / 2, model.halfWidth)
                     ]]);
+        names = concatenateArrays([names, ["rimTop", "bossWall"]]);
     }
-    return revolveOutline(context, id, append(outline, vector(0 * meter, outline[size(outline) - 1][1])));
+    return revolveOutline(context, id, append(outline, vector(0 * meter, outline[size(outline) - 1][1])), append(names, "top"));
 }

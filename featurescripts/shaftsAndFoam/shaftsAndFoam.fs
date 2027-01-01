@@ -51,7 +51,9 @@ export const libraryOutputShaft = defineFeature(function(context is Context, id 
         const turned = shaft.turned / inch;
         var lathed = [[0.2295 - OVERRUN, -OVERRUN], [0.2295, 0], [0.2495, 0.02], [0.2495, GROOVE_FROM], [0.234, GROOVE_FROM], [0.234, GROOVE_TO]];
         lathed = concatenateArrays([lathed, turned > GROOVE_TO ? [[0.2495, GROOVE_TO], [0.2495, turned]] : [], [[0.4, turned], [0.4, -OVERRUN]]]);
-        subtract(context, id + "turn", body, revolvePolygons(context, id + "lathed", [down(lathed)]));
+        subtract(context, id + "turn", body, revolvePolygon(context, id + "lathed", down(lathed), concatenateArrays([
+                            ["past", "chamfer", "end", "grooveTop", "groove"], turned > GROOVE_TO ? ["grooveBottom", "turned"] : [], ["shoulder", "outside", "above"]
+                        ])));
         const wide = 0.625;
         const bore = [[0, -OVERRUN], [0.125, -OVERRUN], [0.125, wide], [0.0795, wide + 0.0273], [0.0795, shaft.length / inch + OVERRUN], [0, shaft.length / inch + OVERRUN]];
         subtract(context, id + "drill", body, revolvePolygons(context, id + "bore", [down(bore)]));
@@ -108,7 +110,11 @@ export const libraryLiveAxleInsert = defineFeature(function(context is Context, 
             upper = [[0.1285, tapped], [0.0795, tapped + 0.0294], [0.0795, top + OVERRUN]];
         }
         const lower = [[0, -NOSE - OVERRUN], [0.1385, -NOSE - OVERRUN], [0.1385, -NOSE], [0.1285, -NOSE + 0.01]];
-        subtract(context, id + "drill", body, revolvePolygons(context, id + "bore", [at(concatenateArrays([lower, upper, [[0, top + OVERRUN]]]))]));
+        subtract(context, id + "drill", body, revolvePolygon(context, id + "bore", at(concatenateArrays([lower, upper, [[0, top + OVERRUN]]])), concatenateArrays([
+                            ["below", "lead", "leadChamfer", "bore"],
+                            tapped == undefined ? ["boreEnd", "recessFloor", "recess", "recessChamfer", "past"] : ["drillPoint", "hole"],
+                            ["above", "axis"]
+                        ])));
         markHolesAt(context, id + "mark", body, [{
                         "start" : vector(0, 0, -NOSE) * inch,
                         "direction" : Z_DIRECTION,

@@ -45,13 +45,13 @@ export const librarySpacer = defineFeature(function(context is Context, id is Id
                 vector(spacer.flange.diameter / 2, 0 * meter),
                 vector(spacer.flange.diameter / 2, spacer.flange.thickness)
             ];
-        const body = revolvePolygons(context, id + "spacer", [concatenateArrays([
+        const body = revolvePolygon(context, id + "spacer", concatenateArrays([
                         [vector(spacer.bore / 2, 0 * meter)],
                         flange,
                         [vector(spacer.outside / 2, spacer.flange == undefined ? 0 * meter : spacer.flange.thickness),
                         vector(spacer.outside / 2, spacer.length),
                         vector(spacer.bore / 2, spacer.length)]
-                    ])]);
+                    ]), concatenateArrays([["bottom"], spacer.flange == undefined ? [] : ["flange", "flangeTop"], ["outside", "top", "bore"]]));
         markHolesAt(context, id + "mark", body, [{ "start" : WORLD_ORIGIN, "direction" : Z_DIRECTION, "length" : spacer.length }], {
                     "holeDiameter" : spacer.bore,
                     "size" : { SpacerScrew.NO_10 : "#10", SpacerScrew.QUARTER : "1/4", SpacerScrew.THREE_EIGHTHS : "3/8", SpacerScrew.HALF : "1/2" }[chosen.definition.screw]

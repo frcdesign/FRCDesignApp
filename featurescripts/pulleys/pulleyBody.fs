@@ -26,7 +26,7 @@ const ROOT_CLEARANCE = 0.25 * millimeter;
  */
 export function buildPulley(context is Context, id is Id, pulley is map) returns Query
 {
-    const hub = revolvePolygons(context, id + "hub", [hubProfile(pulley)]);
+    const hub = revolvePolygon(context, id + "hub", hubProfile(pulley), hubEdges(pulley));
     const past = pulley.halfWidth + 1 * millimeter;
     var cuts = [pulleyBoreTool(context, id + "bore", pulley.bore, past)];
     for (var i, holes in pulley.holes ?? [])
@@ -146,6 +146,25 @@ export function hubProfile(pulley is map) returns array
                 {
                     return vector(point[0], -point[1]);
                 })]);
+}
+
+/** What each of `hubProfile`'s edges is: a side's faces are numbered out from the axis, as the table has them. */
+function hubEdges(pulley is map) returns array
+{
+    const flange = pulley.flange;
+    var side = ["Side"];
+    if (flange != undefined)
+    {
+        side = [];
+        for (var i, _ in pulley.faces)
+        {
+            side = concatenateArrays([side, ["Face" ~ i, "Step" ~ i]]);
+        }
+        side = concatenateArrays([side, flange.flatDiameter == undefined ?
+                        ["FlangeOutside", "Flange", "FlangeInside"] :
+                        ["FlangeFlat", "FlangeOutside", "Flange", "FlangeInside", "FlangeInsideFlat"]]);
+    }
+    return concatenateArrays([mapArray(side, name => "top" ~ name), ["core"], mapArray(reverse(side), name => "bottom" ~ name), ["axis"]]);
 }
 
 /** A ring of holes' tools, out to `past` each way, with any nuts' pockets. */

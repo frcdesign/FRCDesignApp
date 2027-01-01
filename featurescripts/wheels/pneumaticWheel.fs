@@ -55,5 +55,7 @@ function pneumaticBody(context is Context, id is Id, model is map) returns Query
     {
         outline = append(outline, vector(upper[i][0], -upper[i][1]));
     }
-    return revolveOutline(context, id, outline);
+    const sides = ["Seat", "SeatWall", "Hub", "HubWall", "Web", "RimInside", "RimLip", "Bead"];
+    return revolveOutline(context, id, outline, concatenateArrays([["axis"], mapArray(sides, name => "top" ~ name),
+                    ["topSidewall", "tread", "bottomSidewall"], mapArray(reverse(sides), name => "bottom" ~ name)]));
 }

@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "bushings/bushingTables.gen.fs", version : "");
 // The bearings' choices, bore, and properties, which bushings share
@@ -76,7 +77,7 @@ export const libraryBushing = defineFeature(function(context is Context, id is I
         const points = bushingProfile(bushing, definition.bushingType);
         const top = bushingTop(bushing, definition.bushingType);
         const bottom = top - bushing.width;
-        skPolyline(sketch, "profile", { "points" : points });
+        skNamedPolygon(sketch, points, bushingEdges(bushing));
         skSolve(sketch);
         opRevolve(context, id + "revolve", {
                     "entities" : qSketchRegion(sketchId),
@@ -186,6 +187,24 @@ export function bushingProfile(bushing is map, bushingType is BushingType) retur
         side = append(side, vector(radius, zero));
     }
     return concatenateArrays([[vector(zero, bottom)], side, [vector(flange, zero), vector(flange, top), vector(zero, top), vector(zero, bottom)]]);
+}
+
+/** What each of `bushingProfile`'s edges is. */
+function bushingEdges(bushing is map) returns array
+{
+    if (bushing.hexFlange != undefined || bushing.flangeDiameter == undefined)
+    {
+        return ["bottom", "outer", "top", "axis"];
+    }
+    if (bushing.hexOutside != undefined)
+    {
+        return ["flangeBottom", "flange", "top", "axis"];
+    }
+    if (bushing.chamfer != undefined)
+    {
+        return ["bottom", "bottomChamfer", "outer", "flangeBottom", "flange", "topChamfer", "top", "axis"];
+    }
+    return concatenateArrays([["bottom", "outer"], bushing.stepDiameter == undefined ? [] : ["stepBottom", "step"], ["flangeBottom", "flange", "top", "axis"]]);
 }
 
 /**

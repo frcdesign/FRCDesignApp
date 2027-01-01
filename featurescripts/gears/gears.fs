@@ -245,7 +245,12 @@ function buildCenter(context is Context, id is Id, gear is map) returns Query
     {
         return qNothing();
     }
-    return revolvePolygons(context, id, [concatenateArrays([centerSide(gear, "bottom"), reverse(centerSide(gear, "top"))])]);
+    const bottom = centerSideEdges(gear, "bottom");
+    const top = centerSideEdges(gear, "top");
+    const points = mapArray(concatenateArrays([bottom, reverse(top)]), each => each.point);
+    // Each point's name is its edge's from the axis out, so the first has none
+    const names = (side, edges) => mapArray(subArray(edges, 1, size(edges)), each => side ~ each.name);
+    return revolvePolygon(context, id, points, concatenateArrays([names("bottom", bottom), ["rim"], reverse(names("top", top)), ["axis"]]));
 }
 
 // How far the web reaches into the rim, and a cut starts outside the face it opens through
@@ -256,6 +261,16 @@ const SIDES = { "bottom" : -1, "top" : 1 };
 /** One side of the center's section through the axis (x out from it, y along it), from the axis out. */
 export function centerSide(gear is map, side is string) returns array
 {
+    return mapArray(centerSideEdges(gear, side), each => each.point);
+}
+
+/** `centerSide`'s points, each with what the edge to it is. */
+function centerSideEdges(gear is map, side is string) returns array
+{
+    const to = function(name is string, x is ValueWithUnits, y is ValueWithUnits) returns map
+        {
+            return { "name" : name, "point" : vector(x, y) };
+        };
     const sign = SIDES[side];
     const face = gear.faceWidth / 2;
     const hub = gear.hubs?[side];
@@ -264,33 +279,33 @@ export function centerSide(gear is map, side is string) returns array
     if (hub != undefined)
     {
         const chamfer = hub.chamfer ?? 0 * meter;
-        points = [vector(hub.diameter / 2 - chamfer, hub.end), vector(hub.diameter / 2, hub.end - chamfer)];
+        points = [to("Hub", hub.diameter / 2 - chamfer, hub.end), to("HubChamfer", hub.diameter / 2, hub.end - chamfer)];
     }
     if (pocket != undefined)
     {
         if (hub == undefined || !tolerantEquals(hub.diameter, pocket.innerDiameter))
         {
             // A boss about the axis up to the face, wider than the hub on it
-            points = concatenateArrays([points, hub == undefined ? [] : [vector(hub.diameter / 2, face)], [vector(pocket.innerDiameter / 2, face)]]);
+            points = concatenateArrays([points, hub == undefined ? [] : [to("HubWall", hub.diameter / 2, face)], [to("Boss", pocket.innerDiameter / 2, face)]]);
         }
-        points = concatenateArrays([points, [vector(pocket.innerDiameter / 2, pocket.floor), vector(rimRadius(gear) + OVERLAP, pocket.floor)]]);
+        points = concatenateArrays([points, [to("PocketWall", pocket.innerDiameter / 2, pocket.floor), to("PocketFloor", rimRadius(gear) + OVERLAP, pocket.floor)]]);
     }
     else if (rimRadius(gear) != undefined)
     {
         // The web's face, flush with the teeth's
-        points = concatenateArrays([points, hub == undefined ? [] : [vector(hub.diameter / 2, face)], [vector(rimRadius(gear) + OVERLAP, face)]]);
+        points = concatenateArrays([points, hub == undefined ? [] : [to("HubWall", hub.diameter / 2, face)], [to("Web", rimRadius(gear) + OVERLAP, face)]]);
     }
     else if (hub == undefined)
     {
         // Ends inside the teeth
-        points = [vector(gear.hubs[side == "top" ? "bottom" : "top"].diameter / 2, 0 * meter)];
+        points = [to("Inside", gear.hubs[side == "top" ? "bottom" : "top"].diameter / 2, 0 * meter)];
     }
-    points = concatenateArrays([[vector(0 * meter, points[0][1])], points]);
+    points = concatenateArrays([[to("", 0 * meter, points[0].point[1])], points]);
     var distinct = [];
     for (var point in points)
     {
-        const placed = vector(point[0], sign * point[1]);
-        if (distinct == [] || !tolerantEquals(placed, distinct[size(distinct) - 1]))
+        const placed = to(point.name, point.point[0], sign * point.point[1]);
+        if (distinct == [] || !tolerantEquals(placed.point, distinct[size(distinct) - 1].point))
         {
             distinct = append(distinct, placed);
         }

@@ -665,12 +665,12 @@ function bearingSeatTool(context is Context, id is Id, sleeve is map) returns Qu
                         vector(sleeve.seatDiameter / 2, seatBottom)
                     ]]);
     }
-    return revolvePolygons(context, id, [concatenateArrays([points, [
+    return revolvePolygon(context, id, concatenateArrays([points, [
                             vector(sleeve.seatDiameter / 2, seatTop),
                             vector(sleeve.recessDiameter / 2, seatTop),
                             vector(sleeve.recessDiameter / 2, top + OVERRUN),
                             vector(0 * meter, top + OVERRUN)
-                        ]])]);
+                        ]]), concatenateArrays([["bottom"], sleeve.bore == undefined ? [] : ["bore", "seatFloor"], ["seat", "recessFloor", "recess", "above", "axis"]]));
 }
 
 /** A roller sleeve's holes, in through two of its hex's flats. */
@@ -848,7 +848,7 @@ function buildStubShaft(context is Context, id is Id, shaft is map) returns Quer
     {
         points = concatenateArrays([points, [vector(shaft.shoulderDiameter / 2, -shaft.shoulderWidth), vector(shaft.shoulderDiameter / 2, 0 * meter)]]);
     }
-    const body = revolvePolygons(context, id + "body", [concatenateArrays([points, [
+    const body = revolvePolygon(context, id + "body", concatenateArrays([points, [
                             vector(radius, 0 * meter),
                             vector(radius, shaft.span),
                             vector(groove, shaft.span),
@@ -856,7 +856,11 @@ function buildStubShaft(context is Context, id is Id, shaft is map) returns Quer
                             vector(radius, shaft.span + shaft.grooveWidth),
                             vector(radius, shaft.top),
                             vector(0 * meter, shaft.top)
-                        ]])]);
+                        ]]), concatenateArrays([
+                        ["bottom", "head"],
+                        shaft.shoulderWidth > 0 * meter ? ["headTop", "shoulder"] : [],
+                        ["seat", "shaft", "grooveBottom", "groove", "grooveTop", "end", "top", "axis"]
+                    ]));
 
     const past = plane((-shaft.headWidth - OVERRUN) * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
     const holeStart = shaft.nutDepth - shaft.headWidth;

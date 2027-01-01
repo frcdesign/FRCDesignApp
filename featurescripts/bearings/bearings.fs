@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "bearings/bearingTables.gen.fs", version : "");
 
@@ -100,7 +101,8 @@ export const libraryBearing = defineFeature(function(context is Context, id is I
         const points = hasSection ? sectionProfile(bearing) :
             (isThrust ? thrustProfile(bearing, boreRadius(boreShape), definition.bearingType) :
                 bearingProfile(bearing, boreRadius(boreShape), definition.bearingType));
-        skPolyline(sketch, "profile", { "points" : points });
+        const names = hasSection ? sectionEdges(bearing) : (isThrust ? THRUST_EDGES[definition.bearingType] : bearingEdges(definition.bearingType));
+        skNamedPolygon(sketch, points, names);
         skSolve(sketch);
         opRevolve(context, id + "revolve", {
                     "entities" : qSketchRegion(sketchId),
@@ -279,6 +281,16 @@ export function bearingProfile(bearing is map, boreRadius is ValueWithUnits, bea
             ]);
 }
 
+/** What each of `bearingProfile`'s edges is. */
+function bearingEdges(bearingType is BearingType) returns array
+{
+    return concatenateArrays([
+                ["bottomInner", "bottomInnerWall", "bottomShield", "bottomOuterWall", "bottomOuter", "outer"],
+                bearingType == BearingType.FLANGED ? ["flangeBottom", "flange"] : [],
+                ["topOuter", "topOuterWall", "topShield", "topInnerWall", "topInner", "axis"]
+            ]);
+}
+
 /**
  * The section of a bearing whose table gives it (`section`: diameters, each with how far in from its face it is, from its
  * bore out and then in to its middle), revolved about the axis, below the origin: its points from its top at its bore,
@@ -299,6 +311,15 @@ export function sectionProfile(bearing is map) returns array
         }
     }
     return concatenateArrays([upper, reverse(lower), [upper[0]]]);
+}
+
+/** What each of `sectionProfile`'s edges is: each half's numbered out from the bore, as the table has them. */
+function sectionEdges(bearing is map) returns array
+{
+    const last = size(bearing.section) - 1;
+    const meetsInMiddle = tolerantEquals(bearing.section[last][1], bearing.width / 2);
+    const half = range(0, last - 1);
+    return concatenateArrays([mapArray(half, i => "top" ~ i), meetsInMiddle ? [] : ["outer"], mapArray(reverse(half), i => "bottom" ~ i), ["bore"]]);
 }
 
 /** Whether a bearing takes a load along its shaft, lying on a face. */
@@ -335,6 +356,14 @@ export function thrustProfile(bearing is map, boreRadius is ValueWithUnits, bear
             vector(radius, top), vector(boreRadius, top), vector(boreRadius, top - washer), vector(inner, top - washer), vector(inner, washer), vector(boreRadius, washer),
             vector(boreRadius, zero)];
 }
+
+/** What each of `thrustProfile`'s edges is. */
+const THRUST_EDGES = {
+        BearingType.THRUST_BALL : ["bottom", "bottomOuter", "bottomWasherTop", "cageOuter", "topWasherBottom", "topOuter",
+            "top", "topBore", "topWasherInside", "cageInner", "bottomWasherInside", "bottomBore"],
+        BearingType.THRUST_NEEDLE : ["bottomInnerRim", "bottomInnerWall", "bottom", "bottomOuterWall", "bottomOuterRim", "outer",
+            "topOuterRim", "topOuterWall", "top", "topInnerWall", "topInnerRim", "bore"]
+    };
 
 /** A point on each of a ball cage's sides, or each of the rollers' faces, from `thrustProfile`'s points. */
 function cagePoints(points is array, bearingType is BearingType) returns array

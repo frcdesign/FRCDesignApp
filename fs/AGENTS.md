@@ -63,6 +63,9 @@ FeatureScript-backed parts (FRCDesign's fasteners) are part sets, built by `fs b
 A detailed part has decals where the real one has markings, and reuses the library's motors and connectors rather than
 copying them: see `docs/featurescripts/parts.md#detailed-models`.
 
+Name a part's sketch entities and operations by what they make (`"outer"`, `"topChamfer"`), never by a number another
+configuration would shift, so mates last when a configuration changes: see `docs/featurescripts/featurescript-style.md#ids`.
+
 Give every new part set its `frontend` in `fs.toml` as you make it: the FRCDesignLib or ConfigLib group its parts belong
 in. Choose it yourself, as `docs/featurescripts/parts.md#choosing-its-group` says, and tell the user which. Naming one
 releases nothing. Before moving or splitting a released set, read `docs/featurescripts/parts.md#moving-parts-between-sets`,

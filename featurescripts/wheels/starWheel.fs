@@ -45,9 +45,10 @@ function starBody(context is Context, id is Id, model is map) returns Query
 
     const profile = newSketchOnPlane(context, id + "profile", { "sketchPlane" : PROFILE_PLANE });
     const points = thicknessProfile(model);
+    const names = thicknessNames(model);
     for (var i = 0; i < size(points); i += 1)
     {
-        skLineSegment(profile, "edge" ~ i, { "start" : points[i], "end" : points[(i + 1) % size(points)] });
+        skLineSegment(profile, names[i], { "start" : points[i], "end" : points[(i + 1) % size(points)] });
     }
     skSolve(profile);
     opRevolve(context, id + "revolve", {
@@ -98,6 +99,17 @@ export function thicknessProfile(model is map) returns array
         points = append(points, vector(top[i][0], -top[i][1]));
     }
     return points;
+}
+
+/** What the edge from each of `thicknessProfile`'s points is, which names it, so a mate to its face lasts when others come and go. */
+function thicknessNames(model is map) returns array
+{
+    var upper = model.recessRadius == undefined ? ["Face"] : ["Recess", "RecessWall", "Face"];
+    if (model.hubRadius < model.tipRadius)
+    {
+        upper = concatenateArrays([upper, model.toothThickness < model.width ? ["HubWall", "Tooth"] : ["Tooth"]]);
+    }
+    return concatenateArrays([mapArray(upper, name => "top" ~ name), ["tip"], mapArray(reverse(upper), name => "bottom" ~ name), ["axis"]]);
 }
 
 // A fillet whose center is nearer an axis than this, in mm, is a full round: its arc of the circle beyond would be too short to sketch
