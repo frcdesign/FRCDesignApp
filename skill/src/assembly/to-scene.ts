@@ -157,6 +157,7 @@ export function toScene(
             }))
         ),
         startingPose: assembly.file.startingPose,
+        shownPose: assembly.file.shownPose,
         limits: limitsOf(assembly),
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,

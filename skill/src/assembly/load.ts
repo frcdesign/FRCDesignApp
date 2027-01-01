@@ -355,6 +355,11 @@ export class Loader {
                 `startingPose is ${file.startingPose}, which isn't one of its poses`
             );
         }
+        if (file.shownPose && !poses.includes(file.shownPose)) {
+            throw new PartsError(
+                `shownPose is ${file.shownPose}, which isn't one of its poses`
+            );
+        }
         const made: Part[] = [];
         const { held, joints, movers, heldBy } = placements(file, entries);
         for (const entry of entries.values()) {

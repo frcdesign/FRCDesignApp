@@ -94,7 +94,13 @@ function show(
     rest?: Partial<
         Pick<
             AssemblyScene,
-            "limits" | "poses" | "motion" | "startingPose" | "parts" | "trains"
+            | "limits"
+            | "poses"
+            | "motion"
+            | "startingPose"
+            | "shownPose"
+            | "parts"
+            | "trains"
         >
     >,
     team?: Pick<Report, "off" | "guides" | "blockCad">,
@@ -611,7 +617,7 @@ it("leaves out of its menu what there's nothing to do with", async () => {
     expect(screen.queryByRole("menuitem", { name: "Expand" })).toBeNull();
 });
 
-it("opens on the starting configuration, and says which pose it is", () => {
+it("opens on the starting configuration or the pose chosen for it, and says which pose it is", () => {
     show([], undefined, {
         poses: ["start", "Stowed", "Up"],
         startingPose: "Stowed"
@@ -623,6 +629,14 @@ it("opens on the starting configuration, and says which pose it is", () => {
 
     show([], undefined, { poses: ["start", "Up"] });
     expect(screen.getByDisplayValue("Start")).toBeDefined();
+    cleanup();
+
+    show([], undefined, {
+        poses: ["start", "Stowed", "Deployed"],
+        startingPose: "Stowed",
+        shownPose: "Deployed"
+    });
+    expect(screen.getAllByDisplayValue("Deployed")).not.toEqual([]);
 });
 
 it("offers the extension limits only where the assembly has them", async () => {

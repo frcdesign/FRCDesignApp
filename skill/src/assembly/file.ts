@@ -915,6 +915,8 @@ const assemblyFile = z.strictObject({
     startingPose: poseName.optional(),
     /** What it goes through in order. Each is checked on the way, and can be played. */
     sequences: z.record(name, sequence).optional(),
+    /** The pose it's first shown in, and drawn in its picture: `startingPose` without. */
+    shownPose: poseName.optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
     /** Each chain that holds wires between two parts as one slides past the other. */

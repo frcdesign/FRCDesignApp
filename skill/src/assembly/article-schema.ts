@@ -11,20 +11,24 @@ const some = <T extends z.ZodType>(each: T) => z.array(each).min(1).max(30);
 
 const held = z.strictObject({ name: line, parts: some(line) });
 
+const model = z.strictObject({
+    robot: line,
+    file: line.optional(),
+    parts: some(line).optional(),
+    view: z.enum(VIEW_IDS).optional(),
+    pose: line.optional()
+});
+const around = z.array(line).max(100).optional();
+const faint = z.array(line).max(30).optional();
+const from = z.tuple([z.number(), z.number(), z.number()]).optional();
+const heldOnes = z.union([held, some(held)]).optional();
+
 const example = z
     .strictObject({
         title: line,
         text: words,
         verdict: z.enum(VERDICTS).optional(),
-        model: z
-            .strictObject({
-                robot: line,
-                file: line.optional(),
-                parts: some(line).optional(),
-                view: z.enum(VIEW_IDS).optional(),
-                pose: line.optional()
-            })
-            .optional(),
+        model: model.optional(),
         labels: some(
             z.strictObject({
                 name: line,
@@ -34,11 +38,11 @@ const example = z
         )
             .max(6)
             .optional(),
-        around: z.array(line).max(100).optional(),
-        faint: z.array(line).max(30).optional(),
-        held: z.union([held, some(held)]).optional(),
+        around,
+        faint,
+        held: heldOnes,
         moves: line.optional(),
-        from: z.tuple([z.number(), z.number(), z.number()]).optional(),
+        from,
         links: links.optional()
     })
     .refine(
@@ -83,6 +87,9 @@ export const articleSchema: z.ZodType<Article> = z
         version: z.int().min(1),
         title: line,
         intro: words,
+        picture: z
+            .strictObject({ model, around, faint, held: heldOnes, from })
+            .optional(),
         sections: some(section),
         links
     })

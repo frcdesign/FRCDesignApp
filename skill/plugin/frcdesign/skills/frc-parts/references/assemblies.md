@@ -137,6 +137,8 @@ always in millimeters and grams.
 - `startingPose`: the pose that's the robot's **starting configuration**, how it's folded up when a match starts. It's `start`
   without one. There, everything but the bumpers has to be inside the frame perimeter, and `startSize` and `startHeight` are
   what the season allows. A screw's head can stick out up to 1/4 in.
+- `shownPose`: the pose it opens in, and that its picture is of, such as one with its intake out. It's `startingPose` without
+  one.
 - `accept`: findings to leave out, by `check` and `parts`, each with a `why`. See "Answering what `check` finds".
 
 A robot's origin is the middle of its frame, on the floor, with its front toward -Y and its right toward +X. Give a drivetrain
