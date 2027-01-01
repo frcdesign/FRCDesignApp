@@ -55,7 +55,9 @@ describe("someone's saved parts", () => {
                 )
             }
         ].map((query) =>
-            new QueryObserver(queryClient, query as never).subscribe(() => {})
+            new QueryObserver(queryClient, query as never).subscribe(
+                () => undefined
+            )
         );
         await vi.waitFor(() =>
             expect(queryClient.getQueryData(key)).toBe("me-1-5")
@@ -85,7 +87,7 @@ describe("a pushed version", () => {
             testVersions({ libraries: { [LibraryId.MKCAD]: 5 } })
         );
 
-        setLibraryVersion(LibraryId.FRC_DESIGN_LIB, 7);
+        void setLibraryVersion(LibraryId.FRC_DESIGN_LIB, 7);
         setFeatureScriptsVersion(2);
 
         expect(read()).toEqual(
@@ -107,7 +109,7 @@ describe("a pushed version", () => {
         });
         queryClient.setQueryData(versionsQueryKey(), versions);
 
-        setLibraryVersion(LibraryId.FRC_DESIGN_LIB, 8);
+        void setLibraryVersion(LibraryId.FRC_DESIGN_LIB, 8);
         setFeatureScriptsVersion(3);
 
         expect(read()).toBe(versions);
