@@ -40,7 +40,7 @@
         "Outtake Box": {
             "shape": "box",
             "mockup": true,
-            "size": [6.5, 9.6, 10.6],
+            "size": [6, 9.6, 10.6],
             "at": [0, -8.9, 19.4],
             "material": "polycarbonate",
             "massLb": 5

@@ -27,6 +27,7 @@ const IN_BLOCKS: ReadonlySet<string> = new Set<CheckId>([
     "reach",
     "size",
     "slide-overlap",
+    "unused-travel",
     "stage",
     "starting-configuration"
 ]);

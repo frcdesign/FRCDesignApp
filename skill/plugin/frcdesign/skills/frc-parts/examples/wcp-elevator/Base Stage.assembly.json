@@ -1133,12 +1133,14 @@
         {
             "check": "overlap",
             "parts": ["Left Upright", "Left Top Belt Block"],
-            "why": "The hardstops lie flat against the tube"
+            "why": "The hardstops lie flat against the tube",
+            "state": "b2d9e82a"
         },
         {
             "check": "overlap",
             "parts": ["Right Upright", "Right Top Belt Block"],
-            "why": "The hardstops lie flat against the tube"
+            "why": "The hardstops lie flat against the tube",
+            "state": "69035ec1"
         },
         {
             "check": "uneven-pair",

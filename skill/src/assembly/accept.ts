@@ -39,15 +39,14 @@ export function accept(
     const accepted: Report["accepted"] = [];
     const used = new Set<Acceptance>();
     for (const found of findings) {
-        const finding =
-            found.severity === "consideration"
-                ? { ...found, state: stateOf(assembly, found.parts) }
-                : found;
+        const finding = needsState(found)
+            ? { ...found, state: stateOf(assembly, found.parts) }
+            : found;
         const matches = [...own, ...inner].filter((one) => isFor(finding, one));
         matches.forEach(({ each }) => used.add(each));
         const match = matches.find(
             ({ each: { state } }) =>
-                (state === undefined && finding.severity !== "consideration") ||
+                (state === undefined && !needsState(finding)) ||
                 state === stateOf(assembly, finding.parts)
         );
         if (match) {
@@ -80,6 +79,11 @@ export function accept(
         });
     }
     return { kept, accepted };
+}
+
+/** Someone looked at these as they are, so a change asks again. */
+function needsState({ check, severity }: Finding): boolean {
+    return severity === "consideration" || check === "overlap";
 }
 
 /** A short name for what some parts are and how they sit to each other, wherever they are together. */

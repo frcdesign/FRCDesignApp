@@ -1,6 +1,5 @@
 {
     "loose-part": 154,
-    "overlap": 124,
     "hole-edge": 102,
     "bearing-retention": 66,
     "sharp-corner": 48,
@@ -17,6 +16,7 @@
     "motor-bore": 3,
     "print-teeth": 3,
     "print-flange": 3,
+    "unused-travel": 3,
     "gear-strength": 2,
     "arm-encoder": 2,
     "plate-motor": 2,

@@ -86,4 +86,4 @@ export function slidAlong(axis: "x" | "y" | "z", distance: number): Frame {
     return { ...WORLD, origin: scale(WORLD[axis], distance) };
 }
 
-export { add, cross, dot, norm, scale, sub, unit, type Vec3 };
+export { add, cross, dot, norm, rotated, scale, sub, unit, type Vec3 };
