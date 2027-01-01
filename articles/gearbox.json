@@ -1,7 +1,14 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Designing a gearbox",
     "intro": "A gearbox trades a motor's speed for strength. The gears are easy to choose. To make a gearbox last, hold the gears the right distance apart, on shafts that don't bend.",
+    "picture": {
+        "model": {
+            "robot": "chill-out-2025",
+            "file": "Elevator Carriage.assembly.json"
+        },
+        "from": [1, 1, 1]
+    },
     "sections": [
         {
             "id": "stages",

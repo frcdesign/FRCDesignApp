@@ -1,7 +1,14 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Rigging an elevator",
     "intro": "An elevator's rigging is how one motor lifts every stage. Cascade and continuous are the two ways to route the lines, and either works with rope, belt or chain.",
+    "picture": {
+        "model": {
+            "robot": "chill-out-2025",
+            "file": "Elevator.assembly.json"
+        },
+        "from": [1, -2, 0.6]
+    },
     "sections": [
         {
             "id": "ways",
