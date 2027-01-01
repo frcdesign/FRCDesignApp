@@ -958,6 +958,69 @@ describe("checking what fits", () => {
         expect(meshed(20)).toEqual(["gear-spacing A B"]);
     });
 
+    it("finds gears whose teeth can't line up", () => {
+        const gear = (at: [number, number]) => ({
+            shape: "gear",
+            teeth: 18,
+            pitch: 10,
+            thickness: 0.5,
+            material: "steel",
+            at: [...at, 0]
+        });
+        const clashing = (third: [number, number]) =>
+            check(
+                load({ A: gear([0, 0]), B: gear([1.8, 0]), C: gear(third) })
+            ).findings.filter((each) => each.check === "overlap");
+        expect(clashing([3.6, 0])).toEqual([]);
+        // Three in a ring, each against both others
+        expect(clashing([0.9, 0.9 * Math.sqrt(3)])).toMatchObject([
+            {
+                message: expect.stringMatching(
+                    /teeth of .* run into each other/
+                )
+            }
+        ]);
+    });
+
+    it("asks again about an overlap that was okayed, once its parts move", () => {
+        const box = (x: number) => ({
+            shape: "box",
+            size: [1, 1, 1],
+            massLb: 1,
+            at: [x, 0, 0]
+        });
+        const overlapping = (x: number, state?: string) =>
+            check(
+                load(
+                    {
+                        A: box(0),
+                        B: box(x)
+                    },
+                    {
+                        kind: "mechanism",
+                        accept: [
+                            {
+                                check: "overlap",
+                                parts: ["A", "B"],
+                                why: "Foam",
+                                state
+                            }
+                        ]
+                    }
+                )
+            );
+        const about = (x: number, state?: string) =>
+            overlapping(x, state).findings.filter(
+                ({ check }) => check === "overlap"
+            );
+        const [{ state, inFile }] = about(0.9);
+        expect(inFile).toContain("needs this state");
+        expect(about(0.9, state)).toEqual([]);
+        expect(about(0.8, state)).toMatchObject([
+            { inFile: expect.stringContaining("have changed") }
+        ]);
+    });
+
     it("finds screws that leave a nut strip's threads unused", () => {
         const into = (length: string) =>
             found({
@@ -7063,6 +7126,35 @@ describe("cutting stock", () => {
         expect(() => grams([{ ...one, face: "top" }])).toThrow(/windows/);
     });
 
+    it("warns where a window in a tube cuts partway through its holes", () => {
+        const about = (window: object) =>
+            check(
+                load({
+                    Rail: rail({
+                        windows: [{ face: "+y", corner: 0.125, ...window }]
+                    })
+                })
+            ).findings.filter(({ check }) =>
+                /sharp-corner|hole-edge/.test(check)
+            );
+        const at = [5.25, 0];
+        // Its holes are every half inch, and 0.196 in across
+        expect(about({ at, size: [1, 0.5] })).toEqual([]);
+        expect(about({ at, size: [0.5, 0.5] })).toMatchObject([
+            {
+                check: "sharp-corner",
+                message:
+                    "Rail has a pocket that cuts partway through its holes, which leaves sharp inside corners."
+            }
+        ]);
+        expect(about({ at, size: [1.2, 0.5] })).toMatchObject([
+            { check: "hole-edge" }
+        ]);
+        expect(about({ at, size: [1, 0.5], corner: undefined })).toMatchObject([
+            { message: "Rail has unfilleted corners." }
+        ]);
+    });
+
     it("asks about custom tube", () => {
         const tubes = (parts: object) =>
             found(parts).filter((each) => each.startsWith("custom-tube"));
@@ -7324,6 +7416,50 @@ describe("a robot's layout", () => {
                 { kind: "mechanism" }
             )
         ).toEqual([]);
+    });
+
+    it("says what an elevator's tubes could still do, and what's in the way", () => {
+        const stages = (travel: number, more: object = {}) => ({
+            Base: box([1, 1, 30], [0, 0, 0]),
+            Stage: box([1, 1, 30], [1.25, 0, 0], {
+                moves: { type: "slide", range: [0, travel] }
+            }),
+            ...more
+        });
+        const unused = (...[travel, more]: Parameters<typeof stages>) =>
+            of("unused-travel", stages(travel, more), { kind: "mechanism" });
+        expect(unused(24)).toEqual([]);
+        expect(unused(18)).toMatchObject([
+            {
+                parts: ["Stage"],
+                message:
+                    "Stage leaves 7.5 in of travel unused at the end of its range.",
+                fix: expect.stringContaining("nothing is in the way")
+            }
+        ]);
+        const shelf = { Shelf: box([4, 4, 1], [1.25, 0, 50]) };
+        expect(unused(18, shelf)).toMatchObject([
+            { parts: ["Stage", "Shelf"] }
+        ]);
+        // A carriage is kept off the bottom of what it's in
+        const carriage = (from: number) => ({
+            Carriage: box([1, 1, 8], [1.25, 0, from], {
+                moves: { type: "slide", range: [0, 21 - from] }
+            })
+        });
+        const carried = (from: number) =>
+            of(
+                "unused-travel",
+                { Base: box([1, 1, 30], [0, 0, 0]), ...carriage(from) },
+                { kind: "mechanism" }
+            );
+        expect(carried(1)).toEqual([]);
+        expect(carried(6)).toMatchObject([
+            {
+                message:
+                    "Carriage leaves 6 in of travel unused at the start of its range."
+            }
+        ]);
     });
 
     it("says when nothing solid stops what moves", () => {

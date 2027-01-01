@@ -559,6 +559,9 @@ parts of all of them together, and keeps what each accepts about its own parts. 
 - **Guidance** is often a mistake, but depends on something the check can't see. Think about this one, then change the
   design or `accept` it. The `why` has to be about these parts, such as "It holds the shaft's bearing, so it has to be there",
   since the person reads it in the viewer. Ask them when you don't know.
+- **Every overlap is looked at, one by one.** Move or cut the parts so that they clear. Where they really do go into each
+  other, such as a press fit or a screw that cuts its own thread, `accept` that pair by name and say why. Never leave one, or
+  accept several with one `why` that isn't true of each.
 
 ```json
 {
@@ -570,7 +573,7 @@ parts of all of them together, and keeps what each accepts about its own parts. 
 ```
 
 `state` is the finding's own. It changes when those parts do, and then the finding is back with the old reason beside it:
-think again, and copy the new `state` only if the reason still holds.
+think again, and copy the new `state` only if the reason still holds. An overlap has to have its `state` to be accepted.
 
 `"alone": true` accepts one only when that file is checked by itself, for what the assembly it's in settles: a mechanism's
 screws that thread into the frame, or a shaft that another mechanism's bearing holds. On the robot it's found again if

@@ -158,8 +158,6 @@ const SEEN_STEP = 2;
 const SEEN_MS = 100;
 /** The layer of only what has a part's color in that. */
 const SEEN_LAYER = 2;
-/** How far a train's fastest part turns before every gear's teeth are between the next one's, in radians. */
-const CLOCKED = Math.PI;
 /** How much of a part its edges may cover before they fade. */
 const MOST_COVERED = 0.8;
 /** Fainter than this and they aren't drawn. */
@@ -1469,9 +1467,8 @@ export class AssemblyStage {
         if (!spin) return places;
         const { train, turns, clocked = 0 } = spin;
         const turned = this.turnedIn(train, position);
-        // Its teeth go between the next ones' as it starts, since parts are drawn however they were put in
-        const angle =
-            turned * turns + clocked * Math.min(1, Math.abs(turned) / CLOCKED);
+        // Its teeth go between the next ones', since parts are drawn however they were put in
+        const angle = turned * turns + clocked;
         return places.map((each) => each.multiply(turnedBy(spin, angle)));
     }
 

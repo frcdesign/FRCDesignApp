@@ -29,6 +29,7 @@ Put `"stage": "block"` in the robot's file. It goes for every assembly in it, so
 - the frame perimeter, starting configuration, height, reach, bumper gap and weight;
 - whether it tips over, and what metal is outside the frame, where it gets hit;
 - how much an elevator's or telescoping arm's stages still overlap at the end of their travel, which is `slide-overlap`;
+- travel that an elevator's stages leave unused, and what stops them short of it, which is `unused-travel`;
 - what's too low to clear the floor or the field's ramps, and whether the battery comes out.
 
 Its answer has `blockCad` while any of it is blocks: `isWhole` says whether all of it is, but for the `others`. Tell the person

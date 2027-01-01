@@ -8,6 +8,7 @@ import {
     type Frame,
     inverse,
     pointFrom,
+    rotated,
     scale,
     sub,
     type Vec3,
@@ -435,6 +436,21 @@ export function spinsOf(
         }
         return clocked;
     }
+}
+
+/** Where a part that turns is drawn at the start, with its teeth between those they meet. */
+export function inMesh(at: Frame, spin: SceneSpin | undefined): Frame {
+    if (!spin?.clocked) return at;
+    const line: [Vec3, Vec3] = [spin.origin, spin.axis];
+    const turned = (v: Vec3) => rotated(v, line, spin.clocked!);
+    const origin = turned([0, 0, 0]);
+    const way = (v: Vec3) => sub(turned(v), origin);
+    return within(at, {
+        origin,
+        x: way([1, 0, 0]),
+        y: way([0, 1, 0]),
+        z: way([0, 0, 1])
+    });
 }
 
 function isLoop({ run, pulleys }: RunPart): boolean {

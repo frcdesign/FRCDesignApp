@@ -38,7 +38,15 @@ import {
     type LibraryChoice,
     whatMakesParts
 } from "./aster-parts.ts";
-import { countsOf, foundOn, overLimit } from "./robot-checks.ts";
+import {
+    countsOf,
+    foundOn,
+    inchesOf,
+    notOkayed,
+    overLimit,
+    overlapsOf,
+    pairOf
+} from "./robot-checks.ts";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
@@ -249,9 +257,23 @@ function checkFloating(robot: Assembly): void {
     );
 }
 
-/** More for the checks to find than before means something moved. */
+/** More for the checks to find than before means something moved, and nobody has looked at a new overlap. */
 function compareChecks(id: string, robot: Assembly): void {
-    const more = overLimit(id, countsOf(foundOn(robot)));
+    const found = foundOn(robot);
+    const { overlaps, gone } = notOkayed(overlapsOf(id), found);
+    if (overlaps.length || gone.length) {
+        const list = [
+            ...overlaps.map(
+                (finding) =>
+                    `${finding.message} "${pairOf(finding)}": ${inchesOf(finding)}`
+            ),
+            ...gone.map((pair) => `${pair} is gone.`)
+        ];
+        throw new Error(
+            `${id} has overlaps that its overlaps.json doesn't:\n${list.join("\n")}\nFix each, or look at it and add it under okayed with why. "npx tsx scripts/aster-check.ts ${id} --save" takes out those that are gone.`
+        );
+    }
+    const more = overLimit(id, countsOf(found));
     if (!more.length) return;
     throw new Error(
         `The checks find more than before:\n${more.join("\n")}\nList them with "npx tsx scripts/aster-check.ts ${id}". Fix what's wrong, or if they're right, keep them with --save.`

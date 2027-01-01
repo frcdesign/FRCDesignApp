@@ -60,6 +60,7 @@ import {
     checkShop,
     checkStandoffs,
     checkTubes,
+    checkWindows,
     checkPlateDips,
     checkSmallPockets,
     checkTubeLengths,
@@ -119,6 +120,8 @@ import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkSlideOverlap } from "./slide-overlap.ts";
 import { amountsAlong } from "./sequences.ts";
+import { inMesh, spinsOf } from "./spins.ts";
+import { checkUnusedTravel } from "./unused-travel.ts";
 import { Stages } from "./stage.ts";
 import { checkToolAccess } from "./tool-access.ts";
 import { isOnlyTurned } from "./turned.ts";
@@ -156,6 +159,10 @@ const BESIDE_BEARING = 0.76;
 const BESIDE_MOTOR = 1.5875;
 /** Less than this, an overlap is only a loose drawing, in millimeters. */
 const BACKWARDS = 0.6;
+/** Parts that lie flat against each other go this far into each other from rounding, in millimeters: 0.002 in. */
+const FLUSH = 0.05;
+/** Gears are drawn with no backlash, so meshing teeth may go this far into each other, in millimeters. */
+const TOOTH_CLASH = 0.3;
 /** 1/32 in: less of a difference in a plate's edge isn't seen. */
 const UNEVEN = 0.8;
 
@@ -225,13 +232,17 @@ export function check(whole: Assembly): Report {
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
     checkStartingConfiguration(assembly, worlds, findings);
-    checkSlideOverlap(assembly, findings);
+    const stageSlides = checkSlideOverlap(assembly, findings);
+    checkUnusedTravel(assembly, worlds, stageSlides, findings);
     checkGroundClearance(assembly, worlds, findings);
     checkBatteryAccess(assembly, worlds, findings);
-    if (assembly.stage !== "block") checkHardStops(assembly, worlds, findings);
+    if (assembly.stage !== "block") {
+        checkHardStops(assembly, worlds, findings);
+    }
     checkMechanisms(assembly, findings);
     checkShop(assembly, findings);
     checkTubes(assembly, findings);
+    checkWindows(assembly, findings);
     checkTubeEnds(worlds, fastened, fixed(assembly), findings);
     checkPlugs(worlds, fastened, fixed(assembly), findings);
     checkPlateSizes(assembly, findings);
@@ -1546,9 +1557,10 @@ function meshing(
 ): { finding?: Finding } | undefined {
     const [one, other] = [gearOf(a.part), gearOf(b.part)];
     if (one && other) {
-        const away = sub(b.at.origin, a.at.origin);
-        if (Math.abs(dot(a.at.z, b.at.z)) < PARALLEL) return {};
-        const apart = norm(sub(away, scale(a.at.z, dot(away, a.at.z))));
+        const [from, to] = [axisOf(a), axisOf(b)];
+        const away = sub(to.origin, from.origin);
+        if (Math.abs(dot(from.z, to.z)) < PARALLEL) return undefined;
+        const apart = norm(sub(away, scale(from.z, dot(away, from.z))));
         // Two on one shaft
         if (apart < 1) return undefined;
         const parts = [a.part.id, b.part.id];
@@ -1607,6 +1619,17 @@ function checkOverlaps(
         fixed(assembly).map((pair) => JSON.stringify(pair.sort()))
     );
     const reported = new Set<string>();
+    let spins: ReturnType<typeof spinsOf>["spins"] | undefined;
+    /** Where two gears' teeth run into each other, as the viewer draws them. */
+    const clashOf = (a: World, b: World) => {
+        spins ??= spinsOf(assembly).spins;
+        const [one, other] = [a, b].map(({ part, at, placed }) => ({
+            ...placed,
+            at: inMesh(at, spins!.get(part))
+        }));
+        const at = overlap(one, other);
+        return at && depthOf(one, other) > TOOTH_CLASH ? at : undefined;
+    };
     for (const pose of poses) {
         const frames = assembly.placed(pose);
         const worlds = worldsIn(assembly, start, pose);
@@ -1634,11 +1657,28 @@ function checkOverlaps(
                     if (mesh.finding) {
                         reported.add(key);
                         findings.push(mesh.finding);
+                        continue;
                     }
+                    // They keep their ratio, so they mesh in every pose if they do in one
+                    const isMeshing = pose === "start" && gearOf(a.part);
+                    const clash = isMeshing ? clashOf(a, b) : undefined;
+                    if (!clash) continue;
+                    reported.add(key);
+                    const parts = [a.part.id, b.part.id];
+                    findings.push({
+                        check: "overlap",
+                        severity: "error",
+                        parts,
+                        message: `The teeth of ${listed(parts)} run into each other.`,
+                        fix: "Fix each gear to its shaft, and check that no loop of gears keeps them from lining up.",
+                        atMm: clash
+                    });
                     continue;
                 }
                 const at = overlap(a.placed, b.placed);
                 if (at === undefined) continue;
+                const deep = depthOf(a.placed, b.placed);
+                if (deep < FLUSH) continue;
                 reported.add(key);
                 if (isOnlyTurned(a, b)) continue;
                 const names = [a, b].map(({ part }) =>
@@ -1651,7 +1691,6 @@ function checkOverlaps(
                     reported.add(both);
                 }
                 const change = changeTo(a.part) ?? changeTo(b.part);
-                const deep = depthOf(a.placed, b.placed);
                 const depth = length(deep, file.units);
                 const by = depth.startsWith("0 ") ? "" : ` by ${depth}`;
                 const backwards =
@@ -1669,6 +1708,7 @@ function checkOverlaps(
                     message: `${listed(names)} overlap${by}${pose === "start" ? "" : ` in ${pose}`}.`,
                     ...(fix && { fix }),
                     atMm: at,
+                    byMm: Math.round(deep * 100) / 100,
                     ...(pose === "start" ? {} : { pose })
                 });
             }

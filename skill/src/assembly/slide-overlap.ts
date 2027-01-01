@@ -25,6 +25,18 @@ const LEAST_OVERLAP = 76;
 /** How far past a tube's end its bearing block starts, in millimeters: 2 in, as a belt block can be between. */
 const PAST_TUBE = 51;
 
+/** A slide that's a stage, by its place in the motion's joints. */
+export interface StageSlide {
+    joint: number;
+    /** Where everything is at each end of its range, with what slides the same way at that end of its own. */
+    ends: [Frame[], Frame[]];
+    /**
+     * How much further it could go at each end, in millimeters: until too little of it is left in what it slides
+     * along, or to the end of that where it stays inside.
+     */
+    unused: [number, number];
+}
+
 interface Span {
     from: number;
     to: number;
@@ -41,8 +53,9 @@ interface Long {
 export function checkSlideOverlap(
     assembly: Assembly,
     findings: Finding[]
-): void {
+): StageSlide[] {
     const { motion, parts, places } = assembly;
+    const stages: StageSlide[] = [];
     motion.joints.forEach(({ mover, axis }, joint) => {
         const { type, id } = motion.movers[mover];
         if (type !== "slide") return;
@@ -52,7 +65,7 @@ export function checkSlideOverlap(
         const blocks = parts.flatMap((part, i) => {
             const place = places[i];
             return isBearingBlock(part) && "at" in place
-                ? [{ part, at: back[i], on: place.joint }]
+                ? [{ i, part, at: back[i], on: place.joint }]
                 : [];
         });
         const longIn = (isKept: (on: number | undefined) => boolean) =>
@@ -83,21 +96,43 @@ export function checkSlideOverlap(
             })
         );
         if (!rides.length) return;
-        const least = [0, 1]
+        const held = [0, 1]
             .map((end) =>
                 rides.reduce((a, b) =>
                     b.overlaps[end] > a.overlaps[end] ? b : a
                 )
             )
             .map(({ one, other, overlaps }, end) => ({
+                one,
+                other,
                 parts: [one.part.id, other.part.id],
                 overlap: Math.max(0, overlaps[end]),
                 wanted: Math.min(
                     Math.max(LEAST_OVERLAP, LEAST_SHARE * one.size),
                     one.size
                 )
-            }))
-            .find(({ overlap, wanted }) => overlap < wanted - 0.05);
+            }));
+        const ridden = blocks.filter(({ on }) => on === joint);
+        const unused = held.map(({ one, other, overlap, wanted }, end) => {
+            if (overlap < held[1 - end].overlap - 1) return overlap - wanted;
+            const at = end ? out : back;
+            const spans = ridden.map(({ i }) =>
+                spanAlong(parts[i], at[i], axis)
+            );
+            const own = [one.ends[end], ...spans];
+            const rail = other.ends[end];
+            return end
+                ? rail.to - Math.max(...own.map(({ to }) => to))
+                : Math.min(...own.map(({ from }) => from)) - rail.from;
+        });
+        stages.push({
+            joint,
+            ends: [[...back], [...out]],
+            unused: [unused[0], unused[1]]
+        });
+        const least = held.find(
+            ({ overlap, wanted }) => overlap < wanted - 0.05
+        );
         if (!least) return;
         const { units } = assembly.file;
         const name = labelOf(id);
@@ -112,6 +147,7 @@ export function checkSlideOverlap(
             inFile: "At the end of its range, with what slides the same way at the end of its own"
         });
     });
+    return stages;
 }
 
 /** Every driver that slides along an axis at the end of its range furthest that way. */

@@ -5,7 +5,8 @@
  *     npx tsx scripts/aster-check.ts                   every robot, by how many of each
  *     npx tsx scripts/aster-check.ts chill-out-2025    one robot, with each finding
  *
- * With `--save`, what's found becomes the most a pull request may leave, in each robot's `checks.json`.
+ * With `--save`, what's found becomes the most a pull request may leave, in each robot's `checks.json`. Overlaps aren't
+ * counted: each is okayed by name, with why, in its `overlaps.json`, and this only takes out those that are gone.
  */
 import { resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
@@ -13,7 +14,16 @@ import { partLibrary } from "../skill/part-library.ts";
 import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { Loader } from "../skill/src/assembly/load.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
-import { countsOf, foundOn, saveLimits } from "./robot-checks.ts";
+import {
+    countsOf,
+    dropGone,
+    foundOn,
+    inchesOf,
+    notOkayed,
+    overlapsOf,
+    pairOf,
+    saveLimits
+} from "./robot-checks.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -36,5 +46,13 @@ for (const { id, name, file } of robots) {
         if (!only) continue;
         for (const { message } of findings) console.log(`    ${message}`);
     }
-    if (isSaved) saveLimits(id, countsOf(found));
+    const { overlaps, gone } = notOkayed(overlapsOf(id), found);
+    console.log(`  overlaps nobody okayed: ${overlaps.length}`);
+    for (const finding of only ? overlaps : []) {
+        console.log(`    "${pairOf(finding)}": ${inchesOf(finding)}`);
+    }
+    if (isSaved) {
+        saveLimits(id, countsOf(found));
+        dropGone(id, gone);
+    }
 }
