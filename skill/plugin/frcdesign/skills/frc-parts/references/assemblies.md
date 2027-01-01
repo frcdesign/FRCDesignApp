@@ -8,7 +8,7 @@ intake that swings out over them, an elevator and an arm, each a file made of sm
 [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) is The Thrifty Bot's two stage
 elevator, with a box tube carriage and its chains, ropes and spring.
 [`examples/wcp-elevator/Elevator.assembly.json`](../examples/wcp-elevator/Elevator.assembly.json) is a continuous one on WCP's
-blocks, whose belts run inside its tubes.
+blocks, whose belts run inside its tubes, and whose tube carriage is joined with tube plugs.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
