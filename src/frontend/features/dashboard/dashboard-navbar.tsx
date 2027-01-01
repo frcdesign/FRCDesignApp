@@ -13,6 +13,7 @@ import {
     DASHBOARDS,
     DEFAULT_LIBRARY,
     toDashboardKey,
+    useDashboards,
     type DashboardKey
 } from "./dashboard-nav";
 import styles from "../../lib/styles.module.css";
@@ -24,9 +25,9 @@ interface DashboardTabsProps {
 export function DashboardNavbar(): ReactNode {
     const pathname = useRouterState({ select: (s) => s.location.pathname });
     const current = toDashboardKey(pathname);
-    const needsLibrary = DASHBOARDS.find(
+    const { needsLibrary, hasRange } = DASHBOARDS.find(
         (entry) => entry.key === current
-    )?.needsLibrary;
+    )!;
 
     return (
         <Stack gap={0}>
@@ -37,8 +38,7 @@ export function DashboardNavbar(): ReactNode {
                     <SettingsControls />
                 </Group>
             </NavbarRow>
-            {/* The app dashboard's sections set their own ranges. */}
-            {current !== "app" && (
+            {hasRange && (
                 <Group
                     gap="sm"
                     px="sm"
@@ -61,6 +61,7 @@ function DashboardTabs({ current }: DashboardTabsProps): ReactNode {
     const navigate = useNavigate();
     const params = useParams({ strict: false });
     const libraryId = params.libraryId ?? DEFAULT_LIBRARY;
+    const dashboards = useDashboards();
 
     return (
         <Tabs
@@ -77,7 +78,7 @@ function DashboardTabs({ current }: DashboardTabsProps): ReactNode {
             styles={TAB_STYLES}
         >
             <Tabs.List>
-                {DASHBOARDS.map((entry) => (
+                {dashboards.map((entry) => (
                     <Tabs.Tab key={entry.key} value={entry.key}>
                         {entry.label}
                     </Tabs.Tab>

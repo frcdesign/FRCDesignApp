@@ -9,7 +9,10 @@ import {
 import { accessDataQueryKey } from "../../lib/query-keys";
 import { toLibraryPath } from "../../lib/api-paths";
 import { useLibraryId } from "../../lib/library";
-import { LibraryId } from "@backend/features/library/library-id";
+import {
+    DEFAULT_LIBRARY,
+    LibraryId
+} from "@backend/features/library/library-id";
 import { apiGet } from "../../lib/api-client";
 import { useUiState } from "../../lib/ui-state";
 
@@ -124,4 +127,18 @@ export function useNeedsIdentity(): boolean {
 export function useShowHidden(): boolean {
     const accessData = useAccessData();
     return hasEditorAccess(accessData.currentAccessLevel);
+}
+
+/** Whether the app is viewed as an admin of any library, whose reports they read. */
+export function useReadsReports(): boolean {
+    return Object.values(useEveryLibraryAccess()).some(isAdmin);
+}
+
+/** Whether the app is viewed as an admin of the main library, who keep the app. */
+export function useReadsLogs(): boolean {
+    return isAdmin(useEveryLibraryAccess()[DEFAULT_LIBRARY]);
+}
+
+function isAdmin({ currentAccessLevel }: ResolvedAccessData): boolean {
+    return isWithinAccessLevel(AccessLevel.ADMIN, currentAccessLevel);
 }

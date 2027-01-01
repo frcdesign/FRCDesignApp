@@ -9,67 +9,260 @@
             "material": "aluminum",
             "thickness": 0.25,
             "outline": [
-                [-5, 0.75],
-                [-3.5, 1.05],
-                [3.5, 1.05],
-                [5, 0.75],
-                [5, -0.75],
-                [2.6, -0.97],
-                [-2.6, -0.97],
-                [-5, -0.75]
+                [-5.062, -0.659],
+                [-5.033, -0.706],
+                [-4.997, -0.747],
+                [-4.956, -0.783],
+                [-4.909, -0.812],
+                [-4.858, -0.833],
+                [-4.797, -0.846],
+                [-4.74, -0.85],
+                [-2.196, -0.757],
+                [-1.137, -0.961],
+                [-0.997, -0.972],
+                [1.007, -0.972],
+                [1.137, -0.961],
+                [2.196, -0.757],
+                [4.74, -0.85],
+                [4.797, -0.846],
+                [4.858, -0.833],
+                [4.909, -0.812],
+                [4.956, -0.783],
+                [4.997, -0.747],
+                [5.033, -0.706],
+                [5.062, -0.659],
+                [5.094, -0.562],
+                [5.1, -0.493],
+                [5.096, 0.547],
+                [5.08, 0.615],
+                [5.037, 0.699],
+                [4.997, 0.747],
+                [4.949, 0.787],
+                [4.857, 0.833],
+                [4.309, 1.05],
+                [-4.309, 1.05],
+                [-4.909, 0.812],
+                [-4.956, 0.783],
+                [-4.997, 0.747],
+                [-5.033, 0.706],
+                [-5.062, 0.659],
+                [-5.094, 0.562],
+                [-5.1, 0.497],
+                [-5.1, -0.493],
+                [-5.094, -0.562]
             ],
             "holes": {
                 "foot": {
                     "at": [
-                        [-4.75, 0.5],
-                        [-4.75, -0.5],
                         [4.75, 0.5],
-                        [4.75, -0.5]
+                        [4.75, -0.5],
+                        [-4.75, 0.5],
+                        [-4.75, -0.5]
                     ],
                     "diameter": 0.196
                 },
                 "shaft": {
                     "at": [
-                        [-1.0, -0.16],
-                        [1.0, -0.16]
+                        [1.0, -0.16],
+                        [-1.0, -0.16]
                     ],
                     "diameter": 1.125
                 },
                 "idler": {
                     "at": [
-                        [-3.5705, 0.02],
-                        [3.5705, 0.02]
+                        [3.5705, 0.02],
+                        [-3.5705, 0.02]
                     ],
                     "diameter": 0.196
-                }
-            },
-            "lighten": {
-                "pattern": "truss",
-                "wall": 0.25,
-                "tab": 0.2,
-                "rib": 0.25,
-                "corner": 0.125
-            },
-            "motors": {
+                },
                 "leftMotor": {
-                    "motor": "KRAKEN_X60",
-                    "at": [-2.0775, 0.5695],
-                    "bore": 0.8,
-                    "screws": [210, 330, 270],
-                    "turn": -45
+                    "at": [2.0913, 0.5487],
+                    "diameter": 0.76
+                },
+                "leftMotorScrews": {
+                    "at": [
+                        [3.0761, 0.375],
+                        [1.1065, 0.7223],
+                        [1.9176, -0.4361]
+                    ],
+                    "diameter": 0.196,
+                    "countersink": 0.42
                 },
                 "rightMotor": {
-                    "motor": "KRAKEN_X60",
-                    "at": [2.0775, 0.5695],
-                    "bore": 0.8,
-                    "screws": [330, 210, 270],
-                    "turn": 45
+                    "at": [-2.0913, 0.5487],
+                    "diameter": 0.76
+                },
+                "rightMotorScrews": {
+                    "at": [
+                        [-3.0761, 0.375],
+                        [-1.1065, 0.7223],
+                        [-1.9176, -0.4361]
+                    ],
+                    "diameter": 0.196,
+                    "countersink": 0.42
                 }
             },
-            "corner": 0.25,
-            "at": [0, -1, 0],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0]
+            "cutouts": [
+                {
+                    "outline": [
+                        [4.282, -0.582],
+                        [4.342, -0.562],
+                        [4.384, -0.517],
+                        [4.4, -0.456],
+                        [4.4, 0.498],
+                        [4.404, 0.555],
+                        [4.425, 0.657],
+                        [4.419, 0.692],
+                        [4.403, 0.725],
+                        [4.357, 0.764],
+                        [4.282, 0.795],
+                        [4.246, 0.8],
+                        [3.508, 0.8],
+                        [3.449, 0.785],
+                        [3.42, 0.764],
+                        [3.397, 0.735],
+                        [3.382, 0.676],
+                        [3.391, 0.549],
+                        [3.387, 0.49],
+                        [3.397, 0.443],
+                        [3.416, 0.412],
+                        [3.443, 0.387],
+                        [3.475, 0.372],
+                        [3.511, 0.366],
+                        [3.571, 0.37],
+                        [3.628, 0.365],
+                        [3.679, 0.353],
+                        [3.727, 0.333],
+                        [3.776, 0.303],
+                        [3.818, 0.267],
+                        [3.855, 0.224],
+                        [3.882, 0.179],
+                        [3.902, 0.13],
+                        [3.916, 0.077],
+                        [3.92, 0.02],
+                        [3.916, -0.037],
+                        [3.903, -0.088],
+                        [3.883, -0.137],
+                        [3.854, -0.186],
+                        [3.818, -0.227],
+                        [3.776, -0.263],
+                        [3.729, -0.292],
+                        [3.631, -0.336],
+                        [3.606, -0.363],
+                        [3.589, -0.395],
+                        [3.585, -0.456],
+                        [3.609, -0.512],
+                        [3.646, -0.544],
+                        [3.704, -0.561]
+                    ]
+                },
+                {
+                    "outline": [
+                        [-0.424, 0.413],
+                        [-0.343, 0.318],
+                        [-0.277, 0.211],
+                        [-0.227, 0.091],
+                        [-0.198, -0.033],
+                        [-0.188, -0.162],
+                        [-0.198, -0.287],
+                        [-0.227, -0.409],
+                        [-0.294, -0.576],
+                        [-0.293, -0.624],
+                        [-0.273, -0.668],
+                        [-0.239, -0.702],
+                        [-0.182, -0.722],
+                        [0.17, -0.723],
+                        [0.206, -0.717],
+                        [0.239, -0.702],
+                        [0.28, -0.658],
+                        [0.296, -0.6],
+                        [0.288, -0.552],
+                        [0.227, -0.411],
+                        [0.197, -0.285],
+                        [0.188, -0.16],
+                        [0.197, -0.035],
+                        [0.227, 0.091],
+                        [0.277, 0.211],
+                        [0.343, 0.318],
+                        [0.424, 0.413],
+                        [0.522, 0.497],
+                        [0.642, 0.571],
+                        [0.676, 0.606],
+                        [0.691, 0.639],
+                        [0.696, 0.675],
+                        [0.69, 0.712],
+                        [0.674, 0.745],
+                        [0.629, 0.785],
+                        [0.57, 0.8],
+                        [-0.582, 0.799],
+                        [-0.618, 0.791],
+                        [-0.649, 0.772],
+                        [-0.674, 0.745],
+                        [-0.693, 0.7],
+                        [-0.696, 0.663],
+                        [-0.687, 0.627],
+                        [-0.661, 0.586],
+                        [-0.522, 0.497]
+                    ]
+                },
+                {
+                    "outline": [
+                        [-4.4, 0.498],
+                        [-4.4, -0.456],
+                        [-4.394, -0.493],
+                        [-4.378, -0.528],
+                        [-4.331, -0.569],
+                        [-4.282, -0.582],
+                        [-3.704, -0.561],
+                        [-3.668, -0.554],
+                        [-3.636, -0.537],
+                        [-3.609, -0.512],
+                        [-3.587, -0.468],
+                        [-3.584, -0.419],
+                        [-3.594, -0.384],
+                        [-3.631, -0.336],
+                        [-3.729, -0.292],
+                        [-3.776, -0.263],
+                        [-3.818, -0.227],
+                        [-3.854, -0.186],
+                        [-3.883, -0.137],
+                        [-3.903, -0.088],
+                        [-3.916, -0.037],
+                        [-3.92, 0.02],
+                        [-3.916, 0.075],
+                        [-3.902, 0.13],
+                        [-3.882, 0.179],
+                        [-3.855, 0.224],
+                        [-3.818, 0.267],
+                        [-3.776, 0.303],
+                        [-3.727, 0.333],
+                        [-3.679, 0.353],
+                        [-3.628, 0.365],
+                        [-3.571, 0.37],
+                        [-3.511, 0.366],
+                        [-3.475, 0.372],
+                        [-3.443, 0.387],
+                        [-3.416, 0.412],
+                        [-3.397, 0.443],
+                        [-3.387, 0.49],
+                        [-3.391, 0.549],
+                        [-3.382, 0.676],
+                        [-3.388, 0.712],
+                        [-3.404, 0.745],
+                        [-3.449, 0.785],
+                        [-3.496, 0.799],
+                        [-4.258, 0.799],
+                        [-4.357, 0.764],
+                        [-4.395, 0.734],
+                        [-4.422, 0.681],
+                        [-4.425, 0.644],
+                        [-4.404, 0.555]
+                    ]
+                }
+            ],
+            "at": [0, -1.25, 0],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0]
         },
         "Back Gearbox Plate": {
             "shape": "plate",
@@ -609,22 +802,22 @@
         "Left Motor": {
             "part": "motors/krakenX60",
             "choices": {
-                "wiring": "RING_TERMINALS"
+                "wiring": "POWERPOLE_BOARD"
             },
-            "on": "Front Gearbox Plate.leftMotor",
-            "flip": true,
-            "turn": -45
+            "at": [-2.0913, -1.25, 0.5487],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-0.1736, 0.0, 0.9848]
         },
         "Left Motor Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "BUTTON",
+                "head": "FLAT",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_4375"
             },
-            "on": "Front Gearbox Plate.leftMotorScrews.back"
+            "on": "Front Gearbox Plate.leftMotorScrews"
         },
         "Left Motor Pinion": {
             "partNumber": "WCP-1010",
@@ -641,10 +834,7 @@
         },
         "Left Drive Bearings": {
             "partNumber": "WCP-0783",
-            "on": [
-                "Front Gearbox Plate.shaft.back#1",
-                "Back Gearbox Plate.shaft#1"
-            ]
+            "on": ["Front Gearbox Plate.shaft#1", "Back Gearbox Plate.shaft#1"]
         },
         "Left Front Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -720,7 +910,10 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": ["Front Gearbox Plate.foot#1", "Front Gearbox Plate.foot#2"]
+            "on": [
+                "Front Gearbox Plate.foot.back#1",
+                "Front Gearbox Plate.foot.back#2"
+            ]
         },
         "Left Back Gearbox Bolts": {
             "part": "fasteners/screw",
@@ -1102,22 +1295,22 @@
         "Right Motor": {
             "part": "motors/krakenX60",
             "choices": {
-                "wiring": "RING_TERMINALS"
+                "wiring": "POWERPOLE_BOARD"
             },
-            "on": "Front Gearbox Plate.rightMotor",
-            "flip": true,
-            "turn": 45
+            "at": [2.0913, -1.25, 0.5487],
+            "zAxis": [0, 1, 0],
+            "xAxis": [0.1736, 0.0, 0.9848]
         },
         "Right Motor Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "BUTTON",
+                "head": "FLAT",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_4375"
             },
-            "on": "Front Gearbox Plate.rightMotorScrews.back"
+            "on": "Front Gearbox Plate.rightMotorScrews"
         },
         "Right Motor Pinion": {
             "partNumber": "WCP-1010",
@@ -1134,10 +1327,7 @@
         },
         "Right Drive Bearings": {
             "partNumber": "WCP-0783",
-            "on": [
-                "Front Gearbox Plate.shaft.back#2",
-                "Back Gearbox Plate.shaft#2"
-            ]
+            "on": ["Front Gearbox Plate.shaft#2", "Back Gearbox Plate.shaft#2"]
         },
         "Right Front Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -1213,7 +1403,10 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": ["Front Gearbox Plate.foot#3", "Front Gearbox Plate.foot#4"]
+            "on": [
+                "Front Gearbox Plate.foot.back#3",
+                "Front Gearbox Plate.foot.back#4"
+            ]
         },
         "Right Back Gearbox Bolts": {
             "part": "fasteners/screw",
@@ -1388,11 +1581,7 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": [
-                "Left Motor Screws#2",
-                "Left Drive Gear",
-                "Left Drive Pulley"
-            ],
+            "parts": ["Left Motor Screws", "Left Drive Gear"],
             "why": "They come out once the gear's off"
         },
         {
@@ -1425,11 +1614,7 @@
         },
         {
             "check": "tool-access",
-            "parts": [
-                "Right Motor Screws#2",
-                "Right Drive Gear",
-                "Right Drive Pulley"
-            ],
+            "parts": ["Right Motor Screws", "Right Drive Gear"],
             "why": "They come out once the gear's off"
         },
         {
@@ -1464,13 +1649,13 @@
             "check": "plate-motor",
             "parts": ["Front Gearbox Plate", "Left Motor"],
             "why": "The second stage comes down over its top edge",
-            "state": "4a950c93"
+            "state": "ba2047c0"
         },
         {
             "check": "plate-motor",
             "parts": ["Front Gearbox Plate", "Right Motor"],
             "why": "The second stage comes down over its top edge",
-            "state": "2df7de21"
+            "state": "3cb00e72"
         },
         {
             "check": "tube-plug",
@@ -1489,6 +1674,12 @@
             "parts": ["Back Gearbox Plate"],
             "why": "The bearings show which way it goes",
             "state": "090b5668"
+        },
+        {
+            "check": "wrong-way",
+            "parts": ["Front Gearbox Plate"],
+            "why": "The countersinks show which way it goes",
+            "state": "42da909e"
         }
     ]
 }

@@ -27,6 +27,7 @@ import { designFileKey, filesId } from "./files";
 import { noDesignError, notManagedError } from "./guards";
 import { addJob, findJob, stateOf } from "./jobs";
 import type { FileChange, JobRequest } from "./jobs-contract";
+import { ADMIN_TOOLS } from "./mcp-admin";
 import { ARTICLE_TOOLS } from "./mcp-articles";
 import { COMMENT_TOOLS } from "./mcp-comments";
 import INSTRUCTIONS from "./mcp-guide.md?raw";
@@ -247,7 +248,8 @@ const TOOLS = {
     }),
     ...TEAM_SETUP_TOOLS,
     ...ARTICLE_TOOLS,
-    ...COMMENT_TOOLS
+    ...COMMENT_TOOLS,
+    ...ADMIN_TOOLS
 };
 
 export const asterMcpRoutes = getApp();

@@ -24,6 +24,8 @@ enum RpcError {
 export interface McpTool<Input = unknown> {
     description: string;
     input: z.ZodType<Input>;
+    /** Whether the caller is told of it, for one that few may use. It still checks for itself when it runs. */
+    isOffered?: (c: AppContext) => Promise<boolean>;
     /** Whether it changes nothing. */
     isReadOnly?: boolean;
     /** Whether it can hold on past the minute or so that clients give a call, which it's told in `isLong`. */
@@ -102,7 +104,7 @@ export async function answerMcp(
             return answer({});
         case "tools/list":
             return answer({
-                tools: Object.entries(server.tools).map(
+                tools: (await offeredTools(c, server)).map(
                     ([name, { description, input, isReadOnly = false }]) => ({
                         name,
                         description,
@@ -159,6 +161,17 @@ export async function answerMcp(
                 `There's no method ${method}`
             );
     }
+}
+
+async function offeredTools(
+    c: AppContext,
+    server: McpServer
+): Promise<[string, McpTool][]> {
+    const tools = Object.entries(server.tools);
+    const offered = await Promise.all(
+        tools.map(async ([, tool]) => (await tool.isOffered?.(c)) ?? true)
+    );
+    return tools.filter((_, index) => offered[index]);
 }
 
 /** What goes wrong in a tool is told to the agent as its answer, so that it can try again. */

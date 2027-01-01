@@ -5,6 +5,14 @@ import { LibraryId } from "../features/library/library-id";
 import { ApiErrorKind } from "./api-error";
 import { createTestApp, jsonRequest, resetDb } from "../../__test_utils__";
 import { getDb } from "../db/client";
+import { keepLogs } from "../features/server-logs/keep-logs";
+import {
+    LOG_KEPT_DAYS,
+    LogLevel,
+    type LogsOut
+} from "../features/server-logs/contract";
+import { logLines } from "../features/server-logs/schema";
+import { deleteOldLogs } from "../features/server-logs/store";
 import { OnshapeRateLimitError } from "./onshape/client";
 
 const db = getDb(env.DB);
@@ -156,5 +164,75 @@ describe("an answer that says nothing of caching", () => {
                 "private, no-store"
             );
         }
+    });
+});
+
+describe("the kept log", () => {
+    beforeEach(async () => {
+        await db.delete(logLines);
+    });
+
+    const ask = (accessLevel: AccessLevel, query = "") =>
+        createTestApp({ accessLevel }).request(`/api/logs${query}`, {}, env);
+    const read = async (query = "") =>
+        (await (await ask(AccessLevel.ADMIN, query)).json<LogsOut>()).lines;
+
+    /** A console of its own, so nothing else here is kept. */
+    function keptConsole() {
+        const written = { warn: vi.fn(), error: vi.fn() };
+        const console = { ...written };
+        keepLogs(env.DB, console);
+        return { console, written };
+    }
+
+    it("has warnings and errors for the app's admins, and is still logged as before", async () => {
+        const { console, written } = keptConsole();
+        const error = new Error("It broke");
+        console.error("Server error ray-1: Error: It broke", error);
+        console.warn("Launch needs sign-in", { problem: "no session" });
+
+        expect(written.error).toHaveBeenCalledWith(
+            "Server error ray-1: Error: It broke",
+            error
+        );
+        await vi.waitFor(async () => expect(await read()).toHaveLength(2));
+        const [found, ...rest] = await read("?search=RAY-1");
+        expect(rest).toEqual([]);
+        expect(found).toMatchObject({
+            level: LogLevel.ERROR,
+            message: "Server error ray-1: Error: It broke",
+            detail: expect.stringMatching(/^\s+at /) as string
+        });
+        expect(await read("?level=warning")).toMatchObject([
+            { detail: '{"problem":"no session"}' }
+        ]);
+        expect((await ask(AccessLevel.EDITOR)).status).toBe(403);
+
+        const later = Date.now() + (LOG_KEPT_DAYS + 1) * 86_400_000;
+        await deleteOldLogs(db, later);
+        expect(await read()).toEqual([]);
+    });
+
+    it("leaves out a failed query's values, which can be anyone's", async () => {
+        const { console } = keptConsole();
+        const failed = new Error(
+            "Failed query: insert into accounts values (?, ?)\nparams: kid@school.org,\nKid",
+            { cause: new Error("D1 is down") }
+        );
+        console.error(`Server error: ${failed.message}`, failed);
+
+        await vi.waitFor(async () => expect(await read()).toHaveLength(1));
+        const kept = JSON.stringify(await read());
+        expect(kept).toContain("insert into accounts");
+        expect(kept).toContain("D1 is down");
+        expect(kept).not.toContain("kid@school.org");
+        expect(kept).not.toContain("Kid");
+    });
+
+    it("stops keeping a fault that logs without end", async () => {
+        const { console, written } = keptConsole();
+        for (let logged = 0; logged < 100; logged++) console.warn("Again");
+        await vi.waitFor(async () => expect(await read()).toHaveLength(60));
+        expect(written.warn).toHaveBeenCalledTimes(100);
     });
 });

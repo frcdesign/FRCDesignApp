@@ -36,7 +36,7 @@ It is not a way to try a fork's pull request: forks get no Preview.
 - A Preview writes only its own D1, KV and R2. No two Previews bind the same
   one. It reads staging's buckets, and never writes them.
 - A new Preview's D1 is staging's, less its webhooks,
-  `preview_settings`, accounts and invite links.
+  `preview_settings`, accounts, invite links, reports and kept log.
 - Every statement of that copy stands alone: under D1's 100 KB, and after the
   rows it references. A D1 import commits part-way, checking foreign keys each
   time, and D1's own export heeds neither.

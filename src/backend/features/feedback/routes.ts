@@ -1,5 +1,6 @@
 import { HttpStatus } from "http-status-ts";
 import { type AppContext, getApp } from "../../lib/context";
+import { runInBackground } from "../../lib/background";
 import { validate } from "../../lib/validate";
 import { handledError, internalError } from "../../lib/api-error";
 import { getDb } from "../../db/client";
@@ -15,7 +16,9 @@ import {
     topicLibrary
 } from "./contract";
 import { getWebhookUrl, reportTagIds } from "./channels";
-import { buildReportMessage, postToDiscord, type Report } from "./discord";
+import { buildReportMessage, postToDiscord } from "./discord";
+import type { Report } from "./report";
+import { keepReport } from "./kept-reports";
 import { ANY_LIBRARY, findReportedPart } from "./reported-part";
 import { findReportedFeatureScript } from "./reported-featurescript";
 import { reporterKey, takeReportSlot } from "./rate-limit";
@@ -139,6 +142,9 @@ feedbackRoutes.post("/feedback", validate("json", feedbackBody), async (c) => {
         }
     }
 
+    await runInBackground(c, "keep a report", () =>
+        keepReport(getDb(c.env.DB), report, postedId)
+    );
     await trackReport(c, {
         id: reportId,
         userId,

@@ -92,6 +92,18 @@ export const requireEditorMiddleware = requireLibraryAccess(AccessLevel.EDITOR);
 
 export const requireAdminMiddleware = requireLibraryAccess(AccessLevel.ADMIN);
 
+/** The owner and the main library's admins, who keep what belongs to no library. */
+export async function isAppAdmin(c: AppContext): Promise<boolean> {
+    const level = await c.var.getAccessLevel(DEFAULT_LIBRARY);
+    return isWithinAccessLevel(AccessLevel.ADMIN, level);
+}
+
+export async function requireAppAdmin(c: AppContext): Promise<void> {
+    if (!(await isAppAdmin(c))) {
+        throw forbiddenError("Only an admin of the app can use this.");
+    }
+}
+
 /** The owner's access is the same everywhere, so any library answers. */
 export async function requireOwner(c: AppContext): Promise<void> {
     await requireSignIn(c);

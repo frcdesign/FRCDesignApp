@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import { featureScripts } from "../featurescripts/schema";
-import { type ReportedFeatureScript } from "./discord";
+import { type ReportedFeatureScript } from "./report";
 
 /** Links open on cad's own domain: a reporter's company domain means nothing to a reader. */
 const ONSHAPE_ORIGIN = "https://cad.onshape.com";

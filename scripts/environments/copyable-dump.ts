@@ -12,6 +12,9 @@ import { DatabaseSync } from "node:sqlite";
 /** Under D1's 100,000 bytes, with room for the rest of the statement. */
 const MAX_VALUE_BYTES = 80_000;
 
+/** What people reported, and staging's log: copied empty, and read on staging alone. */
+const EMPTIED_TABLES = new Set(["reports", "log_lines"]);
+
 const identifier = (name: string) => `"${name.replaceAll('"', '""')}"`;
 const literal = (text: string) => `'${text.replaceAll("'", "''")}'`;
 const bytes = (text: string) => Buffer.byteLength(text);
@@ -172,7 +175,10 @@ export function* copyableDump(dump: string): Generator<string> {
         }
         const tables = parentsFirst(readTables(db));
         for (const table of tables) yield `${table.sql};`;
-        for (const table of tables) yield* rowStatements(db, table);
+        for (const table of tables) {
+            if (!EMPTIED_TABLES.has(table.name))
+                yield* rowStatements(db, table);
+        }
         const others = db
             .prepare(
                 "SELECT sql FROM sqlite_schema WHERE type <> 'table' AND sql IS NOT NULL ORDER BY rowid"

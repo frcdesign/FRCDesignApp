@@ -6,7 +6,7 @@ import {
     LinkIcon,
     SignOutIcon
 } from "@phosphor-icons/react";
-import { useIsDashboard } from "../../dashboard/dashboard-nav";
+import { REPORTS_URL, useIsDashboard } from "../../dashboard/dashboard-nav";
 import { ASTER_URL, useIsAster } from "../../aster/navigation";
 import { showAsterPopupAgain } from "../../aster/aster-popup-again";
 import { StatusColor } from "../../../lib/style-constants";
@@ -22,7 +22,10 @@ import { InputRow } from "../../../components/input-row";
 import { SettingSelect } from "../../../components/setting-select";
 import { OpenUrlButton } from "../../../components/open-url-button";
 import { AppSection, AppSections } from "../../../components/app-section";
-import { useEveryLibraryAccess } from "../../auth/access-level";
+import {
+    useEveryLibraryAccess,
+    useReadsReports
+} from "../../auth/access-level";
 import {
     RequireAccessLevel,
     RequireSignIn
@@ -434,6 +437,7 @@ function AdminSettings(): ReactNode {
         <Stack gap="sm">
             {/* Always show the access level select so admins can change access level if needed */}
             <AccessLevelSelect />
+            <ReportsRow />
             {scope !== undefined && (
                 <>
                     <SettingSelect
@@ -453,6 +457,21 @@ function AdminSettings(): ReactNode {
                 </>
             )}
         </Stack>
+    );
+}
+
+/** Every library's they're an admin of, in one list. */
+function ReportsRow(): ReactNode {
+    const readsReports = useReadsReports();
+    return (
+        readsReports && (
+            <InputRow label={m.reportsTitle()}>
+                <OpenUrlButton
+                    text={m.settingsOpenReports()}
+                    url={REPORTS_URL}
+                />
+            </InputRow>
+        )
     );
 }
 

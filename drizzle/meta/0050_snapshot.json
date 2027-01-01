@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "aa1acd56-a69b-436a-b51d-ca6ca1dd832e",
+    "id": "8cbdb198-9dcc-4aca-ae59-3a79a2d3a239",
     "prevId": "a6b906a6-d7e6-4768-8f94-3a7960e8d8ee",
     "tables": {
         "configurations": {
@@ -1458,14 +1458,6 @@
                     "notNull": true,
                     "autoincrement": false,
                     "default": "'any'"
-                },
-                "protects_robots": {
-                    "name": "protects_robots",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": false
                 },
                 "admin_team_id": {
                     "name": "admin_team_id",
@@ -3519,14 +3511,6 @@
                     "notNull": true,
                     "autoincrement": false
                 },
-                "start": {
-                    "name": "start",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": 1
-                },
                 "comment_id": {
                     "name": "comment_id",
                     "type": "text",
@@ -4365,6 +4349,163 @@
                 "sign_in_codes_ip_idx": {
                     "name": "sign_in_codes_ip_idx",
                     "columns": ["ip_hash", "sent_at"],
+                    "isUnique": false
+                }
+            },
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "checkConstraints": {}
+        },
+        "reports": {
+            "name": "reports",
+            "columns": {
+                "seq": {
+                    "name": "seq",
+                    "type": "integer",
+                    "primaryKey": true,
+                    "notNull": true,
+                    "autoincrement": true
+                },
+                "id": {
+                    "name": "id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "topic": {
+                    "name": "topic",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "category": {
+                    "name": "category",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "source": {
+                    "name": "source",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "title": {
+                    "name": "title",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "message": {
+                    "name": "message",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "details": {
+                    "name": "details",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "created_at": {
+                    "name": "created_at",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "times": {
+                    "name": "times",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": 1
+                },
+                "last_sent_at": {
+                    "name": "last_sent_at",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                }
+            },
+            "indexes": {
+                "reports_id_unique": {
+                    "name": "reports_id_unique",
+                    "columns": ["id"],
+                    "isUnique": true
+                },
+                "reports_topic_idx": {
+                    "name": "reports_topic_idx",
+                    "columns": ["topic"],
+                    "isUnique": false
+                }
+            },
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "checkConstraints": {}
+        },
+        "log_lines": {
+            "name": "log_lines",
+            "columns": {
+                "id": {
+                    "name": "id",
+                    "type": "integer",
+                    "primaryKey": true,
+                    "notNull": true,
+                    "autoincrement": true
+                },
+                "at": {
+                    "name": "at",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "level": {
+                    "name": "level",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "message": {
+                    "name": "message",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "detail": {
+                    "name": "detail",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                },
+                "source": {
+                    "name": "source",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                }
+            },
+            "indexes": {
+                "log_lines_at_idx": {
+                    "name": "log_lines_at_idx",
+                    "columns": ["at"],
                     "isUnique": false
                 }
             },
