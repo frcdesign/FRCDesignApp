@@ -7,24 +7,31 @@
         "Bottom Rail": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 5.98,
-            "at": [-2.99, 0, 2.579],
+            "length": 10.48,
+            "at": [-5.24, 0, 2.579],
             "zAxis": [0, -1, 0],
             "firstHole": 0.49
         },
         "Top Rail": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 5.98,
-            "at": [-2.99, 0, 9.079],
+            "length": 10.48,
+            "at": [-5.24, 0, 10.079],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.49
+            "firstHole": 0.49,
+            "holes": {
+                "spring": {
+                    "face": "+z",
+                    "at": [[5.24, 0]],
+                    "diameter": 0.201
+                }
+            }
         },
         "Left Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 7.5,
-            "at": [-3.49, 0, 2.079],
+            "length": 8.5,
+            "at": [-5.74, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
             "firstHole": 0.5
@@ -32,8 +39,8 @@
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 7.5,
-            "at": [3.49, 0, 2.079],
+            "length": 8.5,
+            "at": [5.74, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
             "firstHole": 0.5
@@ -43,7 +50,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-3.496, -1, 2.579],
+            "at": [-5.746, -1, 2.579],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -52,7 +59,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-3.496, -1, 9.079],
+            "at": [-5.746, -1, 10.079],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, -1]
         },
@@ -61,7 +68,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [3.496, -1, 2.579],
+            "at": [5.746, -1, 2.579],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -70,7 +77,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [3.496, -1, 9.079],
+            "at": [5.746, -1, 10.079],
             "zAxis": [0, -1, 0],
             "xAxis": [-1, 0, 0]
         },
@@ -79,7 +86,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-3.496, 1, 2.579],
+            "at": [-5.746, 1, 2.579],
             "zAxis": [0, 1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -88,7 +95,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-3.496, 1, 9.079],
+            "at": [-5.746, 1, 10.079],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -97,7 +104,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [3.496, 1, 2.579],
+            "at": [5.746, 1, 2.579],
             "zAxis": [0, 1, 0],
             "xAxis": [-1, 0, 0]
         },
@@ -106,7 +113,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [3.496, 1, 9.079],
+            "at": [5.746, 1, 10.079],
             "zAxis": [0, 1, 0],
             "xAxis": [0, 0, -1]
         },
@@ -143,7 +150,15 @@
                 "Right Bottom Back Gusset.holes#9",
                 "Right Top Back Gusset.holes#1",
                 "Right Top Back Gusset.holes#3",
-                "Right Top Back Gusset.holes#5"
+                "Right Top Back Gusset.holes#5",
+                "Left Bottom Front Gusset.holes#3",
+                "Left Top Front Gusset.holes#7",
+                "Right Bottom Front Gusset.holes#7",
+                "Right Top Front Gusset.holes#3",
+                "Left Bottom Back Gusset.holes#7",
+                "Left Top Back Gusset.holes#3",
+                "Right Bottom Back Gusset.holes#3",
+                "Right Top Back Gusset.holes#7"
             ]
         },
         "Left Bottom Bearing Block": {
@@ -152,7 +167,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-4.495, 0, 2.904],
+            "at": [-6.745, 0, 2.904],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -162,7 +177,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-4.495, 0, 8.754],
+            "at": [-6.745, 0, 9.754],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -172,7 +187,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [4.495, 0, 2.904],
+            "at": [6.745, 0, 2.904],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -182,7 +197,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [4.495, 0, 8.754],
+            "at": [6.745, 0, 9.754],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -216,12 +231,12 @@
             "on": [
                 "Left Upright.right1#1",
                 "Left Upright.right3#1",
-                "Left Upright.right1#14",
-                "Left Upright.right3#14",
+                "Left Upright.right1#16",
+                "Left Upright.right3#16",
                 "Right Upright.right1#1",
                 "Right Upright.right3#1",
-                "Right Upright.right1#14",
-                "Right Upright.right3#14"
+                "Right Upright.right1#16",
+                "Right Upright.right3#16"
             ]
         },
         "Left Bottom Cable Cam": {
@@ -229,10 +244,10 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Left Bottom Front Gusset.holes#5",
+            "on": "Bottom Rail.top1#6",
             "connectors": {
                 "rope": {
-                    "at": [0, 0, 0.225]
+                    "at": [0, 0, 0.3234]
                 }
             }
         },
@@ -241,10 +256,10 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Left Top Front Gusset.holes#9",
+            "on": "Top Rail.top1#6",
             "connectors": {
                 "rope": {
-                    "at": [0, 0, 0.225]
+                    "at": [0, 0, 0.3234]
                 }
             }
         },
@@ -253,10 +268,10 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Right Bottom Front Gusset.holes#9",
+            "on": "Bottom Rail.top1#15",
             "connectors": {
                 "rope": {
-                    "at": [0, 0, 0.225]
+                    "at": [0, 0, 0.3234]
                 }
             }
         },
@@ -265,10 +280,10 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Right Top Front Gusset.holes#5",
+            "on": "Top Rail.top1#15",
             "connectors": {
                 "rope": {
-                    "at": [0, 0, 0.225]
+                    "at": [0, 0, 0.3234]
                 }
             }
         },
@@ -283,10 +298,10 @@
                 "fullyThreaded": "false"
             },
             "on": [
-                "Left Bottom Back Gusset.holes#9",
-                "Left Top Back Gusset.holes#5",
-                "Right Bottom Back Gusset.holes#5",
-                "Right Top Back Gusset.holes#9"
+                "Bottom Rail.bottom1#6",
+                "Top Rail.bottom1#6",
+                "Bottom Rail.bottom1#15",
+                "Top Rail.bottom1#15"
             ]
         },
         "Cable Washers": {
@@ -298,10 +313,10 @@
                 "finish": "BLACK"
             },
             "on": [
-                "Left Bottom Front Gusset.holes#3",
-                "Left Top Front Gusset.holes#7",
-                "Right Bottom Front Gusset.holes#7",
-                "Right Top Front Gusset.holes#3"
+                "Left Bottom Front Gusset.holes#5",
+                "Left Top Front Gusset.holes#9",
+                "Right Bottom Front Gusset.holes#9",
+                "Right Top Front Gusset.holes#5"
             ],
             "at": [0, 0, 0.1575]
         },
@@ -377,20 +392,21 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Left Bottom Back Gusset.holes#7",
-                "Left Top Back Gusset.holes#3",
-                "Right Bottom Back Gusset.holes#3",
-                "Right Top Back Gusset.holes#7"
+                "Left Bottom Back Gusset.holes#9",
+                "Left Top Back Gusset.holes#5",
+                "Right Bottom Back Gusset.holes#5",
+                "Right Top Back Gusset.holes#9"
             ]
         },
-        "Spring Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.5,
-            "bore": 0.201,
-            "length": 0.235,
-            "material": "aluminum",
-            "on": "Top Rail.top1#6"
+        "Spring Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_049",
+                "finish": "BLACK"
+            },
+            "on": "Top Rail.spring"
         },
         "Spring Screw": {
             "part": "fasteners/screw",
@@ -401,7 +417,7 @@
                 "finish": "BLACK",
                 "length": "IN_2_5"
             },
-            "on": "Spring Spacer.end",
+            "on": "Spring Washer.top",
             "at": [0, 0, 0.025]
         },
         "Spring Nut": {
@@ -411,7 +427,7 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": "Top Rail.bottom1#6"
+            "on": "Top Rail.spring.back"
         }
     },
     "accept": [
@@ -429,13 +445,13 @@
             "check": "tube-plug",
             "parts": ["Bottom Rail", "Left Upright", "Right Upright"],
             "why": "Gussets on both sides hold it, as The Thrifty Bot's do",
-            "state": "564c0c2d"
+            "state": "224ee938"
         },
         {
             "check": "tube-plug",
             "parts": ["Top Rail", "Left Upright", "Right Upright"],
             "why": "Gussets on both sides hold it, as The Thrifty Bot's do",
-            "state": "c0354b63"
+            "state": "d0a4a086"
         }
     ],
     "folders": {
@@ -475,6 +491,6 @@
             "Right Top Cable Screw",
             "Cable Screw Nuts"
         ],
-        "Spring End": ["Spring Spacer", "Spring Screw", "Spring Nut"]
+        "Spring End": ["Spring Washer", "Spring Screw", "Spring Nut"]
     }
 }
