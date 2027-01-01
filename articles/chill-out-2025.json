@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "SubZero, FRC 1778's 2025 robot",
     "intro": "SubZero picks coral up off the floor with an intake on one side, hands the coral to an arm, and places it from an elevator.",
     "sections": [
@@ -8,7 +8,8 @@
             "title": "Hand the coral off in the middle",
             "text": [
                 "The intake and the scoring arm are separate. The intake lifts a coral up to the middle of the robot, and the arm picks it up there, straight down. The arm can then turn either way.",
-                "The handoff only works if the arm hangs straight down, so they need to know the arm's angle well."
+                "The handoff only works if the arm hangs straight down, so they need to know the arm's angle well.",
+                "[Reefscape](/aster/articles/reefscape#pickup) has the game, and the other ways robots picked coral up."
             ],
             "examples": [
                 {

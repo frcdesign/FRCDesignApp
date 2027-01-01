@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Spectre, FRC 2910's 2025 robot",
     "intro": "Spectre does nearly everything with one arm that turns and telescopes, and one intake on the arm's end.",
     "sections": [
@@ -297,7 +297,8 @@
                 "The climber holds the cage and the arm does the lifting, so the robot needs no separate lift. Once the cage is held, the arm turns down and the robot goes up.",
                 "Two powered wheels pull one bar of the cage in, and sprung latches close behind the bar. So the driver only has to touch one bar, not line up with the cage.",
                 "The climber is on a carriage, and a motor slides the carriage along the arm. That puts the chain over the robot's center of gravity, so the robot hangs level.",
-                "At the end the arm extends slightly and hooks the bumper frame, so the robot stays up with the power off. Very rarely, the bar rolled out of one latch."
+                "At the end the arm extends slightly and hooks the bumper frame, so the robot stays up with the power off. Very rarely, the bar rolled out of one latch.",
+                "[Reefscape](/aster/articles/reefscape#climbing) has what a climb was worth, and how other robots did it."
             ],
             "ways": [
                 {
