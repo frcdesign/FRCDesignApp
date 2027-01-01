@@ -59,7 +59,11 @@ export enum EventType {
     /** A change checked in a person's tab for their AI agent, without what it was or what was found. Not a use. */
     ASTER_AGENT_CHECK = "aster_agent_check",
     /** Parts, or one's options, looked up in a person's tab for their AI agent, without which. Not a use. */
-    ASTER_AGENT_PARTS = "aster_agent_parts"
+    ASTER_AGENT_PARTS = "aster_agent_parts",
+    /** How a team builds, saved by a person or their AI agent, without what it says. Not a use. */
+    ASTER_SETUP = "aster_setup",
+    /** Reference material added by a person or their AI agent, without what it is. Not a use. */
+    ASTER_REFERENCE = "aster_reference"
 }
 
 /** A use is an insert, into Onshape or another CAD program, or a download: each counts toward a part's usage. */

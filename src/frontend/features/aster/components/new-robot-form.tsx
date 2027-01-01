@@ -1,4 +1,5 @@
 import {
+    Anchor,
     Button,
     FileInput,
     Input,
@@ -9,7 +10,7 @@ import {
     TextInput
 } from "@mantine/core";
 import { FileArrowUpIcon } from "@phosphor-icons/react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { type SubmitEvent, type ReactNode, useState } from "react";
 import {
     MAX_DESIGN_NAME_LENGTH,
@@ -25,25 +26,30 @@ import { useIsSignedIn } from "../../auth/access-level";
 import { startSignIn } from "../../auth/sign-in";
 import { openUploadKey } from "../open-upload-key";
 import type { ImportFrom } from "../import/import-robot";
+import { TEAM_SETUP_URL } from "../navigation";
 import { useCreateDesignMutation, useImportRobotMutation } from "../queries";
 import { fromRecordValues, toRecordValues } from "../record-values";
+import { setupOf, useTeamSetupsQuery } from "../team-setup-queries";
 import { RecordFields } from "./record-fields";
 
 /** Picks no team. */
 const SOLO = "solo";
 
-type Start = "agent" | "step" | "onshape";
+export type RobotStart = "agent" | "step" | "onshape";
 
 interface NewRobotFormProps {
     teams: MyTeam[];
+    /** @default agent */
+    initialStart?: RobotStart;
 }
 
 export function NewRobotForm(props: NewRobotFormProps): ReactNode {
-    const { teams } = props;
+    const { teams, initialStart = "agent" } = props;
     const modal = useAppModal();
     const navigate = useNavigate();
     const create = useCreateDesignMutation();
     const isSignedIn = useIsSignedIn();
+    const setups = useTeamSetupsQuery();
     const open = (id: string) =>
         void navigate({ to: "/aster/$designId", params: { designId: id } });
     const importRobot = useImportRobotMutation(open);
@@ -54,10 +60,13 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
     const [values, setValues] = useState(toRecordValues);
     const record = isPast ? fromRecordValues(values) : undefined;
 
-    const [start, setStart] = useState<Start>("agent");
+    const [start, setStart] = useState(initialStart);
     const [step, setStep] = useState<File | null>(null);
     const [link, setLink] = useState("");
     const assembly = toAssembly(link);
+    const setup = setupOf(setups.data, teamId === SOLO ? undefined : teamId);
+    const hasNoSetup =
+        setups.isSuccess && Object.keys(setup?.setup ?? {}).length === 0;
     const from = importOf(start, step, assembly);
 
     const submit = (event: SubmitEvent) => {
@@ -108,7 +117,7 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                     />
                 )}
                 <Input.Wrapper label={m.asterStart()}>
-                    <SegmentedControl<Start>
+                    <SegmentedControl<RobotStart>
                         fullWidth
                         value={start}
                         onChange={setStart}
@@ -119,6 +128,16 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                         ]}
                     />
                 </Input.Wrapper>
+                {start === "agent" && hasNoSetup && (
+                    <Anchor
+                        onClick={modal.close}
+                        renderRoot={(others) => (
+                            <Link to={TEAM_SETUP_URL} {...others} />
+                        )}
+                    >
+                        {m.asterSetupSuggest()}
+                    </Anchor>
+                )}
                 {start === "step" && (
                     <FileInput
                         label={m.asterStepFile()}
@@ -186,7 +205,7 @@ function toAssembly(link: string): OnshapeImportIn | undefined {
 }
 
 function importOf(
-    start: Start,
+    start: RobotStart,
     step: File | null,
     onshape: OnshapeImportIn | undefined
 ): ImportFrom | undefined {

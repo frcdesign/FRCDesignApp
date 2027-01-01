@@ -3,6 +3,7 @@ import { Hint } from "@backend/features/hints/contract";
 import { useHasSeenHint } from "../hints/queries";
 
 export const ASTER_URL = "/aster";
+export const TEAM_SETUP_URL = `${ASTER_URL}/team`;
 export const ARTICLES_URL = `${ASTER_URL}/articles`;
 
 export function useIsAster(): boolean {
