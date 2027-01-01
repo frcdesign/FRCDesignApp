@@ -10,7 +10,6 @@ import {
     TextInput
 } from "@mantine/core";
 import {
-    BooksIcon,
     CaretDownIcon,
     type Icon,
     MagnifyingGlassIcon
@@ -81,6 +80,7 @@ import { m } from "../paraglide/messages";
 import {
     getTabName,
     getUtilityColor,
+    getLibraryIcon,
     getUtilityIcon,
     rememberTab,
     useNavigateToTab
@@ -193,7 +193,6 @@ interface AppPage {
     tab: AppTab;
     /** The heading the menu lists it under: the libraries, the utilities or the partners. */
     group: string;
-    /** A book for a library. */
     icon: Icon;
     /** The color the page themes the app in, which its icon and badge take. */
     color: string;
@@ -212,7 +211,7 @@ function useAppPages(): AppPage[] {
     const libraries = programLibraries(program).map((libraryId) => ({
         tab: libraryId,
         group: m.pagePickerLibraries(),
-        icon: BooksIcon,
+        icon: getLibraryIcon(libraryId),
         color: getLibraryColor(libraryId),
         badge: (
             <LibraryStatusBadge
