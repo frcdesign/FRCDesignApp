@@ -12,7 +12,7 @@
             "moves": {
                 "type": "slide",
                 "axis": "z",
-                "range": [0, 22.5]
+                "range": [0, 25.5]
             }
         },
         "Carriage": {
@@ -30,7 +30,7 @@
             "Carriage": 19.5
         },
         "Up": {
-            "Second Stage": 22.5,
+            "Second Stage": 25.5,
             "Carriage": 19.5
         }
     },
