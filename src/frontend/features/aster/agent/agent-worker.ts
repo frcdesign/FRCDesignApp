@@ -3,7 +3,10 @@
  * the parts it has built are most of the work.
  */
 import { rmSync, writeFileSync } from "node:fs";
-import type { JobRequest } from "@backend/features/aster/jobs-contract";
+import type {
+    ChangedFiles,
+    FileChange
+} from "@backend/features/aster/jobs-contract";
 import { find } from "../../../../../skill/src/find.ts";
 import {
     findPart,
@@ -17,13 +20,19 @@ import { nearPart } from "../../../../../skill/src/assembly/near.ts";
 import { Loader } from "../../../../../skill/src/assembly/load.ts";
 import { findRenames } from "../../../../../skill/src/assembly/relink.ts";
 import { query } from "../../../../../skill/src/assembly/query.ts";
+import { resized } from "../../../../../skill/src/assembly/sizing.ts";
 import { loadSandbox } from "../../../../../skill/src/assembly/sandbox.ts";
 import { rememberVersion } from "../../../../../skill/src/app/working-copy.ts";
 import { loadKernel } from "../../generated-parts/load-kernel";
 import { SavedParts } from "../kept-parts";
 import { applyChanges } from "./apply-changes";
 import { briefReport } from "./brief-report";
-import type { BaseVersion, WorkReply, WorkRequest } from "./protocol";
+import type {
+    BaseVersion,
+    ResizeRequest,
+    WorkReply,
+    WorkRequest
+} from "./protocol";
 
 declare const self: DedicatedWorkerGlobalScope;
 
@@ -60,7 +69,7 @@ async function keepingLoader(
 function writeRobot(
     robotId: string,
     base: BaseVersion,
-    request: Extract<JobRequest, { base: number }>
+    request: Pick<ChangedFiles, "base" | "files">
 ): { folder: string; top: string; files: Map<string, string> } {
     const files = applyChanges(base.files, request.files);
     const top =
@@ -79,6 +88,21 @@ function writeRobot(
     // Marks the folder that its files are named from
     rememberVersion(robotId, request.base, { folder, files: new Map() });
     return { folder, top, files };
+}
+
+/** Each file whose sizes change, with those it has now. A size's id is its file, then its name. */
+function resizedFiles(
+    { files }: BaseVersion,
+    { sizes }: ResizeRequest
+): FileChange[] {
+    const texts = new Map<string, string>();
+    for (const [id, to] of Object.entries(sizes)) {
+        const [, path, name] = /^(.*) (\S+)$/.exec(id) ?? [];
+        const text = texts.get(path) ?? files[path];
+        if (text === undefined) throw new PartsError(`There's no size ${id}`);
+        texts.set(path, resized(text, name, to));
+    }
+    return [...texts].map(([path, content]) => ({ path, content }));
 }
 
 async function work(given: WorkRequest): Promise<WorkReply> {
@@ -126,8 +150,16 @@ async function work(given: WorkRequest): Promise<WorkReply> {
                 await saved.save();
             }
         }
+        case "resize":
         case "publish": {
-            const { folder, top } = writeRobot(robotId, base!, request);
+            const changes =
+                request.kind === "publish"
+                    ? request
+                    : {
+                          base: request.base,
+                          files: resizedFiles(base!, request)
+                      };
+            const { folder, top } = writeRobot(robotId, base!, changes);
             await Promise.all([loadKernel(), loadSandbox()]);
             const { loader, saved } = await (publishing ??= keepingLoader(
                 parts,

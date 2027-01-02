@@ -99,6 +99,8 @@ a robot or a workspace of one a design, and a workspace a proposal, which is wha
 - **What an agent asks of a tab is done only by its own person's**, signed in, with that robot open. Being told that
   something waits says nothing of what, or whose. A tab publishes for an agent only while a job that asks
   it to is under way, and only what its person could.
+- A tab also publishes what the person in it saves, such as a size they changed, signed in as them. It's built there first, and they
+  see it and what it breaks before they can save. Nothing of it leaves the tab until then.
 - One job goes to one tab. A tab that goes quiet loses it to another, and one that stops its tab twice isn't handed
   out again. One nobody took in ten minutes is dropped, so opening a robot later does nothing unexpected.
 - A check or a part lookup a tab did for an agent is counted by account and team, like any other use of Aster, and

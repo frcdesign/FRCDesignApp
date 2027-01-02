@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import {
     afterEach,
     beforeEach,
@@ -82,9 +83,13 @@ const mocks = vi.hoisted(() => ({
     back: vi.fn(),
     openUploadKey: vi.fn(),
     importRobot: vi.fn(),
+    resizeRobot: vi.fn(),
+    uploadRobot: vi.fn(),
     useParams: vi.fn(() => ({ designId: "one" }))
 }));
 
+vi.mock("../agent/resize-robot", () => ({ resizeRobot: mocks.resizeRobot }));
+vi.mock("../upload-robot", () => ({ uploadRobot: mocks.uploadRobot }));
 vi.mock("../import/import-robot", () => ({ importRobot: mocks.importRobot }));
 
 vi.mock("../../../lib/api-client", () => ({
@@ -1537,6 +1542,120 @@ describe("proposals", () => {
             to: "/aster/$designId",
             params: { designId: "idea" }
         });
+    });
+});
+
+describe("a robot's sizes", () => {
+    const sized = (value: number): AssemblyScene => ({
+        ...platesAt({ Rail: ["a", 0] }),
+        sizes: [
+            { id: "a.json reach", name: "reach", value, unit: "in", sets: [] }
+        ]
+    });
+    const reportOf = (...messages: string[]) => ({
+        findings: messages.map((message) => ({
+            check: "clash",
+            severity: "error",
+            parts: [message],
+            message
+        })),
+        guidance: [],
+        accepted: []
+    });
+    const saved = {
+        file: "a.json",
+        name: "Robot",
+        scene: "scene",
+        report: "report"
+    };
+    const built = {
+        manifest: {
+            documents: [{ ...saved, scene: "longer", report: "worse" }]
+        },
+        source: {},
+        files: new Map<string, Uint8Array>(
+            Object.entries({
+                longer: sized(12),
+                worse: reportOf("It's loose", "It hits")
+            }).map(([name, value]) => [name, gzipSync(JSON.stringify(value))])
+        )
+    };
+    const button = (name: string) => screen.findByRole("button", { name });
+    const tryLonger = async (says: RegExp, over: Partial<DesignOut> = {}) => {
+        const answers: Record<string, unknown> = {
+            scene: sized(10),
+            report: reportOf("It's loose"),
+            comments: { comments: [] }
+        };
+        mocks.apiGet.mockImplementation((path) => {
+            const last = path.split("/").at(-1)!;
+            return last in answers
+                ? Promise.resolve(answers[last])
+                : new Promise(() => undefined);
+        });
+        mocks.apiGetGzipped.mockRejectedValue(new Error("Dropped"));
+        const design: DesignOut = {
+            ...robot("one"),
+            documents: [saved],
+            canComment: true,
+            version: 3,
+            manage: {},
+            ...over
+        };
+        renderWithProviders(
+            <HostedRobot design={design} link={undefined} view="sizes" />,
+            client()
+        );
+        const input = await screen.findByDisplayValue("10");
+        await userEvent.clear(input);
+        await userEvent.type(input, "12");
+        await userEvent.click(await button("Try it"));
+        await screen.findByText(says);
+        expect(mocks.resizeRobot).toHaveBeenCalledWith("one", 3, {
+            "a.json reach": 12
+        });
+        expect(mocks.uploadRobot).not.toHaveBeenCalled();
+    };
+    const ONE_PROBLEM = /It causes 1 new problem\./;
+
+    it("are saved only once someone has seen what they cause", async () => {
+        mocks.resizeRobot.mockResolvedValue(built);
+        mocks.uploadRobot.mockResolvedValue({ version: 4 });
+        await tryLonger(ONE_PROBLEM);
+        screen.getByText("12 in");
+        await userEvent.click(await button("Save"));
+        expect(mocks.uploadRobot).toHaveBeenCalledWith(
+            built,
+            { query: { robot: "one" } },
+            { note: "Reach: 10 in to 12 in", base: 3 }
+        );
+    });
+
+    it("are left for an AI, with what they cause, where a team protects its robots", async () => {
+        mocks.resizeRobot.mockResolvedValue(built);
+        mocks.apiPost.mockResolvedValue({ comments: [] });
+        await tryLonger(ONE_PROBLEM, { isProtected: true });
+        expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+        await userEvent.click(await button("Leave for AI"));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/comments", {
+            body: expect.objectContaining({
+                type: "change",
+                file: "a.json",
+                text: expect.stringMatching(
+                    /Reach: 10 in to 12 in[^]*1 new problem:\n- It hits$/
+                ) as string
+            }) as unknown
+        });
+        await screen.findByText("10 in");
+    });
+
+    it("can only be left for an AI where the robot can't be built with them", async () => {
+        mocks.resizeRobot.mockResolvedValue({ reason: "It goes too far" });
+        await tryLonger(/can't be built at that size\. It goes too far\./);
+        expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+        screen.getByText("10 in");
+        await userEvent.click(await button("Discard"));
+        expect(screen.queryByText(/It goes too far/)).toBeNull();
     });
 });
 

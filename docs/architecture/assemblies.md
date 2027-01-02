@@ -143,6 +143,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Sizes are numbers with names, not a model that solves itself.** There are no constraints or history: formulas and mounting are
   enough to change a mechanism's size, and a student can read both. What no longer fits after is for the checks to say, and a person to
   decide.
+- **A size is tried before it's saved.** Not everything can follow one, so the viewer builds the robot with it and lists what that
+  breaks. Then a person saves it as it is, or leaves it for an AI to finish.
 - **A shaft is spaced by its gears in a direction someone chose.** Only the distance follows the teeth, or a belt's length: two
   distances at most, since a third would need a solver, and then one change could move anything.
 - **A screw picks its length from what's sold, by what it goes through in its own file.** A screw is the same length wherever its file is

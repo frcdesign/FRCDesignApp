@@ -211,3 +211,12 @@ export function listed(ids: readonly string[], most = 3): string {
         ? `${names.slice(0, -1).join(", ")} and ${last}`
         : last;
 }
+
+/** What tells a finding from others, before and after a change. */
+export function nameOf({ check, parts, pose, inFile }: Finding): string {
+    // Those have no parts to tell them apart by
+    const own = check === "accept" ? inFile : undefined;
+    // Fixing some of an entry's copies leaves the rest named apart
+    const entries = parts.map((id) => id.replace(/#\d+$/, ""));
+    return JSON.stringify([check, entries, pose, own]);
+}

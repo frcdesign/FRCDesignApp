@@ -1717,6 +1717,23 @@ describe("an AI agent", () => {
             );
         });
 
+        it("publishes what someone signed in saves from a tab, if they could change the robot", async () => {
+            const { id, uploadKey } = await create();
+            const manifest = await publish(uploadKey);
+            const source = await sourceOf(id);
+            const save = (userId: string, base: number) =>
+                as(userId).request(
+                    `/api/aster-upload/publish?robot=${id}`,
+                    jsonRequest("POST", { ...manifest, source, base }),
+                    env
+                );
+            expect((await save("outsider", 1)).status).toBe(404);
+            expect((await save("member", 1)).status).toBe(403);
+            // Made from a version that isn't the newest
+            expect((await save("maker", 0)).status).toBe(409);
+            expect((await save("maker", 1)).status).toBe(200);
+        });
+
         it("publishes from a tab only for a job that asks it, while it's under way", async () => {
             const { id } = await create();
             const missing = (userId: string, job: string) =>
