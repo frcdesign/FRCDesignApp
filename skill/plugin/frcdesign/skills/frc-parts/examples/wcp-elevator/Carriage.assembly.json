@@ -352,7 +352,7 @@
         },
         "Left Belt Guide Shaft": {
             "shape": "shaft",
-            "stock": "WCP-0915",
+            "stock": "WCP-0914",
             "length": 1.875,
             "bore": 0.159,
             "boreDepth": 0.75,
@@ -362,37 +362,45 @@
             "xAxis": [1, 0, 0],
             "fixedTo": ["Left Upright"]
         },
-        "Left Belt Guide Front Bearing": {
-            "partNumber": "WCP-0783",
-            "at": [-5.5, -0.3125, 6.0],
-            "zAxis": [0, -1, 0],
+        "Left Belt Guide Sleeve": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.125,
+            "bore": 0.875,
+            "length": 0.75,
+            "material": "nylon",
+            "at": [-5.5, -0.375, 6.0],
+            "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0],
+            "fixedTo": ["Left Belt Guide Front Bearing"],
+            "buy": {
+                "name": "Dry-Running Nylon Sleeve Bearing, 7/8 in ID x 1-1/8 in OD x 1-1/8 in, cut to 3/4 in",
+                "vendor": "McMaster-Carr",
+                "partNumber": "6389K227",
+                "url": "https://www.mcmaster.com/6389K227/"
+            },
             "connectors": {
                 "belt": {
-                    "at": [0, 0, -0.3125],
-                    "zAxis": [0, 0, 1],
+                    "at": [0, 0, 0.375],
+                    "zAxis": [0, 0, -1],
                     "xAxis": [1, 0, 0]
                 }
             }
         },
-        "Left Belt Guide Front Wide Spacer": {
+        "Left Belt Guide Front Bearing": {
+            "partNumber": "WCP-2057",
+            "at": [-5.5, -0.375, 6.0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Belt Guide Front Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
                 "width": "IN_1_2"
             },
-            "at": [-5.5, -0.625, 6.0],
-            "zAxis": [0, 1, 0]
-        },
-        "Left Belt Guide Front Narrow Spacer": {
-            "part": "shaftSpacers/spacer",
-            "choices": {
-                "vendor": "WCP",
-                "bore": "HEX_1_2",
-                "width": "IN_1_16"
-            },
-            "at": [-5.5, -0.9062, 6.0],
+            "at": [-5.5, -0.6875, 6.0],
             "zAxis": [0, 1, 0]
         },
         "Left Belt Guide Front Screw": {
@@ -409,29 +417,19 @@
             "xAxis": [1, 0, 0]
         },
         "Left Belt Guide Back Bearing": {
-            "partNumber": "WCP-0783",
-            "at": [-5.5, 0.3125, 6.0],
+            "partNumber": "WCP-2057",
+            "at": [-5.5, 0.375, 6.0],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
-        "Left Belt Guide Back Wide Spacer": {
+        "Left Belt Guide Back Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
                 "width": "IN_1_2"
             },
-            "at": [-5.5, 0.625, 6.0],
-            "zAxis": [0, 1, 0]
-        },
-        "Left Belt Guide Back Narrow Spacer": {
-            "part": "shaftSpacers/spacer",
-            "choices": {
-                "vendor": "WCP",
-                "bore": "HEX_1_2",
-                "width": "IN_1_16"
-            },
-            "at": [-5.5, 0.9062, 6.0],
+            "at": [-5.5, 0.6875, 6.0],
             "zAxis": [0, 1, 0]
         },
         "Left Belt Guide Back Screw": {
@@ -447,14 +445,24 @@
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
-        "Left Belt Guide Middle Spacer": {
+        "Left Belt Guide Wide Middle Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
-                "width": "IN_1_8"
+                "width": "IN_1_4"
             },
-            "at": [-5.5, 0.0, 6.0],
+            "at": [-5.5, -0.0312, 6.0],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Belt Guide Narrow Middle Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_16"
+            },
+            "at": [-5.5, 0.125, 6.0],
             "zAxis": [0, 1, 0]
         },
         "Left Cam Slider": {
@@ -1097,7 +1105,7 @@
         },
         "Right Belt Guide Shaft": {
             "shape": "shaft",
-            "stock": "WCP-0915",
+            "stock": "WCP-0914",
             "length": 1.875,
             "bore": 0.159,
             "boreDepth": 0.75,
@@ -1107,37 +1115,45 @@
             "xAxis": [1, 0, 0],
             "fixedTo": ["Right Upright"]
         },
-        "Right Belt Guide Front Bearing": {
-            "partNumber": "WCP-0783",
-            "at": [5.5, -0.3125, 6.0],
-            "zAxis": [0, -1, 0],
+        "Right Belt Guide Sleeve": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.125,
+            "bore": 0.875,
+            "length": 0.75,
+            "material": "nylon",
+            "at": [5.5, -0.375, 6.0],
+            "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0],
+            "fixedTo": ["Right Belt Guide Front Bearing"],
+            "buy": {
+                "name": "Dry-Running Nylon Sleeve Bearing, 7/8 in ID x 1-1/8 in OD x 1-1/8 in, cut to 3/4 in",
+                "vendor": "McMaster-Carr",
+                "partNumber": "6389K227",
+                "url": "https://www.mcmaster.com/6389K227/"
+            },
             "connectors": {
                 "belt": {
-                    "at": [0, 0, -0.3125],
-                    "zAxis": [0, 0, 1],
+                    "at": [0, 0, 0.375],
+                    "zAxis": [0, 0, -1],
                     "xAxis": [1, 0, 0]
                 }
             }
         },
-        "Right Belt Guide Front Wide Spacer": {
+        "Right Belt Guide Front Bearing": {
+            "partNumber": "WCP-2057",
+            "at": [5.5, -0.375, 6.0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Belt Guide Front Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
                 "width": "IN_1_2"
             },
-            "at": [5.5, -0.625, 6.0],
-            "zAxis": [0, 1, 0]
-        },
-        "Right Belt Guide Front Narrow Spacer": {
-            "part": "shaftSpacers/spacer",
-            "choices": {
-                "vendor": "WCP",
-                "bore": "HEX_1_2",
-                "width": "IN_1_16"
-            },
-            "at": [5.5, -0.9062, 6.0],
+            "at": [5.5, -0.6875, 6.0],
             "zAxis": [0, 1, 0]
         },
         "Right Belt Guide Front Screw": {
@@ -1154,29 +1170,19 @@
             "xAxis": [1, 0, 0]
         },
         "Right Belt Guide Back Bearing": {
-            "partNumber": "WCP-0783",
-            "at": [5.5, 0.3125, 6.0],
+            "partNumber": "WCP-2057",
+            "at": [5.5, 0.375, 6.0],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
-        "Right Belt Guide Back Wide Spacer": {
+        "Right Belt Guide Back Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
                 "width": "IN_1_2"
             },
-            "at": [5.5, 0.625, 6.0],
-            "zAxis": [0, 1, 0]
-        },
-        "Right Belt Guide Back Narrow Spacer": {
-            "part": "shaftSpacers/spacer",
-            "choices": {
-                "vendor": "WCP",
-                "bore": "HEX_1_2",
-                "width": "IN_1_16"
-            },
-            "at": [5.5, 0.9062, 6.0],
+            "at": [5.5, 0.6875, 6.0],
             "zAxis": [0, 1, 0]
         },
         "Right Belt Guide Back Screw": {
@@ -1192,14 +1198,24 @@
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
-        "Right Belt Guide Middle Spacer": {
+        "Right Belt Guide Wide Middle Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
-                "width": "IN_1_8"
+                "width": "IN_1_4"
             },
-            "at": [5.5, 0.0, 6.0],
+            "at": [5.5, -0.0312, 6.0],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Belt Guide Narrow Middle Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_16"
+            },
+            "at": [5.5, 0.125, 6.0],
             "zAxis": [0, 1, 0]
         },
         "Right Cam Slider": {
