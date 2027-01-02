@@ -196,6 +196,11 @@
                     ],
                     "diameter": 0.201
                 }
+            },
+            "tubes": {
+                "leftBrace": {
+                    "match": "Left Brace"
+                }
             }
         },
         "Left Brace Left Upper Gusset": {
@@ -222,6 +227,11 @@
                         [11.9549, 5.5062]
                     ],
                     "diameter": 0.201
+                }
+            },
+            "tubes": {
+                "leftBrace": {
+                    "match": "Left Brace"
                 }
             }
         },
@@ -250,6 +260,11 @@
                     ],
                     "diameter": 0.201
                 }
+            },
+            "tubes": {
+                "leftBrace": {
+                    "match": "Left Brace"
+                }
             }
         },
         "Left Brace Right Upper Gusset": {
@@ -276,6 +291,11 @@
                         [11.9549, 5.5062]
                     ],
                     "diameter": 0.201
+                }
+            },
+            "tubes": {
+                "leftBrace": {
+                    "match": "Left Brace"
                 }
             }
         },
@@ -471,6 +491,11 @@
                     ],
                     "diameter": 0.201
                 }
+            },
+            "tubes": {
+                "rightBrace": {
+                    "match": "Right Brace"
+                }
             }
         },
         "Right Brace Left Upper Gusset": {
@@ -497,6 +522,11 @@
                         [11.9549, 5.5062]
                     ],
                     "diameter": 0.201
+                }
+            },
+            "tubes": {
+                "rightBrace": {
+                    "match": "Right Brace"
                 }
             }
         },
@@ -525,6 +555,11 @@
                     ],
                     "diameter": 0.201
                 }
+            },
+            "tubes": {
+                "rightBrace": {
+                    "match": "Right Brace"
+                }
             }
         },
         "Right Brace Right Upper Gusset": {
@@ -551,6 +586,11 @@
                         [11.9549, 5.5062]
                     ],
                     "diameter": 0.201
+                }
+            },
+            "tubes": {
+                "rightBrace": {
+                    "match": "Right Brace"
                 }
             }
         },

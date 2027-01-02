@@ -2033,7 +2033,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Back Gearbox Plate": {
       "shape": "plate",
@@ -4013,7 +4014,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Gearbox Standoff 1": {
       "part": "spacers/standoff",

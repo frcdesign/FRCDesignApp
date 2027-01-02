@@ -1,5 +1,12 @@
-import { acrossAt, isMatching, matchedTo, withoutMatched } from "./match.ts";
+import {
+    acrossAt,
+    aroundTubes,
+    isMatching,
+    matchedTo,
+    withoutMatched
+} from "./match.ts";
 import { type MotorFace, withMotors } from "./mounts.ts";
+import { withCorners, withWindowCorners } from "./corners.ts";
 import { acrossThread } from "./clearance.ts";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -184,7 +191,7 @@ export interface Entry {
     connectors: Model["connectors"];
     /** The file it names, if it's an assembly. */
     assembly?: Pick<SubAssembly, "name" | "path" | "file">;
-    /** How to make one whose holes match another part's, once that's placed. Until then, it has only its other connectors. */
+    /** How to make one whose holes or edge match another part, once that's placed. Until then, it has only its other connectors. */
     makeMatched?: (entry: PartEntry) => void;
 }
 
@@ -553,14 +560,7 @@ export class Loader {
         for (const [name, written] of Object.entries(file.parts)) {
             const id = folder + name;
             const { units } = file;
-            const entry =
-                "shape" in written && written.shape === "plate"
-                    ? explained(id, () =>
-                          withMotors(written, units, (motor) =>
-                              this.motorFace(id, motor)
-                          )
-                      )
-                    : written;
+            const entry = explained(id, () => this.whole(id, written, units));
             const own = ownConnectors(entry, units);
             const axis = "acts" in entry ? entry.acts?.axis : undefined;
             if (axis !== undefined && !own.has(axis)) {
@@ -608,6 +608,23 @@ export class Loader {
             }
         }
         return file;
+    }
+
+    /** An entry with what its file leaves to us: a plate's motors, and how round its corners are. */
+    private whole(id: string, written: PartEntry, units: Units): PartEntry {
+        if (!("shape" in written)) return written;
+        switch (written.shape) {
+            case "plate": {
+                const plate = withMotors(written, units, (motor) =>
+                    this.motorFace(id, motor)
+                );
+                return withCorners(plate, units);
+            }
+            case "tube":
+                return withWindowCorners(written, units);
+            default:
+                return written;
+        }
     }
 
     private model(
@@ -1381,7 +1398,20 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
         );
     };
 
-    /** Gives a part its matched holes, from where the robot starts. */
+    /** Where what something in a part matches is. */
+    const looking = (from: string, folder: string, reference: string) => {
+        if (finding.includes(from)) {
+            throw new PartsError(
+                `Parts are mounted in a circle: ${[...finding, from].join(" on ")}`
+            );
+        }
+        finding.push(from);
+        const held = heldBy(from, folder, reference);
+        finding.pop();
+        return held;
+    };
+
+    /** Gives a part its matched holes, and the tubes it goes around, from where the robot starts. */
     const match = (target: Entry) => {
         const { id, folder, entry, units, makeMatched } = target;
         if (!makeMatched || !isMatching(entry)) return;
@@ -1393,14 +1423,7 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
             place,
             (name, reference) => {
                 const hole = `${id}.${name}`;
-                if (finding.includes(hole)) {
-                    throw new PartsError(
-                        `Parts are mounted in a circle: ${[...finding, hole].join(" on ")}`
-                    );
-                }
-                finding.push(hole);
-                const held = heldBy(hole, folder, reference);
-                finding.pop();
+                const held = looking(hole, folder, reference);
                 const source = entries.get(
                     folder + reference.replace(/[#.].*$/, "")
                 )!;
@@ -1424,7 +1447,21 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
                 }));
             }
         );
-        makeMatched(matched);
+        makeMatched(
+            aroundTubes(id, matched, units, place, (name, reference) => {
+                const hole = `${id}.${name}`;
+                const held = looking(hole, folder, reference);
+                const { entry: tube, model } = entries.get(
+                    folder + reference.replace(/#\d+$/, "")
+                )!;
+                if (!("shape" in tube) || tube.shape !== "tube" || !model) {
+                    throw new PartsError(
+                        `${hole} goes around ${reference}, which isn't a tube`
+                    );
+                }
+                return { at: held[0].at, geometry: model.geometry };
+            })
+        );
     };
 
     for (const id of entries.keys()) heldOf(id);

@@ -6,6 +6,8 @@ export interface Disc {
     at: Point;
     radius: number;
     name?: string;
+    /** The box tube it's a corner of, which the edge never cuts into. */
+    tube?: string;
 }
 
 /** A straight part of the edge to bend: in by this much, or out where it's less than 0. As deep as fits, if it doesn't say. */
@@ -308,6 +310,7 @@ function isWide(
     i: number,
     wall: number
 ): boolean {
+    if (cutsTube(discs, edge[i].between)) return false;
     const ends = [discs[edge[i].from], discs[edge[i].to]];
     const span = apart(ends[0].at, ends[1].at);
     const neck = Math.max(NECK * wall, span * NECK_OF_SPAN);
@@ -320,6 +323,31 @@ function isWide(
             ({ at, radius }) => apart(at, point) < radius + neck
         );
         return isByEnd || nearestTo(others, point) >= neck;
+    });
+}
+
+/** Whether any of these points are inside the rectangle of a box tube that discs are the corners of. */
+export function cutsTube(
+    discs: readonly Disc[],
+    points: readonly Point[]
+): boolean {
+    const tubes = Map.groupBy(
+        discs.filter(({ tube }) => tube !== undefined),
+        ({ tube }) => tube
+    );
+    return [...tubes.values()].some((corners) => {
+        const [{ radius }] = corners;
+        const middles = corners.map(({ at }) => at);
+        const isWithin = ([x, y]: Point) =>
+            middles.every(([ax, ay], k) => {
+                const [bx, by] = middles[(k + 1) % middles.length];
+                return (bx - ax) * (y - ay) - (by - ay) * (x - ax) > 0;
+            });
+        return points.some(
+            (point) =>
+                isWithin(point) ||
+                nearestTo([...middles, middles[0]], point) < radius - SAME
+        );
     });
 }
 

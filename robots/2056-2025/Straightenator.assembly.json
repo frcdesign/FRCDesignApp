@@ -1927,7 +1927,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Top Plate": {
       "shape": "plate",
@@ -2899,7 +2900,8 @@
         -0.37947,
         -0.92521,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Standoff 1": {
       "part": "spacers/standoff",
@@ -4707,7 +4709,8 @@
         0.37947,
         -0.92521,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Right Standoff 1": {
       "part": "spacers/standoff",

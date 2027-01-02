@@ -2,7 +2,7 @@ import { PartsError } from "../library.ts";
 import type { PartEntry } from "./file.ts";
 import { footprint, type Point } from "./footprint.ts";
 import { layOutRibs } from "./ribs.ts";
-import { bentAround, type Disc, tightAround } from "./tight.ts";
+import { bentAround, cutsTube, type Disc, tightAround } from "./tight.ts";
 
 export type { Point };
 
@@ -31,6 +31,8 @@ export interface PlateHole {
     radius: number;
     /** What its outline leaves around it, where that's its own. */
     wall?: number;
+    /** The tube it's a corner of. */
+    tube?: string;
 }
 
 export function holesOf({ holes }: Pick<Plate, "holes">): PlateHole[] {
@@ -49,7 +51,36 @@ export function holesOf({ holes }: Pick<Plate, "holes">): PlateHole[] {
 
 const drawn = new WeakMap<object, Drawn>();
 
-/** What a plate's outline goes around: its holes, and its bosses. */
+/** A box tube's rectangle as the circles in its corners, named `rail#1` and on around. */
+function tubesOf({ tubes = {} }: Plate): PlateHole[] {
+    return Object.entries(tubes).flatMap(([name, tube]) => {
+        // One that's by name is placed as it's loaded
+        if (!("from" in tube)) return [];
+        const { from, to, across, inset = 0, corner = 0 } = tube;
+        const long = distance(from, to);
+        const wide = across / 2 - inset;
+        const radius = Math.min(corner, wide, long / 2 - inset);
+        const [x, y] = [(to[0] - from[0]) / long, (to[1] - from[1]) / long];
+        const [back, out] = [inset + radius, wide - radius];
+        return [
+            [back, out],
+            [back, -out],
+            [long - back, -out],
+            [long - back, out]
+        ].map(([along, aside], i) => ({
+            name: `${name}#${i + 1}`,
+            at: [
+                from[0] + x * along - y * aside,
+                from[1] + y * along + x * aside
+            ],
+            radius,
+            wall: 0,
+            tube: name
+        }));
+    });
+}
+
+/** What a plate's outline goes around: its holes, its bosses and its tubes. */
 function aroundOf(plate: Plate): PlateHole[] {
     // It has all of a boss under it, and little more
     const holes = holesOf({
@@ -69,12 +100,13 @@ function aroundOf(plate: Plate): PlateHole[] {
     const { wall } = plate.outline;
     const circles = holes.map(({ at, radius }) => ({ center: at, radius }));
     // An arc around a ring of screws, not a straight side from each to the next
-    return holes.map((hole) => {
+    const ringed = holes.map((hole) => {
         const { at, radius, wall: own } = hole;
         if (own !== undefined) return hole;
         const reach = ringAround(at, radius, circles, wall);
         return reach ? { ...hole, wall: reach + wall - radius } : hole;
     });
+    return [...ringed, ...tubesOf(plate)];
 }
 
 /** The circle around each hole that its outline touches, with the hole's own radius. */
@@ -82,12 +114,15 @@ export function discsOf(
     plate: Plate
 ): (Disc & { name: string; hole: number })[] {
     const wall = Array.isArray(plate.outline) ? 0 : plate.outline.wall;
-    return aroundOf(plate).map(({ name, at, radius, wall: own = wall }) => ({
-        name,
-        at,
-        hole: radius,
-        radius: radius + own
-    }));
+    return aroundOf(plate).map(
+        ({ name, at, radius, wall: own = wall, tube }) => ({
+            name,
+            at,
+            hole: radius,
+            radius: radius + own,
+            tube
+        })
+    );
 }
 
 /** A plate's outline, drawn around its holes where the file leaves it to them. */
@@ -97,6 +132,7 @@ export function outlineOf(plate: Plate): Drawn {
     const known = drawn.get(plate);
     if (known) return known;
     const { wall, links } = outline;
+    const blend = typeof plate.corner === "number" ? plate.corner : wall;
     const holes = aroundOf(plate);
     const isIn = (name: string, each: PlateHole) =>
         each.name === name || each.name.startsWith(`${name}#`);
@@ -109,7 +145,7 @@ export function outlineOf(plate: Plate): Drawn {
             const found = holes.filter((each) => isIn(name, each));
             if (found.length) return found;
             throw new PartsError(
-                `its outline links ${name}, which isn't one of its holes`
+                `its outline links ${name}, which isn't one of its holes or tubes`
             );
         });
     const reach = ({ radius, wall: own = wall }: PlateHole) => radius + own;
@@ -118,10 +154,15 @@ export function outlineOf(plate: Plate): Drawn {
     ) ?? [holes];
     if (!holes.length) {
         throw new PartsError(
-            "its outline goes around its holes, and it has none"
+            "its outline goes around its holes and tubes, and it has none"
         );
     }
-    const missed = holes.find((hole) => !groups.flat().includes(hole));
+    const linked = groups.flat();
+    // One over a tube is in its rectangle
+    const corners = linked.filter(({ tube }) => tube);
+    const missed = holes.find(
+        (hole) => !linked.includes(hole) && !cutsTube(corners, [hole.at])
+    );
     if (missed) {
         throw new PartsError(
             `no link of its outline has its hole ${missed.name}`
@@ -132,7 +173,8 @@ export function outlineOf(plate: Plate): Drawn {
             (hole): Disc => ({
                 name: hole.name,
                 at: hole.at,
-                radius: reach(hole)
+                radius: reach(hole),
+                tube: hole.tube
             })
         );
         const tight = {
@@ -151,7 +193,7 @@ export function outlineOf(plate: Plate): Drawn {
                 ? bent(group, reach)
                 : [hullOf(group.flatMap((hole) => circled(hole, reach(hole))))];
         })
-    ).map((loop) => filleted(loop, plate.corner ?? wall));
+    ).map((loop) => filleted(loop, blend));
     const outer = loops.filter((loop) => areaOf(loop) > 0);
     if (outer.length !== 1) {
         throw new PartsError(
@@ -331,11 +373,11 @@ function notched(plate: Plate): Edge {
     if (!notches.length) return whole;
     let left: Point[] | undefined = isDrawn
         ? leftward(outline)
-        : rounded(leftward(outline), plate.corner);
+        : leftwardIf(rounded(outline, plate.corner));
     const ears: Edge["ears"] = [];
     for (const notch of notches) {
         const cuts = [
-            rounded(leftward(notch.outline), notch.corner),
+            leftwardIf(rounded(notch.outline, notch.corner)),
             ...dogEarsOf(notch, outline).map((at) => {
                 const radius = notch.dogEars! / 2;
                 ears.push({ at, radius });
@@ -352,9 +394,12 @@ function notched(plate: Plate): Edge {
             if (!i) mouths.push(...cutOut.crossings);
         }
         const mouth =
-            notch.corner ??
-            plate.corner ??
-            (isDrawn ? (plate.outline as { wall: number }).wall : undefined);
+            [notch.corner, plate.corner].find(
+                (corner) => typeof corner === "number"
+            ) ??
+            (Array.isArray(plate.outline)
+                ? Math.max(0, ...((plate.corner as number[] | undefined) ?? []))
+                : plate.outline.wall);
         if (mouth && left) {
             const isMouth = (at: Point) =>
                 mouths.some((each) => distance(each, at) < SAME * 10);
@@ -378,6 +423,10 @@ function notched(plate: Plate): Edge {
 
 function leftward(loop: readonly Point[]): Point[] {
     return areaOf(loop) < 0 ? [...loop].reverse() : [...loop];
+}
+
+function leftwardIf(loop: readonly Point[] | undefined): Point[] | undefined {
+    return loop && leftward(loop);
 }
 
 /** The middles of a cutout's dog ears, each a circle through one of its corners in the plate. */
@@ -428,7 +477,7 @@ export function rounded(
             distance(at, loop[(i + 1) % loop.length]) + 1e-9
     );
     if (!fits) return undefined;
-    return loop.flatMap((at, i): Point[] => {
+    const points = loop.flatMap((at, i): Point[] => {
         const { ways, half, corner, back } = backs[i];
         const turn = Math.PI - 2 * half;
         if (turn < 1e-6 || !corner) return [at];
@@ -451,6 +500,8 @@ export function rounded(
             ];
         });
     });
+    // Where two corners use up the side between them, one's end is the next's start
+    return points.filter((at, i) => distance(at, points.at(i - 1)!) > SAME);
 }
 
 /** What's left of a loop with another cut out of it, if that's still one piece, and where their edges cross. */

@@ -110,7 +110,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Front Numbers": {
       "step": "step/Bumper Numbers.step",
@@ -235,7 +236,8 @@
         -1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Back Numbers": {
       "step": "step/Bumper Numbers.step",
@@ -360,7 +362,8 @@
         0,
         -1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Numbers": {
       "step": "step/Bumper Numbers.step",
@@ -485,7 +488,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Right Numbers": {
       "step": "step/Bumper Numbers.step",

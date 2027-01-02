@@ -2544,7 +2544,8 @@
         0,
         0,
         -1
-      ]
+      ],
+      "corner": 0
     },
     "Winch Plate": {
       "shape": "plate",
@@ -3112,7 +3113,8 @@
         -0.936,
         0,
         -0.352
-      ]
+      ],
+      "corner": 0
     },
     "Winch Standoff 1": {
       "part": "spacers/standoff",
