@@ -1667,7 +1667,51 @@
     "assemblyViewerSizesHelp": "Pick a size to highlight the parts it sets.",
     "assemblyViewerSequencesHelp": "Press play, or pick a pose to go to it.",
     "assemblyViewerGhosts": "Ghosts",
-    "assemblyViewerConnections": "Connections",
+    "assemblyViewerElectrical": "Electrical",
+    "electricalAll": "All",
+    "electricalPower": "Power",
+    "electricalMotors": "Motors",
+    "electricalControl": "Control",
+    "electricalSensors": "Sensors",
+    "electricalOther": "Other devices",
+    "electricalPaths": "Wire paths",
+    "electricalWires": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "1 wire",
+                "countPlural=other": "{formatted} wires"
+            }
+        }
+    ],
+    "electricalTies": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "1 zip tie",
+                "countPlural=other": "{formatted} zip ties"
+            }
+        }
+    ],
+    "electricalUnreached": "No path reaches {wires}",
+    "electricalDraw": "Draw a path",
+    "electricalRedraw": "Redraw",
+    "electricalDrawHelp": "Drag along a plate or tube",
+    "electricalAddPath": "Run wires along this path.",
+    "electricalMovePath": "Move {path} to this route.",
+    "electricalTagTie": "Zip tie on {part}",
+    "electricalTagPath": "Path on {part}",
+    "electricalTagNewPath": "New route for {path}",
     "connectionsPower": "Power",
     "connectionsCan": "CAN",
     "connectionsEthernet": "Ethernet",

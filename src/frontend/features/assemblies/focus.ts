@@ -12,11 +12,8 @@ import type {
 import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Moved, Playing, Tint } from "./assembly-stage";
-import {
-    connectionsOf,
-    type ConnectionsView,
-    hasConnections
-} from "./connections";
+import { hasConnections } from "./connections";
+import { electricalOf, type ElectricalView } from "./electrical";
 import {
     mechanismsOf,
     type Movement,
@@ -52,7 +49,7 @@ export interface Focus {
     middle?: ReadonlySet<string>;
     tints?: ReadonlyMap<string, Tint>;
     rigging?: RiggingView;
-    connections?: ConnectionsView;
+    electrical?: ElectricalView;
     moving?: {
         mechanisms: MovingMechanism[];
         mechanism: MovingMechanism;
@@ -73,7 +70,7 @@ export function viewsOf(scene: AssemblyScene): ViewId[] {
     if (hasRigging(scene)) views.push("rigging");
     if (scene.sizes?.length) views.push("sizes");
     if (platesOf(scene).length > 0) views.push("plates");
-    if (hasConnections(scene)) views.push("connections");
+    if (hasConnections(scene)) views.push("electrical");
     return views;
 }
 
@@ -102,9 +99,15 @@ export function focusOn(
             return focusOnMovement(scene, colorOf, picked);
         case "sequences":
             return focusOnSequence(scene, colorOf, picked);
-        case "connections": {
-            const connections = connectionsOf(scene, picked);
-            return connections && { shown: connections.shown, connections };
+        case "electrical": {
+            const electrical = electricalOf(scene, colorOf, picked);
+            return (
+                electrical && {
+                    shown: electrical.shown,
+                    tints: electrical.tints,
+                    electrical
+                }
+            );
         }
         case "sizes":
             return focusOnSize(scene, colorOf, picked);

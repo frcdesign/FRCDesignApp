@@ -25,6 +25,7 @@ import type {
 } from "../../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyScene,
+    SceneBoard,
     ScenePart,
     SceneSequence
 } from "../../../../../skill/src/assembly/scene.ts";
@@ -77,6 +78,15 @@ import { liftsIn } from "../lifts";
 import { amountsAt, eased, paceOf, partOf, uneased } from "../playback";
 import { realTimeOf } from "../real-time";
 import { connectionsOf } from "../connections";
+import {
+    extended,
+    lineOfTag,
+    meets,
+    NEW_DRAFT,
+    sideFacing,
+    tagOfDraft,
+    undone
+} from "../wire-drawing";
 import { playRigging } from "../rigging";
 import { playRunning } from "../running";
 import { DrawingEditor } from "./drawing-editor";
@@ -1872,7 +1882,7 @@ function rail(name: string): HTMLElement {
 function openView(name: string): void {
     if (
         !screen.queryByRole("button", {
-            name: /^Mechanisms|^Rigging|^Connections/
+            name: /^Mechanisms|^Rigging|^Electrical/
         })
     ) {
         fireEvent.click(rail("Views"));
@@ -1988,7 +1998,8 @@ describe("connections", () => {
             placed
         }));
         show([], undefined, { wiring, parts } as never);
-        openView("Connections");
+        openView("Electrical");
+        fireEvent.click(screen.getAllByText("Power")[0]);
         expect(screen.getByText("Channel 1, 2")).toBeDefined();
         expect(screen.getByText("12 AWG, Powerpole")).toBeDefined();
         const eye = (label: string) =>
@@ -2002,6 +2013,146 @@ describe("connections", () => {
         fireEvent.click(screen.getByText("CAN"));
         expect(screen.getByText("Not plugged in")).toBeDefined();
         expect(eye("Controller").dataset.hidden).toBeUndefined();
+    });
+
+    it("shows every device by what it's for, and the paths wires run along", () => {
+        const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
+        const ids = ["Battery", "Hub", "Controller", "Pan", "Frame"];
+        const parts = ids.map((id) => ({
+            id,
+            entry: id,
+            category: "cots",
+            model: 0,
+            placed
+        }));
+        const laid = {
+            ...wiring,
+            boards: [{ part: "Pan", top: [0, 0, 1], isUsed: true }],
+            paths: [
+                {
+                    id: "leftTrunk",
+                    part: "Pan",
+                    line: [],
+                    wires: ["One", "Two"],
+                    places: []
+                }
+            ],
+            ties: [],
+            unreached: ["Sensor Power"]
+        };
+        const comments = {
+            comments: [],
+            add: vi.fn(),
+            reply: vi.fn(),
+            pictureUrl: () => "",
+            canPropose: false
+        };
+        show([], comments, { wiring: laid, parts } as never);
+        openView("Electrical");
+        expect(screen.getByText("Control")).toBeDefined();
+        expect(screen.getByText("2 wires")).toBeDefined();
+        expect(screen.getByText("No path reaches Sensor Power")).toBeDefined();
+        const eye = (label: string) =>
+            within(row(label)).getAllByRole("button", { hidden: true }).at(-1)!;
+        expect(eye("Frame").dataset.hidden).toBe("true");
+        expect(eye("Pan").dataset.hidden).toBeUndefined();
+
+        fireEvent.click(screen.getByText("Draw a path"));
+        const done = screen.getByRole("button", { name: "Done" });
+        expect(done).toHaveProperty("disabled", true);
+        fireEvent.click(screen.getByText("Cancel"));
+        expect(screen.queryByText("Drag along a plate or tube")).toBeNull();
+    });
+
+    describe("a drawn path", () => {
+        const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
+        const board = { part: "Pan", top: [0, 0, 1], heights: [0, 0.002] };
+        const tube = { part: "Rail" };
+        const model = {
+            bounds: [
+                [0, -0.025, -0.0125],
+                [0.5, 0.025, 0.0125]
+            ]
+        };
+        const robot = {
+            units: "in",
+            models: [model],
+            parts: ["Pan", "Rail"].map((id) => ({ id, model: 0, placed })),
+            wiring: { boards: [board, tube] }
+        } as unknown as AssemblyScene;
+        const top = sideFacing(
+            board as SceneBoard,
+            model.bounds as never,
+            [0.2, 0, 0.9]
+        );
+
+        it("is a few points of what was drawn, on the side that's looked at", () => {
+            // A hand's line, out and then up, that shakes by a millimeter
+            const line = Array.from({ length: 41 }, (_, i): [number, number] =>
+                i <= 20
+                    ? [i * 0.0127, (i % 2) * 0.001]
+                    : [0.254 + (i % 2) * 0.001, (i - 20) * 0.0127]
+            );
+            const drawn = extended(NEW_DRAFT, top, line, []);
+            const tag = tagOfDraft(drawn, "in")!;
+            expect(tag).toMatchObject({
+                part: "Pan",
+                kind: "path",
+                path: {
+                    units: "in",
+                    at: [
+                        [0, 0],
+                        [10, 0],
+                        [10, 10]
+                    ]
+                }
+            });
+            expect(lineOfTag(robot, tag)![1]).toEqual([
+                expect.closeTo(0.254),
+                expect.closeTo(0),
+                expect.closeTo(0.002)
+            ]);
+            // Each stroke goes back in one
+            const more = extended(drawn, top, [[0.4, 0.3]], []);
+            expect(undone(more).points).toEqual(drawn.points);
+            expect(tagOfDraft(undone(drawn), "in")).toBeUndefined();
+        });
+
+        it("joins another path where it ends beside it", () => {
+            const other: [number, number][] = [
+                [0.2, -1],
+                [0.2, 1]
+            ];
+            const near: [number, number][] = [
+                [0, 0],
+                [0.19, 0.1]
+            ];
+            const { points } = extended(NEW_DRAFT, top, near, [other]);
+            expect(points).toEqual([
+                [0, 0],
+                [expect.closeTo(0.2), expect.closeTo(0.1)]
+            ]);
+        });
+
+        it("says which side it's on, as a file's own would", () => {
+            const under = sideFacing(
+                board as SceneBoard,
+                model.bounds as never,
+                [0, 0, -1]
+            );
+            expect(under).toMatchObject({ part: "Pan", under: true });
+            expect(under.out[2]).toBe(-1);
+            const side = sideFacing(
+                tube as SceneBoard,
+                model.bounds as never,
+                [0.3, -0.9, 0.3]
+            );
+            expect(side).toMatchObject({ face: "-y", out: [0, -1, 0] });
+            expect(meets(side, [0.1, -1, 0.01], [0, 1, 0])).toEqual([
+                expect.closeTo(0.1),
+                expect.closeTo(0.01)
+            ]);
+        });
     });
 });
 

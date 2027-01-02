@@ -1,6 +1,5 @@
 import {
     ScrollArea,
-    SegmentedControl,
     Stack,
     Text,
     Tooltip,
@@ -28,19 +27,6 @@ import styles from "./connections-diagram.module.css";
 
 /** How wide what can be clicked of a line is, in pixels. */
 const REACH = 12;
-
-function networkName(network: Network): string {
-    switch (network) {
-        case "power":
-            return m.connectionsPower();
-        case "can":
-            return m.connectionsCan();
-        case "ethernet":
-            return m.connectionsEthernet();
-        case "other":
-            return m.connectionsOther();
-    }
-}
 
 /** Mantine's name for its lines' color. Blue is what's selected everywhere else. */
 function networkColor(network: Network): string {
@@ -73,32 +59,19 @@ interface ConnectionsDiagramProps {
     view: ConnectionsView;
     /** The parts that are picked, in the drawing or here. */
     selected: ReadonlySet<string>;
-    onNetwork: (network: Network) => void;
     onPick: (parts: string[]) => void;
 }
 
 /** What's wired to what, as boxes and lines, out from what each network starts at. */
 export function ConnectionsDiagram(props: ConnectionsDiagramProps): ReactNode {
-    const { view, selected, onNetwork, onPick } = props;
-    const { networks, network, diagram } = view;
+    const { view, selected, onPick } = props;
+    const { network, diagram } = view;
     const hover = useHover();
     const isPicked = (parts: string[]) =>
         parts.some((part) => selected.has(part)) || undefined;
     const isAnyPlanned = diagram.connections.some(({ isRouted }) => !isRouted);
     return (
         <Stack gap="xs" p="sm">
-            {networks.length > 1 && (
-                <SegmentedControl
-                    fullWidth
-                    size="xs"
-                    value={network}
-                    onChange={onNetwork}
-                    data={networks.map((value) => ({
-                        value,
-                        label: networkName(value)
-                    }))}
-                />
-            )}
             {isAnyPlanned && (
                 <Text fz="sm" c={StatusColor.DIMMED}>
                     {m.connectionsPlannedHelp()}

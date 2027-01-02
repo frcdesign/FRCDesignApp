@@ -29,13 +29,15 @@ import {
 } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type {
+    CommentType,
     CommentView,
     PlacedComment,
     TaggedGeometry
 } from "../../../../../skill/src/assembly/comment.ts";
-import type {
-    Finding,
-    Report
+import {
+    type Finding,
+    labelOf,
+    type Report
 } from "../../../../../skill/src/assembly/report.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
@@ -44,7 +46,8 @@ import {
     type AssemblyDocument,
     type AssemblyScene,
     type PartCategory,
-    type SceneAssembly
+    type SceneAssembly,
+    type SceneWirePath
 } from "../../../../../skill/src/assembly/scene.ts";
 import { useKeyboardShortensPage } from "../../../lib/keyboard";
 import { useIsNarrow, useIsPhone, useIsTouchscreen } from "../../../lib/layout";
@@ -55,10 +58,18 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import type { Moved, Packs, Pin } from "../assembly-stage";
+import type { DrawingOn, Moved, Packs, Pin } from "../assembly-stage";
 import { assembliesAround, partsInside } from "../assemblies-around";
 import { type CommentStore, isGone, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
+import { sizeName } from "../size-name";
+import {
+    draftStrokes,
+    drawnLook,
+    strokesOf,
+    taggedStrokes,
+    tagOfTie
+} from "../electrical";
 import { focusOn, lookAtFocus, playFocus, tintsOf, viewsOf } from "../focus";
 import { poseIn } from "../sequences";
 import { formatMass } from "../format-mass";
@@ -73,6 +84,18 @@ import {
 } from "../instance-tree";
 import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
+import { useCommentDraft } from "../use-comment-draft";
+import {
+    extended,
+    linesOn,
+    lookToDraw,
+    NEW_DRAFT,
+    sideFacing,
+    tagOfDraft,
+    undone,
+    type WireDraft
+} from "../wire-drawing";
+import { WireDrawBar } from "./wire-draw-bar";
 import styles from "./assembly-viewer.module.css";
 import { isSameTag } from "../tag-name";
 import { keepComment, readKeptComment } from "../kept-comment";
@@ -294,6 +317,13 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         const kept = { parts: [...selected], tagged, touched };
         keepComment(about, isCommentOpen ? kept : undefined);
     }, [about, canComment, isCommentOpen, selected, tagged, touched]);
+    /** The path for wires that's being drawn. */
+    const [draft, setDraft] = useState<WireDraft>();
+    const [, setCommentText] = useCommentDraft(about, "");
+    const [, setCommentType] = useCommentDraft<CommentType>(
+        `${about} type`,
+        "auto"
+    );
     const [isMeasuring, setIsMeasuring] = useState(false);
     /** People measure from edges and faces, whatever a click picks otherwise. */
     const [measurePicks, setMeasurePicks] = useState<Picks>("geometry");
@@ -430,6 +460,45 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             tintsOf(focus, isHighlighted, (name) => colors[name][FILLED_SHADE]),
         [isHighlighted, focus, colors]
     );
+    const isDrawing = draft !== undefined;
+    const draftSide = draft?.side;
+    const drawingOn = useMemo((): DrawingOn | undefined => {
+        if (!isDrawing) return undefined;
+        const { boards = [] } = scene.wiring ?? {};
+        return {
+            parts: new Set(boards.map(({ part }) => part)),
+            side: draftSide,
+            sideOf: (id, towardEye, normal) => {
+                const board = boards.find(({ part }) => part === id);
+                const on = scene.parts.find((part) => part.id === id);
+                return (
+                    board &&
+                    on &&
+                    sideFacing(
+                        board,
+                        scene.models[on.model].bounds,
+                        towardEye,
+                        normal
+                    )
+                );
+            },
+            ...drawnLook((name) => colors[name][FILLED_SHADE])
+        };
+    }, [isDrawing, draftSide, scene, colors]);
+    const strokeTags = isCommenting || tagged.length ? tagged : activeTags;
+    const strokes = useMemo(() => {
+        const colorOf = (name: string) => colors[name][FILLED_SHADE];
+        const replaced =
+            draft?.replaces?.id ??
+            strokeTags?.find(({ kind }) => kind === "path")?.name;
+        return [
+            ...(focus?.electrical && isHighlighted
+                ? strokesOf(focus.electrical, colorOf, replaced)
+                : []),
+            ...taggedStrokes(scene, strokeTags ?? [], colorOf),
+            ...(draft ? draftStrokes(draft, colorOf) : [])
+        ];
+    }, [scene, focus, isHighlighted, strokeTags, draft, colors]);
     const shown = useMemo(
         () => ({
             pose,
@@ -439,7 +508,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             isGhosted,
             ghosts:
                 canGhost && hasGhosts ? colors.gray[FILLED_SHADE] : undefined,
-            isFixed: isMeasuring,
+            isFixed: isMeasuring || isDrawing,
+            drawingOn,
             isMeasuring,
             isTagging: isMeasuring
                 ? measurePicks === "geometry"
@@ -463,6 +533,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             hasGhosts,
             colors,
             isMeasuring,
+            isDrawing,
+            drawingOn,
             measuredParts,
             measurePicks,
             isPickingGeometry,
@@ -694,6 +766,52 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         setTouched({ part: next.part, at: next.at });
         select([...selected, next.part]);
     };
+    /** A zip tie is the only stroke that's picked. */
+    const pickStroke = (key: string) => {
+        const tie = scene.wiring?.ties?.find(({ id }) => key === `tie ${id}`);
+        if (tie) tag(tagOfTie(tie));
+        // One that's already tagged is drawn over its tie
+        else {
+            const drawn = tagged[Number(key.replace("tagged ", ""))];
+            if (drawn) tag(drawn);
+        }
+    };
+    const startDrawing = (replaces?: SceneWirePath) => {
+        pause();
+        setMeasuring(false);
+        stopCommenting();
+        select([]);
+        setActiveComment(undefined);
+        setDraft({ ...NEW_DRAFT, replaces });
+        showDrawing();
+        const on = lookToDraw(
+            scene,
+            pose,
+            canvasRef.current?.view()?.direction,
+            replaces
+        );
+        if (on) setLook({ parts: new Set([on.part]), from: on.from });
+    };
+    const finishDrawing = () => {
+        const drawn = draft && tagOfDraft(draft, units);
+        setDraft(undefined);
+        if (!drawn) return;
+        setTagged([drawn]);
+        setTouched({ part: drawn.part, at: drawn.at });
+        select([drawn.part]);
+        // Whatever was being written is kept
+        setCommentText(
+            (text) =>
+                text ||
+                (drawn.name
+                    ? m.electricalMovePath({
+                          path: sizeName(labelOf(drawn.name))
+                      })
+                    : m.electricalAddPath())
+        );
+        setCommentType("change");
+        setIsCommentOpen(true);
+    };
     const stopCommenting = () => {
         setIsCommentOpen(false);
         setIsTagging(false);
@@ -761,6 +879,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             nextPicked
         );
         setChosenView(next);
+        setDraft(undefined);
         setPickedInView(nextPicked);
         // One that plays goes on with another movement, but a view opens still
         setIsPlaying(isPlaying && next !== undefined && next === chosenView);
@@ -864,7 +983,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     };
     const showAll = () => (focus ? showView(undefined) : setHidden(NONE));
     const setMeasuring = (isOn: boolean) => {
-        if (isOn) pause();
+        if (isOn) {
+            pause();
+            setDraft(undefined);
+        }
         setIsMeasuring(isOn);
         setMeasured({ scene, pose, things: NOTHING });
     };
@@ -886,6 +1008,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         (() => {
             pause();
             setMeasuring(false);
+            setDraft(undefined);
             setIsCommentOpen(true);
             showDrawing();
         });
@@ -1156,9 +1279,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                         }}
                                         selected={selected}
                                         onNetwork={(network) =>
-                                            openView("connections", network)
+                                            openView("electrical", network)
                                         }
                                         onPick={select}
+                                        onDraw={comments && startDrawing}
                                     />
                                 </Tabs.Panel>
                             )}
@@ -1321,6 +1445,29 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                       ? tagged
                                       : activeTags
                             }
+                            strokes={strokes}
+                            onStroke={canComment ? pickStroke : undefined}
+                            onDraw={(side, points) =>
+                                setDraft(
+                                    (before) =>
+                                        before &&
+                                        extended(
+                                            before,
+                                            side,
+                                            points,
+                                            linesOn(
+                                                side,
+                                                (
+                                                    scene.wiring?.paths ?? []
+                                                ).filter(
+                                                    ({ id }) =>
+                                                        id !==
+                                                        before.replaces?.id
+                                                )
+                                            )
+                                        )
+                                )
+                            }
                             pins={wheelPins ?? pins}
                             onPin={openPin}
                             onPinMenu={(id) => openCommentMenu(commentOf(id))}
@@ -1328,8 +1475,16 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                     </ViewerMenu>
                     <div className={styles.controls}>
                         <div className={styles.dock} ref={dockRef}>
+                            {draft && (
+                                <WireDrawBar
+                                    points={draft.points.length}
+                                    onUndo={() => setDraft(undone(draft))}
+                                    onCancel={() => setDraft(undefined)}
+                                    onDone={finishDrawing}
+                                />
+                            )}
                             {/* A phone has no room for both */}
-                            {!(isPhone && isCommenting) && (
+                            {!draft && !(isPhone && isCommenting) && (
                                 <Group
                                     gap="xs"
                                     wrap="wrap"

@@ -162,6 +162,8 @@ export function findTagged(
     { kind, at, normal, radius }: Omit<TaggedGeometry, "part">,
     drawn: Drawn
 ): FoundGeometry | undefined {
+    // Drawn by the viewer, as neither is on the part itself
+    if (kind === "tie" || kind === "path") return undefined;
     if (kind === "face") return faceFrom(at, drawn, normal, SAME_WITHIN);
     if (kind === "edge") {
         const near = nearestPiece(at, drawn.edges, SAME_WITHIN);

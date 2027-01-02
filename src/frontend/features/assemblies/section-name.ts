@@ -32,7 +32,7 @@ export function sectionOf(view: ViewId | undefined): Section {
         case "mechanisms":
         case "rigging":
         case "sequences":
-        case "connections":
+        case "electrical":
         case "sizes":
             return "views";
     }
