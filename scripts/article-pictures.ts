@@ -64,6 +64,8 @@ const WIDTH = 720;
 const HEIGHT = 320;
 /** What's in front of what the example is about is see-through. */
 const FAINT_OPACITY = 0.35;
+/** Mantine's orange, as on the page. */
+const PICKED: Color = [0.99, 0.49, 0.08, 1];
 
 const root = resolve(import.meta.dirname, "..");
 const inPublic = (path: string) => join(root, "public", path);
@@ -134,12 +136,21 @@ function draw(
             );
             continue;
         }
-        addTo(whole, placed);
+        const isPicked = example.isHighlighted && shown.tints?.has(part.id);
+        addTo(whole, isPicked ? inColor(placed, PICKED) : placed);
     }
     const drawn = clear.primitives.length
         ? { ...whole, highlights: clear }
         : whole;
     return png(render(drawn, from ?? "iso", width, height, 2));
+}
+
+function inColor(mesh: PartMesh, color: Color): PartMesh {
+    return {
+        ...mesh,
+        decals: [],
+        primitives: mesh.primitives.map((each) => ({ ...each, color }))
+    };
 }
 
 function emptyMesh(): PartMesh & { decals: MeshDecal[] } {

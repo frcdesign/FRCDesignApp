@@ -1395,6 +1395,11 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                 size="compact-lg"
                                                 fz="sm"
                                                 flex="none"
+                                                leftSection={
+                                                    <EyeIcon
+                                                        size={IconSize.SMALL}
+                                                    />
+                                                }
                                                 onClick={showAll}
                                             >
                                                 {m.assemblyViewerShowAll()}

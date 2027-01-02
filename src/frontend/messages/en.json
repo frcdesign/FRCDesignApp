@@ -2289,6 +2289,7 @@
     "asterArticleRemoveComment": "Delete this.",
     "asterArticleRemoveAsked": "Added a comment to delete it",
     "asterArticleViewOnRobot": "View on robot",
+    "asterArticleReadAbout": "Read about {name}",
     "asterArticleCloseUp": "Close-up",
     "asterArticleGhost": "Ghost",
     "asterArticleRealCad": "Real CAD",

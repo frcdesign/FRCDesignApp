@@ -1856,7 +1856,7 @@ describe("articles", () => {
         );
     });
 
-    it("can hide what's around a model drawn for one, which is on no robot", () => {
+    it("can ghost what's around a model drawn for one, which is on no robot", () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const { sections, ...rest } = ARTICLES.shafts!;
         const stub = sections
@@ -1873,7 +1873,11 @@ describe("articles", () => {
             <ArticlePage topic="shafts" article={article} />,
             client()
         );
-        screen.getByLabelText("Hide tube and hubs");
+        expect(screen.getByLabelText("Real CAD")).toHaveProperty(
+            "checked",
+            true
+        );
+        screen.getByLabelText("Ghost");
         expect(screen.queryByText("View on robot")).toBeNull();
     });
 
@@ -2164,6 +2168,29 @@ describe("articles", () => {
             )
         );
         expect(screen.queryByText("Copy")).toBeNull();
+    });
+
+    it("link a whole robot to its own article, and only from others", () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const [section] = ARTICLES["arm-pivot"]!.sections;
+        const example = {
+            title: "Spectre",
+            text: "One arm does it all.",
+            model: { robot: "2910-2025" }
+        };
+        const article = articleSchema.parse({
+            ...ARTICLES["arm-pivot"]!,
+            sections: [{ ...section, ways: undefined, examples: [example] }]
+        });
+        const { rerender } = renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client()
+        );
+        expect(
+            screen.getByText("Read about Spectre").closest("a")!.href
+        ).toMatch(/\/aster\/articles\/2910-2025$/);
+        rerender(<ArticlePage topic="2910-2025" article={article} />);
+        expect(screen.queryByText("Read about Spectre")).toBeNull();
     });
 
     it("show each way with its robots, and one of what a robot holds at a time", async () => {

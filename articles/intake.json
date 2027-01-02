@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Intakes",
     "intro": "An intake picks game pieces up off the floor and hands them to the rest of the robot. The main choices are how the intake gets out to the floor, how wide to make it, which way its rollers face, and how to drive them.",
     "sections": [
@@ -281,7 +281,7 @@
         },
         {
             "id": "drive",
-            "title": "Turning it up and down",
+            "title": "Raising and lowering the intake",
             "text": [
                 "Drive both sides of a wide intake from one motor. Driven on one side only, the intake twists, and the other side lags and drops when something hits it.",
                 "The most common way is a shaft across the gearbox, with a chain up to each arm. The last, big reduction is at the arms, so the shaft carries less and can be 1/2 in hex. Both chains have to be equally tight.",

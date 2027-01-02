@@ -1,7 +1,7 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Lightening plates",
-    "intro": "Pockets take weight out of a plate where the plate isn't doing much. Most of a good plate is decided before that, by the holes and the outline. Here's how, then plates from real robots by kind.",
+    "intro": "Lightening is the art of designing and cutting pockets into plates to save weight.",
     "picture": {
         "model": {
             "robot": "2910-2025",
@@ -12,15 +12,14 @@
     "sections": [
         {
             "id": "outline",
-            "title": "Start with the outline",
+            "title": "Creating the outline",
             "text": [
-                "Place every hole first. Draw a larger circle around each, then join the outermost circles with straight lines that just touch them. That's right for about nine plates in ten.",
-                "Trim what's outside the holes before you cut pockets inside them. No weight is easier to lose."
+                "Place every hole first. Draw a larger circle around each, then join the outermost circles with straight lines that just touch them."
             ],
             "examples": [
                 {
                     "title": "A plate, step by step",
-                    "text": "This is an intake's side plate. The big holes are bearings, and the small ones are screws into spacers. The outline goes past the screw in the middle, and every rib runs to it.",
+                    "text": "This is an intake's side plate. The big holes are for bearings, and the small ones are for screws into spacers. The outline goes past the screw in the middle, and every rib runs to it.",
                     "drawing": "plate"
                 },
                 {
@@ -57,24 +56,30 @@
                     "around": []
                 },
                 {
-                    "title": "A small gearbox's plate",
+                    "title": "A small gearbox's plates",
                     "source": "FRC 2910, 2025",
-                    "text": "Two bearings and the screws around them set the whole shape.",
+                    "text": "On each plate, the bearings and the screws around them set the whole shape.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Wrist.assembly.json",
-                        "parts": ["Right Wheel Gearbox Plate"]
+                        "parts": [
+                            "Right Wheel Gearbox Plate",
+                            "Right Front Wheel Plate",
+                            "Right Gearbox Plate"
+                        ]
                     },
-                    "around": []
+                    "around": [],
+                    "from": [1, -0.5, 0.8],
+                    "isAlone": true
                 }
             ]
         },
         {
             "id": "ribs",
-            "title": "Then place the ribs",
+            "title": "Creating ribs",
             "text": [
-                "A rib is what's left between two pockets. Each should join two things that need holding, so run it from hole to hole.",
-                "Start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more."
+                "A rib is what's left between two pockets. Most ribs should run between holes.",
+                "A good rule of thumb is 3/16 in wide ribs in 1/4 in aluminum plate. Where a plate gets hit or pulls hard, use 1/4 in wide ribs or more."
             ],
             "examples": [
                 {
@@ -161,7 +166,12 @@
                         "file": "Pivot.assembly.json",
                         "parts": ["Left Outer Gearbox Plate"]
                     },
-                    "around": []
+                    "around": [],
+                    "faint": [
+                        "Pivot Kraken 1",
+                        "Pivot Kraken 2",
+                        "Pivot Kraken 3"
+                    ]
                 },
                 {
                     "title": "A plate for a row of motors",
@@ -172,7 +182,12 @@
                         "file": "Pivot.assembly.json",
                         "parts": ["Right Motor Plate"]
                     },
-                    "around": []
+                    "around": [],
+                    "faint": [
+                        "Extension Kraken 1",
+                        "Extension Kraken 2",
+                        "Extension Kraken 3"
+                    ]
                 },
                 {
                     "title": "Solid under the motor",
@@ -183,7 +198,7 @@
                         "file": "Arm Inner Stage.assembly.json",
                         "parts": ["Right Gearbox Plate"]
                     },
-                    "around": []
+                    "around": ["10t Pinion"]
                 }
             ]
         },
@@ -191,7 +206,7 @@
             "id": "tubes",
             "title": "Plates on tubes",
             "text": [
-                "A pocket with three sides holds a shape, and one with four can lean. Over a tube that doesn't matter, as the tube keeps the plate square. So run ribs straight across between the screws there, and use triangles past the end of the tube."
+                "A tube keeps the plate on it square, so ribs over a tube can run straight across between the screws. Past the end of the tube, use triangles."
             ],
             "examples": [
                 {
@@ -263,7 +278,7 @@
                     "model": {
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
-                        "parts": ["Belly Pan"]
+                        "parts": ["Belly Pan", "Electronics Plate"]
                     },
                     "around": []
                 },
@@ -281,7 +296,7 @@
                 {
                     "title": "The shooter's side plate",
                     "source": "FRC 1678, 2022",
-                    "text": "Here long ribs do that, from one shaft to the next, with long arcs across them.",
+                    "text": "Long ribs follow the ball's path around the shooter, with more ribs from them to the shafts.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Shooter.assembly.json",
@@ -297,7 +312,7 @@
             "text": [
                 "Pockets don't have to go all the way through. Leaving a thin floor in each one keeps the plate a lot stronger and stiffer than cutting it out, as the floor ties the ribs together.",
                 "The plate takes longer to machine. Most of the metal becomes chips, and the depth has to be held, so this needs a mill or a router that's good at aluminum.",
-                "Small plates are usually fine left solid, as pockets save little there. So are plastic ones, which bend a lot more with pockets."
+                "Small plates are usually fine left solid, as pockets save little there. So are plastic parts, which bend a lot more with pockets."
             ],
             "examples": [
                 {

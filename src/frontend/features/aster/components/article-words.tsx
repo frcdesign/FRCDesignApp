@@ -21,7 +21,7 @@ import {
     mentionsInTexts,
     withLabels
 } from "../article-components";
-import { pointingAt } from "../pointing";
+import { type Pointer, pointingAt } from "../pointing";
 import { useComponentPicture } from "../queries";
 import { PartModel } from "./example-model";
 import { WikiLink } from "./wiki-link";
@@ -47,10 +47,8 @@ export function SectionMentions(props: SectionMentionsProps): ReactNode {
 }
 
 /** What an example picks out, which its own words point at. */
-interface Pointing {
+interface Pointing extends Pointer {
     labels: ArticleLabel[];
-    pointed?: ArticleLabel;
-    onPoint: (label: ArticleLabel | undefined) => void;
 }
 
 const Pointed = createContext<Pointing | undefined>(undefined);
@@ -118,7 +116,7 @@ interface LabeledWordsProps {
 
 function LabeledWords(props: LabeledWordsProps): ReactNode {
     const { label, pointing, children } = props;
-    const { labels, pointed, onPoint } = pointing;
+    const { labels } = pointing;
     const { colors } = useMantineTheme();
     const color = labelColor(
         labels.indexOf(label),
@@ -128,7 +126,7 @@ function LabeledWords(props: LabeledWordsProps): ReactNode {
         <span
             className={styles.labeled}
             style={{ color }}
-            {...pointingAt(label, onPoint, pointed === label)}
+            {...pointingAt(label, pointing)}
         >
             {children}
         </span>

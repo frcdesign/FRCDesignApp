@@ -49,46 +49,109 @@
         0.5,
         19.733
       ]
+    },
+    "Cage": {
+      "assembly": "../../fields/2025/Red Cage.assembly.json",
+      "at": [
+        -21.42543,
+        -5.1,
+        3.5
+      ],
+      "zAxis": [
+        0.03839,
+        0,
+        0.99926
+      ],
+      "xAxis": [
+        0.99926,
+        0,
+        -0.03839
+      ]
+    },
+    "Chain": {
+      "shape": "cylinder",
+      "diameter": 0.6,
+      "length": 20,
+      "color": "#c3c8cf",
+      "at": [
+        -20.42159,
+        -5.1,
+        29.63073
+      ],
+      "gamePiece": true,
+      "zAxis": [
+        0.03839,
+        0,
+        0.99926
+      ],
+      "xAxis": [
+        0.99926,
+        0,
+        -0.03839
+      ]
     }
   },
   "startingPose": "Starting",
   "poses": {
+    "start": {
+      "Cage": false,
+      "Chain": false
+    },
     "Starting": {
       "Intake/Intake Arm": -136,
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 1,
       "Elevator/Gripper Arm": -81,
-      "Climber/Climber Arm": 97
+      "Climber/Climber Arm": 97,
+      "Cage": false,
+      "Chain": false
     },
     "Ground Intake": {
       "Intake/Intake Arm": 0,
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 5,
       "Elevator/Gripper Arm": -81,
-      "Climber/Climber Arm": 97
+      "Climber/Climber Arm": 97,
+      "Cage": false,
+      "Chain": false
     },
     "Handoff": {
       "Intake/Intake Arm": 0,
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 0,
       "Elevator/Gripper Arm": -81,
-      "Climber/Climber Arm": 97
+      "Climber/Climber Arm": 97,
+      "Cage": false,
+      "Chain": false
     },
     "Scoring L4": {
       "Intake/Intake Arm": -136,
       "Elevator/Elevator Stage": 24,
       "Elevator/Elevator Carriage": 18,
       "Elevator/Gripper Arm": 35,
-      "Climber/Climber Arm": 97
+      "Climber/Climber Arm": 97,
+      "Cage": false,
+      "Chain": false
     },
     "Scoring Net": {
       "Intake/Intake Arm": -136,
       "Elevator/Elevator Stage": 29.63,
       "Elevator/Elevator Carriage": 20.87,
       "Elevator/Gripper Arm": 70,
-      "Climber/Climber Arm": 97
+      "Climber/Climber Arm": 97,
+      "Cage": false,
+      "Chain": false
     },
     "Climber Out": {
+      "Intake/Intake Arm": 0,
+      "Elevator/Elevator Stage": 0,
+      "Elevator/Elevator Carriage": 0,
+      "Elevator/Gripper Arm": -81,
+      "Climber/Climber Arm": 0,
+      "Cage": false,
+      "Chain": false
+    },
+    "Catching The Cage": {
       "Intake/Intake Arm": 0,
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 0,
@@ -100,7 +163,9 @@
       "Elevator/Elevator Stage": 0,
       "Elevator/Elevator Carriage": 0,
       "Elevator/Gripper Arm": -81,
-      "Climber/Climber Arm": 142
+      "Climber/Climber Arm": 142,
+      "Cage": false,
+      "Chain": false
     }
   }
 }

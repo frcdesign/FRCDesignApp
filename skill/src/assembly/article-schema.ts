@@ -47,6 +47,7 @@ const example = z
             .optional(),
         around,
         faint,
+        isAlone: z.boolean().optional(),
         held: heldOnes,
         moves: line.optional(),
         from,
@@ -99,7 +100,14 @@ export const articleSchema: z.ZodType<Article> = z
         title: line,
         intro: words,
         picture: z
-            .strictObject({ model, around, faint, held: heldOnes, from })
+            .strictObject({
+                model,
+                around,
+                faint,
+                held: heldOnes,
+                from,
+                isHighlighted: z.boolean().optional()
+            })
             .optional(),
         sections: some(section),
         links

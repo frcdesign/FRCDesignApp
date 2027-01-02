@@ -111,6 +111,8 @@ export interface ArticleExample {
     around?: string[];
     /** What's drawn with them see-through, such as a plate in front of them. */
     faint?: string[];
+    /** Whether the rest of its mechanism is see-through too. It's drawn as it is without, where it's not in the way. */
+    isAlone?: boolean;
     /** What its parts are for, such as a battery, which can be hidden to see them alone. Several are drawn one at a time, such as game pieces. */
     held?: ArticleHeld | ArticleHeld[];
     /** The one movement it plays, by its id, or `all`. It holds still without, as most should. */
@@ -126,6 +128,8 @@ export type ArticlePicture = Pick<
     "around" | "faint" | "held" | "from"
 > & {
     model: NonNullable<ArticleExample["model"]>;
+    /** Whether its parts are picked out in color, as on the page. */
+    isHighlighted?: boolean;
 };
 
 export interface ArticleLabel {

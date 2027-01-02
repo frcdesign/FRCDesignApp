@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Motors and gear ratios",
     "intro": "A motor on its own spins very fast and pushes very weakly. Gears trade some of that speed for strength, and the gear ratio says how much. Picking one is the first decision in almost every mechanism.",
     "picture": {
@@ -393,7 +393,7 @@
         },
         {
             "id": "next",
-            "title": "Building it",
+            "title": "Building the gearbox",
             "text": [
                 "Once you have a ratio, split it into steps and choose the gears. [Designing a gearbox](/aster/articles/gearbox) covers that, how far apart gears go, and using more than one motor. [Belts and chain](/aster/articles/belts-and-chain) covers the other ways to get there."
             ]

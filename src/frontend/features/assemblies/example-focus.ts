@@ -52,6 +52,8 @@ export interface ExampleParts {
     around?: string[];
     /** What's drawn see-through, as it would hide them. */
     faint?: string[];
+    /** As in `ArticleExample`. */
+    isAlone?: boolean;
     /** What they're for, which is drawn too, and fitted with them. */
     held?: string[];
     view?: ViewId;
@@ -89,6 +91,40 @@ export function showRest(
             tints: new Map([...tints, ...faint])
         },
         legend: isHighlighted ? legend : []
+    };
+}
+
+/** What an example's parts are for, drawn as the rest of a robot is. */
+export function showHeld(
+    { parts }: AssemblyScene,
+    focus: ExampleFocus,
+    held: string[],
+    as: RestShown,
+    colorOf: (name: string) => string
+): ExampleFocus {
+    if (as === "real") return focus;
+    const { shown } = focus;
+    const ids = partsOf(parts, held).map(({ id }) => id);
+    if (as === "hidden") {
+        return {
+            ...focus,
+            shown: { ...shown, hidden: new Set([...shown.hidden, ...ids]) }
+        };
+    }
+    const faint: Tint = {
+        color: colorOf(REST_COLOR),
+        isFaint: true,
+        opacity: REST_OPACITY
+    };
+    return {
+        ...focus,
+        shown: {
+            ...shown,
+            tints: new Map([
+                ...(shown.tints ?? []),
+                ...ids.map((id): [string, Tint] => [id, faint])
+            ])
+        }
     };
 }
 
@@ -133,7 +169,8 @@ export function focusOnExample(
     const focus = focusOnParts(scene, example, colorOf);
     const from = example.from ?? focus.from;
     const { shown, around } = focus;
-    if (!example.isOnRobot || !example.parts?.length || example.view) {
+    const hasNear = example.isOnRobot && !example.isAlone;
+    if (!hasNear || !example.parts?.length || example.view) {
         return { ...focus, from };
     }
     const picked = partsOf(scene.parts, example.parts).map(({ id }) => id);

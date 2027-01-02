@@ -87,6 +87,12 @@
             "color": "#35b79a",
             "at": [13.46, -23.313, 52.0],
             "gamePiece": true
+        },
+        "Algae 6": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [26.92, 0.0, 36.15],
+            "gamePiece": true
         }
     }
 }

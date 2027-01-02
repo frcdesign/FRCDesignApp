@@ -86,7 +86,7 @@ export function picturedIn({
 
 /** The same for examples that look the same. */
 export function pictureKey(example: ArticlePicture): string {
-    const { model, around, faint, from } = example;
+    const { model, around, faint, from, isHighlighted } = example;
     const { robot, file, parts, view, pose } = model;
     return JSON.stringify([
         robot,
@@ -97,7 +97,8 @@ export function pictureKey(example: ArticlePicture): string {
         around,
         faint,
         from,
-        heldIn(example)[0]?.parts
+        heldIn(example)[0]?.parts,
+        isHighlighted
     ]);
 }
 
