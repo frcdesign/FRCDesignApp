@@ -332,12 +332,93 @@
                     "from": [1, -0.7, 0.6]
                 }
             ]
+        },
+        {
+            "id": "cutting",
+            "title": "Cutting plates on a router",
+            "text": [
+                "A router cuts all of a plate from one side, in one go, so the holes line up with each other.",
+                "A round cutter leaves round inside corners. A 1/4 in one leaves at least a 1/8 in radius, so draw a little more than that, and the cutter won't have to stop in the corner. Make no slot or hole smaller than the cutter. Smaller ones have to be drilled.",
+                "Round any edge that game pieces touch. FRC 2910 [rounded theirs with a file](https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310) after game pieces caught on the intake's plates. Without a router, a company can cut plates and mail them to you, which takes days each time you change one."
+            ],
+            "examples": [
+                {
+                    "title": "Two plates cut to match",
+                    "source": "FRC 1678, 2023",
+                    "text": "Flat, with holes that all have to line up. Standoffs hold the plates apart.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm Inner Stage.assembly.json",
+                        "parts": ["Left Gearbox Plate", "Right Gearbox Plate"]
+                    },
+                    "around": [
+                        "Gearbox Standoff",
+                        "Wrist Motor",
+                        "72t Gear",
+                        "72t Gear 2",
+                        "20t Gear",
+                        "10t Pinion",
+                        "24t Sprocket",
+                        "Gear Shaft",
+                        "Gear Shaft 2"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "repeat",
+            "title": "Using the same plate twice",
+            "text": [
+                "Make the left and right plates the same, turned over, rather than mirrored. Use one plate in more places too, even if some of the holes go unused. The second is far quicker to make, and one spare covers them all. That goes for tubes, shafts and blocks as well."
+            ],
+            "examples": [
+                {
+                    "title": "One gusset, four places",
+                    "source": "FRC 1678, 2023",
+                    "text": "The tube across the drivetrain is held at each end by a plate above and one below. All four are the same part.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": [
+                            "Upper Left Cross Tube Gusset",
+                            "Upper Right Cross Tube Gusset",
+                            "Lower Left Cross Tube Gusset",
+                            "Lower Right Cross Tube Gusset"
+                        ]
+                    },
+                    "around": ["Cross Tube", "Left Rail", "Right Rail"]
+                },
+                {
+                    "title": "The same foot on both sides",
+                    "source": "FRC 2910, 2025",
+                    "text": "Four identical plates hold the feet of the tower's rear tubes, two on each side.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Left Rear Foot Plate 1",
+                            "Left Rear Foot Plate 2",
+                            "Right Rear Foot Plate 1",
+                            "Right Rear Foot Plate 2"
+                        ]
+                    },
+                    "around": ["Left Rear Tower Tube", "Right Rear Tower Tube"]
+                }
+            ]
         }
     ],
     "links": [
         {
             "title": "Robot Concepts: Plate",
             "url": "https://robothandbook.dev/design/plate/plate.html"
+        },
+        {
+            "title": "Hubs: How to design parts for CNC machining",
+            "url": "https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/"
+        },
+        {
+            "title": "SendCutSend: Tolerances and cut features",
+            "url": "https://sendcutsend.com/blog/basic-tolerances-and-cut-feature-relationships/"
         }
     ]
 }

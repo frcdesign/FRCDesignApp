@@ -1,6 +1,6 @@
 import { Container } from "@mantine/core";
 import { LockIcon } from "@phosphor-icons/react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import {
@@ -14,8 +14,16 @@ import { AppError } from "../../../lib/errors";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 
+/** Where most of an article that's gone went, as links to it are still around. */
+const MOVED: Record<string, string> = { manufacturing: "plates" };
+
 /** Checks link to a section here, so neither its name nor its article's ever changes. */
 export const Route = createFileRoute("/aster/articles/$topic")({
+    beforeLoad: ({ params }) => {
+        const topic = MOVED[params.topic];
+        if (topic)
+            throw redirect({ to: "/aster/articles/$topic", params: { topic } });
+    },
     component: OneArticle
 });
 

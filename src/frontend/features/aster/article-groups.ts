@@ -52,7 +52,6 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     frames: "structure",
     organizing: "structure",
     plates: "structure",
-    manufacturing: "making",
     prints: "making",
     "shaft-retention": "power",
     "tube-joints": "structure",

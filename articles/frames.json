@@ -1,5 +1,5 @@
 {
-    "version": 8,
+    "version": 9,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "picture": {
@@ -197,6 +197,61 @@
                             },
                             "around": ["Thin Tube", "Thick Tube", "Small Tube"],
                             "from": [1, -0.45, 0.45]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "holes",
+            "title": "Holes in tube",
+            "text": [
+                "Cut tubes that have to match together, in one setup against one stop."
+            ],
+            "ways": [
+                {
+                    "title": "Prepunched tube",
+                    "text": "Cut the tube to length, and every hole is there. This suits most of a robot, as long as the holes can go where the pattern puts them.",
+                    "examples": [
+                        {
+                            "title": "Holes every half inch",
+                            "text": "They're on every side already, so there's only a length to cut.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Prepunched Tube.assembly.json"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Plain tube, cut on a router or mill",
+                    "text": "Holes can go anywhere, such as for a bearing. The tube needs a fixture, and has to be turned for each side.",
+                    "examples": [
+                        {
+                            "title": "A bearing right in the tube",
+                            "text": "The large hole is off the usual pattern, and too big for a drill.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Tube With A Bearing.assembly.json"
+                            },
+                            "from": [0.6, 1, 0.5]
+                        }
+                    ]
+                },
+                {
+                    "title": "Plain tube, drilled through a guide",
+                    "text": "For a few holes, without a machine. Print the guide, or make one.",
+                    "examples": [
+                        {
+                            "title": "A printed drill guide",
+                            "text": "The guide sits against the tube, and keeps the drill in the right place.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Drill Guide.assembly.json",
+                                "parts": ["Drill Guide"]
+                            },
+                            "around": ["Drilled Tube"],
+                            "from": [0.6, -1, 0.5]
                         }
                     ]
                 }

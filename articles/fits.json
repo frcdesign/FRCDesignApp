@@ -1,5 +1,5 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "Making parts fit",
     "intro": "No part comes out exactly the size you drew. Most of the time the exact size doesn't matter. The skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
@@ -41,7 +41,8 @@
             "text": [
                 "A bearing should push in by hand or with a light tap. Too loose, and the bearing wobbles and wears the hole. Too tight, and the bearing is squeezed and drags.",
                 "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time. FRC 2485 [cuts bearing holes about a thousandth over](https://www.chiefdelphi.com/uploads/short-url/mmcLK2J9cJKjAQKPJp6MQleA3A7.pdf) on purpose, and gives each two finishing passes.",
-                "In a print, make the hole a little small and then ream it. A reamer looks like a drill with straight edges. It shaves a hole that's already there out to one exact size, and leaves the hole round and smooth."
+                "In a print, make the hole a little small and then ream it. A reamer looks like a drill with straight edges. It shaves a hole that's already there out to one exact size, and leaves the hole round and smooth.",
+                "The bearings at both ends of a shaft have to line up. Where one part holds both, cut the two holes without taking the part out of the machine in between."
             ],
             "examples": [
                 {
@@ -79,6 +80,36 @@
                         "parts": [
                             "Arm/Front Pivot Plate",
                             "Arm/Back Pivot Plate"
+                        ]
+                    }
+                },
+                {
+                    "title": "A milled bearing block",
+                    "source": "FRC 2910, 2025",
+                    "text": "The arm's rear bearing blocks were the hardest parts on the robot to make, as each has to be clamped so many ways. Any 3-axis mill and a plain vise can still make them.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm Inner Stage.assembly.json",
+                        "parts": ["Rear Bearing Block"]
+                    },
+                    "around": ["Inner Tube"],
+                    "held": {
+                        "name": "bearings and shims",
+                        "parts": [
+                            "Bearing 3",
+                            "Bearing 4",
+                            "Bearing 5",
+                            "Bearing 6",
+                            "Bearing 7",
+                            "Bearing 8",
+                            "Shim 1",
+                            "Shim 2",
+                            "Shim 3",
+                            "Shim 4",
+                            "Shim 5",
+                            "Shim 6",
+                            "Shim 7",
+                            "Shim 8"
                         ]
                     }
                 }
@@ -197,7 +228,8 @@
             "id": "adjust",
             "title": "Parts that adjust",
             "text": [
-                "Where you can't be sure of a size, make it adjustable. That's quicker than being right the first time."
+                "Where you can't be sure of a size, make it adjustable. That's quicker than being right the first time.",
+                "If you aren't sure that a part fits, cut it from wood or cardboard first and try that on the robot."
             ],
             "ways": [
                 {
