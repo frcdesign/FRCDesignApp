@@ -1,6 +1,7 @@
 import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import {
     BookOpenIcon,
+    BooksIcon,
     CaretLeftIcon,
     CaretRightIcon,
     InfoIcon,
@@ -50,7 +51,7 @@ import { useDesignQuery } from "../queries";
 import { AsterBrand } from "./aster-brand";
 import { WorkspaceMenu } from "./workspace-menu";
 
-/** The brand, then the robot that's open, and the robot's sharing for whoever can change it. */
+/** The brand, then the robot that's open, its sharing for whoever can change it, and the wiki. */
 export function AsterNavbar(): ReactNode {
     const { designId, topic } = useParams({ strict: false });
     const isNarrow = useIsNarrow();
@@ -69,10 +70,26 @@ export function AsterNavbar(): ReactNode {
                     : { className: navbarStyles.end })}
             >
                 {designId && <RobotButtons designId={designId} />}
+                <WikiButton />
                 <AiButton designId={designId ?? (topic && ARTICLES_ID)} />
                 {designId ? <SettingsControls /> : <FittedSettingsControls />}
             </Group>
         </NavbarRow>
+    );
+}
+
+function WikiButton(): ReactNode {
+    const isOpen = useLocation().pathname.startsWith(ARTICLES_URL);
+    return (
+        <Button
+            my="auto"
+            size="compact-sm"
+            variant={isOpen ? "light" : "default"}
+            leftSection={<BooksIcon />}
+            renderRoot={(others) => <Link to={ARTICLES_URL} {...others} />}
+        >
+            {m.asterArticles()}
+        </Button>
     );
 }
 
@@ -249,7 +266,13 @@ function RobotMenu(props: RobotProps): ReactNode {
     const needsIdentity = useNeedsIdentity();
     const signIn = useSignIn();
     const aiStatus = useAiStatus(designId);
+    const navigate = useNavigate();
     const appActions: NavbarAction[] = [
+        {
+            label: m.asterArticles(),
+            icon: BooksIcon,
+            onClick: () => void navigate({ to: ARTICLES_URL })
+        },
         ...(aiStatus
             ? [
                   {
