@@ -1,14 +1,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
-import { changed, nameOf } from "./fix.ts";
+import { changed } from "./fix.ts";
 import {
     type Assembly,
     type Loader,
     type Part,
     withoutPieces
 } from "./load.ts";
-import type { Finding } from "./report.ts";
+import { nameOf, type Finding } from "./report.ts";
 import { behind, type Size } from "./sizes.ts";
 import { millimeters } from "./sold-length.ts";
 import { length } from "./world.ts";
@@ -102,6 +102,21 @@ function newLengths(before: Assembly, after: Assembly): string[] {
     return [...new Set(changes)];
 }
 
+/** A file's text with one of its sizes changed. */
+export function resized(
+    text: string,
+    name: string,
+    to: number | string
+): string {
+    const { sizes } = JSON.parse(text) as { sizes?: Record<string, unknown> };
+    if (!sizes || !Object.hasOwn(sizes, name)) {
+        throw new PartsError(`There's no size ${name} in that file`);
+    }
+    const isPlain = typeof sizes[name] !== "object";
+    const at = ["sizes", name, ...(isPlain ? [] : ["is"])];
+    return changed(text, [{ at, to }]);
+}
+
 /** Changes a size where it's written, given as `height=42`, and says what's wrong since that wasn't before. */
 export function setSize(loader: Loader, path: string, asked: string) {
     const [, name, text] = /^\s*(\w+)\s*=\s*(=?[^=]+)$/.exec(asked) ?? [];
@@ -133,13 +148,8 @@ export function setSize(loader: Loader, path: string, asked: string) {
     };
     const known = new Set(problemsIn(assembly).map(nameOf));
     const original = readFileSync(size.path, "utf8");
-    const { sizes } = JSON.parse(original) as {
-        sizes: Record<string, unknown>;
-    };
-    const isPlain = typeof sizes[name] !== "object";
-    const at = ["sizes", name, ...(isPlain ? [] : ["is"])];
     try {
-        writeFileSync(size.path, changed(original, [{ at, to }]));
+        writeFileSync(size.path, resized(original, name, to));
         const after = loader.load(path);
         const now = sizesIn(after).find(
             (use) => keyOf(use.size) === keyOf(size)

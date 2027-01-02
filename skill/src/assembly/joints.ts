@@ -4,11 +4,11 @@ import { type PartLibrary, PartsError } from "../library.ts";
 import { check } from "./checks.ts";
 import { acrossThread } from "./clearance.ts";
 import type { PartEntry, Units } from "./file.ts";
-import { changed, nameOf } from "./fix.ts";
+import { changed } from "./fix.ts";
 import { add, dot, norm, scale, sub, within } from "./frames.ts";
 import { inNutsPlace } from "./hardware.ts";
 import { type Assembly, connectorOf, type Loader } from "./load.ts";
-import { type Finding, labelOf } from "./report.ts";
+import { type Finding, labelOf, nameOf } from "./report.ts";
 import {
     follow,
     intoThreads,

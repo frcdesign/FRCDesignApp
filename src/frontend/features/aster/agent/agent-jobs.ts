@@ -161,9 +161,14 @@ async function answerTo(
     }
 }
 
-async function readBase(
+export async function readBase(
     designId: string,
-    { base, kind }: Extract<JobRequest, { base: number }>
+    {
+        base,
+        kind
+    }: Pick<Extract<JobRequest, { base: number }>, "base"> & {
+        kind: WorkRequest["request"]["kind"];
+    }
 ): Promise<BaseVersion> {
     if (base === 0) return { files: {}, documents: [] };
     const path = `/designs/${encodeURIComponent(designId)}`;
@@ -234,10 +239,12 @@ function workerFor(purpose: Purpose): KeptWorker {
 /** One at a time across the robots that were open in this tab. */
 const inWorkerTurn = takeTurns(1);
 
-function inWorker(request: WorkRequest): Promise<WorkReply> {
+export function inWorker(request: WorkRequest): Promise<WorkReply> {
     return inWorkerTurn(async () => {
         const using = workerFor(
-            request.request.kind === "publish" ? "draw" : "measure"
+            ["publish", "resize"].includes(request.request.kind)
+                ? "draw"
+                : "measure"
         );
         const { worker } = using;
         try {

@@ -12,7 +12,7 @@ import { findPart, type PartLibrary, PartsError } from "../library.ts";
 import { options } from "../options.ts";
 import { check } from "./checks.ts";
 import type { Assembly, Loader } from "./load.ts";
-import type { Change, Finding, Report } from "./report.ts";
+import { type Change, type Finding, nameOf, type Report } from "./report.ts";
 import { millimeters } from "./sold-length.ts";
 import { formulasIn } from "./sizes.ts";
 
@@ -129,14 +129,6 @@ function checked(loader: Loader, path: string): Report | undefined {
         if (error instanceof PartsError) return undefined;
         throw error;
     }
-}
-
-export function nameOf({ check, parts, pose, inFile }: Finding): string {
-    // Those have no parts to tell them apart by
-    const own = check === "accept" ? inFile : undefined;
-    // Fixing some of an entry's copies leaves the rest named apart
-    const entries = parts.map((id) => id.replace(/#\d+$/, ""));
-    return JSON.stringify([check, entries, pose, own]);
 }
 
 function told({ path, at, to, finding }: Edit): Fixed {

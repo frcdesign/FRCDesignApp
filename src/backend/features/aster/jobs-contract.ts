@@ -17,7 +17,7 @@ interface TextEdit {
 }
 
 /** Changes to one version's files. */
-interface ChangedFiles {
+export interface ChangedFiles {
     /** The version they were made to, or 0 for a robot with none. */
     base: number;
     /** In the order they were made. */

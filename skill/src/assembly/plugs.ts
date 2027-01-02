@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { findPart, type PartLibrary, PartsError, rowsOf } from "../library.ts";
 import { check } from "./checks.ts";
 import type { PartEntry } from "./file.ts";
-import { changed, nameOf } from "./fix.ts";
+import { changed } from "./fix.ts";
 import {
     add,
     dot,
@@ -18,7 +18,7 @@ import { joints } from "./joints.ts";
 import { type Loader, type Model, withoutPieces } from "./load.ts";
 import { holds } from "./overlap.ts";
 import { tidy } from "./shaft-layout.ts";
-import type { Finding } from "./report.ts";
+import { nameOf, type Finding } from "./report.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     length,
