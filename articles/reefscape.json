@@ -1,7 +1,7 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Reefscape, the 2025 game",
-    "intro": "In 2025, robots put white pipes called coral on the branches of a reef, pulled big rubber balls called algae out of the way, and hung from a cage at the end. This is the game, the robots here that played it, and how each one solved the hard parts.",
+    "intro": "In 2025, robots put white pipes called coral on the branches of a reef, pulled big rubber balls called algae out of the way, and hung from a cage at the end.",
     "picture": {
         "model": {
             "robot": "reefscape-lessons",
@@ -25,9 +25,9 @@
             "id": "match",
             "title": "A match",
             "text": [
-                "Two alliances of three robots play for two and a half minutes. Robots drive themselves for the first 15 seconds, then drivers take over. Each alliance has a reef of its own to fill, and a place to climb in the middle of the field.",
-                "A robot can hold only one coral and one algae at a time. So nearly every coral is a trip of its own, and the robots that scored most were the ones that lost the least time at each end of it.",
-                "In qualification matches, the alliance also earns ranking points for scoring during the first 15 seconds, for filling every level of the reef, and for climbing. A robot that only scores on the highest level can't earn the reef's alone."
+                "Reefscape was a game of half field cycles. An alliance's coral stations and reef are at the same end of the field, so robots don't cross the field to score, as they do in a game of full field cycles.",
+                "A robot can hold one coral and one algae at a time. Coral is where most of the points are and there are few algae, so most teams focused on coral. Algae mattered mainly at higher levels of play.",
+                "One ranking point takes coral on every level of the reef, so a robot that only scores on the highest level can't earn it alone."
             ]
         },
         {
@@ -37,12 +37,12 @@
                 "The reef has six sides. Each side has two posts, and each post has a branch at three heights. Under them, a trough runs all the way around.",
                 "The trough is level 1, or L1, and a coral only has to land in it. On L2, L3 and L4 the coral goes over the end of a branch, and each branch holds one.",
                 "L2 and L3 slope up and out, so the coral has to come in tilted to match. L4 points straight up, so the coral has to come down over the top. That difference in angle shaped the robots as much as the height did.",
-                "A coral is worth 2 points on L1, 3 on L2, 4 on L3 and 5 on L4. During the first 15 seconds they're worth 3, 4, 6 and 7."
+                "A coral is worth 2 points on L1, 3 on L2, 4 on L3 and 5 on L4. Coral scored in autonomous is worth 3, 4, 6 and 7, and not double as it is in most games."
             ],
             "examples": [
                 {
                     "title": "Coral on every level",
-                    "text": "The coral on L2 and L3 slide down a slope until they meet the post. The one on L4 stands on its end.",
+                    "text": "The coral on L2 and L3 slide down a slope until they meet the post. The one on L4 stands on its end. This side's algae is already gone, as it would be in the way.",
                     "model": {
                         "robot": "reefscape-lessons",
                         "file": "Reef With Pieces.assembly.json",
@@ -110,7 +110,7 @@
             "id": "algae",
             "title": "Algae",
             "text": [
-                "Each side of the reef starts with one algae, resting on a pair of branches. Half sit low and half sit high. An algae blocks the branches around it, and a coral touching one doesn't count.",
+                "Six algae start on the reef, one on each side, resting on a pair of branches. Half sit low and half sit high. An algae blocks the branches around it, and a coral touching one doesn't count.",
                 "So taking algae out matters even to an alliance that never scores one. Each is then worth 6 points in the processor, a low opening in the side of the field, or 4 in the net, above the barge.",
                 "The processor pays more, but the algae goes to a person on the other alliance, who can throw it into their own net for 4."
             ],
@@ -126,13 +126,14 @@
                             "Algae 2",
                             "Algae 3",
                             "Algae 4",
-                            "Algae 5"
+                            "Algae 5",
+                            "Algae 6"
                         ]
                     },
                     "labels": [
                         {
                             "name": "Low",
-                            "parts": ["Algae 2", "Algae 4"]
+                            "parts": ["Algae 2", "Algae 4", "Algae 6"]
                         },
                         {
                             "name": "High",
@@ -218,85 +219,6 @@
             ]
         },
         {
-            "id": "robots",
-            "title": "The robots",
-            "text": [
-                "Three of these played in 2025. The other two are examples made for learning from, and go from a simple way to play to a fuller one."
-            ],
-            "ways": [
-                {
-                    "title": "Spectre, FRC 2910",
-                    "text": "One arm picks up coral and algae, scores both everywhere, and climbs. FRC 2910 won the Championship with this robot. [Read about Spectre](/aster/articles/2910-2025).",
-                    "examples": [
-                        {
-                            "title": "Spectre, reaching high",
-                            "text": "The arm is all the way out here. Folded down, hardly anything sticks up above the arm's pivot.",
-                            "model": {
-                                "robot": "2910-2025",
-                                "pose": "Scoring High"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "title": "SubZero, FRC 1778",
-                    "text": "An intake takes coral off the floor and hands it to an arm on an elevator. SubZero doesn't climb, and reached the finals of the Pacific Northwest championship. [Read about SubZero](/aster/articles/chill-out-2025).",
-                    "examples": [
-                        {
-                            "title": "SubZero, reaching high",
-                            "text": "The arm swings to either side of the elevator, so the robot can score from both.",
-                            "model": {
-                                "robot": "chill-out-2025",
-                                "pose": "Reaching High"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "title": "Lightning, FRC 2056",
-                    "text": "Coral comes in at the front, passes under the elevator and goes out of the back. The climber is an arm of its own. [Read about Lightning](/aster/articles/2056-2025).",
-                    "examples": [
-                        {
-                            "title": "Lightning, scoring high",
-                            "text": "The elevator picks the height, and a gripper on a short arm sets the angle.",
-                            "model": {
-                                "robot": "2056-2025",
-                                "pose": "Scoring L4"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "title": "Simple coral robot",
-                    "text": "Catches coral at the station and scores on L2, L3 and L4. Only the elevator moves, which makes this a good first robot to study.",
-                    "examples": [
-                        {
-                            "title": "Simple coral robot, loaded",
-                            "text": "One slope runs from the station side to the reef side, through the middle of the elevator.",
-                            "model": {
-                                "robot": "coral-robot",
-                                "pose": "Loaded"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "title": "Reefscape robot",
-                    "text": "An intake on the floor hands coral to an arm on an elevator, which scores at every level. The layout is close to SubZero's.",
-                    "examples": [
-                        {
-                            "title": "Reefscape robot, handing off",
-                            "text": "The arm hangs down and takes the coral from the folded intake.",
-                            "model": {
-                                "robot": "reefscape",
-                                "pose": "Handoff"
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "id": "pickup",
             "title": "Picking coral up",
             "text": [
@@ -305,9 +227,7 @@
             "ways": [
                 {
                     "title": "Catch coral at the station",
-                    "text": "A wide funnel catches the coral, and a slope carries it to the outtake.",
-                    "goodFor": "No intake to design, and nothing outside the bumpers to break",
-                    "costs": "Every coral is a full trip to the corner, and dropped ones are lost",
+                    "text": "A wide funnel catches the coral, and a slope carries it to the outtake. There's no intake to design, but every coral is a full trip to the corner.",
                     "examples": [
                         {
                             "title": "Straight through the robot",
@@ -322,9 +242,7 @@
                 },
                 {
                     "title": "Floor intake, then a handoff",
-                    "text": "A wide intake by the floor picks up and straightens the coral, then folds up to where an arm can take it.",
-                    "goodFor": "The intake can be as wide as the robot, and can go back for the next coral while the arm scores",
-                    "costs": "The intake and arm have to line up every time",
+                    "text": "A wide intake by the floor picks up and straightens the coral, then folds up to where an arm can take it. The intake can go back for the next coral while the arm scores.",
                     "examples": [
                         {
                             "title": "The handoff",
@@ -339,9 +257,7 @@
                 },
                 {
                     "title": "The scoring arm goes to the floor",
-                    "text": "The same rollers pick the coral up and let it go on the reef.",
-                    "goodFor": "One set of rollers, and no handoff to get wrong",
-                    "costs": "The whole arm has to travel from the floor to the reef for every coral. The intake also has to be light",
+                    "text": "The same rollers pick the coral up and let it go on the reef. There's no handoff to get wrong, but the whole arm travels from the floor to the reef for every coral.",
                     "examples": [
                         {
                             "title": "The arm at the floor",
@@ -366,9 +282,7 @@
             "ways": [
                 {
                     "title": "An elevator, and one fixed angle",
-                    "text": "The outtake is fixed at the slope of L2 and L3. On L4, the coral tips over the end of the branch and drops on.",
-                    "goodFor": "Only the elevator moves",
-                    "costs": "L4 depends on how the coral falls, and the robot can't score on L1 as neatly",
+                    "text": "The outtake is fixed at the slope of L2 and L3, so only the elevator moves. On L4, the coral tips over the end of the branch and drops on.",
                     "examples": [
                         {
                             "title": "Scoring on L4 from an elevator",
@@ -384,8 +298,6 @@
                 {
                     "title": "An elevator, with an arm on it",
                     "text": "The elevator picks the height, and the arm sets the angle and reaches out.",
-                    "goodFor": "The right angle at every level, and the arm adds height above the elevator",
-                    "costs": "Two mechanisms have to arrive together, and the arm's weight rides at the top",
                     "examples": [
                         {
                             "title": "Scoring on L4 from an arm on an elevator",
@@ -401,9 +313,7 @@
                 },
                 {
                     "title": "An arm that turns and extends",
-                    "text": "Turning the arm and extending it set the place, and a wrist sets the angle.",
-                    "goodFor": "Low when the arm is down, so the robot can drive fast without tipping",
-                    "costs": "Three things move at once, and the arm has to be stiff when it's all the way out",
+                    "text": "Turning the arm and extending it set the place, and a wrist sets the angle. The arm is low when it's down, so the robot can drive fast without tipping.",
                     "examples": [
                         {
                             "title": "Scoring on L4 from a long arm",
@@ -476,8 +386,6 @@
                 {
                     "title": "Climb with the scoring arm",
                     "text": "A small climber on the arm holds the cage, and the arm does the lifting.",
-                    "goodFor": "No second lift to design and carry",
-                    "costs": "The arm's gearbox has to lift the robot, and a broken arm means no climb",
                     "examples": [
                         {
                             "title": "Hanging from a deep cage",
@@ -494,8 +402,6 @@
                 {
                     "title": "Climb with a mechanism of its own",
                     "text": "FRC 2056's climber is an arm that swings out, catches the cage on two padded tubes, and is pulled back in by a rope on a spool. FRC 254's robot had [a climber with its own winch](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf) too, with powered rollers to grab the cage and a latch to hold it.",
-                    "goodFor": "Can be geared only for lifting, and doesn't hold up the arm's design",
-                    "costs": "Another motor and gearbox, used once a match",
                     "examples": [
                         {
                             "title": "Catching the cage",
@@ -503,63 +409,98 @@
                             "text": "The cage comes in between the curved guides and onto the padded tubes. Then the rope pulls the arm up, and the robot goes up with it.",
                             "model": {
                                 "robot": "2056-2025",
-                                "file": "Climber.assembly.json",
+                                "file": "2056 2025.assembly.json",
                                 "parts": [
-                                    "Climber Arm/Inner Cage Tube",
-                                    "Climber Arm/Outer Cage Tube",
-                                    "Climber Arm/Inner Grip Sleeve",
-                                    "Climber Arm/Outer Grip Sleeve",
-                                    "Climber Arm/Long Cage Guide",
-                                    "Climber Arm/Short Cage Guide",
-                                    "Climber Arm/Inner Cage Guide",
-                                    "Climber Arm/Long Guard Plate",
-                                    "Climber Arm/Short Guard Plate"
-                                ]
+                                    "Climber/Climber Arm/Inner Cage Tube",
+                                    "Climber/Climber Arm/Outer Cage Tube",
+                                    "Climber/Climber Arm/Inner Grip Sleeve",
+                                    "Climber/Climber Arm/Outer Grip Sleeve",
+                                    "Climber/Climber Arm/Long Cage Guide",
+                                    "Climber/Climber Arm/Short Cage Guide",
+                                    "Climber/Climber Arm/Inner Cage Guide",
+                                    "Climber/Climber Arm/Long Guard Plate",
+                                    "Climber/Climber Arm/Short Guard Plate"
+                                ],
+                                "pose": "Catching The Cage"
                             },
                             "labels": [
                                 {
                                     "name": "Padded tubes",
                                     "parts": [
-                                        "Climber Arm/Inner Cage Tube",
-                                        "Climber Arm/Outer Cage Tube",
-                                        "Climber Arm/Inner Grip Sleeve",
-                                        "Climber Arm/Outer Grip Sleeve"
+                                        "Climber/Climber Arm/Inner Cage Tube",
+                                        "Climber/Climber Arm/Outer Cage Tube",
+                                        "Climber/Climber Arm/Inner Grip Sleeve",
+                                        "Climber/Climber Arm/Outer Grip Sleeve"
                                     ]
                                 },
                                 {
                                     "name": "Guides",
                                     "parts": [
-                                        "Climber Arm/Long Cage Guide",
-                                        "Climber Arm/Short Cage Guide",
-                                        "Climber Arm/Inner Cage Guide"
+                                        "Climber/Climber Arm/Long Cage Guide",
+                                        "Climber/Climber Arm/Short Cage Guide",
+                                        "Climber/Climber Arm/Inner Cage Guide"
                                     ]
                                 },
                                 {
                                     "name": "Plates",
                                     "parts": [
-                                        "Climber Arm/Long Guard Plate",
-                                        "Climber Arm/Short Guard Plate"
+                                        "Climber/Climber Arm/Long Guard Plate",
+                                        "Climber/Climber Arm/Short Guard Plate"
                                     ]
                                 }
                             ],
-                            "moves": "Climber Arm"
+                            "around": ["Drivetrain"],
+                            "held": {
+                                "name": "cage",
+                                "parts": ["Cage", "Chain"]
+                            },
+                            "from": [-1, -0.6, 0.5]
                         }
                     ]
-                },
-                {
-                    "title": "Leave the climber out",
-                    "text": "FRC 1778 had no room or weight left for one, and put both into scoring coral.",
-                    "goodFor": "More time, weight and room for scoring",
-                    "costs": "Gives up 12 points a match, and partners have to climb for the ranking point"
                 }
             ]
         },
         {
-            "id": "choosing",
-            "title": "How teams chose",
-            "text": [
-                "At kickoff, FRC 2910 [sorted everything a robot could do](https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310) into must, could and won't. Coral on every level, from the floor and the station, was a must, and so were algae from the reef and the deep cage. The processor was a could. The shallow cage was a won't.",
-                "Most teams can't build all of that, and don't need to. A robot that scores on L2 and L3 quickly, every time, helps its alliance more than one that tries for L4 and misses. [Architecture and block CAD](/aster/articles/architecture) shows how to compare trips like these in numbers."
+            "id": "robots",
+            "title": "The robots",
+            "text": ["Each of these solved the game its own way."],
+            "examples": [
+                {
+                    "title": "Spectre",
+                    "source": "FRC 2910, 2025",
+                    "text": "One arm picks up coral and algae, scores both everywhere, and climbs. FRC 2910 won the Championship with this robot.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "pose": "Scoring High"
+                    }
+                },
+                {
+                    "title": "SubZero",
+                    "source": "FRC 1778, 2025",
+                    "text": "An intake takes coral off the floor and hands it to an arm on an elevator. SubZero doesn't climb, and reached the finals of the Pacific Northwest championship.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "pose": "Handoff"
+                    }
+                },
+                {
+                    "title": "Lightning",
+                    "source": "FRC 2056, 2025",
+                    "text": "Coral comes in at the front, passes under the elevator and goes out of the back. The climber is an arm of its own.",
+                    "model": {
+                        "robot": "2056-2025",
+                        "pose": "Scoring L4"
+                    }
+                },
+                {
+                    "title": "Simple coral robot",
+                    "source": "Example robot",
+                    "text": "Catches coral at the station and scores on L2, L3 and L4. Only the elevator moves, which makes this a good first robot to study.",
+                    "model": {
+                        "robot": "coral-robot",
+                        "pose": "Loaded"
+                    }
+                }
             ]
         }
     ],

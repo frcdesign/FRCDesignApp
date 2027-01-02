@@ -187,6 +187,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   scrolled are hard to follow. Viewers in a page hand on one WebGL renderer, as starting another stops the scrolling.
   It shows what it's about, what that holds (`held`, which can be hidden) and what's
   behind it (`around`, or `faint` for what would hide it), and the camera fits only the first two.
+  On a robot, the rest of its mechanism is drawn as it is where that isn't in the way, unless it's shown alone (`isAlone`).
   What holds a part, its screws and what it's mounted on are around it. Each can also be seen on
   the rest of its robot, see-through or as it's drawn. It holds still unless a movement is the
   point, and then plays only that one (`moves`).

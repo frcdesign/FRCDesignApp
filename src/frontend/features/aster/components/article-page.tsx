@@ -11,7 +11,8 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { CubeIcon } from "@phosphor-icons/react";
+import { BookOpenIcon, CubeIcon } from "@phosphor-icons/react";
+import { Link } from "@tanstack/react-router";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 import {
     blueAllianceUrl,
@@ -299,12 +300,20 @@ function Section(props: SectionProps): ReactNode {
             {[...text, ...points].map((each) => (
                 <ArticleWords key={each}>{each}</ArticleWords>
             ))}
-            {ways && <Ways ways={ways} section={id} onComment={onComment} />}
+            {ways && (
+                <Ways
+                    topic={topic}
+                    ways={ways}
+                    section={id}
+                    onComment={onComment}
+                />
+            )}
             {alerts?.map((alert) => (
                 <SectionAlert key={alert.title} alert={alert} />
             ))}
             {examples && (
                 <Examples
+                    topic={topic}
                     examples={examples}
                     section={id}
                     onComment={onComment}
@@ -315,6 +324,7 @@ function Section(props: SectionProps): ReactNode {
 }
 
 interface WaysProps {
+    topic: string;
     ways: ArticleWay[];
     /** The one they're in. */
     section: string;
@@ -323,7 +333,7 @@ interface WaysProps {
 
 /** What there is to choose from, a section each. */
 function Ways(props: WaysProps): ReactNode {
-    const { ways, section, onComment } = props;
+    const { topic, ways, section, onComment } = props;
     return ways.map(({ title, text, goodFor, costs, examples }) => (
         <Stack key={title} gap="sm">
             <Title order={4}>
@@ -336,6 +346,7 @@ function Ways(props: WaysProps): ReactNode {
             {costs && <WayPoint name={m.asterArticleCons()}>{costs}</WayPoint>}
             {examples && (
                 <Examples
+                    topic={topic}
                     examples={examples}
                     section={section}
                     onComment={onComment}
@@ -365,13 +376,14 @@ function WayPoint(props: WayPointProps): ReactNode {
 }
 
 interface ExamplesProps {
+    topic: string;
     examples: ArticleExample[];
     section: string;
     onComment?: OnComment;
 }
 
 function Examples(props: ExamplesProps): ReactNode {
-    const { examples, section, onComment } = props;
+    const { topic, examples, section, onComment } = props;
     return (
         <Stack gap="lg">
             {inRows(examples).map((row) => (
@@ -383,6 +395,7 @@ function Examples(props: ExamplesProps): ReactNode {
                     {row.map((example) => (
                         <Example
                             key={example.title}
+                            topic={topic}
                             example={example}
                             section={section}
                             onComment={onComment}
@@ -441,7 +454,8 @@ function SectionAlert(props: SectionAlertProps): ReactNode {
 
 interface ExampleProps {
     example: ArticleExample;
-    /** Absent outside its article, where it isn't marked. */
+    /** The article it's in, and its section there. Absent elsewhere, where it isn't marked. */
+    topic?: string;
     section?: string;
     onComment?: OnComment;
 }
@@ -458,30 +472,44 @@ export function Example(props: ExampleProps): ReactNode {
         labels,
         around,
         faint,
+        isAlone,
         moves,
         from,
         links = []
     } = props.example;
-    const { section, onComment } = props;
+    const { topic, section, onComment } = props;
     const [pointed, setPointed] = useState<ArticleLabel>();
+    const [pinned, setPinned] = useState<ArticleLabel>();
     const pointing = useMemo(
-        () => labels && { labels, pointed, onPoint: setPointed },
-        [labels, pointed]
+        () =>
+            labels && {
+                labels,
+                pinned,
+                onPoint: setPointed,
+                onPin: setPinned
+            },
+        [labels, pinned]
     );
     const choices = heldIn(props.example);
     /** One is drawn at a time, or none. */
     const [heldName, setHeldName] = useState(choices[0]?.name ?? "");
+    // Kept as it is while another is picked, since a new one is fitted again
     const held = useMemo(() => {
         const all = heldIn({ held: props.example.held });
-        const others = all.filter(({ name }) => name !== heldName);
-        return all.length
-            ? {
-                  parts: all.flatMap(({ parts }) => parts),
-                  hidden: others.flatMap(({ parts }) => parts)
-              }
-            : undefined;
-    }, [props.example.held, heldName]);
-    const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
+        return all.length ? all.flatMap(({ parts }) => parts) : undefined;
+    }, [props.example.held]);
+    const heldHidden = useMemo(
+        () =>
+            heldIn({ held: props.example.held })
+                .filter(({ name }) => name !== heldName)
+                .flatMap(({ parts }) => parts),
+        [props.example.held, heldName]
+    );
+    const isWhole = shown && !shown.file && !shown.parts && !shown.view;
+    const whole = isWhole ? robotOf(shown.robot) : undefined;
+    // A whole robot's own article has its links
+    const record = whole ? undefined : recordOf(props.example);
+    const { cadUrl: cad, threadUrl: thread } = record ?? {};
     const all: ArticleLink[] = [
         ...(cad ? [{ title: m.asterOpenCad(), url: cad }] : []),
         ...(thread ? [{ title: m.asterArticleThread(), url: thread }] : []),
@@ -489,6 +517,8 @@ export function Example(props: ExampleProps): ReactNode {
     ];
     const robot =
         shown && !LESSON_IDS.includes(shown.robot) ? shown : undefined;
+    // A lesson's one is drawn as the rest of a robot is
+    const hasHeldPicker = choices.length > (robot ? 0 : 1);
     return (
         <VerdictFrame verdict={verdict}>
             {shown && (
@@ -496,16 +526,17 @@ export function Example(props: ExampleProps): ReactNode {
                     <ExampleModel
                         {...shown}
                         labels={labels}
-                        pointed={pointed}
-                        onPoint={setPointed}
+                        pointed={pointed ?? pinned}
+                        pointer={pointing}
                         around={around}
                         faint={faint}
-                        held={held?.parts}
+                        isAlone={isAlone}
+                        held={held}
                         moves={moves}
                         from={from}
-                        heldHidden={held?.hidden}
+                        heldHidden={heldHidden}
                     >
-                        {choices.length > 0 && (
+                        {hasHeldPicker && (
                             <HeldPicker
                                 names={choices.map(({ name }) => name)}
                                 value={heldName}
@@ -537,21 +568,35 @@ export function Example(props: ExampleProps): ReactNode {
                     <ArticleWords>{text}</ArticleWords>
                 </PointingProvider>
                 {robot && (
-                    <Button
-                        variant="default"
-                        maw="max-content"
-                        leftSection={<CubeIcon />}
-                        renderRoot={(others) => (
-                            <a
-                                href={modelPath(robot.robot, robot)}
-                                target="_blank"
-                                rel="noreferrer"
-                                {...others}
-                            />
+                    <Group gap="xs" wrap="wrap">
+                        {whole && whole.id !== topic && (
+                            <Button
+                                leftSection={<BookOpenIcon />}
+                                renderRoot={(others) => (
+                                    <Link
+                                        to={articlePath(whole.id)}
+                                        {...others}
+                                    />
+                                )}
+                            >
+                                {m.asterArticleReadAbout({ name: whole.name })}
+                            </Button>
                         )}
-                    >
-                        {m.asterArticleViewOnRobot()}
-                    </Button>
+                        <Button
+                            variant="default"
+                            leftSection={<CubeIcon />}
+                            renderRoot={(others) => (
+                                <a
+                                    href={modelPath(robot.robot, robot)}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    {...others}
+                                />
+                            )}
+                        >
+                            {m.asterArticleViewOnRobot()}
+                        </Button>
+                    </Group>
                 )}
                 <Links links={all} />
             </Stack>

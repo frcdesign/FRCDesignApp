@@ -1,26 +1,32 @@
-import type { MouseEvent, PointerEvent } from "react";
+import type { PointerEvent } from "react";
 import type { ArticleLabel } from "../../../../skill/src/assembly/articles.ts";
 
-type OnPoint = (label: ArticleLabel | undefined) => void;
+type OnLabel = (label: ArticleLabel | undefined) => void;
 
-/** Has a label's parts stand out on the model while a mouse is on it, or until it's tapped again. */
+/** What a label does when it's pointed at. */
+export interface Pointer {
+    /** Has its parts stand out while a mouse is on it. */
+    onPoint: OnLabel;
+    /** Has them stand out until it's pressed again. */
+    onPin: OnLabel;
+    pinned?: ArticleLabel;
+}
+
 export function pointingAt(
     label: ArticleLabel | undefined,
-    onPoint: OnPoint | undefined,
-    isPointed = false
+    pointer: Pointer | undefined
 ) {
-    if (!label || !onPoint) return {};
+    if (!label || !pointer) return {};
+    const { onPoint, onPin, pinned } = pointer;
     const byMouse = (on: ArticleLabel | undefined) => (event: PointerEvent) => {
         if (event.pointerType === "mouse") onPoint(on);
     };
     return {
         onPointerEnter: byMouse(label),
         onPointerLeave: byMouse(undefined),
-        onClick: ({ nativeEvent }: MouseEvent) => {
-            const { pointerType } = nativeEvent as globalThis.PointerEvent;
-            if (pointerType !== "mouse") {
-                onPoint(isPointed ? undefined : label);
-            }
+        onClick: () => {
+            onPoint(undefined);
+            onPin(pinned === label ? undefined : label);
         }
     };
 }

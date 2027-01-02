@@ -1,12 +1,36 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Turrets",
     "intro": "A turret turns the shooter without turning the robot, so the robot can shoot while driving any way. The turret needs a bearing wide enough for game pieces to pass through, a motor with little play, and wires that can follow.",
     "picture": {
         "model": {
             "robot": "hawaiian-kids-2026",
-            "file": "Turret.assembly.json"
-        }
+            "file": "Turret.assembly.json",
+            "parts": ["Shooter", "Hood"]
+        },
+        "around": [
+            "Base/32t Turret Gear 2",
+            "Base/Turret Gearbox Plate",
+            "Base/12t Motor Gear",
+            "Base/Turret Motor Spacer",
+            "Base/Turret Gearbox 14t Gear",
+            "Base/Turret Gearbox Shaft",
+            "Base/Turret Pinion Shaft",
+            "Base/Turret Pinion",
+            "Base/32t Turret Gear",
+            "Base/Turret Pinion Bearing",
+            "Base/Turret Gearbox Standoff",
+            "Base/Turret Gearbox Bearing",
+            "Base/Turret Gearbox Standoff 2",
+            "Base/Turret Gearbox Bearing 2",
+            "Base/Turret Gearbox Standoff 3",
+            "Base/Turret Motor",
+            "Base/Turret Gearbox Standoff 4",
+            "Base/Turret Pinion Bearing 2",
+            "Base/Outer Race Clamp",
+            "Base/Turret Bearing"
+        ],
+        "from": [-1, 1, 1]
     },
     "sections": [
         {

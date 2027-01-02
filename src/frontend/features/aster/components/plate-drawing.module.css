@@ -23,8 +23,8 @@
 .hole {
     fill: none;
     stroke: light-dark(
-        var(--mantine-color-green-8),
-        var(--mantine-color-green-5)
+        var(--mantine-color-violet-7),
+        var(--mantine-color-violet-4)
     );
     stroke-width: 2;
 }
@@ -32,14 +32,14 @@
 .around {
     fill: none;
     stroke: light-dark(
-        var(--mantine-color-blue-7),
-        var(--mantine-color-blue-4)
+        var(--mantine-color-cyan-7),
+        var(--mantine-color-cyan-4)
     );
     stroke-width: 2;
 }
 
 .touch {
-    fill: light-dark(var(--mantine-color-blue-7), var(--mantine-color-blue-4));
+    fill: light-dark(var(--mantine-color-cyan-7), var(--mantine-color-cyan-4));
 }
 
 .rib {

@@ -2045,7 +2045,7 @@ describe("a view of some of it", () => {
         const realOn = (
             placed: Record<string, [Side, Vec3]>,
             from: Vec3,
-            isOnRobot = true
+            how: { isOnRobot?: boolean; isAlone?: boolean } = {}
         ) => {
             const parts = Object.entries(placed);
             const scene = {
@@ -2068,7 +2068,7 @@ describe("a view of some of it", () => {
             } as unknown as AssemblyScene;
             const { hidden } = focusOnExample(
                 scene,
-                { parts: ["Gear"], from, isOnRobot },
+                { parts: ["Gear"], from, isOnRobot: true, ...how },
                 String
             ).shown;
             return parts.flatMap(([id]) => (hidden.has(id) ? [] : [id]));
@@ -2092,7 +2092,9 @@ describe("a view of some of it", () => {
             } as typeof gearbox;
             const real = Object.keys(gearbox);
             expect(realOn(placed, [0, 1, 0])).toEqual(real);
-            expect(realOn(placed, [0, 1, 0], false)).toEqual(["Gear"]);
+            for (const how of [{ isOnRobot: false }, { isAlone: true }]) {
+                expect(realOn(placed, [0, 1, 0], how)).toEqual(["Gear"]);
+            }
         });
 
         it("leaves out what of it would cover its parts", () => {

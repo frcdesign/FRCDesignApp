@@ -852,7 +852,7 @@
         "size": "NO_10_32",
         "head": "BUTTON",
         "finish": "BLACK",
-        "length": "IN_1_25"
+        "length": "IN_1_5"
       },
       "at": [
         -5.1245,
@@ -1553,7 +1553,7 @@
         "size": "NO_10_32",
         "head": "BUTTON",
         "finish": "BLACK",
-        "length": "IN_1_5"
+        "length": "IN_1_25"
       },
       "at": [
         -5.1245,

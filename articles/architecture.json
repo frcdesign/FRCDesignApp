@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Architecture and block CAD",
     "intro": "A robot's architecture is what its mechanisms are, where each one sits, and how the game piece gets from one end to the other. The architecture decides more about how good a robot is than any part does, and is cheap to change for about a week. Block CAD is how you try a few in that time.",
     "sections": [
@@ -201,7 +201,7 @@
         },
         {
             "id": "quick",
-            "title": "Getting there quickly",
+            "title": "Planning the first two weeks",
             "text": [
                 "Aim to be driving early, not to have the perfect layout. One of the rules FRC 2910 works by is that the wrong choice early is better than the right one too late.",
                 "Here's a pace that works for many teams. The times for sketches and blocks are [what one FRC 254 designer gives](https://www.chiefdelphi.com/t/progression-of-cad/440533).",

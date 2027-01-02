@@ -18,6 +18,7 @@ import {
 } from "@mantine/core";
 import {
     CornersOutIcon,
+    EyeIcon,
     EyeSlashIcon,
     MinusIcon,
     PlusIcon,
@@ -61,6 +62,7 @@ import {
     labelColor,
     pointOut,
     type RestShown,
+    showHeld,
     showRest
 } from "../../assemblies/example-focus";
 import type { GuidesShown } from "../../assemblies/guides";
@@ -71,7 +73,7 @@ import {
     usePackQueries,
     useSceneQuery
 } from "../queries";
-import { pointingAt } from "../pointing";
+import { type Pointer, pointingAt } from "../pointing";
 import styles from "./example-model.module.css";
 
 const NO_GUIDES: GuidesShown = { hasOrigin: false, hasLimits: false };
@@ -92,6 +94,8 @@ interface ExampleModelProps {
     around?: string[];
     /** What's drawn see-through. */
     faint?: string[];
+    /** As in `ArticleExample`. */
+    isAlone?: boolean;
     /** What its parts are for, drawn too unless it's hidden. */
     held?: string[];
     /** What of `held` isn't drawn. */
@@ -105,7 +109,7 @@ interface ExampleModelProps {
     from?: Vec3;
     /** The label that's pointed at, whose parts stand out. */
     pointed?: ArticleLabel;
-    onPoint?: (label: ArticleLabel | undefined) => void;
+    pointer?: Pointer;
     /** Picks what's held, beside how the rest is drawn. */
     children?: ReactNode;
 }
@@ -118,15 +122,17 @@ interface Look {
 
 /** What an article's example is about on the robot itself, to turn and to play. */
 export function ExampleModel(props: ExampleModelProps): ReactNode {
-    const { robot, parts, view, children } = props;
+    const { robot, parts, view, held, children } = props;
     const { ref, inViewport } = useInViewport<HTMLDivElement>();
     const isLesson = LESSON_IDS.includes(robot);
     const [look, setLook] = useState<Look>({
-        rest: isLesson ? "hidden" : "ghost",
+        rest: isLesson ? "real" : "ghost",
         isHighlighted: true
     });
     const [hasRest, setHasRest] = useState(true);
     const isPartOfIt = !!parts?.length || (!!view && !isLesson);
+    // A lesson has nothing else to draw than what its parts are for
+    const canShowRest = isLesson ? !!held && !children : hasRest;
     return (
         <Box bg={RENDER_BACKGROUND}>
             {/* A browser draws only a few models at once */}
@@ -137,7 +143,7 @@ export function ExampleModel(props: ExampleModelProps): ReactNode {
             </Box>
             {(isPartOfIt || children) && (
                 <Group p="sm" wrap="wrap">
-                    {isPartOfIt && !isLesson && hasRest && (
+                    {isPartOfIt && canShowRest && (
                         <SegmentedControl
                             value={look.rest}
                             onChange={(rest) => setLook({ ...look, rest })}
@@ -230,9 +236,11 @@ interface ModelProps extends LoadedModelProps {
 
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, labels, around: near, faint, scene } = props;
+    const { isAlone } = props;
     const { held, heldHidden, view, pose, from: side, moves, look } = props;
-    const { pointed, onPoint, isBare, onRest } = props;
+    const { pointed, pointer, isBare, onRest } = props;
     const { rest, isHighlighted } = look;
+    const isLesson = LESSON_IDS.includes(robot);
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
@@ -264,11 +272,12 @@ function Model(props: ModelProps): ReactNode {
     };
     const close = useMemo(() => {
         const example = {
-            isOnRobot: !LESSON_IDS.includes(robot),
+            isOnRobot: !isLesson,
             parts,
             labels,
             around: near,
             faint,
+            isAlone,
             held,
             view,
             pose,
@@ -277,12 +286,13 @@ function Model(props: ModelProps): ReactNode {
         };
         return focusOnExample(scene, example, colorFrom(colors));
     }, [
-        robot,
+        isLesson,
         scene,
         parts,
         labels,
         near,
         faint,
+        isAlone,
         held,
         view,
         pose,
@@ -296,10 +306,19 @@ function Model(props: ModelProps): ReactNode {
             close.shown.hidden.has(id) && placed[close.shown.pose]
     );
     useEffect(() => onRest?.(hasRest), [onRest, hasRest]);
-    const focus = useMemo(
-        () => showRest(scene, close, rest, isHighlighted, colorFrom(colors)),
-        [scene, close, rest, isHighlighted, colors]
-    );
+    const focus = useMemo(() => {
+        const colorOf = colorFrom(colors);
+        const shown = showRest(
+            scene,
+            close,
+            isLesson ? "hidden" : rest,
+            isHighlighted,
+            colorOf
+        );
+        return isLesson && held
+            ? showHeld(scene, shown, held, rest, colorOf)
+            : shown;
+    }, [scene, close, isLesson, held, rest, isHighlighted, colors]);
     const { around, from, legend } = focus;
     const settled = useMemo(() => {
         const left = partsOf(scene.parts, heldHidden ?? []);
@@ -355,7 +374,11 @@ function Model(props: ModelProps): ReactNode {
         canvasRef.current?.slideTo(moved);
     };
     const fit = () => canvasRef.current?.fit(around, from);
-    const showAll = putAway.size > 0 ? () => setPutAway(NONE) : undefined;
+    const isAllShown = putAway.size === 0 && !pointer?.pinned;
+    const showAll = () => {
+        setPutAway(NONE);
+        pointer?.onPin(undefined);
+    };
     const openMenu = (id: string | undefined) => {
         setIsMenuOnPart(id !== undefined);
         if (id && !picked.has(id)) setPicked(new Set([id]));
@@ -396,7 +419,7 @@ function Model(props: ModelProps): ReactNode {
             />
         ) : (
             <SpaceMenuItems
-                onShowAll={showAll}
+                onShowAll={isAllShown ? undefined : showAll}
                 onClear={picked.size > 0 ? () => setPicked(NONE) : undefined}
                 onFit={fit}
             />
@@ -427,10 +450,13 @@ function Model(props: ModelProps): ReactNode {
                                     onClose={() => setPicked(NONE)}
                                 />
                             )}
-                            {showAll && (
+                            {!isAllShown && (
                                 <Button
                                     size="compact-lg"
                                     fz="sm"
+                                    leftSection={
+                                        <EyeIcon size={IconSize.SMALL} />
+                                    }
                                     onClick={showAll}
                                 >
                                     {m.assemblyViewerShowAll()}
@@ -464,11 +490,7 @@ function Model(props: ModelProps): ReactNode {
                     {legend.map(({ name, color }, i) => (
                         <Badge
                             key={color + name}
-                            {...pointingAt(
-                                tags[i],
-                                onPoint,
-                                pointed === tags[i]
-                            )}
+                            {...pointingAt(tags[i], pointer)}
                             color={color}
                             size="lg"
                             tt="none"
