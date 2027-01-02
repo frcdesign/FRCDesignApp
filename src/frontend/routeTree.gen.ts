@@ -46,6 +46,7 @@ import { Route as AsterArticlesIndexRouteImport } from './routes/aster/articles/
 import { Route as AppFeaturescriptsIndexRouteImport } from './routes/app/featurescripts/index'
 import { Route as DashboardTeamsTeamIdRouteImport } from './routes/dashboard/teams/$teamId'
 import { Route as AsterJoinTokenRouteImport } from './routes/aster/join.$token'
+import { Route as AsterArticlesChecksRouteImport } from './routes/aster/articles/checks'
 import { Route as AsterArticlesTopicRouteImport } from './routes/aster/articles/$topic'
 import { Route as DashboardLibraryLibraryIdRouteRouteImport } from './routes/dashboard/library/$libraryId/route'
 import { Route as AppLibraryLibraryIdRouteRouteImport } from './routes/app/library/$libraryId/route'
@@ -239,6 +240,11 @@ const AsterJoinTokenRoute = AsterJoinTokenRouteImport.update({
   path: '/join/$token',
   getParentRoute: () => AsterRouteRoute,
 } as any)
+const AsterArticlesChecksRoute = AsterArticlesChecksRouteImport.update({
+  id: '/checks',
+  path: '/checks',
+  getParentRoute: () => AsterArticlesRouteRoute,
+} as any)
 const AsterArticlesTopicRoute = AsterArticlesTopicRouteImport.update({
   id: '/$topic',
   path: '/$topic',
@@ -318,6 +324,7 @@ export interface FileRoutesByFullPath {
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/aster/articles/$topic': typeof AsterArticlesTopicRoute
+  '/aster/articles/checks': typeof AsterArticlesChecksRoute
   '/aster/join/$token': typeof AsterJoinTokenRoute
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
   '/app/featurescripts/': typeof AppFeaturescriptsIndexRoute
@@ -358,6 +365,7 @@ export interface FileRoutesByTo {
   '/aster': typeof AsterIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/aster/articles/$topic': typeof AsterArticlesTopicRoute
+  '/aster/articles/checks': typeof AsterArticlesChecksRoute
   '/aster/join/$token': typeof AsterJoinTokenRoute
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
   '/app/featurescripts': typeof AppFeaturescriptsIndexRoute
@@ -405,6 +413,7 @@ export interface FileRoutesById {
   '/app/library/$libraryId': typeof AppLibraryLibraryIdRouteRouteWithChildren
   '/dashboard/library/$libraryId': typeof DashboardLibraryLibraryIdRouteRouteWithChildren
   '/aster/articles/$topic': typeof AsterArticlesTopicRoute
+  '/aster/articles/checks': typeof AsterArticlesChecksRoute
   '/aster/join/$token': typeof AsterJoinTokenRoute
   '/dashboard/teams/$teamId': typeof DashboardTeamsTeamIdRoute
   '/app/featurescripts/': typeof AppFeaturescriptsIndexRoute
@@ -453,6 +462,7 @@ export interface FileRouteTypes {
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/aster/articles/$topic'
+    | '/aster/articles/checks'
     | '/aster/join/$token'
     | '/dashboard/teams/$teamId'
     | '/app/featurescripts/'
@@ -493,6 +503,7 @@ export interface FileRouteTypes {
     | '/aster'
     | '/dashboard'
     | '/aster/articles/$topic'
+    | '/aster/articles/checks'
     | '/aster/join/$token'
     | '/dashboard/teams/$teamId'
     | '/app/featurescripts'
@@ -539,6 +550,7 @@ export interface FileRouteTypes {
     | '/app/library/$libraryId'
     | '/dashboard/library/$libraryId'
     | '/aster/articles/$topic'
+    | '/aster/articles/checks'
     | '/aster/join/$token'
     | '/dashboard/teams/$teamId'
     | '/app/featurescripts/'
@@ -830,6 +842,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AsterJoinTokenRouteImport
       parentRoute: typeof AsterRouteRoute
     }
+    '/aster/articles/checks': {
+      id: '/aster/articles/checks'
+      path: '/checks'
+      fullPath: '/aster/articles/checks'
+      preLoaderRoute: typeof AsterArticlesChecksRouteImport
+      parentRoute: typeof AsterArticlesRouteRoute
+    }
     '/aster/articles/$topic': {
       id: '/aster/articles/$topic'
       path: '/$topic'
@@ -939,11 +958,13 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 
 interface AsterArticlesRouteRouteChildren {
   AsterArticlesTopicRoute: typeof AsterArticlesTopicRoute
+  AsterArticlesChecksRoute: typeof AsterArticlesChecksRoute
   AsterArticlesIndexRoute: typeof AsterArticlesIndexRoute
 }
 
 const AsterArticlesRouteRouteChildren: AsterArticlesRouteRouteChildren = {
   AsterArticlesTopicRoute: AsterArticlesTopicRoute,
+  AsterArticlesChecksRoute: AsterArticlesChecksRoute,
   AsterArticlesIndexRoute: AsterArticlesIndexRoute,
 }
 

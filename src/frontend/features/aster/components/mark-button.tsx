@@ -6,6 +6,7 @@ import {
     XIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
+import { CHECKS_TOPIC } from "@backend/features/aster/checks-contract";
 import {
     INTRO_PIECE,
     MARKS,
@@ -61,7 +62,7 @@ export function MarkButton(props: MarkButtonProps): ReactNode {
                 </Button>
             </Menu.Target>
             <Menu.Dropdown>
-                <Menu.Label>{coveredBy(target)}</Menu.Label>
+                <Menu.Label>{coveredBy(topic, target)}</Menu.Label>
                 {piece?.since === "changed" && (
                     <Menu.Item
                         leftSection={<ClockCounterClockwiseIcon />}
@@ -124,7 +125,8 @@ function labelOf(piece: ReviewedPiece | undefined): string {
     }
 }
 
-function coveredBy(target: string): string {
+function coveredBy(topic: string, target: string): string {
+    if (topic === CHECKS_TOPIC) return m.asterMarkCheck();
     if (target === WHOLE_ARTICLE) return m.asterMarkArticle();
     if (target === INTRO_PIECE) return m.asterArticleIntro();
     return target.includes("/") ? m.asterMarkCard() : m.asterMarkSection();

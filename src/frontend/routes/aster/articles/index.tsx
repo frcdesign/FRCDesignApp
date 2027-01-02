@@ -8,13 +8,14 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { BookOpenIcon, PlusIcon } from "@phosphor-icons/react";
+import { BookOpenIcon, ListChecksIcon, PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactNode, useRef } from "react";
 import {
     FRONT_PAGE,
     INTRO_ID
 } from "../../../../../skill/src/assembly/articles.ts";
+import { CHECKS_TOPIC } from "@backend/features/aster/checks-contract";
 import { UnreadNotice } from "../../../features/assemblies/components/comment-failed";
 import { ArticleCommenting } from "../../../features/aster/components/article-comments";
 import {
@@ -55,6 +56,11 @@ function ArticleList(): ReactNode {
     const commenting = useCommenting(FRONT_PAGE);
     const reviews = useReviews();
     const unreadReviews = useUnreadReviews();
+    const articleReviews =
+        reviews &&
+        Object.entries(reviews).flatMap(([topic, pieces]) =>
+            topic === CHECKS_TOPIC ? [] : pieces
+        );
     const pageRef = useRef<HTMLDivElement>(null);
     const groups = useArticleGroups().map(({ name, description, articles }) => (
         <Stack key={name} gap="sm">
@@ -149,9 +155,23 @@ function ArticleList(): ReactNode {
                             )}
                         </Group>
                     </Group>
-                    <ReviewCounts
-                        pieces={reviews && Object.values(reviews).flat()}
-                    />
+                    <Group justify="space-between">
+                        <ReviewCounts pieces={articleReviews} />
+                        {reviews && (
+                            <Button
+                                variant="default"
+                                leftSection={<ListChecksIcon />}
+                                renderRoot={(others) => (
+                                    <Link
+                                        to="/aster/articles/checks"
+                                        {...others}
+                                    />
+                                )}
+                            >
+                                {m.asterChecks()}
+                            </Button>
+                        )}
+                    </Group>
                     {unreadReviews && (
                         <UnreadNotice
                             {...unreadReviews}

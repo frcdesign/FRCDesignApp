@@ -4,6 +4,7 @@ import {
     AccessLevel,
     isWithinAccessLevel
 } from "@backend/features/auth/access-level";
+import { CHECKS_TOPIC } from "@backend/features/aster/checks-contract";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
 import type {
     Mark,
@@ -56,12 +57,14 @@ export interface Review {
     failure?: string;
 }
 
-/** An article being reviewed. Undefined for a team's own, and for whoever isn't an admin. */
+/** An article or the checks being reviewed. Undefined for a team's own, and for whoever isn't an admin. */
 export function useReview(topic: string, version: number): Review | undefined {
     const pieces = useReviews()?.[topic];
     const { mutate, isPending, variables, error } =
         useMarkArticleMutation(topic);
-    if (!pieces || !isArticleId(topic)) return undefined;
+    if (!pieces || !(isArticleId(topic) || topic === CHECKS_TOPIC)) {
+        return undefined;
+    }
     const saved =
         variables && "piece" in variables ? variables.piece : variables?.target;
     return {

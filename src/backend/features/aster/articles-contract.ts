@@ -9,6 +9,7 @@ import type {
 } from "../../../../skill/src/assembly/article-marks.ts";
 import type { ArticleHit } from "../../../../skill/src/assembly/read-article.ts";
 import type { Author } from "../../../../skill/src/assembly/comment.ts";
+import type { CHECKS_TOPIC } from "./checks-contract";
 import type { FirstTeam } from "../teams/contract";
 
 export const MAX_TEAM_ARTICLES = 200;
@@ -72,9 +73,9 @@ export interface UndoArticleIn {
     number: number;
 }
 
-/** `GET /api/articles/reviews`, for admins: Aster's own articles by topic, in pieces. */
+/** `GET /api/articles/reviews`, for admins: Aster's own articles by topic, and its checks, in pieces. */
 export interface ArticleReviewsOut {
-    reviews: Partial<Record<ArticleId, ReviewedPiece[]>>;
+    reviews: Partial<Record<ArticleId | typeof CHECKS_TOPIC, ReviewedPiece[]>>;
 }
 
 /** `PUT /api/articles/:topic/mark`, for admins. Answered with the article's pieces. */

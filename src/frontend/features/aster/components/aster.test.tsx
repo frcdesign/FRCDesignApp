@@ -130,6 +130,7 @@ const {
 } = await import("../queries");
 const { readerVersionsKey } = await import("../../../lib/reader-versions");
 const { ArticlePage } = await import("./article-page");
+const { ChecksPage } = await import("./checks-page");
 const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
 const { agentsQueryKey } = await import("../../agents/queries");
@@ -2013,6 +2014,58 @@ describe("articles", () => {
         });
         await waitFor(() => button("Yellow"));
         expect(screen.queryByText("1 to review")).toBeNull();
+    });
+
+    it("have the checks reviewed beside them, with those no article explains", async () => {
+        const words = (message: string) => ({
+            findings: [{ severity: "warning" as const, message }],
+            limits: []
+        });
+        mocks.apiGet.mockImplementation((path) =>
+            path === "/articles/reviews"
+                ? Promise.resolve({
+                      reviews: {
+                          checks: [
+                              { id: "single-screw" },
+                              { id: "plate-rib", mark: "green", isOwn: true }
+                          ]
+                      }
+                  })
+                : new Promise(() => undefined)
+        );
+        mocks.apiPut.mockResolvedValue([
+            { id: "single-screw", mark: "red", isOwn: true },
+            { id: "plate-rib", mark: "green", isOwn: true }
+        ]);
+        renderWithProviders(
+            <ChecksPage
+                version={7}
+                checks={[
+                    {
+                        id: "plate-rib",
+                        article: "plates#ribs",
+                        ...words("One rib holds a hole in [part].")
+                    },
+                    { id: "single-screw", ...words("[part] can turn.") }
+                ]}
+                guides={[]}
+            />,
+            client(true, AccessLevel.ADMIN)
+        );
+        await screen.findByText("1 to review");
+        expect(screen.getByText("Plate rib")).toBeTruthy();
+        await userEvent.click(screen.getByText("No wiki section (1)"));
+        expect(screen.queryByText("Plate rib")).toBeNull();
+
+        // One that's marked stays until something else is picked
+        await userEvent.click(screen.getByText("To review"));
+        await userEvent.click(screen.getByRole("button", { name: "Mark" }));
+        await userEvent.click(await screen.findByText("Needs reworking"));
+        expect(mocks.apiPut).toHaveBeenCalledWith("/articles/checks/mark", {
+            body: { version: 7, target: "single-screw", mark: "red" }
+        });
+        await screen.findByRole("button", { name: "Red" });
+        expect(screen.getByText("Single screw")).toBeTruthy();
     });
 
     it("say beside the marks that one wasn't saved, or that none were read", async () => {

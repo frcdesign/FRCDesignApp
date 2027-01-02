@@ -1,5 +1,6 @@
 import { ClockCounterClockwiseIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
+import { CHECKS_TOPIC } from "@backend/features/aster/checks-contract";
 import { ARTICLES_ID } from "@backend/features/aster/contract";
 import { FRONT_PAGE } from "../../../../skill/src/assembly/articles.ts";
 import { AppModalBody } from "../../components/app-modal";
@@ -43,7 +44,7 @@ export function useArticleComments(
     const unread = useUnread(commentsQuery);
     const { data: changed } = useArticleChangesQuery(
         topic,
-        canComment && topic !== FRONT_PAGE
+        canComment && topic !== FRONT_PAGE && topic !== CHECKS_TOPIC
     );
     const { mutateAsync } = useSendCommentMutation(commentedId);
     const comments = commentsQuery.data?.comments ?? NONE;
