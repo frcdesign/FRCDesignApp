@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Tangerine Tumbler, FRC 1678's 2023 robot",
     "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end.",
     "sections": [
@@ -320,9 +320,11 @@
                             "Middle Roller",
                             "Outer Roller",
                             "30t Roller Pulley",
-                            "30t Roller Pulley 2"
+                            "30t Roller Pulley 2",
+                            "Motor Pulley"
                         ]
                     },
+                    "around": ["Right Side Plate"],
                     "labels": [
                         {
                             "name": "Rollers",
@@ -336,7 +338,8 @@
                             "name": "Pulleys",
                             "parts": [
                                 "30t Roller Pulley",
-                                "30t Roller Pulley 2"
+                                "30t Roller Pulley 2",
+                                "Motor Pulley"
                             ]
                         }
                     ]

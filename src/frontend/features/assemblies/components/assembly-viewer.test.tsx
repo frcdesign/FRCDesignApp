@@ -70,6 +70,7 @@ import { buildSimplePart, loadSimplifier, SimpleMesh } from "../simple-part";
 import { plateAlone } from "../plate-look";
 import { platesOf } from "../plates";
 import { focusOnExample, type RestShown, showRest } from "../example-focus";
+import { settledParts } from "../nearby";
 import { focusOn, playFocus, tintsOf } from "../focus";
 import { poseIn } from "../sequences";
 import { liftsIn } from "../lifts";
@@ -2113,6 +2114,62 @@ describe("a view of some of it", () => {
             const { Gear, Pinion, Motor } = gearbox;
             const placed = { Gear, "Arm/Pinion": Pinion, "Arm/Motor": Motor };
             expect(realOn(placed, [0, 1, 0])).toEqual(["Gear", "Arm/Pinion"]);
+        });
+
+        it("has each belt with its pulleys and motor, each joint with its screws, and nothing loose", () => {
+            const pulley: Side = ["24T Pulley", "cots", [0.04, 0.04, 0.01]];
+            const placed = {
+                "Gear Pulley": [pulley, [0, 0, 0]],
+                "Motor Pulley": [pulley, [0, 0.2, 0]],
+                "Roller Belt": [
+                    ["60T Belt", "cots", [0.04, 0.24, 0.009]],
+                    [0, 0.1, 0]
+                ],
+                Motor: [MOTOR, [0, 0.2, -0.055]],
+                "Side Plate": [
+                    ["Plate", "plate", [0.2, 0.3, 0.006]],
+                    [0, 0, 0.008]
+                ],
+                "Plate Screw": [
+                    ["Screw", "cots", [0.01, 0.01, 0.03]],
+                    [0, 0, 0.005]
+                ],
+                "Far Shaft": [SHAFT, [0.3, 0, 0]],
+                Camera: [CAMERA, [0, 0.055, 0]]
+            } as Record<string, [Side, Vec3]>;
+            const ids = Object.keys(placed);
+            const solidIn = (touching?: [string, string][]) => {
+                const scene = {
+                    ...sceneOf(placed),
+                    touching: touching?.map((pair) =>
+                        pair.map((id) => ids.indexOf(id))
+                    )
+                } as AssemblyScene;
+                const parts = new Set(["Gear Pulley"]);
+                const near = new Set(["Side Plate", "Far Shaft"]);
+                const solid = settledParts(scene, parts, parts, near, "start");
+                return ids.filter((id) => solid.has(id));
+            };
+            expect(solidIn()).toEqual([
+                "Gear Pulley",
+                "Side Plate",
+                "Far Shaft"
+            ]);
+            const joined: [string, string][] = [
+                ["Motor Pulley", "Motor"],
+                ["Gear Pulley", "Side Plate"],
+                ["Gear Pulley", "Plate Screw"],
+                ["Side Plate", "Plate Screw"]
+            ];
+            expect(solidIn(joined)).toEqual([
+                "Gear Pulley",
+                "Motor Pulley",
+                "Roller Belt",
+                "Motor",
+                "Side Plate",
+                "Plate Screw"
+            ]);
+            expect(solidIn(joined.slice(0, 3))).not.toContain("Plate Screw");
         });
 
         it("has ghosts only near what's real, with a row of copies kept whole", () => {

@@ -192,6 +192,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   It shows what it's about, what that holds (`held`, which can be hidden) and what's
   behind it (`around`, or `faint` for what would hide it), and the camera fits only the first two.
   On a robot, the rest of its mechanism is drawn as it is where that isn't in the way, unless it's shown alone (`isAlone`).
+  Which parts touch is measured as the wiki's robots are built (`touching`), as boxes can't tell. A belt or chain brings
+  all its pulleys, a joint brings its hardware, and what touches nothing drawn is see-through.
   What holds a part, its screws and what it's mounted on are around it. Each can also be seen on
   the rest of its robot, see-through or as it's drawn. See-through, only what's near shows (`ghostsWithin`), measured between boxes,
   so that a part is never left out for being further than it is. It holds still unless a movement is the

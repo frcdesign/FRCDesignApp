@@ -4,7 +4,14 @@ import { isBattery } from "./electronics.ts";
 import { categoryOf, isGuess, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
 import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
-import { type Assembly, drawnOf, movedIn, type Part } from "./load.ts";
+import { touches } from "./floating.ts";
+import {
+    type Assembly,
+    drawnOf,
+    movedIn,
+    type Part,
+    startingPoseOf
+} from "./load.ts";
 import type { Place } from "./motion.ts";
 import { plateShapeOf } from "./plate-shape.ts";
 import type { RunPart } from "./runs.ts";
@@ -22,6 +29,7 @@ import { playedStops, sequenceMover, withSequences } from "./sequences.ts";
 import { MM_IN } from "./shapes.ts";
 import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
+import { worldOf } from "./world.ts";
 
 /** Names files by their path from the top assembly's folder. */
 export function fileNamer(top: string): (path: string) => string {
@@ -44,6 +52,38 @@ export function documentsOf(
             (each, i, all) =>
                 all.findIndex(({ file }) => file === each.file) === i
         );
+}
+
+/** Each two of a scene's parts that touch as it starts, by index, lower first. It can take half a minute for a whole robot. */
+export function touchingIn(assembly: Assembly): [number, number][] {
+    const pose = startingPoseOf(assembly.file);
+    const at = assembly.placed(pose);
+    const firsts = new Map<Part["entry"], number>();
+    let count = 0;
+    const placed = assembly.parts.flatMap((part, i) => {
+        if (!isLaterPiece(part)) firsts.set(part.entry, count++);
+        const isDrawn =
+            !assembly.isLeftOut(part, pose) &&
+            part.model.geometry.mesh.triangles.length > 0;
+        return isDrawn
+            ? [{ index: firsts.get(part.entry)!, world: worldOf(part, at[i]) }]
+            : [];
+    });
+    const pairs = new Map<string, [number, number]>();
+    placed.forEach((one, i) => {
+        for (const other of placed.slice(0, i)) {
+            const pair: [number, number] = [other.index, one.index];
+            const key = pair.join();
+            if (
+                other.index !== one.index &&
+                !pairs.has(key) &&
+                touches(one.world, other.world)
+            ) {
+                pairs.set(key, pair);
+            }
+        }
+    });
+    return [...pairs.values()];
 }
 
 /** `fileOf` names the file at a path, as its `AssemblyDocument` does. */

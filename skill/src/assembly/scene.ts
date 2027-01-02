@@ -214,6 +214,8 @@ export interface AssemblyScene {
     folders: SceneFolder[];
     /** Where the file says how far it may reach. */
     limits?: SceneLimits;
+    /** Each two parts that touch as it starts, by index, lower first. Only the wiki's robots have it. */
+    touching?: [number, number][];
     /** The files its meshes are in, those of its largest parts first, where they come apart from it. */
     packs?: string[];
 }

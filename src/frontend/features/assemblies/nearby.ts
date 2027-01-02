@@ -32,17 +32,38 @@ const MOST_COVERED = 0.25;
 const SAMPLES = 4;
 const MAX_POINTS = 600;
 
+/** How far apart two parts that touched at the start may be and still touch, in meters. */
+const MOVED_APART = 0.002;
+/** As long as what holds two parts together gets, such as a screw or a tube's plug, in meters. */
+const JOINT = 0.055;
+/** Across a shaft or tube that parts sit on, at most, in meters. */
+const ROD = 0.055;
+/** What's solid and further than this from what's picked has to be joined to it, in meters. */
+const LOOSE = 0.025;
+/** How far a belt's other pulleys may be from what's picked for the belt to come along with one of them, in meters. */
+const WHOLE_LOOP = 0.1016;
+
 const MOTOR = /kraken|falcon|\bneo\b|vortex|minion|motor|planetary|gearbox/i;
 const LOOP = /(belt|chain)( \d+)?$|htd belt\b/i;
 const TURNING = /gear|pinion|sprocket|pulley|spool|coupler/i;
 const STRUCTURAL = /nut ?strip|tube|block|mount|limelight|camera|sensor/i;
 const NOT_TURNING = /plate|guard|mount|cover/i;
+const PULLEY = /pulley|sprocket/i;
+const ON_LOOP = /pulley|sprocket|hub|\d+t\b/i;
+const JOINT_NAME =
+    /screw|bolt|rivet|\bnut\b|locknut|washer|bearing|spacer|standoff|shim|clip|retaining|collar|bushing|\bpin\b/i;
+const NOT_JOINT = /tube|plate|block|housing/i;
+/** At the end of a part's own name, which says what it is whatever it's for, such as "Side Plate Screw 2". */
+const JOINT_END =
+    /(plug|insert|screw|bolt|rivet|nut|washer|bearing|spacer|sleeve|standoff|shim|clip|ring|collar|bushing|pin)s?( \d+)?(#\d+)?$/i;
 
 /** What a part does, as far as its shape and name say. */
 type Role = "motor" | "turning" | "hardware" | "structure" | "other";
 
 interface Placed {
     id: string;
+    /** Its id, then its model's name. */
+    name: string;
     role: Role;
     frame: Frame;
     low: Vec3;
@@ -143,6 +164,118 @@ export function nearbyParts(
 }
 
 /**
+ * What's drawn as it is once what really touches what has settled it: a belt comes with its pulleys and their motor, a joint
+ * with its hardware, and nothing loose stays. `near` is what `nearbyParts` found, and only that and what's added can go.
+ */
+export function settledParts(
+    scene: AssemblyScene,
+    picked: ReadonlySet<string>,
+    shown: ReadonlySet<string>,
+    near: ReadonlySet<string>,
+    pose: string
+): Set<string> {
+    const boxes = new Map(
+        scene.parts.flatMap((part) =>
+            placedIn(scene, part, pose).map((box) => [
+                part.id,
+                { ...box, solid: solidOf(box, false) }
+            ])
+        )
+    );
+    const contacts = contactsOf(scene, boxes);
+    if (!contacts) return new Set([...shown, ...near]);
+    const boxOf = (id: string) => boxes.get(id)!;
+    const touchedBy = (id: string) => [...(contacts.get(id) ?? [])];
+    const solid = new Set([...shown, ...near].filter((id) => boxes.has(id)));
+    const subject = [...picked].filter((id) => boxes.has(id));
+    const isWithin = (id: string, distance: number) =>
+        subject.some(
+            (each) => gapBetween(boxOf(each).solid, boxOf(id).solid) <= distance
+        );
+
+    const wheelsOf = (loop: string) =>
+        touchedBy(loop).filter((id) => ON_LOOP.test(nameOf(id)));
+    const loops = [...boxes.values()]
+        .filter(({ isLoop }) => isLoop)
+        .map(({ id }) => ({ id, wheels: wheelsOf(id) }));
+    const isPicked = ({ id, wheels }: (typeof loops)[number]) =>
+        picked.has(id) || wheels.some((each) => picked.has(each));
+    const own = loops.filter(isPicked);
+    const beside = loops.filter(
+        ({ wheels }) =>
+            wheels.length > 1 &&
+            wheels.some((id) => solid.has(id)) &&
+            wheels.every((id) => isWithin(id, WHOLE_LOOP))
+    );
+    for (const loop of own.length ? own : beside) {
+        for (const id of [loop.id, ...loop.wheels]) solid.add(id);
+    }
+    for (const { id, role, isLoop } of boxes.values()) {
+        const isDriving = touchedBy(id).some(
+            (each) => solid.has(each) && ON_LOOP.test(nameOf(each))
+        );
+        if (role === "motor" && !isLoop && isDriving) solid.add(id);
+    }
+
+    for (const box of boxes.values()) {
+        const joined = touchedBy(box.id).filter((id) => solid.has(id));
+        if (joined.length > 1 && isJoint(box)) solid.add(box.id);
+    }
+
+    const isLinked = (one: string, other: string) =>
+        contacts.get(one)?.has(other) ||
+        isOnRod(boxOf(one), boxOf(other)) ||
+        isOnRod(boxOf(other), boxOf(one));
+    const held = new Set(subject);
+    for (let edge = subject; edge.length; ) {
+        edge = [...solid].filter(
+            (id) => !held.has(id) && edge.some((each) => isLinked(each, id))
+        );
+        for (const id of edge) held.add(id);
+    }
+    return new Set(
+        [...solid].filter(
+            (id) => shown.has(id) || held.has(id) || isWithin(id, LOOSE)
+        )
+    );
+}
+
+/** What touches each part in a pose, or undefined for a robot built before that was measured. */
+function contactsOf(
+    { parts, touching }: AssemblyScene,
+    boxes: ReadonlyMap<string, Placed & { solid: Solid }>
+): Map<string, Set<string>> | undefined {
+    if (!touching) return undefined;
+    const contacts = new Map<string, Set<string>>();
+    const join = (one: string, other: string) => {
+        contacts.set(one, (contacts.get(one) ?? new Set()).add(other));
+        contacts.set(other, (contacts.get(other) ?? new Set()).add(one));
+    };
+    for (const pair of touching) {
+        const [one, other] = pair.map((i) => boxes.get(parts[i].id));
+        if (!one || !other) continue;
+        // They were measured at the start, and may have moved apart since
+        if (gapBetween(one.solid, other.solid) > MOVED_APART) continue;
+        join(one.id, other.id);
+    }
+    const pulleys = [...boxes.values()].filter(
+        ({ id, isLoop }) =>
+            !isLoop && PULLEY.test(nameOf(id)) && !NOT_TURNING.test(nameOf(id))
+    );
+    for (const { id, isLoop, around, solid } of boxes.values()) {
+        for (const each of around) if (boxes.has(each)) join(id, each);
+        if (!isLoop || around.length) continue;
+        // An imported belt may stand off its pulleys' teeth
+        for (const pulley of pulleys) {
+            if (gapBetween(solid, pulley.solid) <= TOUCHING) {
+                join(id, pulley.id);
+            }
+        }
+    }
+    return contacts;
+}
+
+/**
  * What's further than a distance, in meters, from all of some parts. It goes by the boxes around them, so what's far is at
  * least that far. Copies in one sub-assembly, such as a roller's wheels, are far only together.
  */
@@ -184,6 +317,32 @@ export function farParts(
 /** The sub-assembly a part is in, which its id starts with. */
 function homeOf(id: string): string {
     return id.slice(0, id.lastIndexOf("/") + 1);
+}
+
+/** A part's own name, which its id ends with. */
+function nameOf(id: string): string {
+    return id.slice(homeOf(id).length);
+}
+
+function sidesOf({ low, high }: Placed): number[] {
+    return high.map((to, i) => to - low[i]);
+}
+
+/** Whether a part only holds others together, such as a screw, spacer or plug. */
+function isJoint(box: Placed): boolean {
+    if (Math.max(...sidesOf(box)) > JOINT) return false;
+    return (
+        JOINT_END.test(box.id) ||
+        (JOINT_NAME.test(box.name) && !NOT_JOINT.test(box.name))
+    );
+}
+
+/** Whether a part sits on a shaft, which it may not touch where its bore is bigger. */
+function isOnRod(rod: Placed, part: Placed): boolean {
+    const [thin, across, along] = sidesOf(rod).sort((a, b) => a - b);
+    const isRod =
+        across <= ROD && across - thin <= ALIKE * across && along > across;
+    return isRod && !part.isLoop && goesThrough(rod, part);
 }
 
 /** Whether two parts may be one mechanism in separate sub-assemblies, such as two gears. */
@@ -242,6 +401,7 @@ function placedIn(
     return [
         {
             id,
+            name: `${id} ${name}`,
             role: roleOf(part, `${id} ${name}`, sides),
             frame: { x: axis(0), y: axis(3), z: axis(6), origin: axis(9) },
             low: [...bounds[0]] as Vec3,

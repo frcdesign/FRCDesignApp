@@ -14,7 +14,7 @@ import {
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Playing, Shown, Tint } from "./assembly-stage";
 import { partsOf } from "./comments";
-import { farParts, nearbyParts } from "./nearby";
+import { farParts, nearbyParts, settledParts } from "./nearby";
 import { focusOn, lookAtFocus, playFocus } from "./focus";
 import { lookAtPlate, turnIn } from "./plate-look";
 import { playMovement } from "./mechanisms";
@@ -210,7 +210,17 @@ function focusWithNear(
         shown.pose,
         from ?? FROM_HOME
     );
-    const hidden = new Set([...shown.hidden].filter((id) => !near.has(id)));
+    const byHand = new Set(
+        scene.parts.flatMap(({ id }) => (shown.hidden.has(id) ? [] : [id]))
+    );
+    const solid = settledParts(
+        scene,
+        new Set(picked),
+        byHand,
+        near,
+        shown.pose
+    );
+    const hidden = new Set([...shown.hidden].filter((id) => !solid.has(id)));
     return { ...focus, from, shown: { ...shown, hidden } };
 }
 

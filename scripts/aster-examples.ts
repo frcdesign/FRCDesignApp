@@ -226,7 +226,8 @@ async function build({
     const { files, manifest, source } = buildRobot(
         loader,
         join(root, file),
-        record || isLesson ? uncheckedReport : check
+        record || isLesson ? uncheckedReport : check,
+        { isForWiki: !isLesson }
     );
     const sources = new Set(Object.values(source.files));
     const drawn = [...files].filter(([hash]) => !sources.has(hash));
