@@ -182,3 +182,12 @@ Double check your Action URLs configured in Onshape. You can also open Browser D
 Occasionally, a process will fail to fully shut down, causing problems when you next attempt to `Launch servers` since the port is already taken.
 If a process fails to start because a port is already taken, you can kill the process squatting on the port by running `lsof -i :<port number>`, e.g., `lsof -i :3000`, to get the PID of the process.
 You can then kill the process using `kill <PID>` (or, possibly, `kill -9 <PID>`).
+
+# License
+
+FRCDesignApp is licensed under the [GNU Affero General Public License, version 3](LICENSE) only. If you change it and
+let others use it, over a network included, you have to offer them your source.
+
+Some of what's here isn't ours, and keeps its own terms: [Onshape's FeatureScript standard library](fs/std/LICENSE.txt),
+[part of the VS Code extension](fs/vscode-extension/THIRD_PARTY_LICENSE), and the robots in `robots/`, which are other
+teams' designs.

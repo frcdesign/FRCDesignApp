@@ -105,5 +105,6 @@ Parts modeled by hand aren't generated, whatever their configuration.
 - **A part that can't be modeled exactly fails.** brepkit falls back to a
   triangle mesh where two surfaces only just touch. `Solids` makes that an
   error, so a STEP file always holds real surfaces.
-- **brepkit is AGPL-3.0.** An app serving it has to offer its users the app's
-  source, so the repository stays public.
+- **brepkit is AGPL-3.0, and so is this repository.** An app serving it has to
+  offer its users the app's source, so the repository stays public and the
+  settings link to it, signed in or not.

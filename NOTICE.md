@@ -1,5 +1,13 @@
+# Notices
+
+FRCDesignApp is distributed under the GNU Affero General Public License, version 3 only ([LICENSE](LICENSE)).
+
+Until January 2, 2027, its code was published under the MIT License, whose notice stays with it:
+
+```
 MIT License
 
+Copyright (c) 2026 FRCDesign.org
 Copyright (c) 2023-2026 Alex Kempen
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -19,3 +27,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
