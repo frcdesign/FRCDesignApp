@@ -692,10 +692,12 @@
             },
             "on": "Left Upper Toothed Clamp.upperClampScrews"
         },
-        "Left Inner Lower Clamp Spacer": {
+        "Left Lower Clamp Spacer": {
             "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.25,
+            "category": "print",
+            "material": "PETG",
+            "color": "#1f5fae",
+            "thickness": 0.75,
             "outline": [
                 [-1, -0.91],
                 [1, -0.91],
@@ -715,58 +717,6 @@
                 }
             },
             "at": [-5.0, 0.0, 4.75],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
-        },
-        "Left Middle Lower Clamp Spacer": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.25,
-            "outline": [
-                [-1, -0.91],
-                [1, -0.91],
-                [1, 0.47],
-                [-1, 0.47]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "clamp": {
-                    "at": [
-                        [-0.5, -0.25],
-                        [-0.5, 0.25],
-                        [0.5, -0.25],
-                        [0.5, 0.25]
-                    ],
-                    "diameter": 0.196
-                }
-            },
-            "at": [-4.75, 0.0, 4.75],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
-        },
-        "Left Outer Lower Clamp Spacer": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.25,
-            "outline": [
-                [-1, -0.91],
-                [1, -0.91],
-                [1, 0.47],
-                [-1, 0.47]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "clamp": {
-                    "at": [
-                        [-0.5, -0.25],
-                        [-0.5, 0.25],
-                        [0.5, -0.25],
-                        [0.5, 0.25]
-                    ],
-                    "diameter": 0.196
-                }
-            },
-            "at": [-4.5, 0.0, 4.75],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -858,12 +808,12 @@
             "at": [-4.25, 0.0, -3.22],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
-            "fixedTo": ["Left Outer Lower Clamp Spacer"]
+            "fixedTo": ["Left Lower Clamp Spacer"]
         },
         "Left Lower Belt Clamp": {
             "shape": "plate",
             "material": "aluminum",
-            "thickness": 0.0625,
+            "thickness": 0.125,
             "outline": [
                 [-1, 7.0600000000000005],
                 [1, 7.0600000000000005],
@@ -917,10 +867,10 @@
                 },
                 "lowerClampScrews": {
                     "at": [
-                        [-0.5, 7.72, 0.09],
-                        [-0.5, 8.22, 0.09],
-                        [0.5, 7.72, 0.09],
-                        [0.5, 8.22, 0.09]
+                        [-0.5, 7.72, 0.125],
+                        [-0.5, 8.22, 0.125],
+                        [0.5, 7.72, 0.125],
+                        [0.5, 8.22, 0.125]
                     ],
                     "zAxis": [0.0, 0.0, 1.0],
                     "xAxis": [1.0, 0.0, 0.0]
@@ -1487,10 +1437,12 @@
             },
             "on": "Right Upper Toothed Clamp.upperClampScrews"
         },
-        "Right Inner Lower Clamp Spacer": {
+        "Right Lower Clamp Spacer": {
             "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.25,
+            "category": "print",
+            "material": "PETG",
+            "color": "#1f5fae",
+            "thickness": 0.75,
             "outline": [
                 [-1, -0.91],
                 [1, -0.91],
@@ -1510,58 +1462,6 @@
                 }
             },
             "at": [5.0, 0.0, 4.75],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, -1, 0]
-        },
-        "Right Middle Lower Clamp Spacer": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.25,
-            "outline": [
-                [-1, -0.91],
-                [1, -0.91],
-                [1, 0.47],
-                [-1, 0.47]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "clamp": {
-                    "at": [
-                        [-0.5, -0.25],
-                        [-0.5, 0.25],
-                        [0.5, -0.25],
-                        [0.5, 0.25]
-                    ],
-                    "diameter": 0.196
-                }
-            },
-            "at": [4.75, 0.0, 4.75],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, -1, 0]
-        },
-        "Right Outer Lower Clamp Spacer": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.25,
-            "outline": [
-                [-1, -0.91],
-                [1, -0.91],
-                [1, 0.47],
-                [-1, 0.47]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "clamp": {
-                    "at": [
-                        [-0.5, -0.25],
-                        [-0.5, 0.25],
-                        [0.5, -0.25],
-                        [0.5, 0.25]
-                    ],
-                    "diameter": 0.196
-                }
-            },
-            "at": [4.5, 0.0, 4.75],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, -1, 0]
         },
@@ -1653,12 +1553,12 @@
             "at": [4.25, 0.0, -3.22],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, -1, 0],
-            "fixedTo": ["Right Outer Lower Clamp Spacer"]
+            "fixedTo": ["Right Lower Clamp Spacer"]
         },
         "Right Lower Belt Clamp": {
             "shape": "plate",
             "material": "aluminum",
-            "thickness": 0.0625,
+            "thickness": 0.125,
             "outline": [
                 [-1, 7.0600000000000005],
                 [1, 7.0600000000000005],
@@ -1712,10 +1612,10 @@
                 },
                 "lowerClampScrews": {
                     "at": [
-                        [0.5, 7.72, 0.09],
-                        [0.5, 8.22, 0.09],
-                        [-0.5, 7.72, 0.09],
-                        [-0.5, 8.22, 0.09]
+                        [0.5, 7.72, 0.125],
+                        [0.5, 8.22, 0.125],
+                        [-0.5, 7.72, 0.125],
+                        [-0.5, 8.22, 0.125]
                     ],
                     "zAxis": [0.0, 0.0, 1.0],
                     "xAxis": [-1.0, 0.0, 0.0]
