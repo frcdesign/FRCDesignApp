@@ -547,8 +547,8 @@ describe("folders", () => {
         onshape.calls.clear();
         writeText(local("Robot/a.fs"), "a2");
         await run(onshape, "push");
-        // List, push, then list again to record the new microversion
-        expect(onshape.calls.toObject()).toEqual({ list_studios: 2, push: 1 });
+        // List, push, then list until two agree to record the new microversion
+        expect(onshape.calls.toObject()).toEqual({ list_studios: 3, push: 1 });
     });
 
     it("local moves and renames are followed", async () => {
@@ -2140,6 +2140,32 @@ describe("branches", () => {
             expect(capsys.readouterr().err).toContain("Only main write the backend, and this is feature");
         }
         expect(onshape.code("frame.fs")).toBe("1");
+    });
+
+    it("main downloads only what changed in Onshape since its last push, given that push's cache", async () => {
+        onshape.add("frame.fs", "1");
+        const plate = onshape.add("plate.fs", "1");
+        onshape.add("tube.fs", "1");
+        expect(await run(onshape, "pull")).toBe(0);
+        branched("main");
+        writeText(local("frame.fs"), "2");
+        commitAll("Change the frame");
+        onshape.calls.clear();
+        expect(await run(onshape, "push", "--force", "--yes")).toBe(0);
+        expect([onshape.calls.get("pull"), onshape.calls.get("push")]).toEqual([0, 1]);
+
+        // An edit made in Onshape is still found, and put back
+        onshape.edit(plate, "edited");
+        onshape.calls.clear();
+        expect(await run(onshape, "push", "--force", "--yes")).toBe(0);
+        expect([onshape.calls.get("pull"), onshape.calls.get("push")]).toEqual([1, 1]);
+        expect(onshape.code("plate.fs")).toBe("1");
+
+        // Without the cache, every one is downloaded to compare
+        fs.unlinkSync(`${repo}/.fs-cache.json`);
+        onshape.calls.clear();
+        expect(await run(onshape, "push", "--force", "--yes")).toBe(0);
+        expect([onshape.calls.get("pull"), onshape.calls.get("push")]).toEqual([3, 0]);
     });
 
     it("a branch pushes what it changed to FS_DOCUMENT, leaving the backend", async () => {
