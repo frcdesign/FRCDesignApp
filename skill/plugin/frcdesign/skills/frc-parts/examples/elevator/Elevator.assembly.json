@@ -3,6 +3,14 @@
     "name": "Elevator",
     "units": "in",
     "kind": "mechanism",
+    "sizes": {
+        "uprightLength": {
+            "is": 38.5,
+            "why": "Each stage goes 11 in less than this, and the carriage goes up twice that. Longer reaches higher, but starts taller and sways more",
+            "step": 0.5
+        },
+        "travel": "=uprightLength - 11"
+    },
     "parts": {
         "Base Stage": {
             "assembly": "Base Stage.assembly.json"
@@ -12,7 +20,7 @@
             "moves": {
                 "type": "slide",
                 "axis": "z",
-                "range": [0, 27.75]
+                "range": [0, "=travel + 0.25"]
             }
         },
         "Carriage": {
@@ -32,7 +40,7 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [-7.52, -3.6283, 32],
+            "at": [-7.52, -3.6283, "=uprightLength - 6.5"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         },
@@ -41,20 +49,20 @@
             "choices": {
                 "vendor": "THRIFTYBOT"
             },
-            "at": [7.52, -3.6283, 32],
+            "at": [7.52, -3.6283, "=uprightLength - 6.5"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1]
         }
     },
     "poses": {
         "Halfway": {
-            "Second Stage": 13.75
+            "Second Stage": "=travel / 2"
         },
         "Service": {
-            "Second Stage": 18.97
+            "Second Stage": "=uprightLength - 19.53"
         },
         "Up": {
-            "Second Stage": 27.5
+            "Second Stage": "=travel"
         }
     },
     "runs": {

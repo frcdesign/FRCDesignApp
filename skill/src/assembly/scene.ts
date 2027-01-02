@@ -160,6 +160,20 @@ export interface SceneSequence {
     };
 }
 
+/** A named size in its files, and what formulas give from it. */
+export interface SceneSize {
+    /** Its file, from the top assembly's folder, then its name. */
+    id: string;
+    name: string;
+    value: number;
+    unit: "in" | "mm" | "deg" | "count";
+    /** Only one that's worked out from others: `height - 4`. */
+    formula?: string;
+    why?: string;
+    /** The entries and assemblies it sizes or places. */
+    sets: string[];
+}
+
 export interface SceneAssembly {
     id: string;
     name: string;
@@ -212,6 +226,8 @@ export interface AssemblyScene {
     assemblies: SceneAssembly[];
     /** At any depth. */
     folders: SceneFolder[];
+    /** Absent where there are none, or from a robot published before there could be. */
+    sizes?: SceneSize[];
     /** Where the file says how far it may reach. */
     limits?: SceneLimits;
     /** Each two parts that touch as it starts, by index, lower first. Only the wiki's robots have it. */

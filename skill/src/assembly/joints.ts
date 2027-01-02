@@ -278,7 +278,7 @@ function placesOf(assembly: Assembly, reference: string): Place[] {
             `Name a part's holes, such as "Side Plate.mount", not ${reference}`
         );
     }
-    const isOne = /#\d+/.test(connector);
+    const isOne = /#-?\d+/.test(connector);
     return chosen.flatMap(({ part, at }, i) => {
         const which = copy ?? (own.length > 1 ? String(i + 1) : undefined);
         const from = which ? `${name}#${which}` : name;
@@ -289,7 +289,7 @@ function placesOf(assembly: Assembly, reference: string): Place[] {
             connector
         );
         const backs = part.entry.connectors.get(
-            `${connector.replace(/#\d+/, "")}.back`
+            `${connector.replace(/#-?\d+/, "")}.back`
         );
         return frames.map((inner, k) => {
             const back = backs?.find(
@@ -606,7 +606,7 @@ function referencesTo(seats: readonly Seat[]): string | string[] {
 function titleOf(holes: string): string {
     const [part, connector] = holes.split("/").at(-1)!.split(".");
     const words = connector
-        .replace(/#\d+/, "")
+        .replace(/#-?\d+/, "")
         .replace(/([a-z])([A-Z\d])/g, "$1 $2")
         .replace(/^./, (letter) => letter.toUpperCase());
     return `${part.replace(/#(\d+)/, " $1")} ${words}`;
