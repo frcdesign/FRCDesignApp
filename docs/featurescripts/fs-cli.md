@@ -306,7 +306,8 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   production's version's) and 1 to read a FeatureScript's code. `--all`: that for each release, and 1 to list each frontend's versions for production.
 
 Every command that called Onshape ends by printing what it spent, by kind (`Onshape calls: 3 (...)`), and in a workflow,
-adds it to the run's summary.
+adds it to the run's summary. Where `RELEASE_TOKEN_STAGING` is set, as in the Onshape workflow, it tells staging too, whose
+[alerts](../architecture/performance.md) watch it.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.

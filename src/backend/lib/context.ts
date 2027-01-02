@@ -40,6 +40,12 @@ export interface AppBindings {
     EVENT_LOG?: EventLog;
     /** Timings, in Workers Analytics Engine; unbound in local dev and tests. See `telemetry.ts`. */
     PERFORMANCE?: AnalyticsEngineDataset;
+    /** Reads the timings back; bound on staging and production. See `features/performance/timings.ts`. */
+    ANALYTICS_SQL?: AnalyticsSQLBinding;
+    /** A Cloudflare API token that may only read the bill; unset, no costs are read. See `features/performance/costs.ts`. */
+    CLOUDFLARE_BILLING_TOKEN?: string;
+    /** The webhook of the private channel cost and slowdown alerts go to; unset, they're only kept. */
+    DISCORD_ALERTS_WEBHOOK_URL?: string;
     /** The frontend document FeatureScript records are taken for; unset takes none. */
     FEATURESCRIPTS_DOCUMENT_ID?: string;
     /** Relays pushes to open clients; see `features/push`. */

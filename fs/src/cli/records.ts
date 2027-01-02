@@ -41,24 +41,45 @@ export function tokenVariable(app: App): string {
 
 export class PostError extends Error {}
 
-/** Posts the record to the app, as `[apps]` in fs.toml names it; the url it was posted to. */
-export async function postRecord(
+/** Posts the record to the app; the url it was posted to. */
+export function postRecord(
     config: Config,
     app: App,
     record: ReleaseRecord,
     env: Readonly<Record<string, string | undefined>> = process.env
 ): Promise<string> {
+    return post(config, app, "releases", record, env);
+}
+
+/** Tells staging how many Onshape calls a command made, by kind, for its performance dashboard and alerts. */
+export async function postCalls(
+    config: Config,
+    command: string,
+    calls: ReadonlyMap<string, number>,
+    env: Readonly<Record<string, string | undefined>> = process.env
+): Promise<void> {
+    await post(config, App.STAGING, "onshape-calls", { command, calls: Object.fromEntries(calls) }, env);
+}
+
+/** Posts to the app, as `[apps]` in fs.toml names it. */
+async function post(
+    config: Config,
+    app: App,
+    path: string,
+    body: unknown,
+    env: Readonly<Record<string, string | undefined>>
+): Promise<string> {
     const origin = config.apps[app];
     if (origin === undefined) throw new PostError(`[apps] in fs.toml has no origin for ${app}.`);
     const token = env[tokenVariable(app)];
     if (!token) throw new PostError(`${tokenVariable(app)} is unset.`);
-    const url = `${origin}/api/releases`;
+    const url = `${origin}/api/${path}`;
     let response: Response;
     try {
         response = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-            body: JSON.stringify(record)
+            body: JSON.stringify(body)
         });
     } catch (error) {
         throw new PostError(`Couldn't reach ${url}: ${error instanceof Error ? error.message : String(error)}`);

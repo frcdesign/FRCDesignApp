@@ -62,7 +62,9 @@ export enum PointKind {
 export enum Runner {
     ROUTE = "route",
     WORKFLOW = "workflow",
-    CLIENT = "client"
+    CLIENT = "client",
+    /** GitHub's runs of `fs`, which report how many calls they made and no durations. */
+    CI = "ci"
 }
 
 /** What was running: a route's pattern, or a workflow's name. */

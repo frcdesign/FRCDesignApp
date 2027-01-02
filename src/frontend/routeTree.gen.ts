@@ -18,6 +18,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as AsterIndexRouteImport } from './routes/aster/index'
 import { Route as DashboardReportsRouteImport } from './routes/dashboard/reports'
+import { Route as DashboardPerformanceRouteImport } from './routes/dashboard/performance'
 import { Route as DashboardLogsRouteImport } from './routes/dashboard/logs'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AsterTeamRouteImport } from './routes/aster/team'
@@ -97,6 +98,11 @@ const AsterIndexRoute = AsterIndexRouteImport.update({
 const DashboardReportsRoute = DashboardReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardPerformanceRoute = DashboardPerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DashboardLogsRoute = DashboardLogsRouteImport.update({
@@ -312,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/aster/team': typeof AsterTeamRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/logs': typeof DashboardLogsRoute
+  '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/reports': typeof DashboardReportsRoute
   '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -354,6 +361,7 @@ export interface FileRoutesByTo {
   '/aster/team': typeof AsterTeamRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/logs': typeof DashboardLogsRoute
+  '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/reports': typeof DashboardReportsRoute
   '/aster': typeof AsterIndexRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -399,6 +407,7 @@ export interface FileRoutesById {
   '/aster/team': typeof AsterTeamRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/logs': typeof DashboardLogsRoute
+  '/dashboard/performance': typeof DashboardPerformanceRoute
   '/dashboard/reports': typeof DashboardReportsRoute
   '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -447,6 +456,7 @@ export interface FileRouteTypes {
     | '/aster/team'
     | '/dashboard/auto-assembly'
     | '/dashboard/logs'
+    | '/dashboard/performance'
     | '/dashboard/reports'
     | '/aster/'
     | '/dashboard/'
@@ -489,6 +499,7 @@ export interface FileRouteTypes {
     | '/aster/team'
     | '/dashboard/auto-assembly'
     | '/dashboard/logs'
+    | '/dashboard/performance'
     | '/dashboard/reports'
     | '/aster'
     | '/dashboard'
@@ -533,6 +544,7 @@ export interface FileRouteTypes {
     | '/aster/team'
     | '/dashboard/auto-assembly'
     | '/dashboard/logs'
+    | '/dashboard/performance'
     | '/dashboard/reports'
     | '/aster/'
     | '/dashboard/'
@@ -632,6 +644,13 @@ declare module '@tanstack/react-router' {
       path: '/reports'
       fullPath: '/dashboard/reports'
       preLoaderRoute: typeof DashboardReportsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/performance': {
+      id: '/dashboard/performance'
+      path: '/performance'
+      fullPath: '/dashboard/performance'
+      preLoaderRoute: typeof DashboardPerformanceRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/logs': {
@@ -993,6 +1012,7 @@ const DashboardLibraryLibraryIdRouteRouteWithChildren =
 interface DashboardRouteRouteChildren {
   DashboardAutoAssemblyRoute: typeof DashboardAutoAssemblyRoute
   DashboardLogsRoute: typeof DashboardLogsRoute
+  DashboardPerformanceRoute: typeof DashboardPerformanceRoute
   DashboardReportsRoute: typeof DashboardReportsRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardLibraryLibraryIdRouteRoute: typeof DashboardLibraryLibraryIdRouteRouteWithChildren
@@ -1002,6 +1022,7 @@ interface DashboardRouteRouteChildren {
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardAutoAssemblyRoute: DashboardAutoAssemblyRoute,
   DashboardLogsRoute: DashboardLogsRoute,
+  DashboardPerformanceRoute: DashboardPerformanceRoute,
   DashboardReportsRoute: DashboardReportsRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardLibraryLibraryIdRouteRoute:

@@ -10,5 +10,6 @@ FROM events.analyticsEngine.frc_design_app_performance
 WHERE timestamp > NOW() - INTERVAL '7' DAY
     AND blob1 = 'onshape'
     AND blob2 = 'production'
+    AND blob4 != 'ci'
 GROUP BY feature, method, endpoint
 ORDER BY times DESC

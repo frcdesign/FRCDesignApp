@@ -26,7 +26,7 @@ import { MANIFEST_TAB } from "./frontend.ts";
 import { commitAll, commitPaths, fetch, fileAt, hasRef, headCommit, isClean } from "./git.ts";
 import { Image, Images } from "./images.ts";
 import { splitRecord, stripRecord } from "./push-record.ts";
-import { App, APPS, PostError, RECORDS_FOLDER, parseApp, postRecord, writeRecord, writeRecords } from "./records.ts";
+import { App, APPS, PostError, RECORDS_FOLDER, parseApp, postCalls, postRecord, tokenVariable, writeRecord, writeRecords } from "./records.ts";
 import type { ReleaseRecord } from "./release-record.ts";
 import { OnshapeRemote, type Remote, type Version, fileNameFor, isLocal } from "./remote.ts";
 import { relativePaths, renamePathImports, renameStudioFiles, renamed } from "./renames.ts";
@@ -774,21 +774,30 @@ function changedStudios(config: Config): string[] {
 const apis: KeyApi[] = [];
 
 /** What a command's calls cost, by kind: `Onshape calls: 12 (10 GET featurestudios, 2 POST featurestudios)`. */
-export function callReport(counts: Iterable<ReadonlyMap<string, number>>): string {
-    const kinds = new Map<string, number>();
-    for (const counted of counts) for (const [kind, count] of counted) kinds.set(kind, (kinds.get(kind) ?? 0) + count);
+export function callReport(kinds: ReadonlyMap<string, number>): string {
     const total = [...kinds.values()].reduce((sum, count) => sum + count, 0);
     const listed = [...kinds].sort((a, b) => b[1] - a[1]).map(([kind, count]) => `${count} ${kind}`);
     return `Onshape calls: ${total}${total ? ` (${listed.join(", ")})` : ""}`;
 }
 
-/** Prints what the command spent of the keys' allocation, and adds it to a workflow run's summary. */
-function reportCalls(command: string): void {
+/**
+ * Prints what the command spent of the keys' allocation, adds it to a workflow run's summary, and sends it to staging,
+ * whose alerts watch it, where there's a token to.
+ */
+async function reportCalls(command: string): Promise<void> {
     if (!apis.length) return;
-    const report = callReport(apis.map((api) => api.counted));
+    const kinds = new Map<string, number>();
+    for (const { counted } of apis) for (const [kind, count] of counted) kinds.set(kind, (kinds.get(kind) ?? 0) + count);
+    const report = callReport(kinds);
     print(report);
     const summary = process.env.GITHUB_STEP_SUMMARY;
     if (summary) fs.appendFileSync(summary, `\`fs ${command}\`: ${report}\n\n`);
+    if (!kinds.size || !process.env[tokenVariable(App.STAGING)]) return;
+    try {
+        await postCalls(loadConfig(nodeFiles, cwd()), command, kinds);
+    } catch (error) {
+        printError(`Couldn't send the calls to staging: ${error instanceof Error ? error.message : String(error)}`);
+    }
 }
 
 /** Onshape, reaching a document: on its domain, with its own keys (every request signed) or the usual ones. */
@@ -2911,7 +2920,7 @@ export async function run(): Promise<void> {
     try {
         process.exitCode = await main();
     } finally {
-        reportCalls(process.argv[2] ?? "");
+        await reportCalls(process.argv[2] ?? "");
     }
 }
 

@@ -58,5 +58,6 @@ export async function logEvents(
 
 /** A Pipelines stream binding, as far as the log uses one; scripts import this module too. */
 export interface EventLog {
-    send(records: EventLogRecord[]): Promise<void>;
+    // Mapped, as the binding's own record type takes no interface
+    send(records: Pick<EventLogRecord, keyof EventLogRecord>[]): Promise<void>;
 }

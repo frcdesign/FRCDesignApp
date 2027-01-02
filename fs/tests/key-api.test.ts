@@ -122,8 +122,8 @@ it("only what was signed and answered counts as spent", async () => {
     await api.post(studio, { contents: "" });
     vi.stubGlobal("fetch", async () => respond(404, "Gone"));
     await api.get(studio).catch(() => undefined);
-    expect(callReport([api.counted])).toBe("Onshape calls: 3 (2 GET featurestudios, 1 POST featurestudios)");
-    expect(callReport([])).toBe("Onshape calls: 0");
+    expect(callReport(api.counted)).toBe("Onshape calls: 3 (2 GET featurestudios, 1 POST featurestudios)");
+    expect(callReport(new Map())).toBe("Onshape calls: 0");
     expect(callKind("DELETE", `${studio.replace("featurestudios", "partstudios")}/features/featureid/FabC_0`)).toBe(
         "DELETE partstudios/features"
     );

@@ -24,10 +24,11 @@
     "observability": {
         "enabled": true
     },
-    // Inherited by every environment: refreshes FIRST's team lists nightly
-    // (`teams/first-teams.ts`), off the hour every other cron lands on.
+    // Inherited by every environment, off the hour every other cron lands on:
+    // FIRST's team lists and the cleanups nightly, and the alerts' check hourly.
+    // `src/backend/index.ts` tells them apart by these strings.
     "triggers": {
-        "crons": ["17 7 * * *"]
+        "crons": ["17 7 * * *", "47 * * * *"]
     },
     // Use Workers Caching
     "cache": {
@@ -186,6 +187,8 @@
                     "dataset": "frc_design_app_performance"
                 }
             ],
+            // Reads those timings back; see features/performance/timings.ts.
+            "analytics": { "binding": "ANALYTICS_SQL" },
             // The analytics event log; see scripts/event-log/README.md.
             "pipelines": [
                 {
@@ -287,6 +290,8 @@
                     "dataset": "frc_design_app_performance"
                 }
             ],
+            // Reads those timings back; see features/performance/timings.ts.
+            "analytics": { "binding": "ANALYTICS_SQL" },
             // The analytics event log; see scripts/event-log/README.md.
             "pipelines": [
                 {

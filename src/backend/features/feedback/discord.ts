@@ -25,8 +25,8 @@ export interface DiscordMessage {
     embeds: DiscordEmbed[];
     /** Empty, so text a reporter typed can't ping anyone. */
     allowed_mentions: { parse: [] };
-    /** Every report channel is a forum, which opens each post as a thread named this. */
-    thread_name: string;
+    /** A forum opens the post as a thread named this, and needs one; a text channel refuses it. */
+    thread_name?: string;
     /** The forum's own tag ids; absent when the forum has none configured. */
     applied_tags?: string[];
 }
