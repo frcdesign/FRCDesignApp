@@ -736,6 +736,13 @@ const library = z.strictObject({
     part: z.string().optional(),
     partNumber: z.string().optional(),
     choices: z.record(z.string(), z.string()).optional(),
+    /**
+     * For a screw, instead of its `length` choice: the one sold that fits what it goes through, in its own file. It goes as
+     * far into threads as the team's settings say, or this far.
+     */
+    length: z
+        .union([z.literal("fit"), z.strictObject({ threads: positive })])
+        .optional(),
     modified,
     measures,
     ...place
