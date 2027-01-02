@@ -7,8 +7,6 @@ import type { BeltSize, Operations, SoldBelt } from "./operations.ts";
 import {
     LEAST_TEETH,
     LEAST_WRAP,
-    type Loop,
-    loopLength,
     loopOf,
     middleOfPulley,
     pitchesIn,
@@ -16,6 +14,7 @@ import {
     wrapOn
 } from "./runs.ts";
 import { MM_IN } from "./shapes.ts";
+import { apartFor, gearsApart } from "./spaced.ts";
 import { length, near, PARALLEL, worldOf } from "./world.ts";
 
 type Kind = "gears" | "belt" | "chain";
@@ -334,29 +333,12 @@ function sizeOfBand(
     ) as BeltSize | undefined;
 }
 
-function gearsApart(pitch: number, one: number, other: number): number {
-    return ((one + other) / (2 * pitch)) * MM_IN.in;
-}
-
 /** To where its teeth work, in millimeters. */
 function radiusOf({ kind, size }: Layout, teeth: number): number {
     if (kind === "gears") {
         return (teeth / Number.parseInt(size) / 2) * MM_IN.in;
     }
     return loopOf([teeth, teeth], PITCHES[size], kind === "chain").radii[0];
-}
-
-/** How far apart two are for a loop this long to be tight around them, or nothing where it's too short. */
-function apartFor(long: number, loop: Loop): number | undefined {
-    const [least, most] = loop.radii;
-    let [low, high] = [least + most, long / 2];
-    if (high <= low || loopLength(loop, low) > long) return undefined;
-    for (let i = 0; i < 60; i++) {
-        const middle = (low + high) / 2;
-        if (loopLength(loop, middle) > long) high = middle;
-        else low = middle;
-    }
-    return low;
 }
 
 /** Each length sold in a size, and who sells it in what widths. */

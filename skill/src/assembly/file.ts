@@ -119,6 +119,18 @@ const place = {
     turn: z.number().optional(),
     /** The other way up. */
     flip: z.boolean().optional(),
+    /** How far it is from others, from the gears or pulleys on it, instead of along its own X and Y. */
+    spaced: z
+        .strictObject({
+            /** One on it, by its name, then the other it turns with: two gears, or the two that a belt or chain goes around. */
+            pairs: z
+                .array(z.tuple([z.string(), z.string()]))
+                .min(1)
+                .max(2),
+            /** Which way from the first pair's other one, in degrees around from its own X. With two pairs, which side. */
+            toward: z.number()
+        })
+        .optional(),
     /** How it moves in a pose, from where it's mounted, taking what's on it along. */
     moves: z
         .strictObject({

@@ -14,6 +14,7 @@ import type { Geometry } from "./geometry.ts";
 import { holesOf } from "./outline.ts";
 import { acrossPlate, placedTube, type PlateTube } from "./plate-tubes.ts";
 import { MM_IN } from "./shapes.ts";
+import { PARALLEL } from "./world.ts";
 
 type Holed = Extract<PartEntry, { shape: "plate" | "tube" }>;
 type Hole = NonNullable<Holed["holes"]>[string];
@@ -21,7 +22,6 @@ type Point = [number, number];
 
 /** How near a hole's axis a connector is to be in it, in millimeters. */
 const ON_AXIS = 0.05;
-const PARALLEL = 0.9999;
 
 /** Another part's hole, and where it is. */
 export interface Matched {

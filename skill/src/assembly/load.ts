@@ -85,7 +85,8 @@ import {
     blankOf
 } from "./shapes.ts";
 import { readable } from "./step-file.ts";
-import { length } from "./world.ts";
+import { type Circle, type Named, placeAt, spacingOf } from "./spaced.ts";
+import { length, PARALLEL } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
 
@@ -376,7 +377,11 @@ export class Loader {
             );
         }
         const made: Part[] = [];
-        const { held, joints, movers, heldBy } = placements(file, entries);
+        const { held, joints, movers, heldBy } = placements(
+            file,
+            entries,
+            this.operations
+        );
         for (const entry of entries.values()) {
             if (entry.model === undefined) continue;
             const { model } = entry;
@@ -1043,6 +1048,7 @@ const NOWHERE = {
     xAxis: undefined,
     turn: undefined,
     flip: undefined,
+    spaced: undefined,
     moves: undefined,
     fixedTo: undefined,
     measures: undefined,
@@ -1311,7 +1317,11 @@ function checkFixed(entries: Map<string, Entry>): void {
 }
 
 /** Where each entry's parts are at the start, and what moves them. */
-function placements(file: AssemblyFile, entries: Map<string, Entry>) {
+function placements(
+    file: AssemblyFile,
+    entries: Map<string, Entry>,
+    operations: Operations
+) {
     const found = new Map<string, Held[]>();
     const joints: MotionJoint[] = [];
     const movers = moversIn(file, entries);
@@ -1329,7 +1339,15 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
         finding.push(id);
         const { entry, folder, units, model, connectors } = entries.get(id)!;
         const mm = MM_IN[units];
-        const { on, at = [0, 0, 0], zAxis, xAxis, turn = 0, moves } = entry;
+        const {
+            on,
+            at = [0, 0, 0],
+            zAxis,
+            xAxis,
+            turn = 0,
+            moves,
+            spaced
+        } = entry;
         const base = folder ? heldOf(folder.slice(0, -1)) : [{ at: WORLD }];
         const targets =
             on === undefined
@@ -1343,6 +1361,15 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
             zAxis || xAxis
                 ? frame(origin, zAxis ?? [0, 0, 1], xAxis)
                 : { ...WORLD, origin };
+        if (spaced) {
+            if (targets.length > 1 || at[0] || at[1]) {
+                throw new PartsError(
+                    `${id} is spaced from others, so it goes in one place, and only the last number of its at can move it`
+                );
+            }
+            const own = within(targets[0].at, local);
+            local = within(local, spacedFrom(id, folder, spaced, own));
+        }
         if (turn) local = within(local, turnedAbout("z", turn));
         const onto: Held[] = targets.map(({ joint, at }) => {
             if (!moves) return { joint, at };
@@ -1365,6 +1392,55 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
         found.set(id, held);
         return held;
     };
+
+    /** How far to move a part from where it is, for what's on it to turn with others. */
+    const spacedFrom = (
+        id: string,
+        folder: string,
+        { pairs, toward }: NonNullable<PartEntry["spaced"]>,
+        from: Frame
+    ): Frame =>
+        explained(id, () => {
+            const inside = folder
+                ? entries.get(folder.slice(0, -1))!.assembly!.file
+                : file;
+            const named = (name: string): Named => {
+                const entry = entries.get(
+                    folder + name.replace(/\.[^.]+$/, "")
+                );
+                const { model } = entry ?? {};
+                const [around] =
+                    entry && model
+                        ? aroundNamed(
+                              { parts: [{ id: entry.id, entry, model }] },
+                              folder + name
+                          )
+                        : [];
+                if (around) return { name, around };
+                throw new PartsError(
+                    `it's spaced by ${name}, which isn't here`
+                );
+            };
+            const back = inverse(from);
+            const circles = pairs.map(([own, other]): Circle => {
+                const to = named(other);
+                const [{ at }] = heldOf(to.around.part.entry.id);
+                const { origin, z } = within(
+                    back,
+                    middleOfPulley(to.around, at)
+                );
+                if (Math.abs(z[2]) < PARALLEL) {
+                    throw new PartsError(
+                        `${other} turns about another way than it does`
+                    );
+                }
+                return {
+                    center: [origin[0], origin[1]],
+                    radius: spacingOf(operations, inside, named(own), to)
+                };
+            });
+            return { ...WORLD, origin: [...placeAt(circles, toward), 0] };
+        });
 
     /** What a reference to a part's connector is to. */
     const heldBy = (

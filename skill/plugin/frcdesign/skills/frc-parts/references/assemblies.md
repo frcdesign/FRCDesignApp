@@ -332,6 +332,7 @@ Mount parts on each other's connectors, not on worked-out positions: then moving
 - `at`, `turn` (around Z) and `flip` move it from there, along that connector's axes. `zAxis` and `xAxis` point it another
   way.
 - `by`: which of its own connectors to mount it by.
+- `spaced`: for a shaft, how far it is from another from the teeth on both, so that changing a gear moves it. See below.
 
 Connectors point out of the material:
 
@@ -378,6 +379,20 @@ sprocket is keyed to, since that's also how `check` follows a motor to what it m
 
 `reduction` on a gearbox, such as a planetary, is how many times its motor turns for each turn of its output: `"reduction": 12`.
 The library's don't say, since it depends on the stages in it. Without one, nothing past the gearbox can be worked out.
+
+### Spacing shafts by their gears
+
+`"Middle Shaft": { "spaced": { "pairs": [["First Gear", "Motor Pinion"]], "toward": 172 }, … }` puts the shaft as far from the motor as
+those two gears need. Each pair is the one on this shaft, then the one it turns with. `toward` is which way it goes from that one, in
+degrees around from X: it's a choice of layout, so settle it with the person. `at` only moves it along its axis, as `[0, 0, 0.5]`.
+
+- With two pairs, it's as far as each needs from both, such as a middle shaft between a motor and an output that stay put. There are
+  two such places, and `toward` picks the side.
+- For a belt or chain, name the two pulleys or sprockets, and give the run in `runs` its `teeth` or links: that's what decides it. One with
+  a `tensioner` needs no exact spacing, so place its shafts with `at`.
+- Have the plates' bearing holes match the shafts, and the bearings go on the plates:
+  `"middle": { "match": "Middle Shaft.start", "diameter": 1.125 }`. Then a gear's teeth are the only thing to change for another ratio.
+- Run `check` after. It says what no longer fits, such as a bigger gear that reaches the next shaft.
 
 ### Posing on the field
 
@@ -674,7 +689,7 @@ whoever writes its code needs to know. It takes a few minutes for a whole robot,
 - `aboutAsFast`: the range within a tenth of that, or `fastEnough` with `--seconds 0.5`, for one that takes at most that long.
 - `ratios`: rows from too little gearing to too much, to show the trade-off.
 - `swaps`: single gears and sprockets, sold with the same bore, that bring it into the range. Moving to one changes how far apart
-  its shafts go: `gearing` says by how much.
+  its shafts go: a `spaced` one follows, and for others `gearing` says by how much.
 
 Before a gearbox is drawn, name a motor: `--motor KRAKEN_X60 --count 2`. It answers with `stages` of sold gears too. A lift's ratio
 is how far it goes for each turn of its motor. `--amps 40` is the limit the robot's code sets, or 80 without.

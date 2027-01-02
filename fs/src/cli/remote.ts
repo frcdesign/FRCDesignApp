@@ -170,6 +170,10 @@ export interface Remote {
 }
 
 export class OnshapeRemote implements Remote {
+    // Read once a command, as each release asks for both
+    private versionLists = new Map<string, Promise<Version[]>>();
+    private stdVersion: Promise<string> | undefined;
+
     constructor(public api: Api) {}
 
     async listStudios(instance: InstancePath): Promise<RemoteStudio[]> {
@@ -220,18 +224,23 @@ export class OnshapeRemote implements Remote {
     }
 
     async versions(instance: InstancePath): Promise<Version[]> {
-        return (await getVersions(this.api, instance)).map(
-            (version) => new Version(version.id, version.name, version.description || "", version.createdAt)
-        );
+        const read = async (): Promise<Version[]> =>
+            (await getVersions(this.api, instance)).map(
+                (version) => new Version(version.id, version.name, version.description || "", version.createdAt)
+            );
+        if (!this.versionLists.has(instance.documentId)) this.versionLists.set(instance.documentId, read());
+        return [...(await this.versionLists.get(instance.documentId)!)];
     }
 
     async createVersion(instance: InstancePath, name: string, description: string): Promise<Version> {
         const response = await createVersion(this.api, instance, name, description);
-        return new Version(response.id, response.name, description, response.createdAt);
+        const version = new Version(response.id, response.name, description, response.createdAt);
+        (await this.versionLists.get(instance.documentId))?.push(version);
+        return version;
     }
 
     latestStdVersion(): Promise<string> {
-        return getLatestStdVersion(this.api);
+        return (this.stdVersion ??= getLatestStdVersion(this.api));
     }
 
     defaultWorkspace(documentId: string): Promise<InstancePath> {
