@@ -545,11 +545,11 @@
         },
         "Left Gearbox Idler": {
             "partNumber": "WCP-1472",
-            "at": [-3.5705, 0.0625, 0.5],
+            "at": [-3.5705, 0, 0.5],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
-                    "at": [0, 0, 0.0625],
+                    "at": [0, 0, 0],
                     "zAxis": [0, 0, 1],
                     "xAxis": [1, 0, 0]
                 },
@@ -577,17 +577,17 @@
             "profile": "round",
             "across": 0.3125,
             "bore": 0.196,
-            "length": 0.875,
+            "length": 2,
             "material": "steel",
-            "at": [-3.5705, -0.375, 0.5],
+            "at": [-3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Front Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
-            "length": 0.625,
+            "bore": 0.321,
+            "length": 0.5625,
             "material": "aluminum",
             "at": [-3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
@@ -596,10 +596,10 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
-            "length": 0.5,
+            "bore": 0.321,
+            "length": 0.5625,
             "material": "aluminum",
-            "at": [-3.5705, 0.5, 0.5],
+            "at": [-3.5705, 0.4375, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Bolt": {
@@ -1074,11 +1074,11 @@
         },
         "Right Gearbox Idler": {
             "partNumber": "WCP-1472",
-            "at": [3.5705, 0.0625, 0.5],
+            "at": [3.5705, 0, 0.5],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
-                    "at": [0, 0, 0.0625],
+                    "at": [0, 0, 0],
                     "zAxis": [0, 0, 1],
                     "xAxis": [1, 0, 0]
                 },
@@ -1106,17 +1106,17 @@
             "profile": "round",
             "across": 0.3125,
             "bore": 0.196,
-            "length": 0.875,
+            "length": 2,
             "material": "steel",
-            "at": [3.5705, -0.375, 0.5],
+            "at": [3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Front Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
-            "length": 0.625,
+            "bore": 0.321,
+            "length": 0.5625,
             "material": "aluminum",
             "at": [3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
@@ -1125,10 +1125,10 @@
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
-            "length": 0.5,
+            "bore": 0.321,
+            "length": 0.5625,
             "material": "aluminum",
-            "at": [3.5705, 0.5, 0.5],
+            "at": [3.5705, 0.4375, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Bolt": {
@@ -1536,6 +1536,12 @@
             "parts": ["Back Gearbox Plate"],
             "why": "It dips to clear the first stage, and follows the motors",
             "state": "15d83a07"
+        },
+        {
+            "check": "lookalike",
+            "parts": ["Left Gearbox Idler Sleeve", "Left Foot Idler Sleeve"],
+            "why": "One goes between the plates, and the other only fits inside the 2x2",
+            "state": "3845944d"
         },
         {
             "check": "tube-plug",
