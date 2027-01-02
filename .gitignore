@@ -44,6 +44,7 @@ dist-ssr
 src/frontend/paraglide/
 skill/src/assembly/articles.gen.ts
 src/frontend/features/aster/plate-drawing.gen.ts
+src/backend/features/aster/check-words.gen.ts
 project.inlang/*
 !project.inlang/settings.json
 

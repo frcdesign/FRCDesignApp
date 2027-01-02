@@ -54,6 +54,10 @@ import {
     robotsVersion,
     wikiVersion
 } from "@backend/features/cache-versions/contract";
+import {
+    CHECKS_TOPIC,
+    type ChecksOut
+} from "@backend/features/aster/checks-contract";
 import { type AgentPresence, PushType } from "@backend/features/push/contract";
 import { type DesignRecord } from "@backend/features/aster/records-contract";
 import {
@@ -384,7 +388,9 @@ const ARTICLES_PATH = "/articles";
 
 /** What comments on an article are under: all of Aster's own are as one, and each of a team's is by itself. */
 export function commentedIdOf(topic: string): string {
-    return topic === FRONT_PAGE || isArticleId(topic) ? ARTICLES_ID : topic;
+    return [FRONT_PAGE, CHECKS_TOPIC].includes(topic) || isArticleId(topic)
+        ? ARTICLES_ID
+        : topic;
 }
 
 /** The built-in ones until the rest have come. */
@@ -473,6 +479,17 @@ export function useUndoArticleMutation(topic: string) {
         onError: (error) =>
             showReportableErrorToast(m.asterArticleUndoFailed(), error),
         onSettled: readAgain
+    });
+}
+
+/** What every check says, for admins. */
+export function useChecksQuery(isEnabled: boolean) {
+    return useQuery({
+        queryKey: [...ARTICLES_KEY, CHECKS_TOPIC],
+        ...keptQuery((cacheId) =>
+            apiGet<ChecksOut>(toArticlePath(CHECKS_TOPIC), { cacheId })
+        ),
+        enabled: isEnabled
     });
 }
 

@@ -1,5 +1,7 @@
 /** Lists `articles/` for `articles.ts`, so that adding one changes no file that another adds to. */
 import { readdirSync, writeFileSync } from "node:fs";
+// Here and not in package.json, a change to which starts the Onshape workflow
+import "./check-words.ts";
 
 const FOLDER = new URL("../articles/", import.meta.url);
 const OUT = new URL("../skill/src/assembly/articles.gen.ts", import.meta.url);
