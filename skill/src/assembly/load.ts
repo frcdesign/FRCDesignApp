@@ -1,3 +1,4 @@
+import { acrossAt, isMatching, matchedTo, withoutMatched } from "./match.ts";
 import { type MotorFace, withMotors } from "./mounts.ts";
 import { acrossThread } from "./clearance.ts";
 import { readFileSync } from "node:fs";
@@ -183,6 +184,8 @@ export interface Entry {
     connectors: Model["connectors"];
     /** The file it names, if it's an assembly. */
     assembly?: Pick<SubAssembly, "name" | "path" | "file">;
+    /** How to make one whose holes match another part's, once that's placed. Until then, it has only its other connectors. */
+    makeMatched?: (entry: PartEntry) => void;
 }
 
 /** An assembly inside another, by its entry's id. */
@@ -579,14 +582,26 @@ export class Loader {
                     file: inner
                 };
             } else {
-                const model = this.model(id, entry, units, dirname(path));
-                made.model = own.size
-                    ? {
-                          ...model,
-                          connectors: new Map([...model.connectors, ...own])
-                      }
-                    : model;
-                made.connectors = made.model.connectors;
+                const make = (now: typeof entry) => {
+                    const model = this.model(id, now, units, dirname(path));
+                    made.model = own.size
+                        ? {
+                              ...model,
+                              connectors: new Map([...model.connectors, ...own])
+                          }
+                        : model;
+                    made.connectors = made.model.connectors;
+                };
+                if (isMatching(entry)) {
+                    make(withoutMatched(entry));
+                    made.makeMatched = (now) => {
+                        make(now);
+                        made.entry = now;
+                        made.makeMatched = undefined;
+                    };
+                } else {
+                    make(entry);
+                }
                 if ("step" in entry) {
                     paths.push(resolve(dirname(path), entry.step));
                 }
@@ -1356,13 +1371,64 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
         }
         const held = copy ? [all[Number(copy) - 1]] : all;
         if (connector === undefined) return held;
+        // What's on its other holes can be what it matches
+        if (!target.connectors.has(connector.replace(/#-?\d+$/, ""))) {
+            match(target);
+        }
         const own = connectorOf(from, reference, target.connectors, connector);
         return held.flatMap(({ joint, at }) =>
             own.map((inner) => ({ joint, at: within(at, inner) }))
         );
     };
 
+    /** Gives a part its matched holes, from where the robot starts. */
+    const match = (target: Entry) => {
+        const { id, folder, entry, units, makeMatched } = target;
+        if (!makeMatched || !isMatching(entry)) return;
+        const [{ at: place }] = heldOf(id);
+        const matched = matchedTo(
+            id,
+            entry,
+            units,
+            place,
+            (name, reference) => {
+                const hole = `${id}.${name}`;
+                if (finding.includes(hole)) {
+                    throw new PartsError(
+                        `Parts are mounted in a circle: ${[...finding, hole].join(" on ")}`
+                    );
+                }
+                finding.push(hole);
+                const held = heldBy(hole, folder, reference);
+                finding.pop();
+                const source = entries.get(
+                    folder + reference.replace(/[#.].*$/, "")
+                )!;
+                if (!reference.includes(".")) {
+                    throw new PartsError(
+                        `${hole} matches ${reference}, but it needs one of its holes, such as ${reference}.holes`
+                    );
+                }
+                const connector = reference.slice(reference.indexOf(".") + 1);
+                const frames = connectorOf(
+                    hole,
+                    reference,
+                    source.connectors,
+                    connector
+                );
+                const { model } = source;
+                return held.map(({ at }, i) => ({
+                    reference,
+                    at,
+                    across: model && acrossAt(model, frames[i % frames.length])
+                }));
+            }
+        );
+        makeMatched(matched);
+    };
+
     for (const id of entries.keys()) heldOf(id);
+    for (const entry of entries.values()) match(entry);
     return { held: found, joints, movers, heldBy };
 }
 

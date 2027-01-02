@@ -1231,6 +1231,141 @@ describe("accepting a finding", () => {
     });
 });
 
+describe("holes that match another part's", () => {
+    const Gearbox = (rest: object = {}) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.5,
+        outline: [
+            [-1, -1],
+            [1, -1],
+            [1, 1],
+            [-1, 1]
+        ],
+        holes: {
+            output: { at: [0, 0], diameter: 1.125 },
+            mount: {
+                at: [
+                    [0.75, 0],
+                    [0, 0.75]
+                ],
+                diameter: 0.159,
+                tap: "#10-32"
+            }
+        },
+        ...rest
+    });
+    const Side = (holes: object, rest: object = {}) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.25,
+        outline: { wall: 0.25 },
+        holes,
+        ...rest
+    });
+    const holesIn = (assembly: Assembly, id: string) => {
+        const { entry } = assembly.parts.find((part) => part.id === id)!.entry;
+        return (entry as { holes: Record<string, object> }).holes;
+    };
+    const match = { match: "Gearbox.mount" };
+
+    it("are where the other part's are, wide enough for its screws", () => {
+        const at = (x: number) =>
+            load({
+                Gearbox: Gearbox({ at: [x, 2, 0.25], turn: 90 }),
+                "Side Plate": Side({ gearbox: match }),
+                Screws: {
+                    shape: "cylinder",
+                    diameter: 0.19,
+                    length: 0.25,
+                    on: "Side Plate.gearbox.back"
+                }
+            });
+        const near = holesIn(at(3), "Side Plate").gearbox;
+        expect(near).toMatchObject({
+            at: [
+                [3, 2.75],
+                [2.25, 2]
+            ]
+        });
+        expect((near as { diameter: number }).diameter).toBeCloseTo(0.2, 2);
+        const moved = at(5);
+        expect(holesIn(moved, "Side Plate").gearbox).toMatchObject({
+            at: [
+                [5, 2.75],
+                [4.25, 2]
+            ]
+        });
+        const screws = moved.parts.flatMap(({ id }, i) =>
+            id.startsWith("Screws")
+                ? [moved.placed("start")[i].origin[0] / 25.4]
+                : []
+        );
+        expect(screws[0]).toBeCloseTo(5, 5);
+        expect(screws[1]).toBeCloseTo(4.25, 5);
+    });
+
+    it("can match a part that's on another of the plate's holes", () => {
+        const assembly = load({
+            "Side Plate": Side({
+                output: { at: [4, 1], diameter: 1.125 },
+                gearbox: match
+            }),
+            Gearbox: Gearbox({ on: "Side Plate.output" })
+        });
+        expect(holesIn(assembly, "Side Plate").gearbox).toMatchObject({
+            at: [
+                [4.75, 1],
+                [4, 1.75]
+            ]
+        });
+    });
+
+    it("go in a tube's side", () => {
+        const assembly = load({
+            Gearbox: Gearbox({ at: [3, -0.5, 1], zAxis: [0, -1, 0] }),
+            Rail: {
+                shape: "tube",
+                size: [1, 2],
+                wall: 0.125,
+                length: 6,
+                material: "aluminum",
+                holes: {
+                    gearbox: { match: "Gearbox.output", face: "-y" }
+                }
+            }
+        });
+        expect(holesIn(assembly, "Rail").gearbox).toMatchObject({
+            at: [[3, 1]],
+            diameter: 1.125
+        });
+    });
+
+    it("say what can't be matched", () => {
+        const made = (holes: object, rest: object = {}) =>
+            load({
+                Gearbox: Gearbox(rest),
+                Block: { shape: "box", size: [1, 1, 1] },
+                "Side Plate": Side(holes)
+            });
+        expect(() => made({ gearbox: match }, { zAxis: [1, 0, 0] })).toThrow(
+            /points another way/
+        );
+        expect(() => made({ gearbox: { match: "Block.end" } })).toThrow(
+            /no hole there, so give its diameter/
+        );
+        expect(() => made({ gearbox: { match: "Gearbox" } })).toThrow(
+            /needs one of its holes/
+        );
+        expect(() => made({ gearbox: { ...match, at: [0, 0] } })).toThrow(
+            /or match for the same holes/
+        );
+        expect(() =>
+            made({ gearbox: match }, { on: "Side Plate.gearbox#1" })
+        ).toThrow(/in a circle/);
+    });
+});
+
 describe("sizes", () => {
     const tube = {
         shape: "tube",

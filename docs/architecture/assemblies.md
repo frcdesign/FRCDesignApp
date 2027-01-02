@@ -20,6 +20,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - A formula gives the same number everywhere, worked out as the file is read (`sizes.ts`). Nothing after that knows it was one,
   and no command writes a number over it.
 - A size is written in one file. Others take it from there, so a file is always one shape, whatever it's in.
+- A matched hole (`match.ts`) is worked out as the file is loaded, from where parts start, before its plate is made. After that it's a
+  hole like any other. A plate's other holes never wait for it, so what it matches can be on them.
 - Every length inside is in millimeters. Meters are only in what's drawn, as the
   generated parts' meshes are.
 - A check that can't tell says nothing, except that a missing mass is always
@@ -141,6 +143,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Sizes are numbers with names, not a model that solves itself.** There are no constraints or history: formulas and mounting are
   enough to change a mechanism's size, and a student can read both. What no longer fits after is for the checks to say, and a person to
   decide.
+- **A hole is asked for, never cut by what goes through it.** A plate says which holes it matches, so it can be read by itself, and
+  taking a screw out never closes one.
 - **An assembly takes a size, and is never given one.** Set from outside, one file would be several shapes, and comments, names and
   built parts all go by the file.
 - **Teams write checks in JavaScript, not settings.** A list of limits would never have
