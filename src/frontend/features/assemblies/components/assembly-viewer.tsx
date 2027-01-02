@@ -767,7 +767,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         setDraggedTo(undefined);
         select([]);
         setHidden(nextFocus ? hiddenBut(scene, nextFocus.shown) : NONE);
-        if (!nextFocus) return;
+        // Another size is looked at from wherever the last was
+        if (!nextFocus || (nextFocus.sizing && focus?.sizing)) return;
         const { moving } = nextFocus;
         // Another movement of what's already looked at is watched from the same place
         const isSame =

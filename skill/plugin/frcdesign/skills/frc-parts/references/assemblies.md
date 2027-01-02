@@ -18,6 +18,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `assembly check <file>`            | The problems found, screws between each pair of parts, mass, and size in each pose                          |
 | `assembly fix <file>`              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check                           |
+| `assembly sizes <file>`            | Its named sizes, and what each sets. `--set height=42` changes one. See [Sizes](#sizes)                     |
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too                         |
 | `assembly gearing <file>`          | Each pair of gears, belt and chain, its ratio, and the spacings that suit it                                |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
@@ -133,6 +134,7 @@ always in millimeters and grams.
   `startHeight`, `reach` (past the frame, in any pose), `height` (in any pose), `massLb` or `massKg`. Leave out any that
   don't apply. Where the field has a ramp or bump to drive over, `ramp` is `{ "slope": 15, "crest": 30 }`: how steep it is, and
   how far it bends at its top, which is twice the slope for a peak and without `crest` the same as it, for a flat top.
+- `sizes`: the few numbers that decide the rest, by name. See [Sizes](#sizes).
 - `folders`: parts listed together, only to keep a long list tidy, such as a shaft's spacers. What's built on its own is an
   assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
@@ -147,6 +149,38 @@ always in millimeters and grams.
 
 A robot's origin is the middle of its frame, on the floor, with its front toward -Y and its right toward +X. Give a drivetrain
 the same origin, and it goes in the robot's file with no `at`.
+
+## Sizes
+
+Most mechanisms come down to a few numbers, such as how long an elevator's uprights are. Give each a name, and have what depends
+on it say how. Then the person changes one number to try another, and can see what it decides:
+
+```json
+"sizes": {
+    "uprightLength": { "is": 38.5, "why": "As tall as fits under the trench", "step": 0.5 },
+    "topShaft": "=uprightLength - 1.5"
+},
+"parts": {
+    "Left Upright": { "shape": "tube", "stock": "WCP-0895", "length": "=uprightLength" },
+    "Top Shaft": { "shape": "shaft", "stock": "TTB-0069", "length": 19, "at": [-9.5, -2.75, "=topShaft"] }
+}
+```
+
+- **Agree them with the person first**: ask which numbers they'd want to change, and write why each is what it is in `why`, in their
+  words, without quoting a number that changes with it. Three to six is plenty for a mechanism. A number that only one part has stays a number.
+- Anywhere the file has a number, it can have a formula: `=`, then numbers, sizes, `+ - * / ( )`, and `min`, `max`, `abs`, `sqrt`,
+  `sin`, `cos` and `tan` in degrees, or `round`, `up` and `down` to a multiple, as `=down(width / 3, 0.5)`. A library part's `choices` can't.
+- `step` is what it goes up by, such as 0.5 where holes along a tube have to line up. `unit` is `deg` or `count` for one that isn't a length.
+- A size is written in one file. Another file that needs it, such as an assembly inside, takes it with
+  `"uprightLength": { "from": "Elevator.assembly.json" }`. Both files have to be in the same `units`.
+- **Mount parts on connectors before you reach for a formula**: what's `on` a part follows it with none. Count holes from a tube's end
+  with a minus, as `Left Upright.right1#-1` for its last, and they stay at that end as it gets longer.
+- `assembly sizes <file>` lists them, with what each `sets`. `--set uprightLength=42.5` changes it and answers with `newProblems`. Go
+  through those with the person: a screw may need another length, and a taller robot may tip. What was accepted is asked about again
+  where its parts changed.
+- `fix`, `shafts` and the other commands never write over a formula. `fix` lists what it left as `workedOut`.
+
+People see them in the viewer, under Views, as Sizes: picking one highlights what it sets.
 
 ## Parts
 
@@ -258,6 +292,16 @@ also has a `face`, `+y`, `-y`, `+z` or `-z`, with `at` as `[x, across]`, and goe
 `false`. `tap` names a tapped hole's thread, such as `#10-32`. A plate's hole can have a `countersink` diameter, and a `wall` of its own,
 such as less around a small screw beside a bearing.
 
+Where two parts bolt together, type the holes in one, and have the other match them: `"gearbox": { "match": "Gearbox.mount" }`, or a
+list of them. They follow when that part moves or changes, and so does an outline drawn around them, with no numbers to keep the same.
+
+- Name the holes as you would to mount on them: `Gearbox/Side Plate.mount` for a part inside an assembly, and `#2` for one of a set.
+- They're as wide as the other's, or a screw's clearance where those are tapped. Give a `diameter` for another width, or with a `tap`.
+- A plate's or tube's holes can match any part's that point the same way. A part can be on one of a plate's holes, such as its
+  `output`, while the plate's others match that part's. They line up as the robot starts, so match parts that move together.
+- Match when the holes are the same because they have to be: two sides of a gearbox, or a plate and what it bolts to. Say which part
+  decides, so the person knows which one to change.
+
 ### Drawing a plate
 
 Draw plates in this order, and show the person each step, since it's how they'd do it in CAD:
@@ -278,7 +322,7 @@ says what. Then give it another `--wall`, or `links` around what's in the way.
 Mount parts on each other's connectors, not on worked-out positions: then moving one moves what's on it.
 
 - `on`: a part, or its connector as `plate.motor`. A set of holes puts one copy in each. A list puts one on each.
-  `plate.motor#2` is only the second. Without `on`, a part is placed from the assembly's origin.
+  `plate.motor#2` is only the second, and `#-1` the last. Without `on`, a part is placed from the assembly's origin.
 - `at`, `turn` (around Z) and `flip` move it from there, along that connector's axes. `zAxis` and `xAxis` point it another
   way.
 - `by`: which of its own connectors to mount it by.

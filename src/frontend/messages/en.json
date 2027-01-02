@@ -1663,6 +1663,8 @@
     "assemblyViewerMechanismsHelp": "Pick a movement to highlight its parts, then press play.",
     "assemblyViewerLiftHelp": "The inside stage goes up first. Real elevators usually need magnets to hold the others down.",
     "assemblyViewerSequences": "Sequences",
+    "assemblyViewerSizes": "Sizes",
+    "assemblyViewerSizesHelp": "Pick a size to highlight the parts it sets.",
     "assemblyViewerSequencesHelp": "Press play, or pick a pose to go to it.",
     "assemblyViewerGhosts": "Ghosts",
     "assemblyViewerConnections": "Connections",

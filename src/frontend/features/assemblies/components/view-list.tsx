@@ -5,6 +5,7 @@ import {
     type Icon,
     PathIcon,
     PlayCircleIcon,
+    RulerIcon,
     SpiralIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
@@ -19,6 +20,7 @@ import { ConnectionsDiagram } from "./connections-diagram";
 import { CordList } from "./cord-list";
 import { MovementList } from "./movement-list";
 import { SequenceList } from "./sequence-list";
+import { SizeList } from "./size-list";
 
 /** One that draws only some of the robot. */
 export type DrawnView = Exclude<ViewId, "plates">;
@@ -28,7 +30,8 @@ const ICONS: Record<DrawnView, Icon> = {
     mechanisms: GearSixIcon,
     rigging: SpiralIcon,
     sequences: PathIcon,
-    connections: GraphIcon
+    connections: GraphIcon,
+    sizes: RulerIcon
 };
 
 interface ViewListProps {
@@ -41,7 +44,7 @@ interface ViewListProps {
     isHighlighted: boolean;
     onHighlight: (isHighlighted: boolean) => void;
     onView: (view: ViewId | undefined) => void;
-    /** One movement or sequence of the open view, by its id. */
+    /** One movement, sequence or size of the open view, by its id. */
     onMovement: (view: DrawnView, movement: string) => void;
     onWheel: (part: string) => void;
     /** Goes to one of a sequence's poses. */
@@ -108,6 +111,12 @@ export function ViewList(props: ViewListProps): ReactNode {
                                         onPose={onPose}
                                     />
                                 )}
+                                {each === "sizes" && focus?.sizing && (
+                                    <SizeList
+                                        {...focus.sizing}
+                                        onPick={(id) => onMovement(each, id)}
+                                    />
+                                )}
                                 {each === "rigging" && focus?.rigging && (
                                     <CordList
                                         cords={focus.rigging.cords}
@@ -144,5 +153,7 @@ function viewName(view: DrawnView): string {
             return m.assemblyViewerSequences();
         case "connections":
             return m.assemblyViewerConnections();
+        case "sizes":
+            return m.assemblyViewerSizes();
     }
 }

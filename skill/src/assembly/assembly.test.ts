@@ -58,7 +58,8 @@ import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
 import { StepFile } from "./step-file.ts";
 import { OWN_MOTORS } from "./motors.ts";
-import { fix } from "./fix.ts";
+import { changed, fix } from "./fix.ts";
+import { setSize, sizesIn } from "./sizing.ts";
 import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { holeFits } from "./hole-fits.ts";
@@ -1229,6 +1230,279 @@ describe("accepting a finding", () => {
         expect(
             about(load({ Inner: { assembly: "Inner.assembly.json" } }))
         ).toEqual([["Inner/Screw"]]);
+    });
+});
+
+describe("holes that match another part's", () => {
+    const Gearbox = (rest: object = {}) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.5,
+        outline: [
+            [-1, -1],
+            [1, -1],
+            [1, 1],
+            [-1, 1]
+        ],
+        holes: {
+            output: { at: [0, 0], diameter: 1.125 },
+            mount: {
+                at: [
+                    [0.75, 0],
+                    [0, 0.75]
+                ],
+                diameter: 0.159,
+                tap: "#10-32"
+            }
+        },
+        ...rest
+    });
+    const Side = (holes: object, rest: object = {}) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.25,
+        outline: { wall: 0.25 },
+        holes,
+        ...rest
+    });
+    const holesIn = (assembly: Assembly, id: string) => {
+        const { entry } = assembly.parts.find((part) => part.id === id)!.entry;
+        return (entry as { holes: Record<string, object> }).holes;
+    };
+    const match = { match: "Gearbox.mount" };
+
+    it("are where the other part's are, wide enough for its screws", () => {
+        const at = (x: number) =>
+            load({
+                Gearbox: Gearbox({ at: [x, 2, 0.25], turn: 90 }),
+                "Side Plate": Side({ gearbox: match }),
+                Screws: {
+                    shape: "cylinder",
+                    diameter: 0.19,
+                    length: 0.25,
+                    on: "Side Plate.gearbox.back"
+                }
+            });
+        const near = holesIn(at(3), "Side Plate").gearbox;
+        expect(near).toMatchObject({
+            at: [
+                [3, 2.75],
+                [2.25, 2]
+            ]
+        });
+        expect((near as { diameter: number }).diameter).toBeCloseTo(0.2, 2);
+        const moved = at(5);
+        expect(holesIn(moved, "Side Plate").gearbox).toMatchObject({
+            at: [
+                [5, 2.75],
+                [4.25, 2]
+            ]
+        });
+        const screws = moved.parts.flatMap(({ id }, i) =>
+            id.startsWith("Screws")
+                ? [moved.placed("start")[i].origin[0] / 25.4]
+                : []
+        );
+        expect(screws[0]).toBeCloseTo(5, 5);
+        expect(screws[1]).toBeCloseTo(4.25, 5);
+    });
+
+    it("can match a part that's on another of the plate's holes", () => {
+        const assembly = load({
+            "Side Plate": Side({
+                output: { at: [4, 1], diameter: 1.125 },
+                gearbox: match
+            }),
+            Gearbox: Gearbox({ on: "Side Plate.output" })
+        });
+        expect(holesIn(assembly, "Side Plate").gearbox).toMatchObject({
+            at: [
+                [4.75, 1],
+                [4, 1.75]
+            ]
+        });
+    });
+
+    it("go in a tube's side", () => {
+        const assembly = load({
+            Gearbox: Gearbox({ at: [3, -0.5, 1], zAxis: [0, -1, 0] }),
+            Rail: {
+                shape: "tube",
+                size: [1, 2],
+                wall: 0.125,
+                length: 6,
+                material: "aluminum",
+                holes: {
+                    gearbox: { match: "Gearbox.output", face: "-y" }
+                }
+            }
+        });
+        expect(holesIn(assembly, "Rail").gearbox).toMatchObject({
+            at: [[3, 1]],
+            diameter: 1.125
+        });
+    });
+
+    it("say what can't be matched", () => {
+        const made = (holes: object, rest: object = {}) =>
+            load({
+                Gearbox: Gearbox(rest),
+                Block: { shape: "box", size: [1, 1, 1] },
+                "Side Plate": Side(holes)
+            });
+        expect(() => made({ gearbox: match }, { zAxis: [1, 0, 0] })).toThrow(
+            /points another way/
+        );
+        expect(() => made({ gearbox: { match: "Block.end" } })).toThrow(
+            /no hole there, so give its diameter/
+        );
+        expect(() => made({ gearbox: { match: "Gearbox" } })).toThrow(
+            /needs one of its holes/
+        );
+        expect(() => made({ gearbox: { ...match, at: [0, 0] } })).toThrow(
+            /or match for the same holes/
+        );
+        expect(() =>
+            made({ gearbox: match }, { on: "Side Plate.gearbox#1" })
+        ).toThrow(/in a circle/);
+    });
+});
+
+describe("sizes", () => {
+    const tube = {
+        shape: "tube",
+        size: [2, 1],
+        wall: 0.125,
+        length: "=height",
+        material: "aluminum"
+    };
+    const SIZED = {
+        height: { is: 20, why: "It fits under the trench", step: 0.5 },
+        top: "=height - 1.5"
+    };
+    const near = (value: number) => expect.closeTo(value, 5) as number;
+    const origin = (assembly: Assembly, id: string) => {
+        const index = assembly.parts.findIndex((part) => part.id === id);
+        const { origin: at } = assembly.placed("start")[index];
+        return at.map((value) => value / 25.4);
+    };
+
+    it("works out formulas wherever there's a number", () => {
+        const box = { shape: "box", size: [1, 1, "=max(1, height / 10)"] };
+        const assembly = load(
+            {
+                Box: { ...box, at: ["=-top", "=2 * (height - 18)", 0.1] },
+                Turned: { ...box, at: [0, "=sin(30) + down(0.7, 0.5)", 0] }
+            },
+            { sizes: SIZED, limits: { height: "=height" } }
+        );
+        expect(origin(assembly, "Box")).toEqual([-18.5, 4, 0.1].map(near));
+        expect(origin(assembly, "Turned")).toEqual([0, 1, 0].map(near));
+        expect(assembly.file.limits).toEqual({ height: 20 });
+        expect(assembly.file.parts.Box).toMatchObject({ size: [1, 1, 2] });
+    });
+
+    it("says what's wrong with one", () => {
+        const tried = (length: string, sizes: object = SIZED) => {
+            return () => load({ Tube: { ...tube, length } }, { sizes });
+        };
+        expect(tried("=width")).toThrow(
+            /parts\.Tube\.length needs a size named width.*height, top/
+        );
+        expect(tried("=height -")).toThrow("=height - ends too soon");
+        expect(tried("=height; 1")).toThrow("can't have ; in it");
+        expect(tried("=height / 0")).toThrow("doesn't come to a number");
+        expect(tried("=constructor")).toThrow("needs a size named constructor");
+        expect(tried("=a", { a: "=b", b: "=a" })).toThrow("a > b > a");
+        expect(tried("=a", { a: { is: 2.2, step: 0.5 } })).toThrow(
+            "use 2 or 2.5"
+        );
+        expect(tried("20")).toThrow("parts.Tube.length");
+    });
+
+    it("takes a size from another file, so that it's written once", () => {
+        const inner = (units: string) => ({
+            format: 1,
+            name: "Inner",
+            units,
+            sizes: { height: { from: "test.assembly.json" } },
+            parts: { Tube: tube }
+        });
+        const whole = {
+            Inner: { assembly: "Inner.assembly.json" },
+            Cap: { shape: "box", size: [1, 1, 1], at: [0, 0, "=top"] }
+        };
+        save("Inner.assembly.json", JSON.stringify(inner("in")));
+        const assembly = load(whole, { sizes: SIZED });
+        const [height, top] = sizesIn(assembly);
+        expect(height.sets.map(({ id }) => id)).toEqual(["Cap", "Inner/Tube"]);
+        expect(top.sets.map(({ id }) => id)).toEqual(["Cap"]);
+        // By itself it's the same size, and changes with the other
+        const alone = loader.load(join(folder, "Inner.assembly.json"));
+        expect(alone.file.parts.Tube).toMatchObject({ length: 20 });
+        expect(alone.paths).toContain(join(folder, "test.assembly.json"));
+
+        save("Inner.assembly.json", JSON.stringify(inner("mm")));
+        expect(() => load(whole, { sizes: SIZED })).toThrow(
+            "Both have to be in the same"
+        );
+    });
+
+    it("counts holes from a tube's end, so what's there stays as it gets longer", () => {
+        const at = (height: number, on: string) =>
+            origin(
+                load(
+                    {
+                        Tube: {
+                            shape: "tube",
+                            stock: "WCP-0895",
+                            length: "=height"
+                        },
+                        Nut: nut(on)
+                    },
+                    { sizes: { height } }
+                ),
+                "Nut"
+            )[0];
+        expect(at(20, "Tube.top1#-1")).toBeCloseTo(at(20, "Tube.top1#39"));
+        expect(at(24, "Tube.top1#-1")).toBeCloseTo(at(20, "Tube.top1#-1") + 4);
+        expect(() => at(20, "Tube.top1#0")).toThrow("no such connector");
+        expect(() => at(20, "Tube.top1#-99")).toThrow("no such connector");
+    });
+
+    it("changes a size where it's written, and puts back one that can't be", () => {
+        load({ Tube: tube }, { sizes: SIZED });
+        const path = join(folder, "test.assembly.json");
+        const before = readFileSync(path, "utf8");
+        expect(() => setSize(loader, path, "height=20.2")).toThrow(
+            "use 20 or 20.5"
+        );
+        expect(() => setSize(loader, path, "top=4")).toThrow(
+            "Set height instead"
+        );
+        expect(readFileSync(path, "utf8")).toBe(before);
+        expect(setSize(loader, path, "height=24")).toMatchObject({
+            was: 20,
+            is: 24,
+            changes: ["Tube: length"]
+        });
+        expect(JSON.parse(readFileSync(path, "utf8"))).toMatchObject({
+            sizes: { height: { ...SIZED.height, is: 24 }, top: SIZED.top },
+            parts: { Tube: { length: "=height" } }
+        });
+    });
+
+    it("never writes a number over a formula", () => {
+        const text = JSON.stringify({
+            parts: { Plate: { corner: "=edge", outline: { wall: "=edge" } } }
+        });
+        const edit = (at: string[], to?: unknown) => () =>
+            changed(text, [{ at: ["parts", "Plate", ...at], to }]);
+        expect(edit(["corner"], 2)).toThrow("is worked out as =edge");
+        expect(edit(["outline"], { wall: 1 })).toThrow("outline");
+        expect(edit(["outline"], { wall: "=edge", arcs: [] })).not.toThrow();
+        expect(edit(["holes"], {})).not.toThrow();
+        expect(edit([])).not.toThrow();
     });
 });
 

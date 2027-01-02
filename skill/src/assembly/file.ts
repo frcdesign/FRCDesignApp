@@ -1,9 +1,16 @@
 import { z } from "zod";
 import { PartsError } from "../library.ts";
+import {
+    type FileSizes,
+    type ReadBeside,
+    sizesSchema,
+    withSizes
+} from "./sizes.ts";
 
 /**
  * An assembly file, `*.assembly.json`, which people and agents write by hand. Every length is in its `units`, and every
- * angle in degrees. Z is up.
+ * angle in degrees. Z is up. Anywhere it has a number, it can have a formula of its `sizes`, such as `"=height - 4"`, which
+ * is worked out before the rest is read.
  */
 export type AssemblyFile = z.infer<typeof assemblyFile>;
 export type PartEntry = AssemblyFile["parts"][string];
@@ -50,6 +57,37 @@ const hole = {
     /** The thread it's tapped to, as a screw's is named: `#10-32`. */
     tap: z.string().optional()
 };
+
+const matched = {
+    ...hole,
+    at: hole.at.optional(),
+    diameter: hole.diameter.optional(),
+    /** Another part's holes that it has the same ones as, by their connector, such as `Gearbox.mount`. */
+    match: z.union([z.string(), z.array(z.string()).min(1)]).optional()
+};
+
+/** Says where a set of holes is, once. Those that match get their places and size when they're loaded. */
+function placedOnce<
+    T extends {
+        at?: z.infer<typeof hole.at>;
+        diameter?: number;
+        match?: string | string[];
+    }
+>(written: T, context: z.RefinementCtx) {
+    const { at, diameter, match } = written;
+    if (match ? at : !at || diameter === undefined) {
+        context.addIssue({
+            code: "custom",
+            message:
+                "needs at and diameter, or match for the same holes as another part"
+        });
+    }
+    // Accepted findings go by a part's fields in order, so the rest stay as written
+    const placed = match
+        ? { ...written, at: [], diameter: diameter ?? 0 }
+        : written;
+    return placed as T & { at: z.infer<typeof hole.at>; diameter: number };
+}
 
 const outline = z.array(point2).min(3);
 
@@ -328,12 +366,14 @@ const plate = z.strictObject({
     holes: z
         .record(
             word,
-            z.strictObject({
-                ...hole,
-                countersink: positive.optional(),
-                /** What an outline drawn around it leaves, instead of the outline's own. */
-                wall: z.number().nonnegative().optional()
-            })
+            z
+                .strictObject({
+                    ...matched,
+                    countersink: positive.optional(),
+                    /** What an outline drawn around it leaves, instead of the outline's own. */
+                    wall: z.number().nonnegative().optional()
+                })
+                .transform(placedOnce)
         )
         .optional(),
     /**
@@ -465,12 +505,14 @@ const tube = z
         holes: z
             .record(
                 word,
-                z.strictObject({
-                    ...hole,
-                    face: z.enum(["+y", "-y", "+z", "-z"]),
-                    /** Through both walls, or only its face's. */
-                    through: z.boolean().default(true)
-                })
+                z
+                    .strictObject({
+                        ...matched,
+                        face: z.enum(["+y", "-y", "+z", "-z"]),
+                        /** Through both walls, or only its face's. */
+                        through: z.boolean().default(true)
+                    })
+                    .transform(placedOnce)
             )
             .optional(),
         /** Rectangles cut in its faces, such as for a belt to come out through. */
@@ -1033,6 +1075,8 @@ const assemblyFile = z.strictObject({
     brief: z.string().max(5000).optional(),
     /** It's as another CAD program had it. Taken out once its parts are swapped and it's been gone through. */
     imported: z.literal(true).optional(),
+    /** The few numbers that decide the rest, by what to call them, for formulas to use. As they're written here. */
+    sizes: sizesSchema.optional(),
     parts: z.record(name, entry),
     /** Parts listed together, by what to call them. It moves and holds nothing. */
     folders: z.record(name, z.array(z.string()).min(1)).optional(),
@@ -1082,15 +1126,23 @@ const assemblyFile = z.strictObject({
         .optional()
 });
 
-export function parseAssembly(text: string, path: string): AssemblyFile {
+export type SizedFile = { file: AssemblyFile } & FileSizes;
+
+/** An assembly file with every formula worked out, and what each used. `readBeside` reads those it takes sizes from. */
+export function parseSized(
+    text: string,
+    path: string,
+    readBeside: ReadBeside
+): SizedFile {
     let json: unknown;
     try {
         json = JSON.parse(text);
     } catch (error) {
         throw new PartsError(`${path} isn't JSON: ${(error as Error).message}`);
     }
-    const parsed = assemblyFile.safeParse(json);
-    if (parsed.success) return parsed.data;
+    const { json: whole, ...sized } = withSizes(json, path, readBeside);
+    const parsed = assemblyFile.safeParse(whole);
+    if (parsed.success) return { file: parsed.data, ...sized };
     const issues = parsed.error.issues.map(
         (issue) =>
             `  ${issue.path.join(".") || "the file"}: ${issue.code === "invalid_key" ? issue.issues[0].message : issue.message}`

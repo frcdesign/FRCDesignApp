@@ -21,12 +21,14 @@ import type {
     AssemblyScene,
     SceneLimits,
     SceneModel,
+    SceneSize,
     SceneSequence
 } from "./scene.ts";
 import { piecePaths, touchingOn } from "./piece-path.ts";
 import { sceneDrivesOf } from "./scene-drives.ts";
 import { playedStops, sequenceMover, withSequences } from "./sequences.ts";
 import { MM_IN } from "./shapes.ts";
+import { sizesIn } from "./sizing.ts";
 import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
 import { worldOf } from "./world.ts";
@@ -199,6 +201,7 @@ export function toScene(
                 entries: inside.map((entry) => folder + entry)
             }))
         ),
+        sizes: sceneSizesOf(assembly, fileOf),
         startingPose: assembly.file.startingPose,
         shownPose: assembly.file.shownPose,
         wiring: wiringOf(assembly),
@@ -209,6 +212,29 @@ export function toScene(
             file: fileOf(path)
         }))
     };
+}
+
+function sceneSizesOf(
+    assembly: Assembly,
+    fileOf: (path: string) => string
+): SceneSize[] | undefined {
+    const sizes = sizesIn(assembly).map(({ size, sets }): SceneSize => {
+        const { path, name, value, unit, formula, why } = size;
+        // How far something goes doesn't change what it is or where
+        const shaped = sets.filter(
+            ({ isPart, field }) => isPart && field[0] !== "moves"
+        );
+        return {
+            id: `${fileOf(path)} ${name}`,
+            name,
+            value,
+            unit,
+            formula,
+            why,
+            sets: [...new Set(shaped.map(({ id }) => id))]
+        };
+    });
+    return sizes.length ? sizes : undefined;
 }
 
 function isRun(part: Part): part is RunPart {

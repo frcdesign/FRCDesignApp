@@ -3,6 +3,11 @@
     "name": "Base Stage",
     "units": "in",
     "kind": "mechanism",
+    "sizes": {
+        "uprightLength": { "from": "Elevator.assembly.json" },
+        "topShaft": "=uprightLength - 1.5",
+        "crossbar": "=uprightLength - 4"
+    },
     "parts": {
         "Bottom Rail": {
             "shape": "tube",
@@ -16,14 +21,14 @@
             "shape": "tube",
             "stock": "WCP-0895",
             "length": 18.5,
-            "at": [-9.25, -2.875, 34.5],
+            "at": [-9.25, -2.875, "=crossbar"],
             "zAxis": [0, 0, 1],
             "firstHole": 0.5
         },
         "Left Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.5,
+            "length": "=uprightLength",
             "at": [-8.75, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
@@ -32,8 +37,8 @@
                 "access": {
                     "face": "-y",
                     "at": [
-                        [19.5, -0.5],
-                        [19.5, 0.5]
+                        ["=uprightLength - 19", -0.5],
+                        ["=uprightLength - 19", 0.5]
                     ],
                     "diameter": 0.4
                 }
@@ -120,7 +125,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-7.745, 0, 38.675],
+            "at": [-7.745, 0, "=uprightLength + 0.175"],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -142,7 +147,7 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": ["Left Upright.right1#76", "Left Upright.right3#76"]
+            "on": ["Left Upright.right1#-1", "Left Upright.right3#-1"]
         },
         "Left End Block": {
             "shape": "plate",
@@ -189,7 +194,7 @@
                     "diameter": 0.201
                 }
             },
-            "at": [-9.1825, 0, 39.5],
+            "at": [-9.1825, 0, "=uprightLength + 1"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -198,7 +203,7 @@
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
-            "at": [-9.25, 0, 37],
+            "at": [-9.25, 0, "=topShaft"],
             "xAxis": [0, 1, 0],
             "zAxis": [-1, 0, 0]
         },
@@ -226,10 +231,10 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Left Upright.left1#71",
-                "Left Upright.left1#73",
-                "Left Upright.left3#71",
-                "Left Upright.left3#73"
+                "Left Upright.left1#-6",
+                "Left Upright.left1#-4",
+                "Left Upright.left3#-6",
+                "Left Upright.left3#-4"
             ]
         },
         "Left Top Bearing": {
@@ -347,7 +352,7 @@
             "choices": {
                 "hardwareType": "CROSSBAR_SPACER"
             },
-            "on": ["Left Upright.bottom1#66", "Left Upright.bottom1#68"]
+            "on": ["Left Upright.bottom1#-11", "Left Upright.bottom1#-9"]
         },
         "Left Crossbar Screw": {
             "part": "fasteners/screw",
@@ -358,7 +363,7 @@
                 "finish": "BLACK",
                 "length": "IN_5"
             },
-            "on": ["Left Upright.top1#66", "Left Upright.top1#68"]
+            "on": ["Left Upright.top1#-11", "Left Upright.top1#-9"]
         },
         "Left Crossbar Nuts": {
             "part": "fasteners/nut",
@@ -403,7 +408,7 @@
                     "diameter": 0.201
                 }
             },
-            "at": [-9.25, -3.3075, 34.5],
+            "at": [-9.25, -3.3075, "=crossbar"],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0],
             "cutouts": [
@@ -432,7 +437,7 @@
             "choices": {
                 "hardwareType": "CLAMP_BASE"
             },
-            "at": [-4, -2.375, 34.5],
+            "at": [-4, -2.375, "=crossbar"],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0],
             "connectors": {
@@ -479,7 +484,7 @@
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.5,
+            "length": "=uprightLength",
             "at": [8.75, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
@@ -488,8 +493,8 @@
                 "access": {
                     "face": "-y",
                     "at": [
-                        [19.5, -0.5],
-                        [19.5, 0.5]
+                        ["=uprightLength - 19", -0.5],
+                        ["=uprightLength - 19", 0.5]
                     ],
                     "diameter": 0.4
                 }
@@ -576,7 +581,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [7.745, 0, 38.675],
+            "at": [7.745, 0, "=uprightLength + 0.175"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -598,7 +603,7 @@
                 "size": "NO_10_32",
                 "type": "NYLOCK"
             },
-            "on": ["Right Upright.right1#76", "Right Upright.right3#76"]
+            "on": ["Right Upright.right1#-1", "Right Upright.right3#-1"]
         },
         "Right End Block": {
             "shape": "plate",
@@ -645,7 +650,7 @@
                     "diameter": 0.201
                 }
             },
-            "at": [8.3175, 0, 39.5],
+            "at": [8.3175, 0, "=uprightLength + 1"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -654,7 +659,7 @@
             "choices": {
                 "hardwareType": "TOP_BEARING_PLATE"
             },
-            "at": [9.25, 0, 37],
+            "at": [9.25, 0, "=topShaft"],
             "xAxis": [0, 1, 0],
             "zAxis": [1, 0, 0]
         },
@@ -682,10 +687,10 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Right Upright.left1#71",
-                "Right Upright.left1#73",
-                "Right Upright.left3#71",
-                "Right Upright.left3#73"
+                "Right Upright.left1#-6",
+                "Right Upright.left1#-4",
+                "Right Upright.left3#-6",
+                "Right Upright.left3#-4"
             ]
         },
         "Right Top Bearing": {
@@ -803,7 +808,7 @@
             "choices": {
                 "hardwareType": "CROSSBAR_SPACER"
             },
-            "on": ["Right Upright.top1#66", "Right Upright.top1#68"]
+            "on": ["Right Upright.top1#-11", "Right Upright.top1#-9"]
         },
         "Right Crossbar Screw": {
             "part": "fasteners/screw",
@@ -814,7 +819,7 @@
                 "finish": "BLACK",
                 "length": "IN_5"
             },
-            "on": ["Right Upright.bottom1#66", "Right Upright.bottom1#68"]
+            "on": ["Right Upright.bottom1#-11", "Right Upright.bottom1#-9"]
         },
         "Right Crossbar Nuts": {
             "part": "fasteners/nut",
@@ -859,7 +864,7 @@
                     "diameter": 0.201
                 }
             },
-            "at": [9.25, -3.3075, 34.5],
+            "at": [9.25, -3.3075, "=crossbar"],
             "zAxis": [0, 1, 0],
             "xAxis": [-1, 0, 0],
             "cutouts": [
@@ -888,7 +893,7 @@
             "choices": {
                 "hardwareType": "CLAMP_BASE"
             },
-            "at": [4, -2.375, 34.5],
+            "at": [4, -2.375, "=crossbar"],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0],
             "connectors": {
@@ -1078,7 +1083,7 @@
             "shape": "shaft",
             "stock": "TTB-0069",
             "length": 19.0,
-            "at": [-9.5, -2.75, 37],
+            "at": [-9.5, -2.75, "=topShaft"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "bore": 0.159,
@@ -1093,7 +1098,7 @@
                 "bore": "HEX_1_2",
                 "teeth": "T22_ALUMINUM"
             },
-            "at": [-7.52, -2.75, 37],
+            "at": [-7.52, -2.75, "=topShaft"],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -1113,7 +1118,7 @@
                 "across": 0.502
             },
             "massLb": 0.032,
-            "at": [-7.4595, -2.75, 37],
+            "at": [-7.4595, -2.75, "=topShaft"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"],
@@ -1131,7 +1136,7 @@
             "bore": 0.64,
             "length": 1.35,
             "material": "PLA",
-            "at": [-7.8283, -2.75, 37],
+            "at": [-7.8283, -2.75, "=topShaft"],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -1144,7 +1149,7 @@
                 "bore": "HEX_1_2",
                 "teeth": "T22_ALUMINUM"
             },
-            "at": [7.52, -2.75, 37],
+            "at": [7.52, -2.75, "=topShaft"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
@@ -1164,7 +1169,7 @@
                 "across": 0.502
             },
             "massLb": 0.032,
-            "at": [7.0845, -2.75, 37],
+            "at": [7.0845, -2.75, "=topShaft"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"],
@@ -1182,7 +1187,7 @@
             "bore": 0.64,
             "length": 1.35,
             "material": "PLA",
-            "at": [7.8283, -2.75, 37],
+            "at": [7.8283, -2.75, "=topShaft"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
