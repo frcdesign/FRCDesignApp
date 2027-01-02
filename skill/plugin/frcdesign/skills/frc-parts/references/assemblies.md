@@ -396,6 +396,19 @@ degrees around from X: it's a choice of layout, so settle it with the person. `a
   `"middle": { "match": "Middle Shaft.start", "diameter": 1.125 }`. Then a gear's teeth are the only thing to change for another ratio.
 - Run `check` after. It says what no longer fits, such as a bigger gear that reaches the next shaft.
 
+### Lengths that reach another part
+
+`"length": { "to": "Outer Plate.standoffs.back" }` makes a part as long as the room from where it starts to that connector, so moving
+the other part is all it takes. It works for a tube, shaft, nut strip or cylinder, and for a library part whose `choices` have a
+`length`, such as a spacer or standoff.
+
+- Name the face it ends at. A plate's `NAME.back` is its underside, and `NAME` its top.
+- `"plus": 0.5` makes it longer than that, such as for a shaft that sticks out for a retaining ring, and a minus makes it shorter.
+- Mount it by where it starts. What it reaches can't be on it.
+- A bought part is the longest sold that goes in. `sold-length` says how much room is left, and the closest that are sold: move a
+  plate to suit one, which is often cheapest, or fill the rest with washers or shims. Settle that with the person.
+- With the screws through it a [`"fit"`](#screws-that-pick-their-own-length), a standoff and its screw both change with the plates.
+
 ### Posing on the field
 
 To see a robot climb or score, make a file of its own with both in it. Draw what it hangs from in boxes and cylinders, from the

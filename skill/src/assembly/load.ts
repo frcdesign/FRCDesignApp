@@ -41,8 +41,10 @@ import {
     type Frame,
     frame,
     inverse,
+    norm,
     turnedAbout,
     scale,
+    sub,
     type Vec3,
     within,
     WORLD
@@ -84,6 +86,7 @@ import {
     MM_IN,
     blankOf
 } from "./shapes.ts";
+import { isReaching, roomFor, soldFor } from "./reach.ts";
 import { fitted, lengthsOf, threadDepthOf, withLength } from "./screw-fit.ts";
 import { readable } from "./step-file.ts";
 import { type Circle, type Named, placeAt, spacingOf } from "./spaced.ts";
@@ -195,6 +198,9 @@ export interface Entry {
     assembly?: Pick<SubAssembly, "name" | "path" | "file">;
     /** How to make one whose holes or edge match another part, once that's placed. Until then, it has only its other connectors. */
     makeMatched?: (entry: PartEntry) => void;
+    /** How to make one that reaches another part, once that's placed, and why if none sold does. Until then, its length isn't its own. */
+    makeLong?: (entry: PartEntry, unfit?: string) => void;
+    unfit?: string;
 }
 
 /** An assembly inside another, by its entry's id. */
@@ -212,7 +218,7 @@ export interface Part {
     id: string;
     entry: Entry;
     model: Model;
-    /** Why no length sold fits it, for a screw that picks its own. */
+    /** Why no length sold fits it, for one that picks its own. */
     unfit?: string;
 }
 
@@ -380,17 +386,16 @@ export class Loader {
             );
         }
         const made: Part[] = [];
-        const { held, joints, movers, heldBy } = placements(
-            file,
-            entries,
-            this.operations
-        );
+        const { held, joints, movers, heldBy } = placements(file, entries, {
+            operations: this.operations,
+            library: this.library
+        });
         for (const entry of entries.values()) {
             if (entry.model === undefined) continue;
             const { model } = entry;
             held.get(entry.id)!.forEach((_, i, all) => {
                 const id = all.length > 1 ? `${entry.id}#${i + 1}` : entry.id;
-                made.push({ id, entry, model });
+                made.push({ id, entry, model, unfit: entry.unfit });
             });
         }
         checkFixed(entries);
@@ -654,6 +659,14 @@ export class Loader {
                         : model;
                     made.connectors = made.model.connectors;
                 };
+                if (isReaching(entry)) {
+                    made.makeLong = (now, unfit) => {
+                        make(isMatching(now) ? withoutMatched(now) : now);
+                        made.entry = now;
+                        made.unfit = unfit;
+                        made.makeLong = undefined;
+                    };
+                }
                 if (isMatching(entry)) {
                     make(withoutMatched(entry));
                     made.makeMatched = (now) => {
@@ -767,7 +780,7 @@ export class Loader {
         const given = { ...fromNumber?.choices, ...entry.choices };
         // Until it's in place, the shortest there is
         const [shortest] =
-            entry.length && !given.length
+            (entry.length || entry.lengthTo) && !given.length
                 ? lengthsOf(library, part, given)
                 : [];
         const choices = shortest
@@ -1385,7 +1398,7 @@ function checkFixed(entries: Map<string, Entry>): void {
 function placements(
     file: AssemblyFile,
     entries: Map<string, Entry>,
-    operations: Operations
+    { operations, library }: { operations: Operations; library: PartLibrary }
 ) {
     const found = new Map<string, Held[]>();
     const joints: MotionJoint[] = [];
@@ -1453,9 +1466,45 @@ function placements(
             joint,
             at: within(at, last)
         }));
+        reach(entries.get(id)!, own, held);
         finding.pop();
         found.set(id, held);
         return held;
+    };
+
+    /** Makes a part as long as the room to what it reaches, from where the robot starts. */
+    const reach = (target: Entry, mounted: Frame, held: readonly Held[]) => {
+        const { id, folder, entry, units, connectors, makeLong } = target;
+        if (!makeLong || !isReaching(entry)) return;
+        const { to } = entry.lengthTo;
+        const room = roomFor(id, entry, units, {
+            connectors,
+            places: held.map(({ at }) => at),
+            found: heldBy(id, folder, to).map(({ at }) => at)
+        });
+        if ("shape" in entry) {
+            const long = Number((room / MM_IN[units]).toFixed(6));
+            makeLong({ ...entry, length: long, lengthTo: undefined });
+        } else {
+            const name = target.model!.part!;
+            const choices = { ...entry.choices };
+            const sold = lengthsOf(library, name, choices);
+            const { option, why } = soldFor(sold, room, units);
+            makeLong(
+                {
+                    ...entry,
+                    choices: withLength(library, name, choices, option),
+                    lengthTo: undefined
+                },
+                why
+            );
+        }
+        const now = mountOf(id, entry, target.connectors, target.model).own;
+        if (norm(sub(now.origin, mounted.origin)) > 0.01) {
+            throw new PartsError(
+                `${id} is mounted by ${entry.by}, which moves with its length. Mount it by where it starts`
+            );
+        }
     };
 
     /** How far to move a part from where it is, for what's on it to turn with others. */

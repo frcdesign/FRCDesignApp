@@ -506,6 +506,11 @@ const plate = z.strictObject({
         .optional()
 });
 
+/** Written as its `length`: the room from where it starts to another part's connector, and `plus` more. */
+const lengthTo = z
+    .strictObject({ to: z.string(), plus: z.number().optional() })
+    .optional();
+
 /** What it's cut from, by its vendor's number: `stock` lists them. */
 const stock = z.string().optional();
 
@@ -519,6 +524,7 @@ const tube = z
         size: point2.optional(),
         wall: positive.optional(),
         length: positive,
+        lengthTo,
         /** From its start to its stock's first hole. As it's sold without. */
         firstHole: positive.optional(),
         holes: z
@@ -565,6 +571,7 @@ const nutStrip = z.strictObject({
     ...made,
     stock: z.string(),
     length: positive,
+    lengthTo,
     /** Holes drilled out of their threads, as `top1#2`, for screws to pass through. */
     drilled: z
         .strictObject({
@@ -585,6 +592,7 @@ const shaft = z
         across: positive.optional(),
         /** Up from Z 0. */
         length: positive,
+        lengthTo,
         /** A hole down its middle, and how far into each end; without, all the way. */
         bore: positive.optional(),
         boreDepth: positive.optional(),
@@ -722,7 +730,8 @@ const cylinder = z.strictObject({
     shape: z.literal("cylinder"),
     ...made,
     diameter: positive,
-    length: positive
+    length: positive,
+    lengthTo
 });
 
 const step = z.strictObject({
@@ -743,6 +752,7 @@ const library = z.strictObject({
     length: z
         .union([z.literal("fit"), z.strictObject({ threads: positive })])
         .optional(),
+    lengthTo,
     modified,
     measures,
     ...place
@@ -754,6 +764,19 @@ const assembly = z.strictObject({
     ...place
 });
 
+/** Moves a length that reaches another part out of the way, for one to be worked out once that part's placed. */
+function withLengthTo(value: unknown): unknown {
+    if (typeof value !== "object" || !value || !("length" in value)) {
+        return value;
+    }
+    const { length, ...rest } = value;
+    if (typeof length !== "object" || !length || !("to" in length)) {
+        return value;
+    }
+    const isShape = "shape" in value;
+    return { ...rest, ...(isShape && { length: 1 }), lengthTo: length };
+}
+
 const entry = z.unknown().transform((value, context) => {
     const kind = kindOf(value);
     if (kind === undefined) {
@@ -764,7 +787,7 @@ const entry = z.unknown().transform((value, context) => {
         });
         return z.NEVER;
     }
-    const parsed = KINDS[kind].safeParse(value);
+    const parsed = KINDS[kind].safeParse(withLengthTo(value));
     if (parsed.success) {
         const { data } = parsed;
         if ("shape" in data || "step" in data) {

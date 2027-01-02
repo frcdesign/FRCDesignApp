@@ -1376,9 +1376,18 @@ function checkParts(
 ): void {
     const { units } = file;
     const seen = new Set<string>();
-    for (const { entry, model } of parts) {
+    for (const { entry, model, unfit } of parts) {
         if (seen.has(entry.id)) continue;
         seen.add(entry.id);
+        if (unfit && model.fastener !== "screw") {
+            findings.push({
+                check: "sold-length",
+                severity: "warning",
+                parts: [entry.id],
+                message: `${labelOf(entry.id)} isn't sold as long as its room.`,
+                fix: `${unfit} Move what's at its ends, or fill the rest with washers or shims.`
+            });
+        }
         if (model.partNumber?.includes("(Discontinued)")) {
             findings.push({
                 check: "discontinued",
