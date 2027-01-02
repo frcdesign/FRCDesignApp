@@ -47,7 +47,7 @@ import {
     updateStdVersion
 } from "./workspace.ts";
 import type { Module, Project } from "../lsp/project.ts";
-import { ApiError, KeyError, makeKeyApi } from "../onshape-api/api.ts";
+import { ApiError, type KeyApi, KeyError, makeKeyApi } from "../onshape-api/api.ts";
 import { InstancePath, InstanceType, pathToUrl, urlToElementPath } from "../onshape-api/paths.ts";
 import { type Namespace, ArgumentParser, ParserExit } from "../util/argparse.ts";
 import { nodeFiles } from "../util/node-files.ts";
@@ -770,16 +770,39 @@ function changedStudios(config: Config): string[] {
         .sort();
 }
 
+/** Each `onshapeRemote`'s, to report what a command spent. */
+const apis: KeyApi[] = [];
+
+/** What a command's calls cost, by kind: `Onshape calls: 12 (10 GET featurestudios, 2 POST featurestudios)`. */
+export function callReport(counts: Iterable<ReadonlyMap<string, number>>): string {
+    const kinds = new Map<string, number>();
+    for (const counted of counts) for (const [kind, count] of counted) kinds.set(kind, (kinds.get(kind) ?? 0) + count);
+    const total = [...kinds.values()].reduce((sum, count) => sum + count, 0);
+    const listed = [...kinds].sort((a, b) => b[1] - a[1]).map(([kind, count]) => `${count} ${kind}`);
+    return `Onshape calls: ${total}${total ? ` (${listed.join(", ")})` : ""}`;
+}
+
+/** Prints what the command spent of the keys' allocation, and adds it to a workflow run's summary. */
+function reportCalls(command: string): void {
+    if (!apis.length) return;
+    const report = callReport(apis.map((api) => api.counted));
+    print(report);
+    const summary = process.env.GITHUB_STEP_SUMMARY;
+    if (summary) fs.appendFileSync(summary, `\`fs ${command}\`: ${report}\n\n`);
+}
+
 /** Onshape, reaching a document: on its domain, with its own keys (every request signed) or the usual ones. */
 export function onshapeRemote(log: boolean, document: Document): OnshapeRemote {
     if (log) process.env.API_LOGGING = "true";
     const dotenv = findDotenv();
     if (dotenv !== null) loadDotenv({ path: dotenv, quiet: true });
     try {
-        if (document.keys !== null) {
-            return new OnshapeRemote(makeKeyApi(process.env, { prefix: document.keys, baseUrl: document.baseUrl, anonymous: false }));
-        }
-        return new OnshapeRemote(makeKeyApi(process.env, { baseUrl: document.baseUrl }));
+        const api =
+            document.keys !== null
+                ? makeKeyApi(process.env, { prefix: document.keys, baseUrl: document.baseUrl, anonymous: false })
+                : makeKeyApi(process.env, { baseUrl: document.baseUrl });
+        apis.push(api);
+        return new OnshapeRemote(api);
     } catch (error) {
         // Missing API credentials
         if (error instanceof KeyError) throw new ConfigError(error.message);
@@ -2885,7 +2908,11 @@ export async function run(): Promise<void> {
         printError("fs: interrupted");
         process.exit(130);
     });
-    process.exitCode = await main();
+    try {
+        process.exitCode = await main();
+    } finally {
+        reportCalls(process.argv[2] ?? "");
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) await run();

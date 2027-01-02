@@ -1,0 +1,100 @@
+{
+    "format": 1,
+    "name": "Block On One Screw",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 6,
+            "firstHole": 0.5,
+            "at": [0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Crush Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "at": [0, -0.4325, 1.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [0, 0, 1],
+            "outline": [
+                [0, -0.9325],
+                [2, -0.9325],
+                [2, 0.9325],
+                [0, 0.9325]
+            ],
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.3, -0.6005],
+                        [0.6005, -0.6005],
+                        [0.6005, -0.39949999999999997],
+                        [-0.3, -0.39949999999999997]
+                    ],
+                    "corner": 0.1005
+                },
+                {
+                    "outline": [
+                        [-0.3, -0.1005],
+                        [0.6005, -0.1005],
+                        [0.6005, 0.1005],
+                        [-0.3, 0.1005]
+                    ],
+                    "corner": 0.1005
+                },
+                {
+                    "outline": [
+                        [-0.3, 0.39949999999999997],
+                        [0.6005, 0.39949999999999997],
+                        [0.6005, 0.6005],
+                        [-0.3, 0.6005]
+                    ],
+                    "corner": 0.1005
+                }
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [1, -0.5],
+                        [1, 0],
+                        [1, 0.5],
+                        [1.5, -0.5],
+                        [1.5, 0],
+                        [1.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "moves": {
+                "type": "slide",
+                "axis": "x",
+                "range": [0, 5]
+            }
+        },
+        "First Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Tube.right3#4"
+        },
+        "First Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Tube.left3#4"
+        }
+    }
+}
