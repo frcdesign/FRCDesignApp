@@ -120,7 +120,7 @@ import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
 import { categoryOf, isGuess } from "./category.ts";
 import { roleFields, roleOf } from "./roles.ts";
-import { toScene } from "./to-scene.ts";
+import { toScene, touchingIn } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
 // Building parts takes a CI machine far longer, as in the fs project
@@ -1817,6 +1817,23 @@ describe("publishing", () => {
         expect(normal[2]).toBeCloseTo(1);
         expect(area / 25.4 ** 2).toBeCloseTo(8);
         expect(cutAway).toBeCloseTo((2 * Math.PI * 0.1005 ** 2) / 8, 3);
+    });
+
+    it("says which parts touch, or all but touch, for the wiki's cards", () => {
+        const flat = (z: number) => plate({ corner: undefined, at: [0, 0, z] });
+        const assembly = load({
+            Base: flat(0),
+            Resting: flat(0.25),
+            Near: flat(0.52),
+            Apart: flat(1)
+        });
+        const { parts } = toScene(assembly, (each) => each);
+        expect(
+            touchingIn(assembly).map((pair) => pair.map((i) => parts[i].id))
+        ).toEqual([
+            ["Base", "Resting"],
+            ["Resting", "Near"]
+        ]);
     });
 
     it("says all that a proposal changes in its robot, unless told", async () => {

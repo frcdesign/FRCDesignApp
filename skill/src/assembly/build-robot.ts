@@ -21,7 +21,7 @@ import type { NamedDocument } from "./relink.ts";
 import type { Report } from "./report.ts";
 import { type AssemblyScene, firstPoseOf } from "./scene.ts";
 import { massOf } from "./scene-mass.ts";
-import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
+import { documentsOf, fileNamer, toScene, touchingIn } from "./to-scene.ts";
 
 /** How much text a pack's meshes are before another is started: about half a megabyte once it's sent. */
 const PACK_LENGTH = 4_000_000;
@@ -36,11 +36,12 @@ interface BuiltRobot {
     documents: NamedDocument[];
 }
 
-/** Builds an assembly, and each inside it. `reportOn` is `check`, or `uncheckedReport` for an import that's still to be cleaned up. */
+/** Builds an assembly, and each inside it. `reportOn` is `check`, or `uncheckedReport` for an import that's still to be cleaned up. The wiki's cards need what touches what. */
 export function buildRobot(
     loader: Loader,
     path: string,
-    reportOn: (assembly: Assembly) => Report
+    reportOn: (assembly: Assembly) => Report,
+    { isForWiki = false } = {}
 ): BuiltRobot {
     const files = new Map<string, Uint8Array<ArrayBuffer>>();
     const add = (bytes: Uint8Array): string => {
@@ -67,10 +68,13 @@ export function buildRobot(
         ({ file, name, path }, i) => {
             const assembly = i === 0 ? whole : loader.load(path);
             keep(assembly);
+            const scene = toScene(assembly, fileOf);
             return {
                 file,
                 name,
-                scene: toScene(assembly, fileOf),
+                scene: isForWiki
+                    ? { ...scene, touching: touchingIn(assembly) }
+                    : scene,
                 report: reportOn(assembly)
             };
         }

@@ -1,5 +1,5 @@
 {
-    "version": 8,
+    "version": 9,
     "title": "Lightening plates",
     "intro": "Lightening is the art of designing and cutting pockets into plates to save weight.",
     "picture": {
@@ -53,8 +53,7 @@
                         "file": "Pivot.assembly.json",
                         "parts": ["Left Inner Tower Plate"]
                     },
-                    "around": [],
-                    "ghostsWithin": "all"
+                    "around": []
                 },
                 {
                     "title": "A small gearbox's plates",
@@ -199,8 +198,7 @@
                         "file": "Arm Inner Stage.assembly.json",
                         "parts": ["Right Gearbox Plate"]
                     },
-                    "around": ["10t Pinion"],
-                    "ghostsWithin": "all"
+                    "around": ["10t Pinion"]
                 }
             ]
         },
@@ -220,8 +218,7 @@
                         "file": "Pivot.assembly.json",
                         "parts": ["Right Rear Foot Plate 1"]
                     },
-                    "around": [],
-                    "ghostsWithin": "all"
+                    "around": []
                 }
             ]
         },
@@ -294,8 +291,7 @@
                         "file": "Drivetrain.assembly.json",
                         "parts": ["Front Belly Pan"]
                     },
-                    "around": [],
-                    "ghostsWithin": "all"
+                    "around": []
                 },
                 {
                     "title": "The shooter's side plate",
