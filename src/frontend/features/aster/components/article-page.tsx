@@ -473,6 +473,7 @@ export function Example(props: ExampleProps): ReactNode {
         around,
         faint,
         isAlone,
+        ghostsWithin,
         moves,
         from,
         links = []
@@ -531,6 +532,7 @@ export function Example(props: ExampleProps): ReactNode {
                         around={around}
                         faint={faint}
                         isAlone={isAlone}
+                        ghostsWithin={ghostsWithin}
                         held={held}
                         moves={moves}
                         from={from}

@@ -14,7 +14,7 @@ import {
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Playing, Shown, Tint } from "./assembly-stage";
 import { partsOf } from "./comments";
-import { nearbyParts } from "./nearby";
+import { farParts, nearbyParts } from "./nearby";
 import { focusOn, lookAtFocus, playFocus } from "./focus";
 import { lookAtPlate, turnIn } from "./plate-look";
 import { playMovement } from "./mechanisms";
@@ -31,6 +31,8 @@ const LABEL_COLORS = ["orange", "cyan", "violet", "lime", "pink", "teal"];
 const REST_COLOR = "gray";
 /** A whole robot can be in front of what an example is about. */
 const REST_OPACITY = 0.1;
+/** How near a ghost is to what's drawn as it is, in millimeters: 4 in. */
+const GHOSTS_WITHIN = 101.6;
 
 /** What an article's example shows: some of an assembly picked out of the rest. */
 export interface ExampleFocus {
@@ -40,6 +42,8 @@ export interface ExampleFocus {
     from?: CommentView["direction"];
     /** What each color is of. */
     legend: { name: string | undefined; color: string }[];
+    /** What's too far away to be a ghost. */
+    far?: ReadonlySet<string>;
 }
 
 export interface ExampleParts {
@@ -54,6 +58,8 @@ export interface ExampleParts {
     faint?: string[];
     /** As in `ArticleExample`. */
     isAlone?: boolean;
+    /** As in `ArticleExample`. */
+    ghostsWithin?: number | "all";
     /** What they're for, which is drawn too, and fitted with them. */
     held?: string[];
     view?: ViewId;
@@ -73,13 +79,13 @@ export function showRest(
     isHighlighted: boolean,
     colorOf: (name: string) => string
 ): ExampleFocus {
-    const { shown, legend } = focus;
+    const { shown, legend, far } = focus;
     const color = colorOf(REST_COLOR);
     const tints = [...(shown.tints ?? [])].filter(([, { isFaint }]) =>
         isFaint ? rest !== "real" : isHighlighted
     );
     const faint = parts.flatMap(({ id }): [string, Tint][] =>
-        rest === "ghost" && shown.hidden.has(id)
+        rest === "ghost" && shown.hidden.has(id) && !far?.has(id)
             ? [[id, { color, isFaint: true, opacity: REST_OPACITY }]]
             : []
     );
@@ -87,7 +93,10 @@ export function showRest(
         ...focus,
         shown: {
             ...shown,
-            hidden: rest === "hidden" ? shown.hidden : new Set(),
+            hidden:
+                rest === "hidden"
+                    ? shown.hidden
+                    : new Set(rest === "ghost" ? far : []),
             tints: new Map([...tints, ...faint])
         },
         legend: isHighlighted ? legend : []
@@ -162,6 +171,26 @@ export function pointOut(
 
 /** Every example is drawn by this, so that they all look alike. */
 export function focusOnExample(
+    scene: AssemblyScene,
+    example: ExampleParts,
+    colorOf: (name: string) => string
+): ExampleFocus {
+    const focus = focusWithNear(scene, example, colorOf);
+    const { ghostsWithin = GHOSTS_WITHIN, isOnRobot, parts, view } = example;
+    const { hidden, playing, pose } = focus.shown;
+    // What plays can end up beside what was far from it
+    const isTrimmed = isOnRobot && parts?.length && !view && !playing;
+    if (!isTrimmed || ghostsWithin === "all") return focus;
+    const solid = new Set(
+        scene.parts.flatMap(({ id }) => (hidden.has(id) ? [] : [id]))
+    );
+    return {
+        ...focus,
+        far: farParts(scene, solid, pose, ghostsWithin / 1000)
+    };
+}
+
+function focusWithNear(
     scene: AssemblyScene,
     example: ExampleParts,
     colorOf: (name: string) => string

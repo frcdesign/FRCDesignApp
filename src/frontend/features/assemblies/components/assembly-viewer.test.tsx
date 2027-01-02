@@ -2042,13 +2042,9 @@ describe("a view of some of it", () => {
         const BEARING: Side = ["Bearing", "cots", [0.028, 0.028, 0.008]];
         const TUBE: Side = ["2x1 Tube", "stock", [0.05, 0.3, 0.025]];
         const CAMERA: Side = ["Limelight 4", "cots", [0.08, 0.05, 0.03]];
-        const realOn = (
-            placed: Record<string, [Side, Vec3]>,
-            from: Vec3,
-            how: { isOnRobot?: boolean; isAlone?: boolean } = {}
-        ) => {
+        const sceneOf = (placed: Record<string, [Side, Vec3]>) => {
             const parts = Object.entries(placed);
-            const scene = {
+            return {
                 ...rigged,
                 poses: ["start"],
                 models: parts.map(([, [[name, , size]]]) => ({
@@ -2060,18 +2056,26 @@ describe("a view of some of it", () => {
                 })),
                 parts: parts.map(([id, [[, category], at]], model) => ({
                     id,
-                    entry: id,
+                    entry: id.replace(/ \d+$/, ""),
                     category,
                     model,
                     placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, ...at] }
                 }))
             } as unknown as AssemblyScene;
+        };
+        const realOn = (
+            placed: Record<string, [Side, Vec3]>,
+            from: Vec3,
+            how: { isOnRobot?: boolean; isAlone?: boolean } = {}
+        ) => {
             const { hidden } = focusOnExample(
-                scene,
+                sceneOf(placed),
                 { parts: ["Gear"], from, isOnRobot: true, ...how },
                 String
             ).shown;
-            return parts.flatMap(([id]) => (hidden.has(id) ? [] : [id]));
+            return Object.keys(placed).flatMap((id) =>
+                hidden.has(id) ? [] : [id]
+            );
         };
         const gearbox: Record<string, [Side, Vec3]> = {
             Gear: [GEAR, [0, 0, 0]],
@@ -2107,6 +2111,38 @@ describe("a view of some of it", () => {
             const { Gear, Pinion, Motor } = gearbox;
             const placed = { Gear, "Arm/Pinion": Pinion, "Arm/Motor": Motor };
             expect(realOn(placed, [0, 1, 0])).toEqual(["Gear", "Arm/Pinion"]);
+        });
+
+        it("has ghosts only near what's real, with a row of copies kept whole", () => {
+            const scene = sceneOf({
+                Gear: [GEAR, [0, 0, 0]],
+                "Near Camera": [CAMERA, [0.16, 0, 0]],
+                "Far Camera": [CAMERA, [0.17, 0, 0]],
+                "Wheel 1": [GEAR, [0, 0.1, 0]],
+                "Wheel 2": [GEAR, [0, 0.9, 0]]
+            });
+            const hiddenOn = (
+                rest: RestShown,
+                ghostsWithin?: number | "all"
+            ) => {
+                const example = {
+                    parts: ["Gear"],
+                    isOnRobot: true,
+                    ghostsWithin
+                };
+                const focus = focusOnExample(scene, example, String);
+                const { shown } = showRest(scene, focus, rest, true, String);
+                return [...shown.hidden];
+            };
+            expect(hiddenOn("ghost")).toEqual(["Far Camera"]);
+            expect(hiddenOn("ghost", 20)).toEqual([
+                "Near Camera",
+                "Far Camera",
+                "Wheel 1",
+                "Wheel 2"
+            ]);
+            expect(hiddenOn("ghost", "all")).toEqual([]);
+            expect(hiddenOn("real")).toEqual([]);
         });
     });
 
