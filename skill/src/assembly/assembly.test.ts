@@ -1366,6 +1366,158 @@ describe("holes that match another part's", () => {
     });
 });
 
+describe("parts spaced by their gears", () => {
+    const gear = (teeth: number, rest: object = {}) => ({
+        shape: "gear",
+        teeth,
+        pitch: 20,
+        thickness: 0.5,
+        bore: { profile: "round", across: 0.5 },
+        ...rest
+    });
+    const shaft = (rest: object = {}) => ({
+        shape: "shaft",
+        profile: "round",
+        across: 0.5,
+        length: 2,
+        material: "aluminum",
+        ...rest
+    });
+    const spaced = (toward: number, ...pairs: [string, string][]) => ({
+        at: [0, 0, 0.5],
+        spaced: { pairs, toward }
+    });
+    const originOf = (assembly: Assembly, id: string) => {
+        const index = assembly.parts.findIndex((part) => part.id === id);
+        const { origin } = assembly.placed("start")[index];
+        return origin.map((value) => value / 25.4);
+    };
+    const near = (...point: number[]) =>
+        point.map((value) => expect.closeTo(value, 4) as number);
+
+    it("go as far apart as their teeth need, and take what's on them along", () => {
+        const driven = (teeth: number) =>
+            originOf(
+                load({
+                    Motor: shaft({ at: [1, 2, 0] }),
+                    Pinion: gear(12, { on: "Motor" }),
+                    Shaft: shaft(spaced(90, ["Gear", "Pinion"])),
+                    Gear: gear(teeth, { on: "Shaft" }),
+                    Plate: {
+                        shape: "plate",
+                        material: "aluminum",
+                        thickness: 0.25,
+                        outline: { wall: 0.25 },
+                        holes: {
+                            shaft: { match: "Shaft.start", diameter: 1.125 }
+                        }
+                    },
+                    Bearing: {
+                        shape: "cylinder",
+                        diameter: 1.125,
+                        length: 0.25,
+                        on: "Plate.shaft"
+                    }
+                }),
+                "Bearing"
+            );
+        expect(driven(54)).toEqual(near(1, 3.65, 0.25));
+        expect(driven(60)).toEqual(near(1, 3.8, 0.25));
+    });
+
+    it("reach two at once, on the side they're asked to", () => {
+        const middle = (toward: number) =>
+            originOf(
+                load({
+                    Motor: shaft(),
+                    Output: shaft({ at: [3, 0, 0] }),
+                    Pinion: gear(20, { on: "Motor" }),
+                    "Output Gear": gear(60, { on: "Output" }),
+                    Shaft: shaft(
+                        spaced(
+                            toward,
+                            ["Idler", "Pinion"],
+                            ["Idler", "Output Gear"]
+                        )
+                    ),
+                    Idler: gear(40, { on: "Shaft" })
+                }),
+                "Shaft"
+            );
+        // 1.5 in from one and 2.5 in from the other
+        const [x, y] = [(9 + 2.25 - 6.25) / 6, Math.sqrt(2.25 - (5 / 6) ** 2)];
+        expect(middle(80)).toEqual(near(x, y, 0.5));
+        expect(middle(-100)).toEqual(near(x, -y, 0.5));
+    });
+
+    it("go as far apart as a belt is long", () => {
+        const pulley = (on: string) => ({
+            shape: "pulley",
+            belt: "5mm HTD",
+            beltWidth: 0.354,
+            teeth: 24,
+            material: "PLA",
+            on
+        });
+        const apart = (rest: object) => {
+            const assembly = load(
+                {
+                    Motor: shaft(),
+                    Shaft: shaft(spaced(0, ["Driven", "Driving"])),
+                    Driving: pulley("Motor"),
+                    Driven: pulley("Shaft")
+                },
+                {
+                    runs: {
+                        Belt: {
+                            type: "belt",
+                            around: ["Driving", "Driven"],
+                            ...rest
+                        }
+                    }
+                }
+            );
+            return originOf(assembly, "Shaft")[0];
+        };
+        // Half of what isn't on the pulleys, as they're the same size
+        expect(apart({ teeth: 70 })).toBeCloseTo((((70 - 24) / 2) * 5) / 25.4);
+        expect(() => apart({})).toThrow(/Belt needs its teeth/);
+        expect(() => apart({ teeth: 20 })).toThrow(/too short/);
+    });
+
+    it("say why they can't be", () => {
+        const made = (rest: object, output: object = { at: [9, 0, 0] }) =>
+            load({
+                Motor: shaft(),
+                Output: shaft(output),
+                Pinion: gear(20, { on: "Motor" }),
+                "Output Gear": gear(60, { on: "Output" }),
+                "Fine Gear": gear(20, { on: "Output", pitch: 32 }),
+                Idler: gear(40, { on: "Shaft" }),
+                Shaft: shaft(rest)
+            });
+        const pair: [string, string] = ["Idler", "Pinion"];
+        expect(() => made(spaced(0, pair, ["Idler", "Output Gear"]))).toThrow(
+            /Shaft: they're too far apart/
+        );
+        expect(() => made(spaced(0, ["Idler", "Fine Gear"]))).toThrow(
+            /can't mesh: one is 20 DP and the other 32 DP/
+        );
+        expect(() => made(spaced(0, ["Idler", "Motor"]))).toThrow(
+            /aren't two gears/
+        );
+        expect(() => made({ ...spaced(0, pair), at: [1, 0, 0] })).toThrow(
+            /only the last number of its at/
+        );
+        expect(() => made(spaced(0, ["Idler", "Gone"]))).toThrow(
+            /Gone, which isn't here/
+        );
+        expect(() => made(spaced(0, ["Pinion", "Idler"]))).toThrow(
+            /in a circle/
+        );
+    });
+});
+
 describe("sizes", () => {
     const tube = {
         shape: "tube",
