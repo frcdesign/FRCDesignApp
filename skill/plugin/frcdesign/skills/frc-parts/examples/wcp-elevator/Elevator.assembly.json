@@ -44,17 +44,17 @@
                 "Carriage/Left Lower Belt Clamp.end",
                 "Carriage/Left Lower Belt Clamp.entry",
                 "Base Stage/Left Gearbox Idler.belt",
-                "Base Stage/Left Drive Pulley.belt",
+                "Base Stage/Left Front Drive Pulley.belt",
                 "Base Stage/Left Foot Idler.belt",
                 "Base Stage/Left Top Belt Block.belt",
                 "Second Stage/Left Bottom Belt Block.belt",
                 "Second Stage/Left Top Belt Block.belt",
-                "Carriage/Left Belt Guide Front.belt",
+                "Carriage/Left Belt Guide Middle Disc.belt",
                 "Carriage/Left Upper Toothed Clamp.entry",
                 "Carriage/Left Upper Toothed Clamp.end"
             ],
             "radius": [
-                0, 0, 0.4405, 0.598, 0.4405, 0.4405, 0.4405, 0.4405, 0.726, 0, 0
+                0, 0, 0.4405, 1.504, 0.4405, 0.4405, 0.4405, 0.4405, 0.771, 0, 0
             ],
             "ways": [
                 "shortest",
@@ -75,8 +75,11 @@
                 "Carriage/Left Lower Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
                 "Carriage/Left Upper Toothed Clamp",
-                "Carriage/Left Belt Guide Front",
-                "Carriage/Left Belt Guide Back"
+                "Carriage/Left Belt Guide Front Flange",
+                "Carriage/Left Belt Guide Front Disc",
+                "Carriage/Left Belt Guide Middle Disc",
+                "Carriage/Left Belt Guide Back Disc",
+                "Carriage/Left Belt Guide Back Flange"
             ],
             "buy": {
                 "name": "15 mm wide 5M open end belt, polyurethane with Kevlar cords",
@@ -93,17 +96,17 @@
                 "Carriage/Right Lower Belt Clamp.end",
                 "Carriage/Right Lower Belt Clamp.entry",
                 "Base Stage/Right Gearbox Idler.belt",
-                "Base Stage/Right Drive Pulley.belt",
+                "Base Stage/Right Front Drive Pulley.belt",
                 "Base Stage/Right Foot Idler.belt",
                 "Base Stage/Right Top Belt Block.belt",
                 "Second Stage/Right Bottom Belt Block.belt",
                 "Second Stage/Right Top Belt Block.belt",
-                "Carriage/Right Belt Guide Front.belt",
+                "Carriage/Right Belt Guide Middle Disc.belt",
                 "Carriage/Right Upper Toothed Clamp.entry",
                 "Carriage/Right Upper Toothed Clamp.end"
             ],
             "radius": [
-                0, 0, 0.4405, 0.598, 0.4405, 0.4405, 0.4405, 0.4405, 0.726, 0, 0
+                0, 0, 0.4405, 1.504, 0.4405, 0.4405, 0.4405, 0.4405, 0.771, 0, 0
             ],
             "ways": [
                 "shortest",
@@ -124,8 +127,11 @@
                 "Carriage/Right Lower Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
                 "Carriage/Right Upper Toothed Clamp",
-                "Carriage/Right Belt Guide Front",
-                "Carriage/Right Belt Guide Back"
+                "Carriage/Right Belt Guide Front Flange",
+                "Carriage/Right Belt Guide Front Disc",
+                "Carriage/Right Belt Guide Middle Disc",
+                "Carriage/Right Belt Guide Back Disc",
+                "Carriage/Right Belt Guide Back Flange"
             ],
             "buy": {
                 "name": "15 mm wide 5M open end belt, polyurethane with Kevlar cords",
@@ -136,6 +142,18 @@
     },
     "accept": [
         {
+            "check": "overlap",
+            "parts": ["Base Stage/Left Back Drive Pulley", "Left Belt"],
+            "why": "It's the other half of the pulley the belt's teeth are in",
+            "state": "a7b1b01d"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Base Stage/Right Back Drive Pulley", "Right Belt"],
+            "why": "It's the other half of the pulley the belt's teeth are in",
+            "state": "864b307b"
+        },
+        {
             "check": "loose-part",
             "parts": [
                 "Carriage/Lower Crossbar",
@@ -143,12 +161,17 @@
                 "Carriage/Left Upper Stop",
                 "Carriage/Right Upper Stop",
                 "Carriage/Left Upright",
-                "Carriage/Left Belt Guide Front",
-                "Carriage/Left Belt Guide Back",
+                "Carriage/Left Belt Guide Front Flange",
+                "Carriage/Left Belt Guide Front Disc",
+                "Carriage/Left Belt Guide Middle Disc",
+                "Carriage/Left Belt Guide Back Disc",
+                "Carriage/Left Belt Guide Back Flange",
                 "Carriage/Left Cam Slider",
                 "Carriage/Left Upper Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
-                "Carriage/Left Lower Clamp Spacer",
+                "Carriage/Left Inner Lower Clamp Spacer",
+                "Carriage/Left Middle Lower Clamp Spacer",
+                "Carriage/Left Outer Lower Clamp Spacer",
                 "Carriage/Left Lower Toothed Clamp",
                 "Carriage/Left Lower Belt Clamp",
                 "Carriage/Left Front Lower Nut Strip",
@@ -156,18 +179,27 @@
                 "Carriage/Left Back Lower Nut Strip",
                 "Carriage/Left Back Upper Nut Strip",
                 "Carriage/Right Upright",
-                "Carriage/Right Belt Guide Front",
-                "Carriage/Right Belt Guide Back",
+                "Carriage/Right Belt Guide Front Flange",
+                "Carriage/Right Belt Guide Front Disc",
+                "Carriage/Right Belt Guide Middle Disc",
+                "Carriage/Right Belt Guide Back Disc",
+                "Carriage/Right Belt Guide Back Flange",
                 "Carriage/Right Cam Slider",
                 "Carriage/Right Upper Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
-                "Carriage/Right Lower Clamp Spacer",
+                "Carriage/Right Inner Lower Clamp Spacer",
+                "Carriage/Right Middle Lower Clamp Spacer",
+                "Carriage/Right Outer Lower Clamp Spacer",
                 "Carriage/Right Lower Toothed Clamp",
                 "Carriage/Right Lower Belt Clamp",
                 "Carriage/Right Front Lower Nut Strip",
                 "Carriage/Right Front Upper Nut Strip",
                 "Carriage/Right Back Lower Nut Strip",
-                "Carriage/Right Back Upper Nut Strip"
+                "Carriage/Right Back Upper Nut Strip",
+                "Carriage/Left Lower Nut Strip Holder",
+                "Carriage/Left Upper Nut Strip Holder",
+                "Carriage/Right Lower Nut Strip Holder",
+                "Carriage/Right Upper Nut Strip Holder"
             ],
             "why": "It rides on the bearing blocks, and the belts hold it up"
         },
@@ -180,13 +212,11 @@
                 "Second Stage/Left Front Hardstop Nut Strip",
                 "Second Stage/Left Back Hardstop Nut Strip",
                 "Second Stage/Left Lower Stop",
-                "Second Stage/Left Stop Tube",
                 "Second Stage/Left Upper Stop",
                 "Second Stage/Right Upright",
                 "Second Stage/Right Front Hardstop Nut Strip",
                 "Second Stage/Right Back Hardstop Nut Strip",
                 "Second Stage/Right Lower Stop",
-                "Second Stage/Right Stop Tube",
                 "Second Stage/Right Upper Stop"
             ],
             "why": "It rides on the bearing blocks, and the belts hold it up"
@@ -225,11 +255,11 @@
             "check": "unused-travel",
             "parts": [
                 "Carriage",
-                "Carriage/Left Upper Stop",
-                "Second Stage/Left Stop Tube"
+                "Carriage/Upper Crossbar",
+                "Second Stage/Left Upper Stop"
             ],
-            "why": "Any further, its top block hits the pulleys' bolts",
-            "state": "7063a8d3"
+            "why": "Its crossbar meets the one above it there",
+            "state": "70c84d93"
         }
     ]
 }

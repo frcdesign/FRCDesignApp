@@ -8,304 +8,268 @@
             "shape": "plate",
             "material": "aluminum",
             "thickness": 0.25,
-            "outline": [
-                [-5.062, -0.659],
-                [-5.033, -0.706],
-                [-4.997, -0.747],
-                [-4.956, -0.783],
-                [-4.909, -0.812],
-                [-4.858, -0.833],
-                [-4.797, -0.846],
-                [-4.74, -0.85],
-                [-2.424, -0.765],
-                [-2.348, -0.764],
-                [-2.272, -0.766],
-                [-2.197, -0.77],
-                [-2.122, -0.777],
-                [-2.047, -0.787],
-                [-1.972, -0.8],
-                [-1.137, -0.961],
-                [-0.997, -0.972],
-                [1.007, -0.972],
-                [1.137, -0.961],
-                [1.972, -0.8],
-                [2.047, -0.787],
-                [2.122, -0.777],
-                [2.197, -0.77],
-                [2.272, -0.766],
-                [2.348, -0.764],
-                [2.424, -0.765],
-                [4.74, -0.85],
-                [4.797, -0.846],
-                [4.858, -0.833],
-                [4.909, -0.812],
-                [4.956, -0.783],
-                [4.997, -0.747],
-                [5.033, -0.706],
-                [5.062, -0.659],
-                [5.094, -0.562],
-                [5.1, -0.493],
-                [5.096, 0.547],
-                [5.08, 0.615],
-                [5.037, 0.699],
-                [4.997, 0.747],
-                [4.949, 0.787],
-                [4.857, 0.833],
-                [4.309, 1.05],
-                [-4.309, 1.05],
-                [-4.909, 0.812],
-                [-4.956, 0.783],
-                [-4.997, 0.747],
-                [-5.033, 0.706],
-                [-5.062, 0.659],
-                [-5.094, 0.562],
-                [-5.1, 0.497],
-                [-5.1, -0.493],
-                [-5.094, -0.562]
-            ],
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["shaft#1", "shaft#2", "idler#1", "idler#2"],
+                    ["footIdler#1", "foot#1", "foot#2"],
+                    ["shaft#1", "idler#1"],
+                    ["idler#1", "foot#1", "foot#2"],
+                    ["shaft#1", "foot#1", "foot#2"],
+                    [
+                        "foot#1",
+                        "foot#2",
+                        "gusset#1",
+                        "gusset#2",
+                        "gusset#3",
+                        "gusset#4"
+                    ],
+                    [
+                        "upright#1",
+                        "upright#2",
+                        "upright#3",
+                        "upright#4",
+                        "gusset#1",
+                        "gusset#2",
+                        "gusset#3"
+                    ],
+                    ["leftMotor", "shaft#1"],
+                    ["leftMotor", "idler#1"],
+                    ["leftMotor", "foot#1", "foot#2"],
+                    ["footIdler#2", "foot#3", "foot#4"],
+                    ["shaft#2", "idler#2"],
+                    ["idler#2", "foot#3", "foot#4"],
+                    ["shaft#2", "foot#3", "foot#4"],
+                    [
+                        "foot#3",
+                        "foot#4",
+                        "gusset#5",
+                        "gusset#6",
+                        "gusset#7",
+                        "gusset#8"
+                    ],
+                    [
+                        "upright#5",
+                        "upright#6",
+                        "upright#7",
+                        "upright#8",
+                        "gusset#5",
+                        "gusset#6",
+                        "gusset#7"
+                    ],
+                    ["rightMotor", "shaft#2"],
+                    ["rightMotor", "idler#2"],
+                    ["rightMotor", "foot#3", "foot#4"]
+                ]
+            },
+            "corner": 0.5,
             "holes": {
                 "foot": {
                     "at": [
-                        [4.75, 0.5],
-                        [4.75, -0.5],
-                        [-4.75, 0.5],
-                        [-4.75, -0.5]
+                        [-7.25, 0.5],
+                        [-7.25, -0.5],
+                        [7.25, 0.5],
+                        [7.25, -0.5]
                     ],
                     "diameter": 0.196
                 },
+                "footIdler": {
+                    "at": [
+                        [-7.75, 0],
+                        [7.75, 0]
+                    ],
+                    "diameter": 0.196
+                },
+                "gusset": {
+                    "at": [
+                        [-9.25, 0.5],
+                        [-10.25, 0.5],
+                        [-8.75, -0.5],
+                        [-9.75, -0.5],
+                        [9.25, 0.5],
+                        [10.25, 0.5],
+                        [8.75, -0.5],
+                        [9.75, -0.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "upright": {
+                    "at": [
+                        [-8, 2.25],
+                        [-8, 3.25],
+                        [-8, 4.25],
+                        [-8, 5.25],
+                        [8, 2.25],
+                        [8, 3.25],
+                        [8, 4.25],
+                        [8, 5.25]
+                    ],
+                    "diameter": 0.191,
+                    "wall": 0.1
+                },
                 "shaft": {
                     "at": [
-                        [1.0, -0.16],
-                        [-1.0, -0.16]
+                        [-1.8, -0.8],
+                        [1.8, -0.8]
                     ],
                     "diameter": 1.125
                 },
                 "idler": {
                     "at": [
-                        [3.5705, 0.02],
-                        [-3.5705, 0.02]
+                        [-3.5705, 0.5],
+                        [3.5705, 0.5]
                     ],
                     "diameter": 0.196
-                },
-                "leftMotor": {
-                    "at": [2.0913, 0.5487],
-                    "diameter": 0.76
-                },
-                "leftMotorScrews": {
-                    "at": [
-                        [3.0761, 0.375],
-                        [1.1065, 0.7223],
-                        [1.9176, -0.4361]
-                    ],
-                    "diameter": 0.196,
-                    "countersink": 0.42
-                },
-                "rightMotor": {
-                    "at": [-2.0913, 0.5487],
-                    "diameter": 0.76
-                },
-                "rightMotorScrews": {
-                    "at": [
-                        [-3.0761, 0.375],
-                        [-1.1065, 0.7223],
-                        [-1.9176, -0.4361]
-                    ],
-                    "diameter": 0.196,
-                    "countersink": 0.42
                 }
             },
-            "cutouts": [
-                {
-                    "outline": [
-                        [4.282, -0.582],
-                        [4.342, -0.562],
-                        [4.384, -0.517],
-                        [4.4, -0.456],
-                        [4.4, 0.498],
-                        [4.404, 0.555],
-                        [4.425, 0.657],
-                        [4.419, 0.692],
-                        [4.403, 0.725],
-                        [4.357, 0.764],
-                        [4.282, 0.795],
-                        [4.246, 0.8],
-                        [3.508, 0.8],
-                        [3.449, 0.785],
-                        [3.42, 0.764],
-                        [3.397, 0.735],
-                        [3.382, 0.676],
-                        [3.391, 0.549],
-                        [3.387, 0.49],
-                        [3.397, 0.443],
-                        [3.416, 0.412],
-                        [3.443, 0.387],
-                        [3.475, 0.372],
-                        [3.511, 0.366],
-                        [3.571, 0.37],
-                        [3.628, 0.365],
-                        [3.679, 0.353],
-                        [3.727, 0.333],
-                        [3.776, 0.303],
-                        [3.818, 0.267],
-                        [3.855, 0.224],
-                        [3.882, 0.179],
-                        [3.902, 0.13],
-                        [3.916, 0.077],
-                        [3.92, 0.02],
-                        [3.916, -0.037],
-                        [3.903, -0.088],
-                        [3.883, -0.137],
-                        [3.854, -0.186],
-                        [3.818, -0.227],
-                        [3.776, -0.263],
-                        [3.729, -0.292],
-                        [3.631, -0.336],
-                        [3.606, -0.363],
-                        [3.589, -0.395],
-                        [3.585, -0.456],
-                        [3.609, -0.512],
-                        [3.646, -0.544],
-                        [3.704, -0.561]
-                    ]
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.125
+            },
+            "motors": {
+                "leftMotor": {
+                    "motor": "KRAKEN_X60",
+                    "at": [-3.8693, -1.1649],
+                    "bore": 0.8,
+                    "screws": [90, 150, 270],
+                    "turn": 0
                 },
-                {
-                    "outline": [
-                        [-0.424, 0.413],
-                        [-0.343, 0.318],
-                        [-0.277, 0.211],
-                        [-0.227, 0.091],
-                        [-0.198, -0.033],
-                        [-0.188, -0.162],
-                        [-0.198, -0.287],
-                        [-0.227, -0.409],
-                        [-0.294, -0.576],
-                        [-0.293, -0.624],
-                        [-0.273, -0.668],
-                        [-0.239, -0.702],
-                        [-0.182, -0.722],
-                        [0.17, -0.723],
-                        [0.206, -0.717],
-                        [0.239, -0.702],
-                        [0.28, -0.658],
-                        [0.296, -0.6],
-                        [0.288, -0.552],
-                        [0.227, -0.411],
-                        [0.197, -0.285],
-                        [0.188, -0.16],
-                        [0.197, -0.035],
-                        [0.227, 0.091],
-                        [0.277, 0.211],
-                        [0.343, 0.318],
-                        [0.424, 0.413],
-                        [0.522, 0.497],
-                        [0.642, 0.571],
-                        [0.676, 0.606],
-                        [0.691, 0.639],
-                        [0.696, 0.675],
-                        [0.69, 0.712],
-                        [0.674, 0.745],
-                        [0.629, 0.785],
-                        [0.57, 0.8],
-                        [-0.582, 0.799],
-                        [-0.618, 0.791],
-                        [-0.649, 0.772],
-                        [-0.674, 0.745],
-                        [-0.693, 0.7],
-                        [-0.696, 0.663],
-                        [-0.687, 0.627],
-                        [-0.661, 0.586],
-                        [-0.522, 0.497]
-                    ]
-                },
-                {
-                    "outline": [
-                        [-4.4, 0.498],
-                        [-4.4, -0.456],
-                        [-4.394, -0.493],
-                        [-4.378, -0.528],
-                        [-4.331, -0.569],
-                        [-4.282, -0.582],
-                        [-3.704, -0.561],
-                        [-3.668, -0.554],
-                        [-3.636, -0.537],
-                        [-3.609, -0.512],
-                        [-3.587, -0.468],
-                        [-3.584, -0.419],
-                        [-3.594, -0.384],
-                        [-3.631, -0.336],
-                        [-3.729, -0.292],
-                        [-3.776, -0.263],
-                        [-3.818, -0.227],
-                        [-3.854, -0.186],
-                        [-3.883, -0.137],
-                        [-3.903, -0.088],
-                        [-3.916, -0.037],
-                        [-3.92, 0.02],
-                        [-3.916, 0.075],
-                        [-3.902, 0.13],
-                        [-3.882, 0.179],
-                        [-3.855, 0.224],
-                        [-3.818, 0.267],
-                        [-3.776, 0.303],
-                        [-3.727, 0.333],
-                        [-3.679, 0.353],
-                        [-3.628, 0.365],
-                        [-3.571, 0.37],
-                        [-3.511, 0.366],
-                        [-3.475, 0.372],
-                        [-3.443, 0.387],
-                        [-3.416, 0.412],
-                        [-3.397, 0.443],
-                        [-3.387, 0.49],
-                        [-3.391, 0.549],
-                        [-3.382, 0.676],
-                        [-3.388, 0.712],
-                        [-3.404, 0.745],
-                        [-3.449, 0.785],
-                        [-3.496, 0.799],
-                        [-4.258, 0.799],
-                        [-4.357, 0.764],
-                        [-4.395, 0.734],
-                        [-4.422, 0.681],
-                        [-4.425, 0.644],
-                        [-4.404, 0.555]
-                    ]
+                "rightMotor": {
+                    "motor": "KRAKEN_X60",
+                    "at": [3.8693, -1.1649],
+                    "bore": 0.8,
+                    "screws": [90, 30, -90],
+                    "turn": 0
                 }
-            ],
-            "at": [0, -1.25, 0],
-            "zAxis": [0, 1, 0],
-            "xAxis": [-1, 0, 0]
+            },
+            "at": [0, -1, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
         },
         "Back Gearbox Plate": {
             "shape": "plate",
             "material": "aluminum",
             "thickness": 0.25,
             "outline": {
-                "wall": 0.25
+                "wall": 0.25,
+                "links": [
+                    ["shaft#1", "shaft#2", "idler#1", "idler#2"],
+                    ["footIdler#1", "foot#1", "foot#2"],
+                    ["shaft#1", "idler#1"],
+                    ["idler#1", "foot#1", "foot#2"],
+                    ["shaft#1", "foot#1", "foot#2"],
+                    [
+                        "foot#1",
+                        "foot#2",
+                        "gusset#1",
+                        "gusset#2",
+                        "gusset#3",
+                        "gusset#4"
+                    ],
+                    [
+                        "upright#1",
+                        "upright#2",
+                        "upright#3",
+                        "upright#4",
+                        "gusset#1",
+                        "gusset#2",
+                        "gusset#3"
+                    ],
+                    ["shaft#1", "access#1", "access#2", "foot#1", "foot#2"],
+                    ["footIdler#2", "foot#3", "foot#4"],
+                    ["shaft#2", "idler#2"],
+                    ["idler#2", "foot#3", "foot#4"],
+                    ["shaft#2", "foot#3", "foot#4"],
+                    [
+                        "foot#3",
+                        "foot#4",
+                        "gusset#5",
+                        "gusset#6",
+                        "gusset#7",
+                        "gusset#8"
+                    ],
+                    [
+                        "upright#5",
+                        "upright#6",
+                        "upright#7",
+                        "upright#8",
+                        "gusset#5",
+                        "gusset#6",
+                        "gusset#7"
+                    ],
+                    ["shaft#2", "access#3", "access#4", "foot#3", "foot#4"]
+                ]
             },
+            "corner": 0.5,
             "holes": {
                 "foot": {
                     "at": [
-                        [-4.75, 0.5],
-                        [-4.75, -0.5],
-                        [4.75, 0.5],
-                        [4.75, -0.5]
+                        [-7.25, 0.5],
+                        [-7.25, -0.5],
+                        [7.25, 0.5],
+                        [7.25, -0.5]
                     ],
                     "diameter": 0.196
                 },
+                "footIdler": {
+                    "at": [
+                        [-7.75, 0],
+                        [7.75, 0]
+                    ],
+                    "diameter": 0.196
+                },
+                "gusset": {
+                    "at": [
+                        [-9.25, 0.5],
+                        [-10.25, 0.5],
+                        [-8.75, -0.5],
+                        [-9.75, -0.5],
+                        [9.25, 0.5],
+                        [10.25, 0.5],
+                        [8.75, -0.5],
+                        [9.75, -0.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "upright": {
+                    "at": [
+                        [-8, 2.25],
+                        [-8, 3.25],
+                        [-8, 4.25],
+                        [-8, 5.25],
+                        [8, 2.25],
+                        [8, 3.25],
+                        [8, 4.25],
+                        [8, 5.25]
+                    ],
+                    "diameter": 0.191,
+                    "wall": 0.1
+                },
                 "shaft": {
                     "at": [
-                        [-1.0, -0.16],
-                        [1.0, -0.16]
+                        [-1.8, -0.8],
+                        [1.8, -0.8]
                     ],
                     "diameter": 1.125
                 },
                 "idler": {
                     "at": [
-                        [-3.5705, 0.02],
-                        [3.5705, 0.02]
+                        [-3.5705, 0.5],
+                        [3.5705, 0.5]
                     ],
                     "diameter": 0.196
+                },
+                "access": {
+                    "at": [
+                        [-3.8693, -0.1649],
+                        [-4.7353, -0.6649],
+                        [3.8693, -0.1649],
+                        [4.7353, -0.6649]
+                    ],
+                    "diameter": 0.4
                 }
             },
             "lighten": {
@@ -319,234 +283,84 @@
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
-        "Left Front Gusset": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.125,
-            "outline": [
-                [-8.3, 0.6],
-                [-8.3, -0.75],
-                [-10.5, -0.75],
-                [-10.5, 0.9],
-                [-8.25, 5.5],
-                [-7.805, 5.5],
-                [-7.805, 1]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "upright": {
-                    "at": [
-                        [-8, 2.25],
-                        [-8, 3.25],
-                        [-8, 4.25],
-                        [-8, 5.25]
-                    ],
-                    "diameter": 0.191
-                },
-                "foot": {
-                    "at": [
-                        [-9.25, 0.5],
-                        [-10.25, 0.5],
-                        [-8.75, -0.5],
-                        [-9.75, -0.5]
-                    ],
-                    "diameter": 0.191
-                }
-            },
-            "lighten": {
-                "pattern": "truss",
-                "wall": 0.3,
-                "tab": 0.2,
-                "rib": 0.3,
-                "corner": 0.125
-            },
-            "at": [0, -1, 0],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0]
-        },
-        "Left Front Gusset Rivets": {
+        "Left Front Gearbox Rivets": {
             "part": "fasteners/rivet",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "IN_3_16",
                 "head": "DOME",
                 "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": ["Left Front Gusset.upright", "Left Front Gusset.foot"]
-        },
-        "Left Back Gusset": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.125,
-            "outline": [
-                [-8.3, 0.6],
-                [-8.3, -0.75],
-                [-10.5, -0.75],
-                [-10.5, 0.9],
-                [-8.25, 5.5],
-                [-7.805, 5.5],
-                [-7.805, 1]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "upright": {
-                    "at": [
-                        [-8, 2.25],
-                        [-8, 3.25],
-                        [-8, 4.25],
-                        [-8, 5.25]
-                    ],
-                    "diameter": 0.191
-                },
-                "foot": {
-                    "at": [
-                        [-9.25, 0.5],
-                        [-10.25, 0.5],
-                        [-8.75, -0.5],
-                        [-9.75, -0.5]
-                    ],
-                    "diameter": 0.191
-                }
-            },
-            "lighten": {
-                "pattern": "truss",
-                "wall": 0.3,
-                "tab": 0.2,
-                "rib": 0.3,
-                "corner": 0.125
-            },
-            "at": [0, 1.125, 0],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0]
-        },
-        "Left Back Gusset Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
+                "grip": "GRIP_3_8"
             },
             "on": [
-                "Left Back Gusset.upright.back",
-                "Left Back Gusset.foot.back"
+                "Front Gearbox Plate.upright#1",
+                "Front Gearbox Plate.upright#2",
+                "Front Gearbox Plate.upright#3",
+                "Front Gearbox Plate.upright#4",
+                "Front Gearbox Plate.gusset#1",
+                "Front Gearbox Plate.gusset#2",
+                "Front Gearbox Plate.gusset#3",
+                "Front Gearbox Plate.gusset#4"
             ]
         },
-        "Right Front Gusset": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.125,
-            "outline": [
-                [7.805, 1],
-                [7.805, 5.5],
-                [8.25, 5.5],
-                [10.5, 0.9],
-                [10.5, -0.75],
-                [8.3, -0.75],
-                [8.3, 0.6]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "upright": {
-                    "at": [
-                        [8, 2.25],
-                        [8, 3.25],
-                        [8, 4.25],
-                        [8, 5.25]
-                    ],
-                    "diameter": 0.191
-                },
-                "foot": {
-                    "at": [
-                        [9.25, 0.5],
-                        [10.25, 0.5],
-                        [8.75, -0.5],
-                        [9.75, -0.5]
-                    ],
-                    "diameter": 0.191
-                }
-            },
-            "lighten": {
-                "pattern": "truss",
-                "wall": 0.3,
-                "tab": 0.2,
-                "rib": 0.3,
-                "corner": 0.125
-            },
-            "at": [0, -1, 0],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0]
-        },
-        "Right Front Gusset Rivets": {
+        "Left Back Gearbox Rivets": {
             "part": "fasteners/rivet",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "IN_3_16",
                 "head": "DOME",
                 "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
-            },
-            "on": ["Right Front Gusset.upright", "Right Front Gusset.foot"]
-        },
-        "Right Back Gusset": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.125,
-            "outline": [
-                [7.805, 1],
-                [7.805, 5.5],
-                [8.25, 5.5],
-                [10.5, 0.9],
-                [10.5, -0.75],
-                [8.3, -0.75],
-                [8.3, 0.6]
-            ],
-            "corner": 0.125,
-            "holes": {
-                "upright": {
-                    "at": [
-                        [8, 2.25],
-                        [8, 3.25],
-                        [8, 4.25],
-                        [8, 5.25]
-                    ],
-                    "diameter": 0.191
-                },
-                "foot": {
-                    "at": [
-                        [9.25, 0.5],
-                        [10.25, 0.5],
-                        [8.75, -0.5],
-                        [9.75, -0.5]
-                    ],
-                    "diameter": 0.191
-                }
-            },
-            "lighten": {
-                "pattern": "truss",
-                "wall": 0.3,
-                "tab": 0.2,
-                "rib": 0.3,
-                "corner": 0.125
-            },
-            "at": [0, 1.125, 0],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0]
-        },
-        "Right Back Gusset Rivets": {
-            "part": "fasteners/rivet",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "IN_3_16",
-                "head": "DOME",
-                "material": "ALUMINUM",
-                "grip": "GRIP_1_4"
+                "grip": "GRIP_3_8"
             },
             "on": [
-                "Right Back Gusset.upright.back",
-                "Right Back Gusset.foot.back"
+                "Back Gearbox Plate.upright.back#1",
+                "Back Gearbox Plate.upright.back#2",
+                "Back Gearbox Plate.upright.back#3",
+                "Back Gearbox Plate.upright.back#4",
+                "Back Gearbox Plate.gusset.back#1",
+                "Back Gearbox Plate.gusset.back#2",
+                "Back Gearbox Plate.gusset.back#3",
+                "Back Gearbox Plate.gusset.back#4"
+            ]
+        },
+        "Right Front Gearbox Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_8"
+            },
+            "on": [
+                "Front Gearbox Plate.upright#5",
+                "Front Gearbox Plate.upright#6",
+                "Front Gearbox Plate.upright#7",
+                "Front Gearbox Plate.upright#8",
+                "Front Gearbox Plate.gusset#5",
+                "Front Gearbox Plate.gusset#6",
+                "Front Gearbox Plate.gusset#7",
+                "Front Gearbox Plate.gusset#8"
+            ]
+        },
+        "Right Back Gearbox Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_8"
+            },
+            "on": [
+                "Back Gearbox Plate.upright.back#5",
+                "Back Gearbox Plate.upright.back#6",
+                "Back Gearbox Plate.upright.back#7",
+                "Back Gearbox Plate.upright.back#8",
+                "Back Gearbox Plate.gusset.back#5",
+                "Back Gearbox Plate.gusset.back#6",
+                "Back Gearbox Plate.gusset.back#7",
+                "Back Gearbox Plate.gusset.back#8"
             ]
         },
         "Top U Plate": {
@@ -606,16 +420,16 @@
         "Left Foot": {
             "shape": "tube",
             "stock": "WCP-1587",
-            "length": 9.5,
-            "at": [-4.25, 0, 0],
+            "length": 7,
+            "at": [-6.75, 0, 0],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, 0, 1],
             "firstHole": 0.5,
             "windows": [
                 {
                     "face": "+z",
-                    "at": [[3.9499999999999993, 0]],
-                    "size": [0.4, 1.3],
+                    "at": [[1.25, 0]],
+                    "size": [0.75, 1.3],
                     "corner": 0.125
                 }
             ],
@@ -713,9 +527,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_2_25"
+                "length": "IN_2_75"
             },
-            "at": [-7.75, -1, 0],
+            "at": [-7.75, -1.25, 0],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -725,13 +539,13 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [-7.75, 1, 0],
+            "at": [-7.75, 1.25, 0],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
         "Left Gearbox Idler": {
             "partNumber": "WCP-1472",
-            "at": [-3.5705, 0, 0.02],
+            "at": [-3.5705, 0, 0.5],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
@@ -763,29 +577,29 @@
             "profile": "round",
             "across": 0.3125,
             "bore": 0.196,
-            "length": 0.875,
+            "length": 2,
             "material": "steel",
-            "at": [-3.5705, -0.4375, 0.02],
+            "at": [-3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Front Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [-3.5705, -1.0, 0.02],
+            "at": [-3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Back Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [-3.5705, 0.4375, 0.02],
+            "at": [-3.5705, 0.4375, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Left Gearbox Idler Bolt": {
@@ -797,8 +611,8 @@
                 "finish": "BLACK",
                 "length": "IN_2_75"
             },
-            "at": [-3.5705, 1.25, 0.02],
-            "zAxis": [0, 1, 0],
+            "at": [-3.5705, -1.25, 0.5],
+            "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
         "Left Gearbox Idler Nut": {
@@ -807,8 +621,8 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [-3.5705, -1.25, 0.02],
-            "zAxis": [0, -1, 0],
+            "at": [-3.5705, 1.25, 0.5],
+            "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
         "Left Motor": {
@@ -816,20 +630,20 @@
             "choices": {
                 "wiring": "POWERPOLE_BOARD"
             },
-            "at": [-2.0913, -1.25, 0.5487],
+            "at": [-3.8693, -1.25, -1.1649],
             "zAxis": [0, 1, 0],
-            "xAxis": [-0.1736, 0.0, 0.9848]
+            "xAxis": [-1, 0, 0]
         },
         "Left Motor Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "FLAT",
+                "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_4375"
+                "length": "IN_0_5"
             },
-            "on": "Front Gearbox Plate.leftMotorScrews"
+            "on": "Front Gearbox Plate.leftMotorScrews.back"
         },
         "Left Motor Pinion": {
             "partNumber": "WCP-1010",
@@ -840,13 +654,16 @@
         "Left Drive Shaft": {
             "shape": "shaft",
             "stock": "WCP-0915",
-            "length": 2.25,
-            "at": [-1.0, 1.125, -0.16],
+            "length": 2.75,
+            "at": [-1.8, 1.375, -0.8],
             "zAxis": [0, -1, 0]
         },
         "Left Drive Bearings": {
             "partNumber": "WCP-0783",
-            "on": ["Front Gearbox Plate.shaft#1", "Back Gearbox Plate.shaft#1"]
+            "on": [
+                "Front Gearbox Plate.shaft.back#1",
+                "Back Gearbox Plate.shaft#1"
+            ]
         },
         "Left Front Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -855,37 +672,73 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [-1.0, -0.9214, -0.16],
+            "at": [-1.8, -0.9214, -0.8],
             "zAxis": [0, 1, 0]
         },
         "Left Drive Gear": {
-            "partNumber": "WCP-0711",
-            "at": [-1.0, -0.657, -0.16],
+            "partNumber": "WCP-0724",
+            "at": [-1.8, -0.657, -0.8],
             "zAxis": [0, -1, 0],
             "fixedTo": ["Left Drive Shaft"]
         },
-        "Left Drive Pulley": {
-            "partNumber": "WCP-1755",
-            "at": [-1.0, 0.0295, -0.16],
-            "zAxis": [0, -1, 0],
-            "fixedTo": ["Left Drive Shaft"],
-            "connectors": {
-                "belt": {
-                    "at": [0, 0, 0.0295],
-                    "zAxis": [0, 0, 1],
-                    "xAxis": [1, 0, 0]
-                }
-            }
-        },
-        "Left Wide Shaft Spacer": {
+        "Left Gear Shaft Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
-                "width": "IN_1_8"
+                "width": "IN_1_4"
             },
-            "at": [-1.0, 0.53, -0.16],
+            "at": [-1.8, -0.283, -0.8],
             "zAxis": [0, 1, 0]
+        },
+        "Left Front Drive Pulley": {
+            "partNumber": "WCP-2043",
+            "at": [-1.8, -0.1268, -0.8],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Left Pulley Hub"],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, -0.1268],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                },
+                "pulleyScrews": {
+                    "at": [
+                        [1.0, 0.0, 0.1563],
+                        [0.5, 0.866, 0.1563],
+                        [-0.5, 0.866, 0.1563],
+                        [-1.0, 0.0, 0.1563],
+                        [-0.5, -0.866, 0.1563],
+                        [0.5, -0.866, 0.1563]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [1.0, 0.0, 0.0]
+                }
+            }
+        },
+        "Left Back Drive Pulley": {
+            "partNumber": "WCP-2043",
+            "at": [-1.8, 0.1857, -0.8],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Left Pulley Hub"]
+        },
+        "Left Pulley Hub": {
+            "partNumber": "WCP-2013",
+            "at": [-1.8, 0.342, -0.8],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Left Drive Shaft"]
+        },
+        "Left Pulley Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Left Front Drive Pulley.pulleyScrews"
         },
         "Left Narrow Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -894,12 +747,12 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_16"
             },
-            "at": [-1.0, 0.6238, -0.16],
+            "at": [-1.8, 0.6238, -0.8],
             "zAxis": [0, 1, 0]
         },
         "Left Shaft Collar": {
             "partNumber": "WCP-0799",
-            "at": [-1.0, 0.781, -0.16],
+            "at": [-1.8, 0.781, -0.8],
             "zAxis": [0, 1, 0],
             "fixedTo": ["Left Drive Shaft"]
         },
@@ -910,7 +763,7 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [-1.0, 0.9223, -0.16],
+            "at": [-1.8, 0.9223, -0.8],
             "zAxis": [0, 1, 0]
         },
         "Left Front Gearbox Bolts": {
@@ -922,10 +775,7 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": [
-                "Front Gearbox Plate.foot.back#1",
-                "Front Gearbox Plate.foot.back#2"
-            ]
+            "on": ["Front Gearbox Plate.foot#1", "Front Gearbox Plate.foot#2"]
         },
         "Left Back Gearbox Bolts": {
             "part": "fasteners/screw",
@@ -972,7 +822,7 @@
                 [-0.25, 0.9]
             ],
             "corner": 0.0625,
-            "at": [-6.75, 0.0, 1.0],
+            "at": [-7.0, 0.0, 1.0],
             "xAxis": [1, 0, 0],
             "fixedTo": ["Left Foot"]
         },
@@ -1099,16 +949,16 @@
         "Right Foot": {
             "shape": "tube",
             "stock": "WCP-1587",
-            "length": 9.5,
-            "at": [4.25, 0, 0],
+            "length": 7,
+            "at": [6.75, 0, 0],
             "xAxis": [1, 0, 0],
             "zAxis": [0, 0, 1],
             "firstHole": 0.5,
             "windows": [
                 {
                     "face": "+z",
-                    "at": [[3.9499999999999993, 0]],
-                    "size": [0.4, 1.3],
+                    "at": [[1.25, 0]],
+                    "size": [0.75, 1.3],
                     "corner": 0.125
                 }
             ],
@@ -1206,9 +1056,9 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_2_25"
+                "length": "IN_2_75"
             },
-            "at": [7.75, -1, 0],
+            "at": [7.75, -1.25, 0],
             "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -1218,13 +1068,13 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [7.75, 1, 0],
+            "at": [7.75, 1.25, 0],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
         "Right Gearbox Idler": {
             "partNumber": "WCP-1472",
-            "at": [3.5705, 0, 0.02],
+            "at": [3.5705, 0, 0.5],
             "zAxis": [0, -1, 0],
             "connectors": {
                 "belt": {
@@ -1256,29 +1106,29 @@
             "profile": "round",
             "across": 0.3125,
             "bore": 0.196,
-            "length": 0.875,
+            "length": 2,
             "material": "steel",
-            "at": [3.5705, -0.4375, 0.02],
+            "at": [3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Front Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [3.5705, -1.0, 0.02],
+            "at": [3.5705, -1.0, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Back Spacer": {
             "shape": "shaft",
             "profile": "round",
             "across": 0.4375,
-            "bore": 0.196,
+            "bore": 0.321,
             "length": 0.5625,
             "material": "aluminum",
-            "at": [3.5705, 0.4375, 0.02],
+            "at": [3.5705, 0.4375, 0.5],
             "zAxis": [0, 1, 0]
         },
         "Right Gearbox Idler Bolt": {
@@ -1290,8 +1140,8 @@
                 "finish": "BLACK",
                 "length": "IN_2_75"
             },
-            "at": [3.5705, 1.25, 0.02],
-            "zAxis": [0, 1, 0],
+            "at": [3.5705, -1.25, 0.5],
+            "zAxis": [0, -1, 0],
             "xAxis": [1, 0, 0]
         },
         "Right Gearbox Idler Nut": {
@@ -1300,8 +1150,8 @@
                 "vendor": "WCP",
                 "size": "NO_10_32"
             },
-            "at": [3.5705, -1.25, 0.02],
-            "zAxis": [0, -1, 0],
+            "at": [3.5705, 1.25, 0.5],
+            "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
         "Right Motor": {
@@ -1309,20 +1159,20 @@
             "choices": {
                 "wiring": "POWERPOLE_BOARD"
             },
-            "at": [2.0913, -1.25, 0.5487],
+            "at": [3.8693, -1.25, -1.1649],
             "zAxis": [0, 1, 0],
-            "xAxis": [0.1736, 0.0, 0.9848]
+            "xAxis": [1, 0, 0]
         },
         "Right Motor Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "FLAT",
+                "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_4375"
+                "length": "IN_0_5"
             },
-            "on": "Front Gearbox Plate.rightMotorScrews"
+            "on": "Front Gearbox Plate.rightMotorScrews.back"
         },
         "Right Motor Pinion": {
             "partNumber": "WCP-1010",
@@ -1333,13 +1183,16 @@
         "Right Drive Shaft": {
             "shape": "shaft",
             "stock": "WCP-0915",
-            "length": 2.25,
-            "at": [1.0, 1.125, -0.16],
+            "length": 2.75,
+            "at": [1.8, 1.375, -0.8],
             "zAxis": [0, -1, 0]
         },
         "Right Drive Bearings": {
             "partNumber": "WCP-0783",
-            "on": ["Front Gearbox Plate.shaft#2", "Back Gearbox Plate.shaft#2"]
+            "on": [
+                "Front Gearbox Plate.shaft.back#2",
+                "Back Gearbox Plate.shaft#2"
+            ]
         },
         "Right Front Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -1348,37 +1201,73 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [1.0, -0.9214, -0.16],
+            "at": [1.8, -0.9214, -0.8],
             "zAxis": [0, 1, 0]
         },
         "Right Drive Gear": {
-            "partNumber": "WCP-0711",
-            "at": [1.0, -0.657, -0.16],
+            "partNumber": "WCP-0724",
+            "at": [1.8, -0.657, -0.8],
             "zAxis": [0, -1, 0],
             "fixedTo": ["Right Drive Shaft"]
         },
-        "Right Drive Pulley": {
-            "partNumber": "WCP-1755",
-            "at": [1.0, 0.0295, -0.16],
-            "zAxis": [0, -1, 0],
-            "fixedTo": ["Right Drive Shaft"],
-            "connectors": {
-                "belt": {
-                    "at": [0, 0, 0.0295],
-                    "zAxis": [0, 0, 1],
-                    "xAxis": [1, 0, 0]
-                }
-            }
-        },
-        "Right Wide Shaft Spacer": {
+        "Right Gear Shaft Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
-                "width": "IN_1_8"
+                "width": "IN_1_4"
             },
-            "at": [1.0, 0.53, -0.16],
+            "at": [1.8, -0.283, -0.8],
             "zAxis": [0, 1, 0]
+        },
+        "Right Front Drive Pulley": {
+            "partNumber": "WCP-2043",
+            "at": [1.8, -0.1268, -0.8],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Right Pulley Hub"],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, -0.1268],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                },
+                "pulleyScrews": {
+                    "at": [
+                        [1.0, 0.0, 0.1563],
+                        [0.5, 0.866, 0.1563],
+                        [-0.5, 0.866, 0.1563],
+                        [-1.0, 0.0, 0.1563],
+                        [-0.5, -0.866, 0.1563],
+                        [0.5, -0.866, 0.1563]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [1.0, 0.0, 0.0]
+                }
+            }
+        },
+        "Right Back Drive Pulley": {
+            "partNumber": "WCP-2043",
+            "at": [1.8, 0.1857, -0.8],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Right Pulley Hub"]
+        },
+        "Right Pulley Hub": {
+            "partNumber": "WCP-2013",
+            "at": [1.8, 0.342, -0.8],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Right Drive Shaft"]
+        },
+        "Right Pulley Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Right Front Drive Pulley.pulleyScrews"
         },
         "Right Narrow Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -1387,12 +1276,12 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_16"
             },
-            "at": [1.0, 0.6238, -0.16],
+            "at": [1.8, 0.6238, -0.8],
             "zAxis": [0, 1, 0]
         },
         "Right Shaft Collar": {
             "partNumber": "WCP-0799",
-            "at": [1.0, 0.781, -0.16],
+            "at": [1.8, 0.781, -0.8],
             "zAxis": [0, 1, 0],
             "fixedTo": ["Right Drive Shaft"]
         },
@@ -1403,7 +1292,7 @@
                 "bore": "HEX_1_2",
                 "width": "IN_1_32"
             },
-            "at": [1.0, 0.9223, -0.16],
+            "at": [1.8, 0.9223, -0.8],
             "zAxis": [0, 1, 0]
         },
         "Right Front Gearbox Bolts": {
@@ -1415,10 +1304,7 @@
                 "finish": "BLACK",
                 "length": "IN_0_625"
             },
-            "on": [
-                "Front Gearbox Plate.foot.back#3",
-                "Front Gearbox Plate.foot.back#4"
-            ]
+            "on": ["Front Gearbox Plate.foot#3", "Front Gearbox Plate.foot#4"]
         },
         "Right Back Gearbox Bolts": {
             "part": "fasteners/screw",
@@ -1465,7 +1351,7 @@
                 [-0.25, 0.9]
             ],
             "corner": 0.0625,
-            "at": [6.75, 0.0, 1.0],
+            "at": [7.0, 0.0, 1.0],
             "xAxis": [1, 0, 0],
             "fixedTo": ["Right Foot"]
         },
@@ -1593,105 +1479,81 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Left Motor Screws", "Left Drive Gear"],
-            "why": "They come out once the gear's off"
+            "parts": [
+                "Left Pulley Screws",
+                "Front Gearbox Plate",
+                "Left Drive Gear"
+            ],
+            "why": "They go in before the pulley goes on its shaft"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Left Pulley Screws#3", "Left Drive Gear"],
+            "why": "They go in before the pulley goes on its shaft"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Left Front Gearbox Nuts#1",
-                "Left Gearbox Idler Front Spacer",
-                "Left Gearbox Idler Bolt"
+                "Left Pulley Screws#4",
+                "Front Gearbox Plate",
+                "Left Motor",
+                "Left Drive Gear"
             ],
-            "why": "The plates go on before the idler"
+            "why": "They go in before the pulley goes on its shaft"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Left Front Gearbox Nuts#2",
-                "Left Gearbox Idler Front Spacer",
-                "Left Gearbox Idler Bolt",
-                "Left Motor Pinion"
+                "Right Pulley Screws#1",
+                "Front Gearbox Plate",
+                "Right Motor",
+                "Right Drive Gear"
             ],
-            "why": "The plates go on before the idler"
+            "why": "They go in before the pulley goes on its shaft"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Pulley Screws#2", "Right Drive Gear"],
+            "why": "They go in before the pulley goes on its shaft"
         },
         {
             "check": "tool-access",
             "parts": [
-                "Left Back Gearbox Nuts",
-                "Left Gearbox Idler Back Spacer",
-                "Left Gearbox Idler Bolt"
+                "Right Pulley Screws",
+                "Front Gearbox Plate",
+                "Right Drive Gear"
             ],
-            "why": "The plates go on before the idler"
+            "why": "They go in before the pulley goes on its shaft"
         },
         {
-            "check": "tool-access",
-            "parts": ["Right Motor Screws", "Right Drive Gear"],
-            "why": "They come out once the gear's off"
+            "check": "plate-dips",
+            "parts": ["Front Gearbox Plate"],
+            "why": "It dips to clear the first stage, and follows the motors",
+            "state": "d1c2c786"
         },
         {
-            "check": "tool-access",
-            "parts": [
-                "Right Front Gearbox Nuts#1",
-                "Right Gearbox Idler Front Spacer",
-                "Right Gearbox Idler Bolt"
-            ],
-            "why": "The plates go on before the idler"
+            "check": "plate-dips",
+            "parts": ["Back Gearbox Plate"],
+            "why": "It dips to clear the first stage, and follows the motors",
+            "state": "15d83a07"
         },
         {
-            "check": "tool-access",
-            "parts": [
-                "Right Front Gearbox Nuts#2",
-                "Right Gearbox Idler Front Spacer",
-                "Right Gearbox Idler Bolt",
-                "Right Motor Pinion"
-            ],
-            "why": "The plates go on before the idler"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Back Gearbox Nuts",
-                "Right Gearbox Idler Back Spacer",
-                "Right Gearbox Idler Bolt"
-            ],
-            "why": "The plates go on before the idler"
-        },
-        {
-            "check": "plate-motor",
-            "parts": ["Front Gearbox Plate", "Left Motor"],
-            "why": "The second stage comes down over its top edge",
-            "state": "0020a4d4"
-        },
-        {
-            "check": "plate-motor",
-            "parts": ["Front Gearbox Plate", "Right Motor"],
-            "why": "The second stage comes down over its top edge",
-            "state": "d05ac93a"
+            "check": "lookalike",
+            "parts": ["Left Gearbox Idler Sleeve", "Left Foot Idler Sleeve"],
+            "why": "One goes between the plates, and the other only fits inside the 2x2",
+            "state": "3845944d"
         },
         {
             "check": "tube-plug",
             "parts": ["Left Upright", "Left Foot"],
             "why": "The belt comes up through there, and gussets hold it",
-            "state": "8c055a3a"
+            "state": "7d778145"
         },
         {
             "check": "tube-plug",
             "parts": ["Right Upright", "Right Foot"],
             "why": "The belt comes up through there, and gussets hold it",
-            "state": "df29de97"
-        },
-        {
-            "check": "wrong-way",
-            "parts": ["Back Gearbox Plate"],
-            "why": "The bearings show which way it goes",
-            "state": "090b5668"
-        },
-        {
-            "check": "wrong-way",
-            "parts": ["Front Gearbox Plate"],
-            "why": "The countersinks show which way it goes",
-            "state": "0d76212f"
+            "state": "f6160409"
         }
     ]
 }
