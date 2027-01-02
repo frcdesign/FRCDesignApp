@@ -74,6 +74,7 @@ export const CHECK_IDS = [
     "screw-alone",
     "screw-hold",
     "screw-length",
+    "sold-length",
     "screw-overhang",
     "shaft-overhang",
     "shaft-slide",

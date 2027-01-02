@@ -204,7 +204,7 @@
             "profile": "round",
             "across": 0.5,
             "bore": 0.201,
-            "length": 2,
+            "length": { "to": "Outer Plate.standoffs.back" },
             "material": "aluminum",
             "on": "Motor Plate.standoffs"
         },
@@ -214,9 +214,9 @@
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_3"
+                "finish": "BLACK"
             },
+            "length": "fit",
             "on": "Motor Plate.standoffs.back"
         },
         "Standoff Nuts": {
