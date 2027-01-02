@@ -23,8 +23,11 @@ import { recordOnshapeRequest } from "./lib/telemetry";
 import { refreshFirstTeams } from "./features/teams/first-teams";
 import { getDb } from "./db/client";
 import { deleteOldReports } from "./features/feedback/kept-reports";
+import { watch } from "./features/performance/watch";
 import { keepLogs } from "./features/server-logs/keep-logs";
 import { deleteOldLogs } from "./features/server-logs/store";
+
+const HOURLY_CRON = "47 * * * *";
 
 setOnshapeEmulator(
     emulatesOnshape(toEnvironmentKind(env.ENVIRONMENT))
@@ -41,8 +44,12 @@ const app = createApp(productionAuth);
 export default {
     fetch: (request, env, ctx) =>
         app.fetch(request, withStagingReads(withPreviewWorkflows(env)), ctx),
-    // The only cron, nightly; see `wrangler.jsonc`.
-    scheduled: (_controller, env, ctx) => {
+    // The crons in `wrangler.jsonc`, told apart by their schedules.
+    scheduled: (controller, env, ctx) => {
+        if (controller.cron === HOURLY_CRON) {
+            ctx.waitUntil(watch(env));
+            return;
+        }
         ctx.waitUntil(refreshFirstTeams(env));
         ctx.waitUntil(deleteStaleTransfers(env.BLOB));
         ctx.waitUntil(deleteOldReports(getDb(env.DB)));

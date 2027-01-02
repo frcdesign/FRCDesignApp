@@ -184,7 +184,7 @@ describe("buildReportMessage", () => {
                 expect(field.value.length).toBeLessThanOrEqual(1024);
             }
         }
-        expect(message.thread_name.length).toBeLessThanOrEqual(100);
+        expect(message.thread_name!.length).toBeLessThanOrEqual(100);
     });
 });
 

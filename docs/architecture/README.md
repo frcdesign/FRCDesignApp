@@ -45,6 +45,7 @@ adds an invariant, or reverses a decision. Most changes touch none.
 | [fields.md](./fields.md)                   | Game field elements that robots are posed on                                       |
 | [aster.md](./aster.md)                     | Aster: teams' robots hosted at `/aster`, their sharing, and publishing them        |
 | [teams.md](./teams.md)                     | FIRST teams: organizations, membership, team context, settings, medals             |
+| [performance.md](./performance.md)         | Timings, Cloudflare's bill, and the hourly alerts on both                          |
 | [platform.md](./platform.md)               | Onshape client, errors, retries and timeouts, concurrency, toasts, pushes, caching |
 
 [REFERENCE.md](../REFERENCE.md) is the tour of the whole system,

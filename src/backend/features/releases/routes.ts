@@ -6,7 +6,7 @@
 import { HttpStatus } from "http-status-ts";
 import { eq } from "drizzle-orm";
 import { type AppContext, getApp } from "../../lib/context";
-import { forbiddenError, handledError } from "../../lib/api-error";
+import { handledError } from "../../lib/api-error";
 import { getDb } from "../../db/client";
 import { groups } from "../../db/schema";
 import {
@@ -21,6 +21,7 @@ import {
 import type { LibraryId } from "../library/library-id";
 import { requestReload } from "../load/jobs";
 import type { PostReleaseOut } from "./contract";
+import { checkReleaseToken } from "./release-token";
 import { storedReleasedAt, storePartSet } from "./store";
 import { storeFeatureScript } from "../featurescripts/release";
 
@@ -74,34 +75,6 @@ releaseRoutes.post("/releases", async (c) => {
     }
     return c.json({ placing: rows.length } satisfies PostReleaseOut);
 });
-
-/** Unset, the environment takes no records. */
-async function checkReleaseToken(c: AppContext): Promise<void> {
-    const token = c.env.RELEASE_TOKEN;
-    if (!token) {
-        throw handledError(
-            "Releases aren't set up",
-            HttpStatus.SERVICE_UNAVAILABLE
-        );
-    }
-    const header = c.req.header("Authorization") ?? "";
-    const sent = header.startsWith("Bearer ") ? header.slice(7) : "";
-    if (!(await sameToken(sent, token))) {
-        throw forbiddenError("Unrecognized release token");
-    }
-}
-
-/** Compared as hashes, so the comparison's time says nothing of the token or its length. */
-async function sameToken(sent: string, token: string): Promise<boolean> {
-    const hash = async (text: string) =>
-        crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    const [a, b] = (await Promise.all([hash(sent), hash(token)])).map(
-        (digest) => new Uint8Array(digest)
-    );
-    let difference = 0;
-    a.forEach((byte, index) => (difference |= byte ^ b[index]));
-    return difference === 0;
-}
 
 /** The record, or a 400 naming what's wrong with it. */
 async function readRecord(c: AppContext): Promise<ReleaseRecord> {

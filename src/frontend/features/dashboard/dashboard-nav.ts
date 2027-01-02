@@ -5,6 +5,7 @@ import { useReadsLogs, useReadsReports } from "../auth/access-level";
 
 export const REPORTS_URL = "/dashboard/reports";
 export const LOGS_URL = "/dashboard/logs";
+export const PERFORMANCE_URL = "/dashboard/performance";
 
 export function useIsDashboard(): boolean {
     return useMatch({ from: "/dashboard", shouldThrow: false }) !== undefined;
@@ -24,6 +25,7 @@ export type DashboardKey =
     | "library"
     | "part"
     | "auto-assembly"
+    | "performance"
     | "reports"
     | "logs";
 
@@ -69,6 +71,14 @@ export const DASHBOARDS: DashboardDefinition[] = [
         hasRange: true
     },
     {
+        key: "performance",
+        label: m.performanceTitle(),
+        to: PERFORMANCE_URL,
+        needsLibrary: false,
+        // Its own covers less, as timings are kept three months.
+        hasRange: false
+    },
+    {
         key: "reports",
         label: m.reportsTitle(),
         to: REPORTS_URL,
@@ -84,13 +94,14 @@ export const DASHBOARDS: DashboardDefinition[] = [
     }
 ];
 
-/** The dashboards this person can open: reports are for a library's admins, and the log for the app's. */
+/** The dashboards this person can open: reports are for a library's admins, and performance and the log for the app's. */
 export function useDashboards(): DashboardDefinition[] {
     const readsReports = useReadsReports();
     const readsLogs = useReadsLogs();
     return DASHBOARDS.filter(({ key }) => {
         if (key === "reports") return readsReports;
-        return key !== "logs" || readsLogs;
+        if (key === "logs" || key === "performance") return readsLogs;
+        return true;
     });
 }
 
@@ -127,6 +138,7 @@ export function toDashboardKey(pathname: string): DashboardKey {
     if (pathname.endsWith("/auto-assembly")) return "auto-assembly";
     if (pathname === REPORTS_URL) return "reports";
     if (pathname === LOGS_URL) return "logs";
+    if (pathname === PERFORMANCE_URL) return "performance";
     if (pathname.includes("/library/")) return "library";
     return "app";
 }

@@ -12,8 +12,13 @@ import { DatabaseSync } from "node:sqlite";
 /** Under D1's 100,000 bytes, with room for the rest of the statement. */
 const MAX_VALUE_BYTES = 80_000;
 
-/** What people reported, and staging's log: copied empty, and read on staging alone. */
-const EMPTIED_TABLES = new Set(["reports", "log_lines"]);
+/** What people reported, and staging's log, alerts and bill: copied empty, and read on staging alone. */
+const EMPTIED_TABLES = new Set([
+    "reports",
+    "log_lines",
+    "alerts",
+    "service_costs"
+]);
 
 const identifier = (name: string) => `"${name.replaceAll('"', '""')}"`;
 const literal = (text: string) => `'${text.replaceAll("'", "''")}'`;

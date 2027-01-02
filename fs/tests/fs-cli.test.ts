@@ -10,6 +10,7 @@ import { Role, loadConfig } from "../src/cli/config.ts";
 import { FrcDesign, find } from "../src/cli/cots.ts";
 import { main, onshapeRemote, terminal } from "../src/cli/main.ts";
 import { OnshapeRemote, RemoteImage, RemoteStudio, type Remote, Version, folderPaths } from "../src/cli/remote.ts";
+import { postCalls } from "../src/cli/records.ts";
 import { releaseSources } from "../src/cli/parts.ts";
 import { InvalidRecordError, parseReleaseRecord } from "../src/cli/release-record.ts";
 import { State, contentHash, toPathImports } from "../src/cli/state.ts";
@@ -2516,6 +2517,18 @@ describe("release records", () => {
     });
 
     const postedTo = (url: string) => posts.filter((each) => each.url === url).map((each) => each.record);
+
+    it("tells staging alone what a command spent", async () => {
+        const calls = new Map([["GET featurestudios", 250]]);
+        await postCalls(loadConfig(nodeFiles, repo), "push", calls);
+        expect(posts).toEqual([
+            {
+                url: "https://staging.test/api/onshape-calls",
+                token: "Bearer staging-token",
+                record: { command: "push", calls: { "GET featurestudios": 250 } }
+            }
+        ]);
+    });
 
     it("a featurescript's release writes staging's record, publishing production's, and post makes them again", async () => {
         gitRepo();

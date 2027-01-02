@@ -2,7 +2,7 @@
 # releases/ asks for, and pushes what they commit with the deploy key in DEPLOY_KEY. On main, publishes them, making
 # them hard. Spends the API allocation of the account whose keys are in the ONSHAPE_ACCESS_KEY and
 # ONSHAPE_SECRET_KEY secrets. Each release's record is posted to staging, and each publish's to both, with
-# RELEASE_TOKEN_STAGING and RELEASE_TOKEN_PRODUCTION.
+# RELEASE_TOKEN_STAGING and RELEASE_TOKEN_PRODUCTION. Each command tells staging what it spent, for its alerts.
 name: Onshape
 
 on:
@@ -81,6 +81,8 @@ jobs:
                   npm run fs -- push --force --yes
                   git add fs-studios.json
                   git diff --cached --quiet || git commit -m "Record the FeatureScripts' new tabs"
+              env:
+                  RELEASE_TOKEN_STAGING: ${{ secrets.RELEASE_TOKEN_STAGING }}
             # Only here, so no test can post
             - name: Make the releases asked for, and post them to staging
               run: npm run fs -- releases --run
@@ -92,6 +94,8 @@ jobs:
                   npm run fs -- gen
                   git add featurescripts
                   git diff --cached --quiet || git commit -m "Generate again after releasing"
+              env:
+                  RELEASE_TOKEN_STAGING: ${{ secrets.RELEASE_TOKEN_STAGING }}
             # Merged with what reached staging since, not rebased, so a release's commits keep their ids
             - name: Push what releasing committed
               run: |

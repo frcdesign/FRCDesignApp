@@ -12,7 +12,8 @@ export default defineConfig({
         "./src/backend/features/agents/schema.ts",
         "./src/backend/features/accounts/schema.ts",
         "./src/backend/features/feedback/schema.ts",
-        "./src/backend/features/server-logs/schema.ts"
+        "./src/backend/features/server-logs/schema.ts",
+        "./src/backend/features/performance/schema.ts"
     ],
     out: "./drizzle",
     dialect: "sqlite",
