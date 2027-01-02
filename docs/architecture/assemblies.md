@@ -189,7 +189,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   behind it (`around`, or `faint` for what would hide it), and the camera fits only the first two.
   On a robot, the rest of its mechanism is drawn as it is where that isn't in the way, unless it's shown alone (`isAlone`).
   What holds a part, its screws and what it's mounted on are around it. Each can also be seen on
-  the rest of its robot, see-through or as it's drawn. It holds still unless a movement is the
+  the rest of its robot, see-through or as it's drawn. See-through, only what's near shows (`ghostsWithin`), measured between boxes,
+  so that a part is never left out for being further than it is. It holds still unless a movement is the
   point, and then plays only that one (`moves`).
   Where it picks out parts of several sorts, `labels` gives each sort a color, named above it.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is

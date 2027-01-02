@@ -113,6 +113,8 @@ export interface ArticleExample {
     faint?: string[];
     /** Whether the rest of its mechanism is see-through too. It's drawn as it is without, where it's not in the way. */
     isAlone?: boolean;
+    /** How near a ghost is to what's drawn as it is, in millimeters, or `all` for the whole assembly. 4 in without. */
+    ghostsWithin?: number | "all";
     /** What its parts are for, such as a battery, which can be hidden to see them alone. Several are drawn one at a time, such as game pieces. */
     held?: ArticleHeld | ArticleHeld[];
     /** The one movement it plays, by its id, or `all`. It holds still without, as most should. */

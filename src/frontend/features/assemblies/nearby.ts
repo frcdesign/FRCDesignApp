@@ -142,6 +142,45 @@ export function nearbyParts(
     return near;
 }
 
+/**
+ * What's further than a distance, in meters, from all of some parts. It goes by the boxes around them, so what's far is at
+ * least that far. Copies in one sub-assembly, such as a roller's wheels, are far only together.
+ */
+export function farParts(
+    scene: AssemblyScene,
+    from: ReadonlySet<string>,
+    pose: string,
+    distance: number
+): Set<string> {
+    const placed = scene.parts.flatMap((part) =>
+        placedIn(scene, part, pose).map((box) => {
+            const solid = solidOf(box, false);
+            return {
+                id: part.id,
+                copies: homeOf(part.id) + part.entry,
+                solid,
+                reach: Math.hypot(...solid.half)
+            };
+        })
+    );
+    const solids = placed.filter(({ id }) => from.has(id));
+    const near = new Set(
+        placed
+            .filter(({ solid, reach }) =>
+                solids.some(
+                    (each) =>
+                        Math.hypot(...sub(each.solid.middle, solid.middle)) <=
+                            distance + reach + each.reach &&
+                        gapBetween(each.solid, solid) <= distance
+                )
+            )
+            .map(({ copies }) => copies)
+    );
+    return new Set(
+        placed.flatMap(({ id, copies }) => (near.has(copies) ? [] : [id]))
+    );
+}
+
 /** The sub-assembly a part is in, which its id starts with. */
 function homeOf(id: string): string {
     return id.slice(0, id.lastIndexOf("/") + 1);
@@ -262,23 +301,40 @@ function axisOf(sides: number[]): number | undefined {
 
 /** Whether two parts touch, as boxes, or as cylinders where they're round: no line separates them. */
 function isTouching(a: Placed, b: Placed): boolean {
-    const [one, other] = [a, b].map(({ frame, low, high }) => {
-        const axes = [frame.x, frame.y, frame.z];
-        const half = high.map((to, i) => (to - low[i]) / 2);
-        const middle = low.map((at, i) => (at + high[i]) / 2) as Vec3;
-        const long = axisOf(half);
-        return {
-            axes,
-            half,
-            middle: pointFrom(frame, middle),
-            round: long === undefined ? undefined : axes[long],
-            length: long === undefined ? 0 : half[long],
-            radius: Math.max(...half.filter((_, i) => i !== long))
-        };
-    });
+    return gapBetween(solidOf(a, true), solidOf(b, true)) <= TOUCHING;
+}
+
+/** A part as a box, or as a cylinder. */
+interface Solid {
+    axes: Vec3[];
+    half: number[];
+    middle: Vec3;
+    /** What a cylinder is along. */
+    round?: Vec3;
+    length: number;
+    radius: number;
+}
+
+function solidOf({ frame, low, high }: Placed, isRounded: boolean): Solid {
+    const axes = [frame.x, frame.y, frame.z];
+    const half = high.map((to, i) => (to - low[i]) / 2);
+    const middle = low.map((at, i) => (at + high[i]) / 2) as Vec3;
+    const long = isRounded ? axisOf(half) : undefined;
+    return {
+        axes,
+        half,
+        middle: pointFrom(frame, middle),
+        round: long === undefined ? undefined : axes[long],
+        length: long === undefined ? 0 : half[long],
+        radius: Math.max(...half.filter((_, i) => i !== long))
+    };
+}
+
+/** How far apart two are along the line that separates them most, which is never more than they are. */
+function gapBetween(one: Solid, other: Solid): number {
     const between = sub(other.middle, one.middle);
     const reachOf = (
-        { axes, half, round, length, radius }: typeof one,
+        { axes, half, round, length, radius }: Solid,
         way: Vec3
     ) => {
         if (!round) {
@@ -301,15 +357,15 @@ function isTouching(a: Placed, b: Placed): boolean {
             axis ? [sub(between, scale(axis, dot(axis, between)))] : []
         )
     ];
-    return ways.every((way) => {
+    return ways.reduce((most, way) => {
         const length = Math.hypot(...way);
-        if (length < 1e-6) return true;
+        if (length < 1e-6) return most;
         const gap =
             Math.abs(dot(between, way)) -
             reachOf(one, way) -
             reachOf(other, way);
-        return gap <= TOUCHING * length;
-    });
+        return Math.max(most, gap / length);
+    }, -Infinity);
 }
 
 function pointsIn({ frame, low, high }: Placed): Vec3[] {

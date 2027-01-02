@@ -48,6 +48,7 @@ const example = z
         around,
         faint,
         isAlone: z.boolean().optional(),
+        ghostsWithin: z.union([z.number().min(0), z.literal("all")]).optional(),
         held: heldOnes,
         moves: line.optional(),
         from,

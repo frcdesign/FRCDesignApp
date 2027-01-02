@@ -96,6 +96,8 @@ interface ExampleModelProps {
     faint?: string[];
     /** As in `ArticleExample`. */
     isAlone?: boolean;
+    /** How near to its parts a ghost is. */
+    ghostsWithin?: number | "all";
     /** What its parts are for, drawn too unless it's hidden. */
     held?: string[];
     /** What of `held` isn't drawn. */
@@ -236,7 +238,7 @@ interface ModelProps extends LoadedModelProps {
 
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, labels, around: near, faint, scene } = props;
-    const { isAlone } = props;
+    const { isAlone, ghostsWithin } = props;
     const { held, heldHidden, view, pose, from: side, moves, look } = props;
     const { pointed, pointer, isBare, onRest } = props;
     const { rest, isHighlighted } = look;
@@ -278,6 +280,7 @@ function Model(props: ModelProps): ReactNode {
             around: near,
             faint,
             isAlone,
+            ghostsWithin,
             held,
             view,
             pose,
@@ -293,6 +296,7 @@ function Model(props: ModelProps): ReactNode {
         near,
         faint,
         isAlone,
+        ghostsWithin,
         held,
         view,
         pose,
