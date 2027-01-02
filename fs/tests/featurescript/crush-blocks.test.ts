@@ -51,9 +51,13 @@ describe("crush blocks", () => {
             const holds = (x: number, y: number, z: number) => model.solids.holds(solid, [x * INCH, y * INCH, z * INCH], 1e-7);
             if (corner) expect(holds(...corner, 0.2)).toBe(false);
             expect(holds(0.2, 0.2, 0.2)).toBe(true);
-            // 0.196 in holes on the half inch grid, but for the one at 2 in, which would break through the end
+            // 1/4 in holes on the half inch grid, whatever the clearance, but for the one at 2 in, which would break through the end
             for (const z of [0.5, 1, 1.5]) {
-                expect([holds(0, 0.2, z), holds(0.2, 0, z), holds(0, 0.2, z + 0.11), holds(0.2, 0, z + 0.11)]).toEqual([false, false, true, true]);
+                expect([0, 0.12, 0.13].map((off) => [holds(0, 0.2, z + off), holds(0.2, 0, z + off)])).toEqual([
+                    [false, false],
+                    [false, false],
+                    [true, true]
+                ]);
             }
             expect(holds(0, 0.2, 2)).toBe(true);
             if (size[0] > 1) expect([holds(0.5, 0.2, 1), holds(-0.5, 0.2, 1)]).toEqual([false, false]);
@@ -76,11 +80,11 @@ describe("crush blocks", () => {
             const inHeight = (z: number) => holds(0, 0.2, z);
             const inWidth = (z: number) => holds(0.2, 0, z);
             const [open, closed] = slot === "HEIGHT" ? [inHeight, inWidth] : [inWidth, inHeight];
-            for (const z of [0.01, 0.2, 0.5]) expect(open(z)).toBe(false);
-            expect([closed(0.01), closed(0.2), closed(0.5)]).toEqual([true, true, false]);
-            // It rests on the screw with its other holes on the tube's grid
-            for (const each of [open, closed]) expect([each(0.63), each(1), each(1.5)]).toEqual([true, false, false]);
-            // All the way through, the crossing holes included
+            // It ends on top of a 0.19 in screw at 0.5 in, so that the other screws are in the middle of their holes
+            for (const z of [0.01, 0.2, 0.5, 0.59]) expect(open(z)).toBe(false);
+            for (const each of [open, closed]) expect([each(0.6), each(1), each(1.5)]).toEqual([true, false, false]);
+            expect([closed(0.01), closed(0.2), closed(0.5)]).toEqual([true, true, true]);
+            // All the way through
             const along = [-0.3, -0.005, 0, 0.005, 0.3];
             expect(along.map((at) => (slot === "HEIGHT" ? holds(0, at, 0.1) : holds(at, 0, 0.1)))).toEqual(along.map(() => false));
             model.solids.dispose();

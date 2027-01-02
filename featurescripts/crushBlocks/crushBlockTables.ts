@@ -103,7 +103,7 @@ export const STUDIOS: Record<string, ConfiguredStudio> = {
             inches("length", "Length", 1, 0.1, 48),
             inches("firstHole", "First hole", 0.5, 0, 48),
             list("slot", "Slot", CrushBlockSlot),
-            inches("clearance", "Clearance", 0.005, 0, 0.1),
+            inches("clearance", "Clearance", 0.02, 0, 0.1),
             list("material", "Material", CrushBlockMaterial),
             new Input({ id: "color", name: "Color", parameter: "color", kind: "text", default: colorText(standardColor("PRINTED_GREEN")) })
         ],

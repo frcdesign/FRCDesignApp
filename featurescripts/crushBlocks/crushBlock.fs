@@ -19,7 +19,7 @@ export import(path : "crushBlocks/crushBlockTables.gen.fs", version : "");
 const BLOCK_WALL_BOUNDS = { (meter) : [1e-5, 0.003175, 1], (inch) : 0.125, (millimeter) : 3 } as LengthBoundSpec;
 const BLOCK_LENGTH_BOUNDS = { (meter) : [1e-4, 0.0254, 10], (inch) : 1, (millimeter) : 25 } as LengthBoundSpec;
 const FIRST_HOLE_BOUNDS = { (meter) : [0, 0.0127, 10], (inch) : 0.5, (millimeter) : 12.5 } as LengthBoundSpec;
-const CLEARANCE_BOUNDS = { (meter) : [0, 0.000127, 0.01], (inch) : 0.005, (millimeter) : 0.1 } as LengthBoundSpec;
+const CLEARANCE_BOUNDS = { (meter) : [0, 0.000508, 0.01], (inch) : 0.02, (millimeter) : 0.5 } as LengthBoundSpec;
 
 const BLOCK_MATERIALS = {
         CrushBlockMaterial.PLA : material("PLA", 1.24 * gram / centimeter ^ 3),
@@ -30,9 +30,11 @@ const BLOCK_MATERIALS = {
         CrushBlockMaterial.ALUMINUM : ALUMINUM
     };
 
-// Box tube's holes: how far apart they are along it and across it, and a close #10 one
+// How far apart box tube's holes are along it and across it
 const HOLE_PITCH = 0.5 * inch;
-const HOLE_DIAMETER = 0.196 * inch;
+const SCREW_DIAMETER = 0.19 * inch;
+// Loose for a #10 screw: the tube's own holes place it, and a printed hole comes out small
+const HOLE_DIAMETER = 0.25 * inch;
 // The holes that lie flat as it prints come to this point at the top, so they print without support
 const TEARDROP_ANGLE = 89 * degree;
 // How far from the axis of a hole it crosses each part of a crossing hole stops
@@ -172,11 +174,12 @@ function skMaxTubeInside(sketch is Sketch, tube is map, gap is ValueWithUnits)
 
 /**
  * Cuts the tube's holes both ways across it, every half inch, but those that would break through an end. With a slot, the
- * first holes one way are open to the block's end, and it prints with those upright.
+ * first holes one way are open to the block's end, and it prints with those upright. None cross them, where no screw could
+ * pass the one in the slot.
  */
 function cutHoles(context is Context, id is Id, body is Query, definition is map, tube is map)
 {
-    const radius = (HOLE_DIAMETER + definition.clearance) / 2;
+    const radius = HOLE_DIAMETER / 2;
     var stations = [];
     for (var z = definition.firstHole; z < definition.length - radius; z += HOLE_PITCH)
     {
@@ -205,12 +208,18 @@ function cutHoles(context is Context, id is Id, body is Query, definition is map
             const center = vector(across, up * z);
             if (hasSlot && i == 0)
             {
-                skSlot(upright, "slot" ~ j, center, radius, -up * (z + radius));
+                // Its end rests on the screw, which is then in the middle of a hole
+                const drop = vector(0 * meter, -up * (radius - SCREW_DIAMETER / 2));
+                skSlot(upright, "slot" ~ j, center + drop, radius, -up * (z + radius));
             }
             else
             {
                 skCircle(upright, "hole" ~ i ~ "_" ~ j, { "center" : center, "radius" : radius });
             }
+        }
+        if (hasSlot && i == 0)
+        {
+            continue;
         }
         for (var j, across in holeRows(sizes[0]))
         {
@@ -226,6 +235,10 @@ function cutHoles(context is Context, id is Id, body is Query, definition is map
                 "endDepth" : 2 * sizes[0]
             });
     subtract(context, id + "uprightCut", body, qCreatedBy(id + "uprightExtrude", EntityType.BODY));
+    if (hasSlot && size(stations) == 1)
+    {
+        return;
+    }
 
     // Flat holes stop inside each hole they cross: brepkit, which `fs render` builds with, can't cross two of one size
     const stops = concatenateArrays([[-sizes[1]], holeRows(sizes[1]), [sizes[1]]]);

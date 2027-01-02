@@ -756,7 +756,9 @@ Holes in line are only found in the file you name, so use the one that has every
 ### Plugs in tubes
 
 `assembly plugs <file>` lists `open` ends: those of a tube that meet another part, with nothing in them. First ask the person
-whether the joint needs one. A plate on each side of it holds as well, and a printed block is cheaper and lighter.
+whether the joint needs one. A plate on each side of it holds as well, and a printed block is cheaper and lighter. Draw such a
+block 0.02 in smaller than the tube's inside both ways, with 1/4 in holes for #10 screws. One that's small still works, but one
+that's too big, or with a hole too small, has to be printed again. The tube's own holes put the screws in place.
 `assembly plugs <file> "Cross Tube"` lists each vendor's plug that fits, and how many holes its end has.
 
 Once they've chosen, `--vendor WCP` puts that one in each end that meets something, or only in `--end start` or `--end end`. It
