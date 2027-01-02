@@ -1,7 +1,9 @@
 /** Tests for KeyApi's anonymous requests, without calling Onshape. */
 
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { ApiError, KeyApi } from "../src/onshape-api/api.ts";
+import { callReport } from "../src/cli/main.ts";
+import { OnshapeRemote } from "../src/cli/remote.ts";
+import { ApiError, KeyApi, callKind } from "../src/onshape-api/api.ts";
 import { downloadFile, renameElement } from "../src/onshape-api/endpoints.ts";
 import { ElementPath, InstancePath } from "../src/onshape-api/paths.ts";
 
@@ -109,4 +111,34 @@ it("anonymous-only requests raise refusals without credentials", async () => {
         [DOCUMENT, false],
         [DOCUMENT, true]
     ]);
+});
+
+it("only what was signed and answered counts as spent", async () => {
+    const api = new KeyApi("access", "secret");
+    const studio = "/featurestudios/d/00dd11dabe44da2db458f898/w/6c20cd994b174cc99668701f/e/222222222222222222222222";
+    await api.get(DOCUMENT, { anonymous: true });
+    await api.get(studio);
+    await api.get(studio);
+    await api.post(studio, { contents: "" });
+    vi.stubGlobal("fetch", async () => respond(404, "Gone"));
+    await api.get(studio).catch(() => undefined);
+    expect(callReport([api.counted])).toBe("Onshape calls: 3 (2 GET featurestudios, 1 POST featurestudios)");
+    expect(callReport([])).toBe("Onshape calls: 0");
+    expect(callKind("DELETE", `${studio.replace("featurestudios", "partstudios")}/features/featureid/FabC_0`)).toBe(
+        "DELETE partstudios/features"
+    );
+});
+
+it("a command reads a document's versions once, and sees those it makes", async () => {
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+        sent.push([init.method!, true]);
+        const made = { id: `v${sent.length}`, name: init.method === "POST" ? "Gear - v1.0.1" : "Gear - v1.0.0" };
+        return respond(200, JSON.stringify(init.method === "POST" ? made : [made]));
+    });
+    const remote = new OnshapeRemote(new KeyApi("access", "secret"));
+    const backend = new InstancePath("00dd11dabe44da2db458f898", "6c20cd994b174cc99668701f");
+    await remote.versions(backend);
+    await remote.createVersion(backend, "Gear - v1.0.1", "");
+    expect((await remote.versions(backend)).map((version) => version.name)).toEqual(["Gear - v1.0.0", "Gear - v1.0.1"]);
+    expect(sent.map(([method]) => method)).toEqual(["GET", "POST"]);
 });

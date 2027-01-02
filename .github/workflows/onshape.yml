@@ -65,6 +65,15 @@ jobs:
               run: |
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            # Without it, fs downloads every Feature Studio to compare it, a call each. Kept in a ref of its own rather than
+            # GitHub's cache, which drops what doesn't fit
+            - name: Restore what the backend's tabs held
+              run: |
+                  if git fetch --quiet origin refs/onshape/cache; then
+                      git show FETCH_HEAD:.fs-cache.json > .fs-cache.json
+                  else
+                      echo "::warning::No refs/onshape/cache, so this run downloads every Feature Studio: about 250 Onshape calls."
+                  fi
             # What a merged pull request changed: a tab Push FeatureScripts made is paired with its file by name and its
             # element id committed, and a deleted file's tab goes. Staging's code is what the backend holds once merged.
             - name: Push FeatureScripts to the backend
@@ -92,6 +101,13 @@ jobs:
                       git merge --no-edit FETCH_HEAD
                   done
                   exit 1
+            # After a failure too, as it may have pushed
+            - name: Keep what the backend's tabs hold
+              if: always()
+              run: |
+                  [ -f .fs-cache.json ] || exit 0
+                  tree=$(printf '100644 blob %s\t.fs-cache.json\n' "$(git hash-object -w .fs-cache.json)" | git mktree)
+                  git push --force origin "$(git commit-tree "$tree" -m "What the backend's tabs hold"):refs/onshape/cache"
 
     publish:
         if: github.ref_name == 'main'

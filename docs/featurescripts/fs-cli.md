@@ -244,7 +244,9 @@ A studio with no record conflicts until a push writes one. So until staging's ne
 branch's second push of a studio Onshape changed is a conflict.
 
 `.fs-cache.json` (gitignored) caches each tab's hash and record by microversion, so a tab is downloaded only when it
-changed. It decides nothing: losing it costs only calls. Which file each Feature Studio is synced with is kept in
+changed. It decides nothing: losing it costs only calls, one a studio. The Onshape workflow keeps its own in
+`refs/onshape/cache`, a ref outside the branches, as a runner starts without one; to start a clone from it,
+`git fetch origin refs/onshape/cache && git show FETCH_HEAD:.fs-cache.json > .fs-cache.json`. Which file each Feature Studio is synced with is kept in
 `fs-studios.json`, which is checked in. Commit it when `fs` changes it (when studios are added, deleted, or moved).
 
 Images are decided the same way, without a record: an image can't carry one.
@@ -281,8 +283,8 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   when a tab it imports changes, which happens to most studios between pushes); then the download just confirms
   nothing needs doing. On a branch, `fs push` doesn't download studios the branch didn't change, since it
   wouldn't push them either way.
-- Pushing: 1 call per studio pushed or deleted, plus an anonymous one to list the document's new microversions
-  afterwards. Pushing a studio makes Onshape update the versions of its imports in the studios importing it, changing their
+- Pushing: 1 call per studio pushed or deleted, plus anonymous ones to list the document's new microversions
+  afterwards, until two listings agree. Pushing a studio makes Onshape update the versions of its imports in the studios importing it, changing their
   microversions too; `fs` records those from the same listing rather than downloading them later (assuming nobody
   edited them in Onshape during the push).
 - Pulling: 1 call per studio pulled, plus 1 to look up folders when a studio is new to the repo.
@@ -302,6 +304,9 @@ they fall back to signed calls, which do). The backend and frontend documents ar
   staging's; none for one [in code](#examples).
 - `fs post`: as a release record, plus 1 or 2 to list versions, 1 or 2 to list tabs (the frontend workspace's, and
   production's version's) and 1 to read a FeatureScript's code. `--all`: that for each release, and 1 to list each frontend's versions for production.
+
+Every command that called Onshape ends by printing what it spent, by kind (`Onshape calls: 3 (...)`), and in a workflow,
+adds it to the run's summary.
 
 So `fs status`, and `fs push` or `fs pull` with nothing to do, cost nothing: they only make the anonymous listings.
 Failed calls (like a 400) don't count. Commands that only read the repo (`fs check`, `fs gen`, and the others below) make no calls.
@@ -371,7 +376,8 @@ release. `fs releases` lists and checks the pending files without calling Onshap
 `.github/workflows/onshape.yml` runs one run at a time, on each push that changes the FeatureScripts or their tooling:
 
 - On `staging`: the same checks, unless these files already passed them, then `fs push --force --yes` to the backend's main workspace, then
-  `fs releases --run`, and a push of what they committed to `staging`. The push pairs a tab Push FeatureScripts made in
+  `fs releases --run`, and a push of what they committed to `staging`. It restores `.fs-cache.json` first and keeps it after (see
+  [API usage](#api-usage)): without it, every run downloads every studio. The push pairs a tab Push FeatureScripts made in
   a Preview with its file by name, commits its element id to `fs-studios.json`, and deletes the tabs of deleted files
   (see [environments.md](../architecture/environments.md)). A run whose commit isn't origin's `staging` any more (another push came after it) fails its
   releases, and the next run makes them.

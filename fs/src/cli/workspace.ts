@@ -637,7 +637,8 @@ export class Workspace {
 
         // Pushing changes each studio's microversion; fetch the new ones so the next command knows Onshape hasn't
         // been modified since
-        const current = new Map((await this.remote.listStudios(this.instance)).map((remote) => [remote.elementId, remote]));
+        const settled = await listUntilSettled(() => this.remote.listStudios(this.instance));
+        const current = new Map(settled.map((remote) => [remote.elementId, remote]));
         for (const studio of studios) {
             studio.remote = current.get(studio.remote!.elementId) ?? studio.remote;
             this.record(studio, studio.localCode!, studio.remote!.microversionId, records.get(studio.path)!);
@@ -753,6 +754,23 @@ export async function listUntilFound<T extends { elementId: string }>(
         if ([...tracked].every((elementId) => listed.has(elementId))) break;
         await new Promise((resolve) => setTimeout(resolve, delay * 1000));
         tabs = await listTabs();
+    }
+    return tabs;
+}
+
+/**
+ * Lists tabs until two listings agree, as those importing a tab just pushed may change after it (unverified), and one
+ * that changes once it's recorded is downloaded by the next command. Listing is free, and a download isn't.
+ */
+async function listUntilSettled(listTabs: () => Promise<RemoteStudio[]>): Promise<RemoteStudio[]> {
+    const versionsOf = (tabs: RemoteStudio[]): string =>
+        tabs.map((tab) => tab.elementId + tab.microversionId).sort().join();
+    let tabs = await listTabs();
+    for (const delay of RELIST_DELAYS) {
+        await new Promise((resolve) => setTimeout(resolve, delay * 1000));
+        const before = versionsOf(tabs);
+        tabs = await listTabs();
+        if (versionsOf(tabs) === before) break;
     }
     return tabs;
 }

@@ -107,6 +107,12 @@ function documentId(path: string): string | null {
     return match ? match[1]! : null;
 }
 
+/** A request's kind: its method, and its path without ids, like `GET featurestudios`. */
+export function callKind(method: HttpMethod, path: string): string {
+    const named = path.replace(/\/featureid\/.*$/, "").split("/");
+    return `${method} ${named.filter((part) => part.length > 1 && !/^[0-9a-f]{24}$/.test(part)).join("/")}`;
+}
+
 // Headers which carry credentials, so are never logged
 const SECRET_HEADERS = ["Authorization", "On-Nonce"];
 
@@ -212,6 +218,8 @@ export class KeyApi extends Api {
     private anonymous: boolean;
     // Documents anonymous requests were refused for (see `request`)
     private privateDocuments = new Set<string | null>();
+    /** The requests answered which count against the API limits, by kind (see `callKind`) */
+    readonly counted = new Map<string, number>();
 
     /**
      * @param anonymous false to sign every request, even those endpoints ask to try without
@@ -280,6 +288,10 @@ export class KeyApi extends Api {
             const text = await response.text();
             if (this.logging) console.error("request failed, details: " + text);
             throw new ApiError(text, response.status);
+        }
+        if (signed) {
+            const kind = callKind(method, path);
+            this.counted.set(kind, (this.counted.get(kind) ?? 0) + 1);
         }
         if (options.raw) return new Uint8Array(await response.arrayBuffer());
         const text = await response.text();
