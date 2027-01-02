@@ -3,6 +3,10 @@
     "name": "Second Stage",
     "units": "in",
     "kind": "mechanism",
+    "sizes": {
+        "uprightLength": { "from": "Elevator.assembly.json" },
+        "topRail": "=uprightLength + 0.53"
+    },
     "parts": {
         "Bottom Rail": {
             "shape": "tube",
@@ -16,14 +20,14 @@
             "shape": "tube",
             "stock": "WCP-0895",
             "length": 13.49,
-            "at": [-6.745, 0, 39.03],
+            "at": [-6.745, 0, "=topRail"],
             "zAxis": [0, -1, 0],
             "firstHole": 0.495
         },
         "Left Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.5,
+            "length": "=uprightLength",
             "at": [-7.245, 0, 1.03],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
@@ -42,7 +46,7 @@
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.5,
+            "length": "=uprightLength",
             "at": [7.245, 0, 1.03],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
@@ -81,7 +85,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [-7.25, -1.0984, 39.03],
+            "at": [-7.25, -1.0984, "=topRail"],
             "xAxis": [1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -90,7 +94,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [-7.25, 1, 39.03],
+            "at": [-7.25, 1, "=topRail"],
             "xAxis": [1, 0, 0],
             "zAxis": [0, 1, 0]
         },
@@ -117,7 +121,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [7.25, -1, 39.03],
+            "at": [7.25, -1, "=topRail"],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -126,7 +130,7 @@
             "choices": {
                 "hardwareType": "THIN_GUSSET"
             },
-            "at": [7.25, 1.0984, 39.03],
+            "at": [7.25, 1.0984, "=topRail"],
             "xAxis": [-1, 0, 0],
             "zAxis": [0, -1, 0]
         },
@@ -291,7 +295,7 @@
             "choices": {
                 "hardwareType": "SPRING_SPOOL"
             },
-            "at": [-0.65, -2.063, 39.03],
+            "at": [-0.65, -2.063, "=topRail"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -300,7 +304,7 @@
             "choices": {
                 "hardwareType": "SPRING"
             },
-            "at": [0, -2.063, 39.03],
+            "at": [0, -2.063, "=topRail"],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0],
             "fixedTo": ["Spring Spool"]
@@ -310,7 +314,7 @@
             "choices": {
                 "hardwareType": "SPRING_RETAINER"
             },
-            "at": [-0.65, -2.063, 39.03],
+            "at": [-0.65, -2.063, "=topRail"],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -319,7 +323,7 @@
             "choices": {
                 "hardwareType": "SPRING_RETAINER"
             },
-            "at": [0.65, -2.063, 39.03],
+            "at": [0.65, -2.063, "=topRail"],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
@@ -438,7 +442,7 @@
             "choices": {
                 "hardwareType": "PULLEY_BRACKET"
             },
-            "at": [-4, -1, 39.03],
+            "at": [-4, -1, "=topRail"],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -474,7 +478,7 @@
             "choices": {
                 "hardwareType": "SPRING_BRACKET"
             },
-            "at": [-1.5, -1, 39.03],
+            "at": [-1.5, -1, "=topRail"],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, -1]
         },
@@ -483,7 +487,7 @@
             "choices": {
                 "hardwareType": "PULLEY_BRACKET"
             },
-            "at": [4, -1, 39.03],
+            "at": [4, -1, "=topRail"],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },
@@ -519,7 +523,7 @@
             "choices": {
                 "hardwareType": "SPRING_BRACKET"
             },
-            "at": [1.5, -1, 39.03],
+            "at": [1.5, -1, "=topRail"],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, 1]
         },

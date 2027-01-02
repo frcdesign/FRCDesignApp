@@ -24,7 +24,6 @@ import {
 } from "../library.ts";
 import {
     type AssemblyFile,
-    parseAssembly,
     type EnergyChainEntry,
     type PartEntry,
     type RunEntry,
@@ -59,6 +58,8 @@ import {
 import { namedSprings, type Spring, springRuns } from "./springs.ts";
 import { piecesOf } from "./rope-path.ts";
 import { readSettings, type Settings } from "./settings.ts";
+import type { FileSizes } from "./sizes.ts";
+import { parseWithSizes } from "./parse.ts";
 import { type Sequence, sequencesIn } from "./sequences.ts";
 import { type Stage, stageAt } from "./stage.ts";
 import { aroundNamed, eachFile } from "./names.ts";
@@ -216,6 +217,8 @@ export interface Assembly {
     runs: RunPart[];
     /** At any depth. */
     assemblies: SubAssembly[];
+    /** What each file's formulas use, by its path. Only files with any. */
+    sizes: ReadonlyMap<string, FileSizes>;
     /** `start` first. */
     poses: string[];
     /** What it does one pose after another. */
@@ -345,7 +348,8 @@ export class Loader {
         const paths = settings.path
             ? [settings.path, ...settings.scripts.map(({ file }) => file)]
             : [];
-        const file = this.read(start, "", entries, paths, []);
+        const sizes = new Map<string, FileSizes>();
+        const file = this.read(start, "", entries, { paths, sizes }, []);
         const poses = [
             "start",
             ...Object.keys(file.poses ?? {}).filter((name) => name !== "start")
@@ -482,6 +486,7 @@ export class Loader {
             parts,
             runs,
             assemblies,
+            sizes,
             poses,
             placed,
             isLeftOut: ({ entry }, pose) =>
@@ -528,7 +533,7 @@ export class Loader {
         path: string,
         folder: string,
         entries: Map<string, Entry>,
-        paths: string[],
+        found: { paths: string[]; sizes: Map<string, FileSizes> },
         inside: readonly string[]
     ): AssemblyFile {
         if (inside.includes(path)) {
@@ -536,8 +541,12 @@ export class Loader {
                 `An assembly is in itself: ${[...inside, path].join(" > ")}`
             );
         }
-        const file = parseAssembly(readText(path), path);
-        if (!paths.includes(path)) paths.push(path);
+        const { paths } = found;
+        const { file, ...sized } = parseWithSizes(readText(path), path);
+        for (const each of [path, ...sized.sources]) {
+            if (!paths.includes(each)) paths.push(each);
+        }
+        if (sized.sizes.size) found.sizes.set(path, sized);
         for (const [name, written] of Object.entries(file.parts)) {
             const id = folder + name;
             const { units } = file;
@@ -560,7 +569,7 @@ export class Loader {
             entries.set(id, made);
             if ("assembly" in entry) {
                 const innerPath = resolve(dirname(path), entry.assembly);
-                const inner = this.read(innerPath, `${id}/`, entries, paths, [
+                const inner = this.read(innerPath, `${id}/`, entries, found, [
                     ...inside,
                     path
                 ]);
@@ -1516,17 +1525,19 @@ function holeConnectors(
     return found;
 }
 
-/** A connector's frames, by its name, and `#n` for one hole of a pattern. */
+/** A connector's frames, by its name, and `#n` for one hole of a pattern, or `#-n` counting from its last. */
 export function connectorOf(
     from: string,
     reference: string,
     connectors: Model["connectors"],
     connector: string
 ): Frame[] {
-    const [, index] = /#(\d+)/.exec(connector) ?? [];
-    const frames = connectors.get(connector.replace(/#\d+/, ""));
-    const found = frames && (index ? [frames[Number(index) - 1]] : frames);
-    if (!found?.[0]) {
+    const [, index] = /#(-?\d+)/.exec(connector) ?? [];
+    const frames = connectors.get(connector.replace(/#-?\d+/, ""));
+    const at = Number(index);
+    const one = at ? frames?.at(at < 0 ? at : at - 1) : undefined;
+    const found = index ? one && [one] : frames;
+    if (!found?.length) {
         const names = [...connectors.keys()];
         throw new PartsError(
             `${from} uses ${reference}, but there's no such connector. There are: ${names.join(", ") || "none"}`

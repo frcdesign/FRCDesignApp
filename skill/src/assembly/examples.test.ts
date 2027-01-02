@@ -1,4 +1,5 @@
-import { readdirSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { beforeAll, expect, it } from "vitest";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
@@ -6,6 +7,7 @@ import { partLibrary } from "../../part-library.ts";
 import { check, drives } from "./checks.ts";
 import { loadSandbox } from "./sandbox.ts";
 import { Loader } from "./load.ts";
+import { setSize } from "./sizing.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
@@ -43,6 +45,29 @@ it.each(
     },
     240_000
 );
+
+it("makes the example elevator taller with one number", () => {
+    const folder = mkdtempSync(join(tmpdir(), "elevator-"));
+    try {
+        cpSync(join(EXAMPLES, "elevator"), folder, { recursive: true });
+        const top = join(folder, "Elevator.assembly.json");
+        const { was, is, newProblems } = setSize(
+            loader,
+            top,
+            "uprightLength=42.5"
+        );
+        expect([was, is]).toEqual([38.5, 42.5]);
+        // What was accepted is asked about again, as its parts changed
+        expect(
+            newProblems.filter(({ inFile }) => !inFile?.includes("accepted"))
+        ).toEqual([]);
+        expect(loader.load(top).file.poses?.Up).toEqual({
+            "Second Stage": 31.5
+        });
+    } finally {
+        rmSync(folder, { recursive: true });
+    }
+}, 240_000);
 
 it("knows how hard the example arm's motor works", () => {
     const { moves } = drives(

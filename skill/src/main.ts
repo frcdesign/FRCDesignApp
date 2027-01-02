@@ -50,6 +50,7 @@ import { shortened } from "./assembly/shorten.ts";
 import { nearPart } from "./assembly/near.ts";
 import { plugs } from "./assembly/plugs.ts";
 import { query } from "./assembly/query.ts";
+import { listSizes, setSize } from "./assembly/sizing.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -105,6 +106,7 @@ const USAGE = `Usage:
   parts fit <width or screw> [--units in]
   parts assembly check <file> [--on PART,PART] [--all]
   parts assembly fix <file> [--all]
+  parts assembly sizes <file> [--set NAME=VALUE]
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
@@ -224,6 +226,7 @@ function guideNamed(name: string | undefined): unknown {
 const MEASURING = [
     "check",
     "fix",
+    "sizes",
     "swaps",
     "swap",
     "plate",
@@ -596,6 +599,9 @@ export async function command(
                     isAll: values.all
                 });
             }
+            if (action === "sizes" && values.set !== undefined) {
+                return setSize(loader, resolve(path), values.set);
+            }
             if (action === "swaps") {
                 return swaps(loader, library, path, {
                     isApplied: values.apply
@@ -666,6 +672,8 @@ export async function command(
                         needReply: comments.filter(needsReply).length
                     };
                 }
+                case "sizes":
+                    return listSizes(assembly);
                 case "drives":
                     return drives(assembly);
                 case "ratio":
@@ -873,6 +881,7 @@ function parse(argv: readonly string[]) {
                 by: { type: "string" },
                 weight: { type: "string" },
                 fill: { type: "boolean", default: false },
+                set: { type: "string" },
                 stack: { type: "string" },
                 type: { type: "string" },
                 detail: { type: "string" },

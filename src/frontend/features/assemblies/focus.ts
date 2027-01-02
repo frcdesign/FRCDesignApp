@@ -6,7 +6,8 @@ import { Mechanism } from "../../../../skill/src/assembly/motion.ts";
 import type {
     AssemblyScene,
     ScenePart,
-    SceneSequence
+    SceneSequence,
+    SceneSize
 } from "../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
@@ -18,6 +19,7 @@ import {
     partsMovedBy,
     playMovement
 } from "./mechanisms";
+import { partsOf } from "./comments";
 import { platesOf } from "./plates";
 import { canRun, playRunning } from "./running";
 import {
@@ -31,6 +33,7 @@ import {
 import { playSequence } from "./sequences";
 
 const STILL_COLOR = "gray";
+/** What moves, or what a size decides. */
 const DRIVEN_COLOR = "orange";
 /** Much of a robot can be in front of a game piece that's inside it. */
 const AROUND_OPACITY = 0.08;
@@ -50,6 +53,7 @@ export interface Focus {
         movement: Movement;
     };
     sequence?: SceneSequence;
+    sizing?: { sizes: SceneSize[]; size: SceneSize };
     /** Whether it's all of it, with its motors running. */
     isRunning?: boolean;
 }
@@ -61,11 +65,12 @@ export function viewsOf(scene: AssemblyScene): ViewId[] {
     if (mechanismsOf(scene).length > 0) views.push("mechanisms");
     if (scene.sequences?.length) views.push("sequences");
     if (hasRigging(scene)) views.push("rigging");
+    if (scene.sizes?.length) views.push("sizes");
     if (platesOf(scene).length > 0) views.push("plates");
     return views;
 }
 
-/** What's in a view, by its id. `movement` is the movement or sequence picked, or the first. */
+/** What's in a view, by its id. `movement` is the movement, sequence or size picked, or the first. */
 export function focusOn(
     scene: AssemblyScene,
     view: ViewId | undefined,
@@ -90,6 +95,8 @@ export function focusOn(
             return focusOnMovement(scene, colorOf, movement);
         case "sequences":
             return focusOnSequence(scene, colorOf, movement);
+        case "sizes":
+            return focusOnSize(scene, colorOf, movement);
     }
 }
 
@@ -113,6 +120,26 @@ function focusOnMovement(
         shown: new Set(all),
         tints: new Map(all.map((id) => [id, moving.has(id) ? driven : still])),
         moving: { mechanisms, mechanism, movement }
+    };
+}
+
+/** The whole robot, with what a size decides picked out. */
+function focusOnSize(
+    { sizes = [], parts }: AssemblyScene,
+    colorOf: (name: string) => string,
+    picked: string | undefined
+): Focus | undefined {
+    const size = sizes.find(({ id }) => id === picked) ?? sizes.at(0);
+    if (!size) return undefined;
+    const set = new Set(partsOf(parts, size.sets).map(({ id }) => id));
+    const decided = { color: colorOf(DRIVEN_COLOR), isFaint: false };
+    const rest = { color: colorOf(STILL_COLOR), isFaint: true };
+    return {
+        shown: new Set(parts.map(({ id }) => id)),
+        tints: new Map(
+            parts.map(({ id }) => [id, set.has(id) ? decided : rest])
+        ),
+        sizing: { sizes, size }
     };
 }
 

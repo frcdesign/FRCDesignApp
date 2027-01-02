@@ -1,12 +1,20 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
-import { applyEdits, type JSONPath, modify } from "jsonc-parser";
+import {
+    applyEdits,
+    findNodeAtLocation,
+    getNodeValue,
+    type JSONPath,
+    modify,
+    parseTree
+} from "jsonc-parser";
 import { findPart, type PartLibrary, PartsError } from "../library.ts";
 import { options } from "../options.ts";
 import { check } from "./checks.ts";
 import type { Assembly, Loader } from "./load.ts";
 import type { Change, Finding, Report } from "./report.ts";
 import { MM_IN } from "./shapes.ts";
+import { formulasIn } from "./sizes.ts";
 
 interface Edit {
     path: string;
@@ -29,6 +37,8 @@ export interface FixReport extends Report {
     fixed: Fixed[];
     /** What it tried, but put back, since that made a new problem. */
     putBack: Fixed[];
+    /** What would settle it, but a formula decides, so a person has to change that or its size. */
+    workedOut?: Fixed[];
 }
 
 /**
@@ -42,14 +52,21 @@ export function fix(
 ): FixReport {
     const assembly = loader.load(path);
     const before = check(assembly);
-    const edits = editsFor(assembly, library, path, [
+    const wanted = editsFor(assembly, library, path, [
         ...before.findings,
         ...before.guidance
     ]);
-    if (!edits.length) return { fixed: [], putBack: [], ...before };
     const originals = new Map(
-        edits.map((edit) => [edit.path, readFileSync(edit.path, "utf8")])
+        wanted.map((edit) => [edit.path, readFileSync(edit.path, "utf8")])
     );
+    const isWorkedOut = (edit: Edit) =>
+        formulasLost(originals.get(edit.path)!, [edit]).length > 0;
+    const edits = wanted.filter((edit) => !isWorkedOut(edit));
+    const left = wanted.filter(isWorkedOut).map(told);
+    const workedOut = left.length ? { workedOut: left } : {};
+    if (!edits.length) {
+        return { fixed: [], putBack: [], ...workedOut, ...before };
+    }
     const write = (kept: readonly Edit[]) => {
         for (const [file, text] of originals) {
             const own = kept.filter((edit) => edit.path === file);
@@ -65,13 +82,13 @@ export function fix(
             const worse = after?.findings.filter(
                 (finding) => !known.has(nameOf(finding))
             );
-            const left = new Set(
+            const unsettled = new Set(
                 [...(after?.findings ?? []), ...(after?.guidance ?? [])].map(
                     nameOf
                 )
             );
             const failed = kept.filter(({ finding }) =>
-                left.has(nameOf(finding))
+                unsettled.has(nameOf(finding))
             );
             if (after && !worse?.length && !failed.length) {
                 return {
@@ -79,6 +96,7 @@ export function fix(
                     putBack: edits
                         .filter((edit) => !kept.includes(edit))
                         .map(told),
+                    ...workedOut,
                     ...after
                 };
             }
@@ -101,7 +119,7 @@ export function fix(
         throw error;
     }
     write([]);
-    return { fixed: [], putBack: edits.map(told), ...before };
+    return { fixed: [], putBack: edits.map(told), ...workedOut, ...before };
 }
 
 function checked(loader: Loader, path: string): Report | undefined {
@@ -130,11 +148,39 @@ function told({ path, at, to, finding }: Edit): Fixed {
     };
 }
 
-/** A file's text with only these fields changed, indented as it is. */
-export function changed(
+interface FieldEdit {
+    at: JSONPath;
+    to?: unknown;
+}
+
+/** The formulas that edits would write a number over, each with where it is. */
+function formulasLost(
     text: string,
-    edits: readonly { at: JSONPath; to?: unknown }[]
-): string {
+    edits: readonly FieldEdit[]
+): { at: string; formula: string }[] {
+    if (!text.includes('"=')) return [];
+    const tree = parseTree(text);
+    return edits.flatMap(({ at, to }) => {
+        const isSize = at[0] === "sizes";
+        // A whole part can go, with all that's in it
+        const isTakenOut = to === undefined && at.length <= 2;
+        const node = tree && findNodeAtLocation(tree, at);
+        if (!node || isSize || isTakenOut) return [];
+        const kept = formulasIn(to);
+        return formulasIn(getNodeValue(node))
+            .filter((formula) => !kept.includes(formula))
+            .map((formula) => ({ at: at.join("."), formula }));
+    });
+}
+
+/** A file's text with only these fields changed, indented as it is. Never changes what a formula decides. */
+export function changed(text: string, edits: readonly FieldEdit[]): string {
+    const [lost] = formulasLost(text, edits);
+    if (lost) {
+        throw new PartsError(
+            `${lost.at} is worked out as ${lost.formula}, so nothing was changed. Change that, or the size it uses`
+        );
+    }
     // From the end of a list, so that taking one out doesn't move the rest
     const inOrder = [...edits].sort(
         (a, b) => Number(b.at.at(-1)) - Number(a.at.at(-1)) || 0

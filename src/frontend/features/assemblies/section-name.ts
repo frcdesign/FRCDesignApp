@@ -32,6 +32,7 @@ export function sectionOf(view: ViewId | undefined): Section {
         case "mechanisms":
         case "rigging":
         case "sequences":
+        case "sizes":
             return "views";
     }
 }

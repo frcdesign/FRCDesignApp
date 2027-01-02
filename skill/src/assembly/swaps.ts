@@ -9,9 +9,9 @@ import {
     type Acts,
     type AssemblyFile,
     type Bought,
-    parseAssembly,
     type PartEntry
 } from "./file.ts";
+import { parseAssembly } from "./parse.ts";
 import { changed } from "./fix.ts";
 import {
     add,

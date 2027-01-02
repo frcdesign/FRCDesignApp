@@ -111,6 +111,7 @@ function show(
             | "parts"
             | "trains"
             | "drives"
+            | "sizes"
         >
     >,
     team?: Pick<Report, "off" | "guides" | "blockCad">,
@@ -1948,6 +1949,40 @@ describe("a view of some of it", () => {
         fireEvent.click(rail("Rigging"));
         expect(eye("Loose").dataset.hidden).toBeUndefined();
         expect(screen.queryByText("Stage")).toBeNull();
+    });
+
+    it("says what each size is, and why", () => {
+        const sizes = [
+            {
+                id: "Robot.assembly.json uprightLength",
+                name: "uprightLength",
+                value: 38.5,
+                unit: "in" as const,
+                why: "It fits under the trench",
+                sets: ["Plate"]
+            },
+            {
+                id: "Robot.assembly.json topShaft",
+                name: "topShaft",
+                value: 37,
+                unit: "in" as const,
+                formula: "uprightLength - 1.5",
+                sets: ["Pulley"]
+            }
+        ];
+        show([], undefined, { ...rigged, sizes });
+        openView("Sizes");
+        expect(screen.getByText("Upright length")).toBeDefined();
+        expect(screen.getByText("38.5 in")).toBeDefined();
+        expect(screen.getByText("upright length - 1.5")).toBeDefined();
+        expect(screen.getByText("It fits under the trench")).toBeDefined();
+        const scene = { ...rigged, sizes } as unknown as AssemblyScene;
+        const tintOf = (size: string, part: string) =>
+            focusOn(scene, "sizes", String, size)!.tints!.get(part)!;
+        expect(tintOf(sizes[1].id, "Pulley").isFaint).toBe(false);
+        expect(tintOf(sizes[1].id, "Plate").isFaint).toBe(true);
+        fireEvent.click(screen.getByText("Top shaft"));
+        expect(screen.queryByText("It fits under the trench")).toBeNull();
     });
 
     it("reveals a part picked in a view", async () => {
