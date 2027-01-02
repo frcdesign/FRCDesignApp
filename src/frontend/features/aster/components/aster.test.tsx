@@ -452,32 +452,42 @@ describe("the navbar's AI button", () => {
         screen.getByText("Connect another agent");
     });
 
-    it.each<[string, AgentPresence, boolean?]>([
-        ["Not listening for comments", { isListening: false }],
-        ["Not listening for comments", { isListening: false, checkedAt: 5 }],
+    // Worked out as each runs, as minutes can pass between listing the cases and running them
+    it.each<[string, () => AgentPresence, boolean?]>([
+        ["Not listening for comments", () => ({ isListening: false })],
+        [
+            "Not listening for comments",
+            () => ({ isListening: false, checkedAt: 5 })
+        ],
         [
             "Last checked for comments 5 minutes ago",
-            { isListening: false, checkedAt: Date.now() - 5.5 * 60_000 }
+            () => ({
+                isListening: false,
+                checkedAt: Date.now() - 5.5 * 60_000
+            })
         ],
         [
             "Checks for comments in 12 minutes",
-            {
+            () => ({
                 isListening: false,
                 checkedAt: Date.now(),
                 nextCheckAt: Date.now() + 11.9 * 60_000
-            }
+            })
         ],
         [
             "Last checked for comments 5 minutes ago",
-            {
+            () => ({
                 isListening: false,
                 checkedAt: Date.now() - 5.5 * 60_000,
                 nextCheckAt: Date.now() - 1000
-            }
+            })
         ],
-        ["Listening for comments", { isListening: true }],
-        ["AI working", { isListening: false }, true],
-        ["AI working", { isListening: true, workingUntil: Date.now() + 60_000 }]
+        ["Listening for comments", () => ({ isListening: true })],
+        ["AI working", () => ({ isListening: false }), true],
+        [
+            "AI working",
+            () => ({ isListening: true, workingUntil: Date.now() + 60_000 })
+        ]
     ])("says %s of the robot that's open", (label, agents, isWorking) => {
         const queryClient = client();
         queryClient.setQueryData<AgentsOut>(agentsQueryKey, {
@@ -490,7 +500,7 @@ describe("the navbar's AI button", () => {
                 } as HostedComment
             ]
         });
-        queryClient.setQueryData(agentPresenceQueryKey("one"), agents);
+        queryClient.setQueryData(agentPresenceQueryKey("one"), agents());
         renderWithProviders(<AiButton designId="one" />, queryClient);
         screen.getByTitle(label);
     });
