@@ -2143,7 +2143,7 @@ describe("connections", () => {
             expect(under).toMatchObject({ part: "Pan", under: true });
             expect(under.out[2]).toBe(-1);
             const side = sideFacing(
-                tube as SceneBoard,
+                tube,
                 model.bounds as never,
                 [0.3, -0.9, 0.3]
             );
