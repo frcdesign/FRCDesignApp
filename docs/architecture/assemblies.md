@@ -145,6 +145,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   decide.
 - **A shaft is spaced by its gears in a direction someone chose.** Only the distance follows the teeth, or a belt's length: two
   distances at most, since a third would need a solver, and then one change could move anything.
+- **A screw picks its length from what's sold, by what it goes through in its own file.** A screw is the same length wherever its file is
+  used, so one into another mechanism has its length written. Why none fits is a problem for a person, never a made-up length.
 - **A hole is asked for, never cut by what goes through it.** A plate says which holes it matches, so it can be read by itself, and
   taking a screw out never closes one.
 - **An assembly takes a size, and is never given one.** Set from outside, one file would be several shapes, and comments, names and

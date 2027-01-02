@@ -104,7 +104,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     useNavigate: () => mocks.navigate,
     useCanGoBack: () => true,
     useRouter: () => ({ history: { back: mocks.back } }),
-    useLocation: () => ({}),
+    useLocation: () => ({ pathname: "/aster" }),
     useParams: mocks.useParams,
     useSearch: () => ({})
 }));
@@ -327,6 +327,7 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     expect(items.map(({ textContent }) => textContent)).toEqual([
         "About this robot",
         "Share",
+        "Wiki",
         expect.stringMatching(/^(Light|Dark) mode$/),
         "Team",
         "Leave feedback",
@@ -335,7 +336,7 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     vi.mocked(window.matchMedia).mockRestore();
 });
 
-it("goes from a library robot to its writeup, which links its CAD", async () => {
+it("goes from a library robot to the wiki, or its writeup, which links its CAD", async () => {
     mocks.useParams.mockReturnValue({ designId: "2910-2025" });
     const queryClient = client();
     queryClient.setQueryData<DesignOut>(
@@ -350,6 +351,9 @@ it("goes from a library robot to its writeup, which links its CAD", async () => 
     );
     const { unmount } = renderWithProviders(<AsterNavbar />, queryClient);
     expect(screen.queryByText("About this robot")).toBeNull();
+    expect(screen.getByText("Wiki").closest("a")!.getAttribute("href")).toBe(
+        ARTICLES_URL
+    );
     await userEvent.click(screen.getByRole("button", { name: "Writeup" }));
     expect(mocks.navigate).toHaveBeenCalledWith({
         to: "/aster/articles/$topic",
@@ -698,9 +702,6 @@ it("shows the examples to somebody signed out, and asks them to sign in for the 
     screen.getByText("Robot a");
     screen.getByText("Sign in to see your team's robots");
     screen.getByRole("button", { name: "Sign in" });
-    expect(screen.getByText("Wiki").closest("a")!.getAttribute("href")).toBe(
-        ARTICLES_URL
-    );
     expect(screen.queryByText("New robot")).toBeNull();
 });
 

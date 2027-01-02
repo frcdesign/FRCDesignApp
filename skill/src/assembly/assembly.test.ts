@@ -2583,6 +2583,25 @@ describe("considering how it's made and put together", () => {
         ]);
     });
 
+    it("takes a wide hole in a printed block, which the tube's own holes line up", () => {
+        const { Block, ...parts } = blocked(0, 0.9, { at: 0.5, lip: true });
+        const wide = { m: { at: [0.5, 0], diameter: 0.25 } };
+        expect(found({ ...parts, Block: { ...Block, holes: wide } })).toEqual(
+            []
+        );
+        const wideTube = {
+            ...parts.Tube,
+            holes: { m: { ...wide.m, face: "+z" } }
+        };
+        expect(
+            found({
+                ...parts,
+                Tube: wideTube,
+                Block: { ...Block, holes: wide }
+            })
+        ).toContain("hole-size Screw Block");
+    });
+
     it("leaves a printed block alone that a slot catches on a screw, anywhere in a tube", () => {
         /** One screw in a slot that ends at `slot`, and another in a hole. */
         const slotted = (from: number, to: number, slot: number) => {
@@ -5158,6 +5177,89 @@ describe("laying out gears, belts and chains", () => {
     });
 });
 
+/** A screw that picks its own length. */
+const fitting = (on: string, length: unknown = "fit") => {
+    const { part, choices } = screw("IN_1", on);
+    const others = Object.entries(choices).filter(
+        ([input]) => input !== "length"
+    );
+    return { part, choices: Object.fromEntries(others), length, on };
+};
+
+describe("screws that pick their own length", () => {
+    const lengthIn = (parts: object, id = "Screws#1") => {
+        const { choices } = partNamed(load(parts), id).model;
+        return choices?.length;
+    };
+    const partNamed = (assembly: Assembly, id: string) =>
+        assembly.parts.find((part) => part.id === id)!;
+    const tapped = (thickness: number) => ({
+        ...plate({ thickness }),
+        holes: { m: { ...plate().holes.m, diameter: 0.159, tap: "#10-32" } }
+    });
+    const Screws = fitting("Top.m");
+
+    it("reach through a nut, and change with the plates", () => {
+        expect(lengthIn({ ...JOINT, Screws })).toBe("IN_0_75");
+        const Bottom = plate({ thickness: 0.5 });
+        expect(lengthIn({ ...JOINT, Bottom, Screws })).toBe("IN_1");
+    });
+
+    it("go 1/2 in into threads, as deep as asked, or through a thin plate", () => {
+        const { Top } = JOINT;
+        const into = (thickness: number, length?: unknown) =>
+            lengthIn({
+                Bottom: tapped(thickness),
+                Top,
+                Screws: fitting("Top.m", length)
+            });
+        expect(into(2)).toBe("IN_0_75");
+        expect(into(2, { threads: 1 })).toBe("IN_1_25");
+        expect(into(0.25)).toBe("IN_0_5");
+    });
+
+    it("say why where none fits, without guessing one", () => {
+        const { findings } = check(load({ Top: plate(), Screws }));
+        expect(
+            findings.filter(({ parts }) => parts[0] === "Screws")
+        ).toMatchObject([
+            {
+                check: "screw-length",
+                severity: "error",
+                fix: "Nothing in its own assembly holds it, so it needs a length written for it."
+            }
+        ]);
+    });
+
+    it("take no length in their choices too", () => {
+        const both = { ...JOINT.Screws, length: "fit" };
+        expect(() => load({ ...JOINT, Screws: both })).toThrow(
+            "without a length in its choices"
+        );
+    });
+
+    it("are listed when a size changes which one to buy", () => {
+        const { m } = plate().holes;
+        const path = save(
+            "fit.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Test",
+                units: "in",
+                sizes: { thick: 0.25 },
+                parts: {
+                    ...JOINT,
+                    Bottom: { ...plate(), holes: { m }, thickness: "=thick" },
+                    Screws
+                }
+            })
+        );
+        expect(setSize(loader, path, "thick=0.5").newLengths).toEqual([
+            "Screws: 0.75 in -> 1 in"
+        ]);
+    });
+});
+
 describe("bolting parts together", () => {
     const { Bottom, Top } = JOINT;
     const file = (parts: object) =>
@@ -5194,7 +5296,7 @@ describe("bolting parts together", () => {
         ]);
         expect(saved).toBe(true);
         expect(added).toEqual({
-            "Top M Screws": JOINT.Screws,
+            "Top M Screws": fitting("Top.m"),
             "Top M Nuts": JOINT.Nuts
         });
         const { findings } = check(
