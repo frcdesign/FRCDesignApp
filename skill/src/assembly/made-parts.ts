@@ -24,17 +24,22 @@ import {
     ribbedOf,
     trussPockets,
     NEARLY_ROUND,
-    rounded,
     edgeOf,
     holesOf,
     isInside,
     isWorthCutting,
-    KINK,
     joinedArea,
     outlineOf,
     shortJoins
 } from "./outline.ts";
 import { changeTo } from "./changes.ts";
+import {
+    BIT_RADIUS,
+    cornersFor,
+    isCorner,
+    SHARP_TURN,
+    turnsOf
+} from "./corners.ts";
 import { type Change, type Finding, labelOf, listed } from "./report.ts";
 import type { Process } from "./settings.ts";
 import { MM_IN } from "./shapes.ts";
@@ -71,15 +76,6 @@ const AT_LIP = 0.05;
 const DEEPEST_BLOCK = 13;
 /** How far past a tube's end, or in from what's beside it, to look for something, in millimeters. */
 const PAST_END = 0.8;
-/** The radius a 1/8 in router bit leaves, in millimeters. */
-const BIT_RADIUS = 1.58;
-/** Turns smaller than this, in degrees, are a curve drawn as straight lines. */
-const SHARP_TURN = 30;
-/** A smaller turn is still a corner, and no curve, where a curve would be this far from it, in millimeters: 0.01 in. */
-const OFF_CURVE = 0.25;
-/** What to round an inside corner to, in millimeters, and the most of each side that can take: 1/4 in. */
-const FILLETS = [50.8, 25.4, 12.7, 6.35, 3.175, 1.5875];
-const FILLET_BACK = 6.35;
 /** How far from a plate its gears can be, in millimeters: 3 in. */
 const BESIDE_PLATE = 76;
 /** Metal this thick or more is worth pocketing, in millimeters. */
@@ -96,8 +92,6 @@ const BLENDS = [1.5, 2, 3, 4, 6];
 const BLEND_ADDS = 0.05;
 /** Holes bigger than this, in millimeters, are for a shaft, bearing or motor, which a plate goes around: 1/2 in. */
 const ROUND_HOLE = 12.7;
-/** Corners to round a plate to, in millimeters: 1/8 in, or as much as a 1/8 in router bit leaves. */
-const CORNERS = [3.175, 1.5875];
 /** Straight pieces between two curves shorter than this, in millimeters, look like a mistake: 1/4 in. */
 const SHORT_JOIN = 6.35;
 const PLASTIC = /poly|acetal|delrin|acrylic|nylon|hdpe|pvc|\babs\b/i;
@@ -935,13 +929,6 @@ function hasPockets({ model }: Part): boolean {
     return false;
 }
 
-/** The biggest usual corner that fits a loop, in the file's units. */
-function cornerFor(loop: readonly Point[], units: Units): number | undefined {
-    return CORNERS.map((corner) => corner / MM_IN[units]).find((corner) =>
-        rounded(loop, corner)
-    );
-}
-
 function eachEntry(parts: readonly Part[]): Part[] {
     const seen = new Set<string>();
     return parts.filter(({ entry }) => {
@@ -962,7 +949,8 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
                 name: "outline",
                 at: [] as (string | number)[],
                 loop: entry.outline as Point[],
-                hasEars: false,
+                corner: entry.corner,
+                dogEars: undefined as number | undefined,
                 ...(Array.isArray(entry.outline)
                     ? loopOf(
                           { outline: entry.outline, corner: entry.corner },
@@ -975,7 +963,8 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
                 name: `cutout ${i + 1}`,
                 at: ["cutouts", i],
                 loop: cutout.outline,
-                hasEars: cutout.dogEars !== undefined,
+                corner: cutout.corner,
+                dogEars: cutout.dogEars,
                 ...loopOf(cutout, units, true)
             }))
         ].filter(({ inside, outside }) => inside + outside > 0);
@@ -996,6 +985,22 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
         if (!loops.length) continue;
         const names = loops.map(({ name }) => name).join(" and ");
         const isUncut = loops.some(({ inside }) => inside);
+        const changes = loops.flatMap(
+            ({ name, at, loop, corner, dogEars }): Change[] => {
+                // Without one of its own, it already has the best that fits
+                if (dogEars || typeof corner !== "number") return [];
+                const isCutout = name !== "outline";
+                const usual = cornersFor(loop, units, isCutout);
+                const left = loopOf(
+                    { outline: loop, corner: usual },
+                    units,
+                    isCutout
+                );
+                return left.inside + left.outside
+                    ? []
+                    : [changeTo(part, [...at, "corner"], undefined)];
+            }
+        );
         findings.push({
             check: "sharp-corner",
             severity: "warning",
@@ -1003,20 +1008,8 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
             message: `${labelOf(id)} has unfilleted corners.`,
             inFile: loops.every(({ isShallow }) => isShallow)
                 ? `Where the edge of its ${names} bends in, which a cutter can't leave sharp. assembly fix rounds only those corners`
-                : `Give its ${names} a corner${isUncut ? ", of 0.0625 in or more inside, which is what a 1/8 in router bit leaves. If something square fits in there, give it dogEars instead" : ""}`,
-            changes: loops.flatMap(({ name, at, loop, hasEars, ...sharp }) => {
-                if (hasEars) return [];
-                const isCutout = name !== "outline";
-                const corner = sharp.isShallow
-                    ? undefined
-                    : cornerFor(loop, units);
-                if (corner) return [changeTo(part, [...at, "corner"], corner)];
-                const filled =
-                    sharp.inside && filletedInside(loop, units, isCutout);
-                return filled
-                    ? [changeTo(part, [...at, "outline"], filled)]
-                    : [];
-            })
+                : `${changes.length ? `Leave out the corner of its ${names}, and each gets one that fits` : `Move the corners of its ${names} apart, so that round ones fit`}${isUncut ? ". Inside, a 1/8 in router bit leaves 0.0625 in or more. If something square fits in there, give it dogEars instead" : ""}`,
+            changes
         });
     }
 }
@@ -1138,7 +1131,7 @@ function blended(part: Part, plate: Plate): Change[] {
     if (Array.isArray(outline)) return [];
     const { units } = part.entry;
     const size = Math.abs(areaOf(edgeOf(plate).outline));
-    const now = plate.corner ?? outline.wall;
+    const now = typeof plate.corner === "number" ? plate.corner : outline.wall;
     const corner = BLENDS.map((times) => +(now * times).toFixed(2)).find(
         (each) => {
             const changed = { ...plate, corner: each };
@@ -1190,79 +1183,34 @@ function hasPoint(outline: readonly Point[], notch: readonly Point[]): boolean {
     );
 }
 
-/** How far a loop turns at each of its points, in degrees, and the shorter of its sides there. */
-function turnsOf(
-    loop: readonly Point[],
-    isCutout: boolean
-): { turn: number; isInside: boolean; side: number }[] {
-    const isLeftTurn = areaOf(loop) > 0;
-    return loop.map((at, i) => {
-        const before = loop.at(i - 1)!;
-        const after = loop[(i + 1) % loop.length];
-        const a = [at[0] - before[0], at[1] - before[1]];
-        const b = [after[0] - at[0], after[1] - at[1]];
-        const turn =
-            (Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]) *
-                180) /
-            Math.PI;
-        return {
-            turn: Math.abs(turn),
-            isInside: (turn > 0 === isLeftTurn) === isCutout,
-            side: Math.min(Math.hypot(...a), Math.hypot(...b))
-        };
-    });
-}
-
-/** Whether a turn is a corner, and not part of a curve drawn as straight lines. */
-function isCorner(turn: number, side: number, units: Units): boolean {
-    if (turn >= SHARP_TURN) return true;
-    const off = (side * MM_IN[units] * turn * Math.PI) / 180 / 8;
-    return turn > KINK && off > OFF_CURVE;
-}
-
-/** A loop with only its inside corners rounded, which a cutter can't leave sharp. */
-function filletedInside(
-    loop: readonly Point[],
-    units: Units,
-    isCutout: boolean
-): Point[] | undefined {
-    const mm = MM_IN[units];
-    const radii = turnsOf(loop, isCutout).map(({ turn, isInside, side }) => {
-        if (!isInside || !isCorner(turn, side, units)) return 0;
-        const most = Math.min(FILLET_BACK, (side * mm) / 3);
-        const isIn = (radius: number) =>
-            radius * Math.tan((turn * Math.PI) / 360) <= most;
-        return (FILLETS.find(isIn) ?? 0) / mm;
-    });
-    if (!radii.some(Boolean)) return undefined;
-    const digits = units === "mm" ? 2 : 3;
-    return rounded(loop, radii)?.map(
-        (at) => at.map((each) => Number(each.toFixed(digits))) as Point
-    );
-}
-
 /** How many of a loop's corners are sharp, by whether they're inside ones: those the plate goes around. */
 function loopOf(
     {
         outline,
         corner = 0,
         dogEars = 0
-    }: { outline: readonly Point[]; corner?: number; dogEars?: number },
+    }: {
+        outline: readonly Point[];
+        corner?: number | readonly number[];
+        dogEars?: number;
+    },
     units: Units,
     isCutout: boolean
 ): { inside: number; outside: number; isShallow: boolean } {
     let [inside, outside] = [0, 0];
     let isShallow = true;
-    const isCut = Math.max(corner, dogEars / 2) * MM_IN[units] >= BIT_RADIUS;
-    for (const { turn, isInside, side } of turnsOf(outline, isCutout)) {
-        if (isInside) {
-            if (isCut || !isCorner(turn, side, units)) continue;
+    for (const [i, each] of turnsOf(outline, isCutout).entries()) {
+        if (!isCorner(each, units)) continue;
+        const own = typeof corner === "number" ? corner : corner[i];
+        if (each.isInside) {
+            const radius = Math.max(own, dogEars / 2);
+            if (radius * MM_IN[units] >= BIT_RADIUS) continue;
             inside++;
         } else {
-            if (corner || turn < SHARP_TURN) continue;
+            if (own) continue;
             outside++;
         }
-        if (turn >= SHARP_TURN) isShallow = false;
+        if (each.turn >= SHARP_TURN) isShallow = false;
     }
     return { inside, outside, isShallow };
 }

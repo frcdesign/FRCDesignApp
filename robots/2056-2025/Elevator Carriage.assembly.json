@@ -1714,7 +1714,8 @@
         0,
         0,
         1
-      ]
+      ],
+      "corner": 0
     },
     "Left Side Plate": {
       "shape": "plate",
@@ -3064,7 +3065,8 @@
         0,
         0,
         1
-      ]
+      ],
+      "corner": 0
     },
     "Back Plate": {
       "shape": "plate",
@@ -3709,7 +3711,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Front Lower Corner Roller": {
       "shape": "shaft",
@@ -5596,7 +5599,8 @@
         0,
         -1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Gearbox Standoff 1": {
       "part": "spacers/standoff",

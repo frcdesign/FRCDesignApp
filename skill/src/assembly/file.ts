@@ -50,6 +50,12 @@ const word = z
     .string()
     .regex(/^\w+$/, "holes and connectors are one word, like motor");
 
+/** One radius for every corner, or one for each in order. 0 is sharp, as are a plate's cutouts then. Without, each gets a sensible one that fits. */
+const corner = z.union([
+    z.number().nonnegative(),
+    z.array(z.number().nonnegative())
+]);
+
 const hole = {
     /** Each hole's center. More than one makes a pattern. */
     at: z.union([point2, z.array(point2).min(1)]),
@@ -318,6 +324,37 @@ const made = {
     color
 };
 
+const aroundTube = {
+    /** How far in from the tube the plate's edge is, all around. Flush with it without. */
+    inset: z.number().nonnegative().optional(),
+    corner: z.number().nonnegative().optional()
+};
+
+const plateTube = z.union([
+    z.strictObject({
+        /** The tube, by its name in the assembly. */
+        match: z.string(),
+        /** How far along it the plate goes, from the end it's near. Without, to just past the last of its holes there. */
+        length: positive.optional(),
+        ...aroundTube
+    }),
+    z
+        .strictObject({
+            /** Where the plate goes to and from along the middle of the tube. */
+            from: point2,
+            to: point2,
+            /** How wide the tube is, on the side the plate's on. */
+            across: positive,
+            ...aroundTube
+        })
+        .refine(
+            ({ from, to, across, inset = 0 }) =>
+                2 * inset <
+                Math.min(across, Math.hypot(to[0] - from[0], to[1] - from[1])),
+            "its rectangle has no size: move from and to apart, or make inset smaller"
+        )
+]);
+
 const plate = z.strictObject({
     shape: z.literal("plate"),
     ...made,
@@ -373,7 +410,7 @@ const plate = z.strictObject({
                 "a tight one picks its own arcs"
             )
     ]),
-    corner: positive.optional(),
+    corner: corner.optional(),
     thickness: positive,
     holes: z
         .record(
@@ -404,7 +441,9 @@ const plate = z.strictObject({
                 /** Which of its screw holes to use, in degrees around from its own X. */
                 screws: z.array(z.number()).min(2),
                 /** How far it's turned on the plate, in degrees. */
-                turn: z.number().optional()
+                turn: z.number().optional(),
+                /** How far past the motor the plate's edge goes. */
+                offset: z.number().nonnegative().optional()
             })
         )
         .optional(),
@@ -429,11 +468,16 @@ const plate = z.strictObject({
             })
         )
         .optional(),
+    /**
+     * Box tubes it's flat against. An outline drawn around its holes goes around a rectangle as wide as each tube too, whose
+     * corners are `<name>#1` and `#2` at one end, and `#3` and `#4` at the other.
+     */
+    tubes: z.record(word, plateTube).optional(),
     cutouts: z
         .array(
             z.strictObject({
                 outline,
-                corner: positive.optional(),
+                corner: corner.optional(),
                 /** How wide a bit cuts past its corners, so that something square fits into them. */
                 dogEars: positive.optional()
             })
@@ -536,7 +580,7 @@ const tube = z
                     at: hole.at,
                     /** How long each is along the tube, and how wide across it. */
                     size: z.tuple([positive, positive]),
-                    corner: positive.optional(),
+                    corner: z.number().nonnegative().optional(),
                     /** Through both walls, or only its face's. */
                     through: z.boolean().default(false)
                 })

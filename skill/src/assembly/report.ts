@@ -62,6 +62,7 @@ export const CHECK_IDS = [
     "plate-rib",
     "plate-round",
     "plate-size",
+    "plate-tube",
     "print-bore",
     "print-flange",
     "print-gearbox",

@@ -20,7 +20,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly fix <file>`              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check                           |
 | `assembly sizes <file>`            | Its named sizes, and what each sets. `--set height=42` changes one. See [Sizes](#sizes)                     |
 | `assembly wiring <file>`           | What's on each plate that wires run on, and where each wire comes to it, to draw `wirePaths` by             |
-| `assembly plate <file> <plate>`    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too                         |
+| `assembly plate <file> <plate>`    | Draws a plate around its holes, and says how. `--tube`, `--wall`, `--arc` and `--lighten` too               |
 | `assembly gearing <file>`          | Each pair of gears, belt and chain, its ratio, and the spacings that suit it                                |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
 | `assembly plugs <file> [tube]`     | Tube ends with no plug, and the plugs that fit one. `--vendor` puts them in, with screws                    |
@@ -200,7 +200,8 @@ Each entry in `parts` is one of:
       Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
       through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. It's tangent to the circles around all three. `corner` then rounds where links meet, so a large one
       blends them. Where holes don't decide its shape, `outline` is
-      its corners, and `corner` their radius. `bosses` are round posts up from its top, for a printed mount, by name as holes
+      its corners. `corner` is their radius, or a list with one for each. Leave it out, and each gets a usual one that fits:
+      0.25 in, or 0.156 in where the plate goes around it. Cutouts and a tube's windows do the same. `"corner": 0` is for a sharp one. `bosses` are round posts up from its top, for a printed mount, by name as holes
       are: `at`, `across`, `height`, and the `diameter` of the hole all the way through each. They mount as holes do.
       `drilled` is straight holes in any direction, such as in the edges of a printed bracket whose side is its outline: each
       has `at` `[x, y, z]` on the face it goes into, `zAxis` the way that face points, `depth`, `diameter` and maybe `tap`.
@@ -281,8 +282,17 @@ that a hole needs, `ribs` names pairs of holes to have one between: `[["standoff
 `motors` bolts motors to a plate: `{ "drive": { "motor": "KRAKEN_X60", "at": [2, 1], "bore": 0.95, "screws": [90, 210, 330] } }`. It makes
 the holes, `drive` for the shaft and `driveScrews`, and an outline whose links name `drive` goes around the whole motor. `motor` is a
 block motor's choice, `screws` are which of its holes to use, in degrees from X, and `turn` turns them all. The plate's edge is the
-motor's own there, as is usual, whatever its `wall`. Put the motor
+motor's own there, as is usual, whatever its `wall`. `offset` takes the edge that much farther out, for a team that wants
+plate past the motor. Put the motor
 `on` `plate.drive.back` with `"flip": true`, or on `plate.drive` to hang it from the bottom. Make `bore` bigger than its pinion.
+
+`tubes` are the box tubes a plate is flat on: `{ "leftRail": { "match": "Left Rail" } }`. The plate's edge then goes around a
+rectangle as wide as the tube, so it's flush with the tube's sides and lines up as it's put on. It starts at the tube's end where that's near,
+goes just past the last of the plate's holes on it, and follows the tube when that moves. `length` says how far along it to go instead: far enough to
+spread the load over a few more screws, but not past where the plate does anything. `inset` leaves the edge that much short of the tube's sides, which some
+teams prefer, as then nothing sticks out if a hole is a little off. Flush is the usual, as it shows when the plate is on straight. Only parts of the same file can be named. For a tube in another, give
+`from` and `to`, two points on its middle, and how wide it is `across`. Its rectangle's corners are `leftRail#1` to `#4` in `links` and `arcs`. Where one tube ends at
+the side of another, leave out `links`, which gives a gusset with straight sides. Two links that only touch can't be joined.
 
 `cutouts` are holes of any shape: each an `outline` of corners, and maybe a `corner` radius. One that goes past the plate's edge is
 a notch, such as to hook it over a tube, and its `corner` rounds where it meets the edge too. Where something square fits into one, give it `dogEars` instead of `corner`: how wide a bit
@@ -308,7 +318,8 @@ list of them. They follow when that part moves or changes, and so does an outlin
 Draw plates in this order, and show the person each step, since it's how they'd do it in CAD:
 
 1. Place its `holes` and `motors`, and leave its `outline` out.
-2. `parts assembly plate arm.assembly.json "Side Plate"` draws the circles and the lines. It answers with the size of circle around
+2. `parts assembly plate arm.assembly.json "Side Plate" --tube "Left Rail"` draws the circles, a rectangle around the tube, and the lines.
+   Give `--tube` for each tube it's screwed to, and `"Left Rail,4"` for one to go 4 along. `couldFollow` lists those left out. It answers with the size of circle around
    each size of hole (`circles`), which two holes each line runs between (`boundary`), which holes no line touches (`inside`), and
    its `area`. Ask if any hole on the edge could move in: that's what makes a plate smaller.
 3. `--lighten` pockets it too. Leave plastic and small plates whole.

@@ -130,6 +130,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   along a narrow arm, and never in open plate, even where that would be stiffer.
 - **A plate is drawn as a person draws one**: its holes, a circle around each, then lines that touch them. Arcs in place of
   lines are an optional last step, so nothing adds them unless asked. `assembly plate` answers with each step, for a student to follow.
+- **A plate follows what it's bolted to**: a circle the size of a motor, and a rectangle the width of a box tube, flush by default
+  so that the edge shows when it's on straight. Both are part of its outline, so its lines and arcs are drawn to them, and never into a tube.
+- **Corners are round unless the file says otherwise**, each as much as fits, since a person forgets to and a bit can't cut a
+  sharp one. It's worked out as the file is read and isn't written to it. Prints, mockups and game pieces stay as written, as
+  blocks often have to fit into something square. A plate traced from a team's CAD says `"corner": 0`, to stay as they made it.
 - **Screws in a ring around a hole count as one round thing**, for the plate's edge and its pockets, with no ribs from screw to
   screw. Pocket sides go around single screws, and aren't straightened: that filled in around groups of holes.
 - **Rib sizes and advice on plates come from teams' own plates**, in the library robots. Change them by measuring more of those.

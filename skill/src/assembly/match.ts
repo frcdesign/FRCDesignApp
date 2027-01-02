@@ -11,6 +11,8 @@ import {
     within
 } from "./frames.ts";
 import type { Geometry } from "./geometry.ts";
+import { holesOf } from "./outline.ts";
+import { acrossPlate, placedTube, type PlateTube } from "./plate-tubes.ts";
 import { MM_IN } from "./shapes.ts";
 import { PARALLEL } from "./world.ts";
 
@@ -31,14 +33,24 @@ export interface Matched {
     across?: number;
 }
 
+const tubesIn = (entry: Holed) =>
+    (entry.shape === "plate" && entry.tubes) || {};
+
+/** A tube, and where it is in the world. */
+interface Sized {
+    at: Frame;
+    geometry: Geometry;
+}
+
 const holesIn = ({ holes = {} }: Holed): Record<string, Hole> => holes;
 
-/** A plate or tube that has holes to match, and can't be made until what they match is placed. */
+/** A plate or tube that has holes to match, or a tube to go around, and can't be made until what they match is placed. */
 export function isMatching(entry: PartEntry): entry is Holed {
     return (
         "shape" in entry &&
         (entry.shape === "plate" || entry.shape === "tube") &&
-        Object.values(holesIn(entry)).some(({ match }) => match)
+        (Object.values(holesIn(entry)).some(({ match }) => match) ||
+            Object.values(tubesIn(entry)).some((tube) => "match" in tube))
     );
 }
 
@@ -79,6 +91,7 @@ export function withoutMatched(entry: Holed): Holed {
             [left, high]
         ],
         corner: undefined,
+        tubes: undefined,
         cutouts: undefined,
         drilled: undefined,
         lighten: undefined
@@ -111,6 +124,36 @@ export function acrossAt(
         .map(({ radius }) => radius);
     // Its narrowest, past any counterbore
     return radii.length ? 2 * Math.min(...radii) : undefined;
+}
+
+/** A plate that goes around tubes by their names, from where it and each of them is. */
+export function aroundTubes(
+    id: string,
+    plate: Holed,
+    units: Units,
+    place: Frame,
+    found: (name: string, reference: string) => Sized
+): Holed {
+    if (plate.shape !== "plate" || !plate.tubes) return plate;
+    const { outline } = plate;
+    const wall = Array.isArray(outline) ? 0 : outline.wall;
+    const tubes = Object.entries(plate.tubes).map(
+        ([name, tube]): [string, PlateTube] => {
+            if (!("match" in tube)) return [name, tube];
+            const { at, geometry } = found(name, tube.match);
+            const across = acrossPlate(place, at, geometry);
+            try {
+                const sizes = { wall, mm: MM_IN[units] };
+                return [name, placedTube(tube, across, holesOf(plate), sizes)];
+            } catch (error) {
+                if (!(error instanceof PartsError)) throw error;
+                throw new PartsError(
+                    `${id} can't go around ${tube.match}, which ${error.message}`
+                );
+            }
+        }
+    );
+    return { ...plate, tubes: Object.fromEntries(tubes) };
 }
 
 /** It with each matched set's holes where `found` has them, from where it is itself. */

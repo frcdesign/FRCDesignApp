@@ -69,7 +69,7 @@ import { ModelCache } from "./model-cache.ts";
 import { readPart, writePart } from "./part-file.ts";
 import { query } from "./query.ts";
 import { nearPart } from "./near.ts";
-import { drawPlate } from "./plate.ts";
+import { drawPlate, tubeFrom } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { stackShaft } from "./shaft-stack.ts";
 import {
@@ -89,6 +89,7 @@ import { diffScenes, groupChanges, groupMove } from "./diff.ts";
 import {
     areaOf,
     cornersOf,
+    edgeOf,
     isInside,
     nearestTo,
     outlineOf,
@@ -98,6 +99,7 @@ import {
     trussOf,
     trussPockets
 } from "./outline.ts";
+import { cornersFor } from "./corners.ts";
 import type { Point } from "./footprint.ts";
 import { overlap, overlaps } from "./overlap.ts";
 import {
@@ -774,7 +776,6 @@ describe("checking what fits", () => {
                 shape: "plate",
                 material: "aluminum",
                 thickness: 0.25,
-                corner: outline.length > 4 ? undefined : 0.25,
                 outline,
                 holes: { axle: { at: [0, 0], diameter: 1.125 } },
                 fixedTo
@@ -802,15 +803,10 @@ describe("checking what fits", () => {
             ])
         ];
         expect(found(arm(end(1)))).toEqual([]);
-        // Too many short edges to round
-        const sharp = "sharp-corner Arm";
-        expect(found(arm(round(0)))).toEqual([sharp]);
+        expect(found(arm(round(0)))).toEqual([]);
         expect(found(arm(end(1.25)))).toEqual(["uneven-edge Arm Roller"]);
         expect(found(arm(end(1, 1.4)))).toEqual(["uneven-edge Arm Roller"]);
-        expect(found(arm(round(0.2)))).toEqual([
-            "uneven-edge Arm Roller",
-            sharp
-        ]);
+        expect(found(arm(round(0.2)))).toEqual(["uneven-edge Arm Roller"]);
         // Far from its hole on one side, it's a plate that holds other things too
         expect(found(arm(end(1, 6)))).toEqual([]);
     });
@@ -2215,7 +2211,7 @@ describe("publishing", () => {
         ];
         const { parts, models } = toScene(
             load({
-                Plate: plate({ corner: undefined }),
+                Plate: plate({ corner: 0 }),
                 Rim: plate({
                     ...at(10),
                     corner: undefined,
@@ -2904,19 +2900,89 @@ describe("considering how it's made and put together", () => {
                     A: plate({ holes: {}, outline, fixedTo: ["A"], ...changes })
                 })
             ).findings.map(({ inFile }) => inFile);
-        expect(messages({ corner: undefined })).toEqual([
-            expect.stringMatching(/Give its outline a corner, of 0.0625/)
+        expect(messages({ corner: 0 })).toEqual([
+            expect.stringMatching(/Leave out the corner of its outline/)
         ]);
         expect(messages({})).toEqual([]);
+        expect(messages({ corner: undefined })).toEqual([]);
         const square = [
             [0.4, 0.4],
             [1, 0.4],
             [1, 0.8]
         ];
-        expect(messages({ cutouts: [{ outline: square }] })).toEqual([
-            expect.stringMatching(/Give its cutout 1 a corner, of/)
+        const cut = (more: object) =>
+            messages({ cutouts: [{ outline: square, ...more }] });
+        expect(cut({})).toEqual([]);
+        expect(cut({ corner: [0, 0.1, 0.1] })).toEqual([
+            expect.stringMatching(/its cutout 1/)
         ]);
-        expect(messages({ corner: undefined, material: "PLA" })).toEqual([]);
+        // No room for what a bit leaves
+        const thin = [
+            [1, 0.4],
+            [1.1, 0.4],
+            [1, 0.5]
+        ];
+        expect(cut({ outline: thin })).toContainEqual(
+            expect.stringMatching(/Move the corners of its cutout 1 apart/)
+        );
+        expect(messages({ corner: 0, material: "PLA" })).toEqual([]);
+    });
+
+    it("rounds each corner a file gives no radius, as far as it fits", () => {
+        const L = [
+            [0, 0],
+            [4, 0],
+            [4, 0.3],
+            [2, 0.3],
+            [2, 3],
+            [0, 3]
+        ];
+        const square = [
+            [0.5, 1],
+            [1.5, 1],
+            [1.5, 2],
+            [0.5, 2]
+        ];
+        const of = (changes: object) => {
+            const made = plate({
+                corner: undefined,
+                outline: L,
+                holes: {},
+                cutouts: [{ outline: square }],
+                ...changes
+            });
+            const { entry } = load({ A: made }).parts[0].entry;
+            const { corner, cutouts } = entry as {
+                corner?: number | number[];
+                cutouts: { corner?: number | number[] }[];
+            };
+            return [corner, cutouts[0].corner];
+        };
+        const inside = 0.15625;
+        expect(of({})).toEqual([
+            [
+                0.25,
+                expect.closeTo(0.15),
+                expect.closeTo(0.15),
+                inside,
+                0.25,
+                0.25
+            ],
+            [inside, inside, inside, inside]
+        ]);
+        expect(of({ corner: 0.1 })[0]).toBe(0.1);
+        for (const changes of [
+            { material: "PETG" },
+            { mockup: true },
+            { gamePiece: true }
+        ]) {
+            expect(of(changes)).toEqual([undefined, undefined]);
+        }
+        // Traced from what a team made, so its cutouts are as they were too
+        expect(of({ corner: 0 })).toEqual([0, undefined]);
+        expect(() => of({ corner: [0.1, 0.1] })).toThrow(
+            /has 6 corners, and its corner lists 2/
+        );
     });
 
     it("finds an inside corner that only turns a little, and rounds it", () => {
@@ -2936,37 +3002,34 @@ describe("considering how it's made and put together", () => {
         const curved = [[0, 0], ...curve, [10, 0], [10, 3], [0, 3]];
         const parts = (outline: number[][]) => ({
             A: plate({
-                corner: undefined,
+                corner: 0,
                 category: "plate",
                 holes: {},
                 outline,
                 fixedTo: ["A"]
             })
         });
-        const insideOf = (outline: number[][]) =>
+        const fixes = (outline: number[][]) =>
             check(load(parts(outline))).findings.flatMap(
                 ({ check, changes }) =>
-                    check === "sharp-corner" && changes?.length
-                        ? [changes[0].to as Point[] | number]
-                        : []
+                    check === "sharp-corner" ? [changes?.[0].at.at(-1)] : []
             );
-        // Its outside corners are sharp too, which one corner rounds with it
-        expect(insideOf(sharp(10))).toEqual([0.125]);
         const loop = sharp(10) as Point[];
         const outside = rounded(loop, [0.25, 0, 0.25, 0.25, 0.25])!;
-        const [filled] = insideOf(outside) as [Point[]];
-        expect(filled.length).toBeGreaterThan(outside.length);
-        // Only added to, where it was sharp
+        expect(fixes(loop)).toEqual(["corner"]);
+        expect(fixes(outside)).toEqual(["corner"]);
+        // Without a corner of its own, only what was sharp is filled in
+        const filled = rounded(outside, cornersFor(outside, "in", false))!;
         const gained = areaOf(filled) - areaOf(outside);
         expect(gained).toBeGreaterThan(0);
         expect(gained).toBeLessThan(0.02);
-        expect(insideOf(filled)).toEqual([]);
+        expect(fixes(filled)).toEqual([]);
         const smooth = rounded(curved as Point[], [
             0.25,
             ...curve.map(() => 0),
             ...[0.25, 0.25, 0.25]
         ])!;
-        expect(insideOf(smooth)).toEqual([]);
+        expect(fixes(smooth)).toEqual([]);
     });
 
     it("finds sharp points where a notch meets a plate's edge", () => {
@@ -3039,7 +3102,7 @@ describe("considering how it's made and put together", () => {
         const text = `{
     "format": 1, "name": "Test", "units": "in",
     "parts": {
-        "Base": { "shape": "plate", "material": "aluminum", "thickness": 0.25, "outline": [[0, 0], [4, 0], [4, 2], [0, 2]],
+        "Base": { "shape": "plate", "material": "aluminum", "thickness": 0.25, "corner": 0, "outline": [[0, 0], [4, 0], [4, 2], [0, 2]],
             "holes": { "m": { "at": [[1, 1], [3, 1]], "diameter": 0.188 } }, "fixedTo": ["Base"] },
         "Bolts": { "part": "fasteners/screw", "on": "Base.m",
             "choices": { "vendor": "GENERIC", "size": "NO_10_32", "head": "BUTTON", "finish": "BLACK", "length": "IN_0_375" } },
@@ -3051,7 +3114,7 @@ describe("considering how it's made and put together", () => {
         const path = save("fix.assembly.json", text);
         const { fixed, putBack, findings } = fix(loader, library, path);
         const fields = fixed.map(({ field, to }) => [field, to]);
-        expect(fields).toContainEqual(["parts.Base.corner", 0.125]);
+        expect(fields).toContainEqual(["parts.Base.corner", undefined]);
         expect(fields).toContainEqual(["parts.Base.holes.m.diameter", 0.201]);
         expect(fields).toContainEqual(["accept.0", undefined]);
         expect(putBack).toEqual([]);
@@ -3491,6 +3554,145 @@ describe("considering how it's made and put together", () => {
             { check: "loose-part" }
         ]);
         expect(blocked.text).toBe(JSON.stringify(blocked.file));
+    });
+
+    describe("a plate on a tube", () => {
+        const Side = {
+            shape: "plate",
+            material: "aluminum",
+            thickness: 0.25,
+            outline: { wall: 0.25 },
+            holes: {
+                mount: {
+                    at: [
+                        [0.5, 0],
+                        [2.5, 0]
+                    ],
+                    diameter: 0.201
+                },
+                axle: { at: [3.2, 4.5], diameter: 1.125 }
+            }
+        };
+        const Rail = {
+            shape: "tube",
+            size: [1, 2],
+            wall: 0.125,
+            length: 12,
+            material: "aluminum",
+            at: [0, 0, -1]
+        };
+        const edge = (side: object, rail: object = {}) => {
+            const parts = {
+                "Left Rail": { ...Rail, ...rail },
+                Side: { ...Side, ...side }
+            };
+            const { entry } = load(parts).parts[1].entry;
+            return edgeOf(entry as Parameters<typeof edgeOf>[0]).outline;
+        };
+        const lowest = (outline: Point[]) =>
+            Math.min(...outline.map(([, y]) => y));
+        const rightAt = (outline: Point[], height: number) =>
+            Math.max(...outline.flatMap(([x, y]) => (y < height ? [x] : [])));
+        const rail = { match: "Left Rail" };
+
+        it("goes around it, as far as its holes or as it's told", () => {
+            expect(lowest(edge({}))).toBeCloseTo(-0.35, 2);
+            const flush = edge({ tubes: { rail } });
+            expect(lowest(flush)).toBeCloseTo(-0.5);
+            expect(rightAt(flush, -0.3)).toBeCloseTo(2.5 + 0.1005 + 0.25, 1);
+            const long = edge({ tubes: { rail: { ...rail, length: 5 } } });
+            expect(rightAt(long, 0)).toBeCloseTo(5);
+            const inset = { ...rail, length: 5, inset: 0.1 };
+            expect(lowest(edge({ tubes: { rail: inset } }))).toBeCloseTo(-0.4);
+            expect(cornersOf({ outline: long, ears: [] })).toEqual([]);
+            const typed = { from: [0, 0], to: [5, 0], across: 1 };
+            expect(edge({ tubes: { rail: typed } })).toEqual(long);
+        });
+
+        it("follows the tube when it moves", () => {
+            const moved = edge(
+                { tubes: { rail } },
+                { at: [0, -0.1, -1], length: 3 }
+            );
+            expect(lowest(moved)).toBeCloseTo(-0.6);
+            // To its end, where that's near the last hole
+            expect(rightAt(moved, 0)).toBeCloseTo(3);
+        });
+
+        it("never bends in over it", () => {
+            const tubes = { rail: { ...rail, length: 5 } };
+            const tight = edge({ tubes, outline: { wall: 0.25, tight: true } });
+            expect(areaOf(tight)).toBeLessThan(areaOf(edge({ tubes })) * 0.95);
+            for (const at of [
+                [4.9, 0],
+                [3.5, 0.49],
+                [0.4, 0.49]
+            ] as Point[]) {
+                expect(isInside(tight, at)).toBe(true);
+            }
+        });
+
+        it("goes past a motor by its offset", () => {
+            const motor = (offset?: number) => ({
+                motors: {
+                    drive: {
+                        motor: "KRAKEN_X60",
+                        at: [-2, 4],
+                        bore: 0.95,
+                        screws: [90, 210, 330],
+                        offset
+                    }
+                }
+            });
+            const left = (side: object) =>
+                Math.min(...edge(side).map(([x]) => x));
+            expect(left(motor()) - left(motor(0.2))).toBeCloseTo(0.2, 2);
+        });
+
+        it("can't go around one that isn't flat on it, or that it has no holes on", () => {
+            expect(() =>
+                edge({ tubes: { rail } }, { zAxis: [1, 0, 0] })
+            ).toThrow(/Side can't go around Left Rail, which isn't flat/);
+            expect(() => edge({ tubes: { rail } }, { at: [0, 9, -1] })).toThrow(
+                /Give a length/
+            );
+            expect(() => edge({ tubes: { rail: { match: "Side" } } })).toThrow(
+                /isn't a tube/
+            );
+            expect(
+                () =>
+                edge({ tubes: { rail }, outline: [[0, 0], [4, 0], [4, 2]] }) // prettier-ignore
+            ).toThrow(/Give it a wall instead/);
+        });
+
+        it("is asked about where it's narrower, and drawn by the tube's name", () => {
+            const parts = { "Left Rail": Rail, Side };
+            const about = () =>
+                found(parts).filter((each) => each.startsWith("plate-tube"));
+            expect(about()).toEqual(["plate-tube Side Left Rail"]);
+            const file = { format: 1, name: "Test", units: "in", parts };
+            const path = save("plate.assembly.json", JSON.stringify(file));
+            const draw = (...tubes: string[]) =>
+                drawPlate(loader, path, "Side", {
+                    tubes: tubes.map(tubeFrom)
+                });
+            expect(draw().couldFollow).toEqual(["Left Rail"]);
+            const report = draw("Left Rail,5");
+            expect(report.couldFollow).toBeUndefined();
+            expect(report.tubes).toEqual([
+                { name: "leftRail", length: 5, across: 1 }
+            ]);
+            expect(report.inside).toEqual(["mount#1", "mount#2"]);
+            const { parts: drawn } = JSON.parse(readFileSync(path, "utf8")) as {
+                parts: Record<string, object>;
+            };
+            const after = drawn.Side;
+            expect(after).toMatchObject({
+                tubes: { leftRail: { match: "Left Rail", length: 5 } }
+            });
+            Object.assign(parts, { Side: after });
+            expect(about()).toEqual([]);
+        });
     });
 
     it("draws a tight outline that dips in, and keeps its wall", () => {
@@ -7899,9 +8101,10 @@ describe("cutting stock", () => {
         expect(about({ at, size: [1.2, 0.5] })).toMatchObject([
             { check: "hole-edge" }
         ]);
-        expect(about({ at, size: [1, 0.5], corner: undefined })).toMatchObject([
+        expect(about({ at, size: [1, 0.5], corner: 0 })).toMatchObject([
             { message: "Rail has unfilleted corners." }
         ]);
+        expect(about({ at, size: [1, 0.5], corner: undefined })).toEqual([]);
     });
 
     it("asks about custom tube", () => {
@@ -9336,9 +9539,10 @@ describe("parts the operations make", () => {
     });
 
     it("notch a plate where a cutout goes past its edge", () => {
-        const mass = (cutouts: object[], corner?: number) =>
+        const mass = (cutouts: object[], corner = 0) =>
             load({ A: plate({ cutouts, corner }) }).parts[0].model.massGrams!;
         const square = (x: number) => ({
+            corner: 0,
             outline: [
                 [x, 0.5],
                 [x + 1, 0.5],
@@ -9388,8 +9592,9 @@ describe("parts the operations make", () => {
     });
 
     it("clear a cutout's corners with dog ears, but for those past its edge", () => {
-        const mass = (cutouts: object[], corner?: number) =>
-            load({ A: plate({ cutouts, corner }) }).parts[0].model.massGrams!;
+        const mass = (cutouts: object[]) =>
+            load({ A: plate({ cutouts, corner: 0 }) }).parts[0].model
+                .massGrams!;
         const ears = (x: number) => {
             const outline = [
                 [x, 0.5],
@@ -9397,7 +9602,10 @@ describe("parts the operations make", () => {
                 [x + 1, 1.5],
                 [x, 1.5]
             ];
-            return mass([{ outline }]) - mass([{ outline, dogEars: 0.25 }]);
+            return (
+                mass([{ outline, corner: 0 }]) -
+                mass([{ outline, dogEars: 0.25 }])
+            );
         };
         expect(ears(1.5)).toBeGreaterThan(0);
         expect(ears(3.5) / ears(1.5)).toBeCloseTo(0.5, 2);
