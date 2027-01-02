@@ -1,5 +1,5 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "Spectre, FRC 2910's 2025 robot",
     "intro": "Spectre does nearly everything with one arm that turns and telescopes, and one intake on the arm's end.",
     "sections": [
@@ -98,6 +98,7 @@
             "title": "The telescoping arm",
             "text": [
                 "Two stages slide out of the outer tube. Chain on both sides moves the first one, and string moves the second as the first goes, so they arrive together. One string pulls the arm out and another pulls the arm in.",
+                "Each string is one piece, from a knot in the inner tube to a tensioner on the side of the arm. Only the part inside the arm moves. Past the last pulley, the string goes up through a slot in the outer tube, sideways through a bearing block, and back along the tube. That part stays still, and is there so the tensioner can be reached.",
                 "To fit the chain and string between the tubes, both moving tubes were machined thinner on the outside. They name those tubes and their bearing blocks among the hardest parts of the robot to make.",
                 "Each chain is in two pieces, joined at a clamp inside and a tensioner on top. So the arm goes together with the chain on it, and the loop is closed from outside. They found this much easier to rig than their 2023 arm.",
                 "Tighten the strings often at first, as their knots pull tight. A slack string can come off a pulley and wear on an edge. Round the edges of every hole a string goes through. They used strips of sandpaper.",
@@ -106,7 +107,7 @@
             "examples": [
                 {
                     "title": "Chain, then string",
-                    "text": "The chain moves the middle tube. Each string is tied to the inner tube and goes around a pulley on the middle one.",
+                    "text": "The chain moves the middle tube. Each string is tied to the inner tube and goes around a pulley on the middle one. The part along the outside doesn't move, and leads to a tensioner.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm.assembly.json",

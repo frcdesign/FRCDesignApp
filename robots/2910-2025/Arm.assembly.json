@@ -68,12 +68,14 @@
         "Inner Stage/Inner Tube.extendString",
         "Middle Stage/Front String Pulley.string",
         "Outer Stage/Outer Tube.extendHole",
+        "Outer Stage/Outer Tube.extendTop",
         "Outer Stage/Outer Tube.extendCorner",
-        "Outer Stage/Left String Tensioner.string"
+        "Outer Stage/Right String Tensioner.string"
       ],
       "radius": [
         0,
         0.42,
+        0,
         0,
         0,
         0
@@ -87,12 +89,14 @@
         "Inner Stage/Inner Tube.retractString",
         "Middle Stage/Rear String Pulley.string",
         "Outer Stage/Outer Tube.retractHole",
+        "Outer Stage/Outer Tube.retractTop",
         "Outer Stage/Outer Tube.retractCorner",
-        "Outer Stage/Right String Tensioner.string"
+        "Outer Stage/Left String Tensioner.string"
       ],
       "radius": [
         0,
         0.42,
+        0,
         0,
         0,
         0
