@@ -477,12 +477,29 @@ trying it with the real piece and a wheel on a board. A roller drawn as a `cylin
   `linkages` entry too.
 - `wires`: each list is parts wired one to the next, for wires that aren't routed yet. The viewer's **Connections** view draws
   these dashed beside the routed `cables`, so go over who's wired to whom there with the person before routing any.
+- `wirePaths`: where wires run together, by name. Draw a few, and each wire finds its own way along them:
+  `{ "front": { "on": "Belly Pan", "at": [[-8, 5], [-8, -3], [6, -3], "Bottom Rail.wires#1", [6, 4]] } }`. `at` is points on the
+  plate or tube it's `on`, and the names of what to go through: a hole, a zip tie made by hand or an energy chain. A hole
+  through both walls of a tube needs naming once. A path of names alone needs no `on`. On a tube, give its `face`, and on a
+  plate, `"under": true` puts the wires below it. `"for": ["battery"]` keeps a path for those wires, which then use no other.
+  Zip ties go in by themselves every few inches, named `front1`, `front2` and so on, as wide as what's in them, and clear of
+  holes, edges and corners. Don't write them, or copy them into `ties`. Plug a motor in somewhere else, and its wire takes
+  another way and the ties follow.
+  A path that ends on another joins it, and so do two that go through the same hole. They go on from one part to the next, and
+  over a joint, where both name what's there on each side. Keep them off devices, screws and other holes, run one past each
+  device within 6 in, and give the thickest wires wide corners: about 2 in for a battery lead. A check says which wire no path
+  reaches, and where one has to loop or hasn't the room to bend. Then move the path, rather than listing that wire's ties.
+  Where the wires run is the person's to choose. Before drawing, show them 2 or 3 ways, such as one trunk down the middle, or
+  a loop around the edge: a trunk is shorter, a loop is easier to reach and leaves the middle free. Say which you'd pick and why.
+  The example robot has them: [`examples/robot/Electronics.assembly.json`](../examples/robot/Electronics.assembly.json).
 - `cables`: each wire that's routed and drawn, by name: `{ "wire": "power", "gauge": 12, "from": "Hub.channel4",
-"to": "Motor.power", "through": ["Pan.ties#2", "Rail.wires.back#1", "Rail.wires#1"] }`. `wire` is `power`, `battery`, `can` or
+"to": "Motor.power" }`. `wire` is `power`, `battery`, `can` or
   `ethernet`, and `gauge` its AWG where it has a choice. `"conductor": "positive"` or `"negative"` makes it one wire of a
-  pair, such as a battery lead. It leaves `from` along its Z and goes into `to` against it, through
-  each of `through` in order: a zip tie, which it runs straight through along X, or a hole, which it runs through along Z.
-  For a hole through both walls of a tube, name both its sides, the one it goes in first. Motors and the library's
+  pair, such as a battery lead. It leaves `from` along its Z and goes into `to` against it. It finds its way along
+  `wirePaths`. To choose each step for one wire instead, list them in order, such as `"through": ["Pan.ties#2",
+  "Rail.wires.back#1", "Rail.wires#1"]`: a zip tie, which it runs straight through along X, or a hole, which it runs through
+  along Z. For a hole through both walls of a tube, name both its sides there, the one it goes in first. `"through": []` sends
+  it straight to its end, for two devices side by side. Motors and the library's
   electronics have connectors for each wire: `power` and `can` on a Kraken, `drivePower`, `driveCan`, `steerPower` and
   `steerCan` on a swerve module, `channel0` to `channel23` and `can` on a PDH, `power`, `can0` to `can4` and `ethernet` on a
   SystemCore, and `power` and `ethernet1` to `ethernet4` on a radio.
@@ -493,7 +510,7 @@ trying it with the real piece and a wheel on a board. A roller drawn as a `cylin
   `"joins": "power"`, or whichever pair it is, and run the wire to that.
   Each part of a wire moves with what it's tied to. Between two things that move apart it hangs in a loop, always as long as
   the farthest they get, so tie it by the joint of an arm, or by the middle of a slide's travel, to keep that loop short. For a
-  long slide, name its energy chain in `through`, such as `"Arm/Energy Chain"`. A check says when a loop has far to stretch,
+  long slide, name its energy chain in the path, or in `through`, such as `"Arm/Energy Chain"`. A check says when a loop has far to stretch,
   or a chain is too full.
   Wires that go through the same tie or hole lie side by side in one bundle, so make a tie's `across` and a hole's
   `diameter` wide enough for all of them: a check says where they aren't. CAN is one bus: chain it from device to device,

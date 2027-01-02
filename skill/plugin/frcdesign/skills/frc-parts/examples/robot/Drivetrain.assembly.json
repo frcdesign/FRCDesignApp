@@ -228,45 +228,25 @@
             "wire": "power",
             "gauge": 12,
             "from": "Electronics/Power Distribution Hub.channel0",
-            "to": "Front Left Module.drivePower",
-            "through": [
-                "Electronics/Belly Pan.harness#1",
-                "Electronics/Belly Pan.harness#2",
-                "Electronics/Belly Pan.pair#8",
-                "Electronics/Belly Pan.edge#1"
-            ]
+            "to": "Front Left Module.drivePower"
         },
         "Front Left Steer Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Electronics/Power Distribution Hub.channel1",
-            "to": "Front Left Module.steerPower",
-            "through": [
-                "Electronics/Belly Pan.harness#1",
-                "Electronics/Belly Pan.harness#2",
-                "Electronics/Belly Pan.pair#8",
-                "Electronics/Belly Pan.edge#3"
-            ]
+            "to": "Front Left Module.steerPower"
         },
         "Front Right Steer Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Electronics/Power Distribution Hub.channel3",
-            "to": "Front Right Module.steerPower",
-            "through": [
-                "Electronics/Belly Pan.pair#1",
-                "Electronics/Belly Pan.edge#4"
-            ]
+            "to": "Front Right Module.steerPower"
         },
         "Front Right Drive Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Electronics/Power Distribution Hub.channel4",
-            "to": "Front Right Module.drivePower",
-            "through": [
-                "Electronics/Belly Pan.pair#1",
-                "Electronics/Belly Pan.edge#2"
-            ]
+            "to": "Front Right Module.drivePower"
         }
     },
     "accept": [
@@ -303,7 +283,7 @@
                 "Electronics/Belly Pan"
             ],
             "why": "This season's field is flat, and these mount the ordinary way, with screws from above",
-            "state": "47050612"
+            "state": "41ecd37a"
         }
     ]
 }

@@ -10192,6 +10192,239 @@ describe("a game piece", () => {
     });
 });
 
+describe("a wire path", () => {
+    const device = (at: number[], out: number[]) => ({
+        shape: "box",
+        size: [1, 1, 1],
+        at: [...at, 0.09],
+        connectors: {
+            w: {
+                at: out.map((each) => each / 2).concat(0.3),
+                zAxis: [...out, 0]
+            }
+        }
+    });
+    const pan = (more: object = {}) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.09,
+        outline: [
+            [0, 0],
+            [20, 0],
+            [20, 12],
+            [0, 12]
+        ],
+        ...more
+    });
+    const power = (from: string, to: string, more: object = {}) => ({
+        wire: "power",
+        gauge: 12,
+        from: `${from}.w`,
+        to: `${to}.w`,
+        ...more
+    });
+    const parts = {
+        Hub: device([1, 2], [1, 0]),
+        Left: device([19, 2], [-1, 0]),
+        Right: device([10, 11], [0, -1]),
+        Pan: pan()
+    };
+    const wirePaths = {
+        trunk: {
+            on: "Pan",
+            at: [
+                [3, 2],
+                [17, 2]
+            ]
+        },
+        branch: {
+            on: "Pan",
+            at: [
+                [8, 2],
+                [10, 4],
+                [10, 9]
+            ]
+        }
+    };
+    const cables = {
+        One: power("Hub", "Left"),
+        Two: power("Hub", "Right")
+    };
+    const throughOf = (assembly: Assembly, wire: string) =>
+        assembly.file.cables![wire].through;
+    const tiesOn = (assembly: Assembly) => {
+        const { Pan } = assembly.file.parts;
+        return "shape" in Pan && Pan.shape === "plate" ? Pan.ties! : {};
+    };
+    const problems = (assembly: Assembly) =>
+        allOf(assembly)
+            .filter(({ check }) => ["wire-route", "overlap"].includes(check))
+            .map(({ message }) => message);
+
+    it("ties its wires down along it, and takes each to where it's plugged in", () => {
+        const assembly = load(parts, { cables, wirePaths });
+        expect(problems(assembly)).toEqual([]);
+        expect(throughOf(assembly, "One")).toEqual(
+            expect.arrayContaining(["Pan.trunk1", "Pan.trunk4"])
+        );
+        const branched = throughOf(assembly, "Two")!;
+        expect(branched[0]).toBe("Pan.trunk1");
+        expect(branched.at(-1)).toMatch(/^Pan\.branch/);
+        const along = Object.entries(tiesOn(assembly))
+            .filter(([name]) => name.startsWith("trunk"))
+            .map(([, { at }]) => at[0][0]);
+        along.slice(1).forEach((x, i) => {
+            expect(x - along[i]).toBeGreaterThan(1);
+            expect(x - along[i]).toBeLessThan(5);
+        });
+        // One wire's ties are narrower than two's
+        const { trunk1, trunk4 } = tiesOn(assembly);
+        expect(trunk1.across).toBeGreaterThan(trunk4.across);
+
+        const swapped = load(parts, {
+            cables: { One: power("Hub", "Right"), Two: power("Hub", "Left") },
+            wirePaths
+        });
+        expect(throughOf(swapped, "One")).toEqual(branched);
+    });
+
+    it("doesn't ask again about what it ties down when its ties move", () => {
+        // Too close, so that there's something to accept
+        const near = {
+            ...parts,
+            Far: { ...device([19.5, 11.8], [-1, 0]), at: [19.5, 11.8, 0.05] }
+        };
+        const overlap = (wires: object) =>
+            allOf(load(near, { cables: wires, wirePaths })).find(
+                ({ check, parts }) =>
+                    check === "overlap" && parts.includes("Pan")
+            )!;
+        const { state } = overlap(cables);
+        expect(state).toBeDefined();
+        expect(overlap({ One: power("Hub", "Right") }).state).toBe(state);
+    });
+
+    it("only has the ties its wires need, where there's room for their holes", () => {
+        const assembly = load(
+            {
+                ...parts,
+                Pan: pan({
+                    holes: { screw: { at: [3.15, 2.2], diameter: 0.25 } }
+                })
+            },
+            { cables: { One: cables.One }, wirePaths }
+        );
+        const ties = tiesOn(assembly);
+        expect(
+            Object.keys(ties).some((name) => name.startsWith("branch"))
+        ).toBe(false);
+        expect(ties.trunk1.at[0][0]).toBeGreaterThan(3.3);
+    });
+
+    it("can be kept for some wires, which then go nowhere else", () => {
+        const assembly = load(parts, {
+            cables: { One: cables.One },
+            wirePaths: {
+                ...wirePaths,
+                trunk: { ...wirePaths.trunk, for: ["battery"] }
+            }
+        });
+        expect(problems(assembly)).toEqual(["One has no path near Hub."]);
+    });
+
+    it("says which end of a wire it doesn't come near", () => {
+        const assembly = load(
+            { ...parts, Left: device([19, 11], [-1, 0]) },
+            { cables, wirePaths: { trunk: wirePaths.trunk } }
+        );
+        expect(problems(assembly)).toEqual([
+            "One has no path near Left.",
+            "Two has no path near Right."
+        ]);
+    });
+
+    it("leaves wires alone that say where they go", () => {
+        const assembly = load(parts, {
+            cables: {
+                One: power("Hub", "Left", { through: [] }),
+                Two: cables.Two
+            },
+            wirePaths
+        });
+        expect(throughOf(assembly, "One")).toEqual([]);
+    });
+
+    it("goes on over a joint, through what's named on each side", () => {
+        const tie = {
+            at: [0, 0, 1],
+            zAxis: [0, 0, 1],
+            tie: { across: 1, thickness: 1 }
+        };
+        const assembly = load(
+            {
+                ...parts,
+                Carriage: {
+                    ...device([19, 8], [-1, 0]),
+                    moves: { type: "slide", axis: "z", range: [0, 6] },
+                    connectors: {
+                        w: { at: [0.5, 0, 0.5], zAxis: [1, 0, 0] },
+                        tie
+                    }
+                },
+                Post: {
+                    shape: "box",
+                    size: [1, 1, 1],
+                    at: [19, 5, 0.09],
+                    connectors: { tie }
+                }
+            },
+            {
+                poses: { Up: { Carriage: 6 } },
+                cables: { One: power("Hub", "Carriage") },
+                wirePaths: {
+                    trunk: wirePaths.trunk,
+                    lift: {
+                        on: "Pan",
+                        at: [[15, 2], [18, 3], "Post.tie", "Carriage.tie"]
+                    }
+                }
+            }
+        );
+        const through = throughOf(assembly, "One")!;
+        expect(through.slice(-2)).toEqual(["Post.tie", "Carriage.tie"]);
+        expect(assembly.parts.some(isLoop)).toBe(true);
+    });
+
+    it("has to be on something that can be drilled, if it has points", () => {
+        const at = wirePaths.trunk.at;
+        expect(() =>
+            load(parts, { cables, wirePaths: { trunk: { at } } })
+        ).toThrow("a wire path with points needs the plate or tube they're on");
+        expect(() =>
+            load(parts, { cables, wirePaths: { trunk: { on: "Hub", at } } })
+        ).toThrow("trunk is on Hub, which isn't a plate or a tube");
+        expect(() =>
+            load(
+                {
+                    ...parts,
+                    Pan: pan({
+                        ties: {
+                            trunk1: {
+                                at: [[5, 5, 0]],
+                                across: 0.5,
+                                diameter: 0.19
+                            }
+                        }
+                    })
+                },
+                { cables, wirePaths }
+            )
+        ).toThrow(
+            "trunk ties wires down at Pan.trunk1, which a zip tie already has"
+        );
+    });
+});
+
 describe("a routed wire", () => {
     const end = (x: number, out: number) => ({
         shape: "box",

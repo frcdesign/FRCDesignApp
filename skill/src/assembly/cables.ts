@@ -32,6 +32,7 @@ import {
     type Place,
     type Position
 } from "./motion.ts";
+import type { Cable } from "./file.ts";
 import { eachFile } from "./names.ts";
 import type { Operations, Wire, WireRoute } from "./operations.ts";
 import { type Finding, labelOf } from "./report.ts";
@@ -125,7 +126,13 @@ export interface CablePlace {
     /** The holes it's drawn through that it's too wide for, by what they're in. */
     tight: { place: string; width: number; diameter: number }[];
     /** The zip ties it's first in that hold more than fit between their holes, in millimeters. */
-    crowded: { place: string; width: number; across: number }[];
+    crowded: {
+        place: string;
+        /** As the wire names it. */
+        tie: string;
+        width: number;
+        across: number;
+    }[];
     /** Its half of its joint's connector, in the robot's axes. */
     housing?: {
         id: string;
@@ -220,6 +227,26 @@ const JOINTS: Record<
     }
 };
 
+/** From where a joint's halves meet to where a wire goes into its own, for the way the wire that placed it goes there. */
+export function contactOf(
+    placer: Cable,
+    { conductor, beside }: Cable,
+    way: Vec3,
+    up: Vec3
+): Vec3 {
+    const { half, spacing } = JOINTS[placer.joint!];
+    const side = ((signOf(conductor) - signOf(placer.conductor)) * spacing) / 2;
+    return add(
+        scale(way, beside ? -half : half),
+        scale(unit(cross(up, way)), side)
+    );
+}
+
+/** Where a conductor's contact sits across its connector. */
+function signOf(conductor: Cable["conductor"]): number {
+    return conductor === "positive" ? 1 : conductor === "negative" ? -1 : 0;
+}
+
 export function isCable(part: Part): part is CablePart {
     return "cable" in part;
 }
@@ -228,19 +255,12 @@ export function isLoop(part: Part): part is LoopPart {
     return "loop" in part;
 }
 
-/** Every routed wire, as a part for each thing it's on, with its route's problems. What's in an energy chain is drawn in its links. */
-export function cableParts(
-    assembly: Pick<Assembly, "file" | "assemblies">,
+/** What the references in a wire are, in an assembly as it starts. */
+export function wirePlaces(
+    files: ReturnType<typeof eachFile>,
     heldAt: (from: string, folder: string, reference: string) => Held[],
-    /** Everywhere it goes that a loop has to reach, first where it starts. */
-    positions: readonly Position[],
-    carriers: readonly Carrier[],
-    operations: Operations,
-    modelOf: (key: string, make: () => Model) => Model,
-    isDrawn: boolean
-): { part: CablePart | LoopPart; place: Place }[] {
-    const [start] = positions;
-    const files = eachFile(assembly);
+    start: Position
+) {
     /** What a reference names: its part as its file has it, and the connector's name. */
     const named = (reference: string) => {
         const [path, connector = ""] = reference.split(".");
@@ -290,61 +310,88 @@ export function cableParts(
             }
         );
     };
+    /** The one place a wire's reference is. */
+    const oneAt = (id: string, folder: string, reference: string): Held => {
+        const held = heldAt(id, folder, reference);
+        if (held.length === 1) return held[0];
+        throw new PartsError(
+            `${id} goes to ${reference}, which is ${held.length} places. Name one, like ${reference}#1`
+        );
+    };
+    /** Where a wire's end is, and where its conductors come from where they're two terminals. */
+    const endAt = (
+        id: string,
+        folder: string,
+        conductor: Cable["conductor"],
+        reference: string
+    ): End => {
+        const one = (each: string) => oneAt(id, folder, each);
+        const { entry, word } = named(folder + reference);
+        const joins = entry?.connectors?.[word]?.joins;
+        const [path] = reference.split(".");
+        const pair = halvesOf(joins ? `${path}.${joins}` : reference, one);
+        if (!pair) {
+            const held = one(reference);
+            return { held: [held], at: framesOf(held, start)[0] };
+        }
+        const [first, second] = pair.map((held) => framesOf(held, start)[0]);
+        if (conductor) {
+            return {
+                held: pair,
+                at: conductor === "positive" ? first : second
+            };
+        }
+        const apart = sub(first.origin, second.origin);
+        if (joins) {
+            const { origin, z } = framesOf(one(reference), start)[0];
+            return {
+                held: pair,
+                at: frame(origin, z, apart),
+                fan: [first, second]
+            };
+        }
+        const out = unit(add(first.z, second.z));
+        const middle = add(second.origin, scale(apart, 0.5));
+        const reach = Math.max(norm(apart) * FAN, LEAST_FAN);
+        return {
+            held: pair,
+            at: frame(add(middle, scale(out, reach)), out, apart),
+            fan: [first, second]
+        };
+    };
+    const frameOf = (held: Held) => framesOf(held, start)[0];
+    return { openingOf, acrossOf, ribOf, oneAt, endAt, frameOf };
+}
+
+/** Every routed wire, as a part for each thing it's on, with its route's problems. What's in an energy chain is drawn in its links. */
+export function cableParts(
+    assembly: Pick<Assembly, "file" | "assemblies">,
+    heldAt: (from: string, folder: string, reference: string) => Held[],
+    /** Everywhere it goes that a loop has to reach, first where it starts. */
+    positions: readonly Position[],
+    carriers: readonly Carrier[],
+    operations: Operations,
+    modelOf: (key: string, make: () => Model) => Model,
+    isDrawn: boolean
+): { part: CablePart | LoopPart; place: Place }[] {
+    const [start] = positions;
+    const files = eachFile(assembly);
+    const { openingOf, acrossOf, ribOf, oneAt, endAt } = wirePlaces(
+        files,
+        heldAt,
+        start
+    );
     const laid = files.flatMap(({ file, folder }) =>
         Object.entries(file.cables ?? {}).map(([name, cable]) => {
             const id = folder + name;
-            const one = (reference: string): Held => {
-                const held = heldAt(id, folder, reference);
-                if (held.length === 1) return held[0];
-                throw new PartsError(
-                    `${id} goes to ${reference}, which is ${held.length} places. Name one, like ${reference}#1`
-                );
-            };
-            /** Where a wire's end is, and where its conductors come from where they're two terminals. */
-            const endAt = (reference: string): End => {
-                const { entry, word } = named(folder + reference);
-                const joins = entry?.connectors?.[word]?.joins;
-                const [path] = reference.split(".");
-                const pair = halvesOf(
-                    joins ? `${path}.${joins}` : reference,
-                    one
-                );
-                if (!pair) {
-                    const held = one(reference);
-                    return { held: [held], at: framesOf(held, start)[0] };
-                }
-                const [first, second] = pair.map(
-                    (held) => framesOf(held, start)[0]
-                );
-                if (cable.conductor) {
-                    return {
-                        held: pair,
-                        at: cable.conductor === "positive" ? first : second
-                    };
-                }
-                const apart = sub(first.origin, second.origin);
-                if (joins) {
-                    const { origin, z } = framesOf(one(reference), start)[0];
-                    return {
-                        held: pair,
-                        at: frame(origin, z, apart),
-                        fan: [first, second]
-                    };
-                }
-                const out = unit(add(first.z, second.z));
-                const middle = add(second.origin, scale(apart, 0.5));
-                const reach = Math.max(norm(apart) * FAN, LEAST_FAN);
-                return {
-                    held: pair,
-                    at: frame(add(middle, scale(out, reach)), out, apart),
-                    fan: [first, second]
-                };
-            };
+            const one = (reference: string) => oneAt(id, folder, reference);
             const plugsInto =
                 cable.to?.endsWith(".joint") &&
                 folder + cable.to.slice(0, -".joint".length);
-            const fromEnd = endAt(cable.from);
-            const toEnd = cable.to && !plugsInto ? endAt(cable.to) : undefined;
+            const end = (reference: string) =>
+                endAt(id, folder, cable.conductor, reference);
+            const fromEnd = end(cable.from);
+            const toEnd = cable.to && !plugsInto ? end(cable.to) : undefined;
             const from = fromEnd.at;
             const mounts: Mount[] = [];
             for (const reference of cable.through ?? []) {
@@ -439,9 +486,6 @@ export function cableParts(
         const up = isHole ? ([0, 0, 1] as Vec3) : last.z;
         return frame(add(at, scale(way, slack)), way, cross(up, way));
     };
-    // Where a conductor's contact sits across its connector
-    const sign = (conductor?: string) =>
-        conductor === "positive" ? 1 : conductor === "negative" ? -1 : 0;
     const joints = new Map(
         laid
             .filter(({ cable }) => !cable.to)
@@ -484,7 +528,7 @@ export function cableParts(
             // Its contact, beside the wire that placed the joint
             const placer = laid.find((other) => other.id === root)!;
             const side =
-                ((sign(cable.conductor) - sign(placer.cable.conductor)) *
+                ((signOf(cable.conductor) - signOf(placer.cable.conductor)) *
                     spacing) /
                 2;
             const near = isNear ? -1 : 1;
@@ -553,9 +597,7 @@ export function cableParts(
     );
     const offsets = resolved.map(({ ties }) => ties.map(() => 0));
     const bands = resolved.map(() => [] as Band[]);
-    const crowded = resolved.map(
-        () => [] as { place: string; width: number; across: number }[]
-    );
+    const crowded = resolved.map(() => [] as CablePlace["crowded"]);
     const tight = resolved.map(
         () => [] as { place: string; width: number; diameter: number }[]
     );
@@ -617,7 +659,12 @@ export function cableParts(
         });
         const across = acrossOf(first.through[i]);
         if (across !== undefined && width > across + 0.01) {
-            crowded[owner].push({ place, width, across });
+            crowded[owner].push({
+                place,
+                tie: first.through[i],
+                width,
+                across
+            });
         }
     }
 
@@ -650,7 +697,7 @@ export function cableParts(
                 add(joint.origin, shifts.get(id) ?? [0, 0, 0]),
                 add(
                     rest,
-                    scale(joint.x, (-sign(cable.conductor) * spacing) / 2)
+                    scale(joint.x, (-signOf(cable.conductor) * spacing) / 2)
                 )
             );
             return part
@@ -689,7 +736,12 @@ export function cableParts(
         });
         const across = acrossOf(first.through[i]);
         if (across !== undefined && node.width > across + 0.01) {
-            crowded[owner].push({ place, width: node.width, across });
+            crowded[owner].push({
+                place,
+                tie: first.through[i],
+                width: node.width,
+                across
+            });
         }
     }
 
@@ -1706,7 +1758,7 @@ function canonical(side: Vec3): Vec3 {
 }
 
 /** How wide a wire is, lying flat. */
-function widthOf(wire: Wire): number {
+export function widthOf(wire: Wire): number {
     return wire.conductor + (wire.colors.length === 2 ? wire.spacing : 0);
 }
 
@@ -2099,9 +2151,27 @@ function drawnOf(tubes: Tube[]): { mesh: PartMesh; page: PageMesh } {
 
 /** Each wire that doesn't fit where it's routed, or doesn't follow what it's on as that moves. */
 export function checkCables(
-    { parts, file }: Pick<Assembly, "parts" | "file">,
+    { parts, file, wirePaths }: Pick<Assembly, "parts" | "file" | "wirePaths">,
     findings: Finding[]
 ): void {
+    for (const { id, end } of wirePaths?.unreached ?? []) {
+        const { cable } = parts
+            .filter(isCable)
+            .find((each) => each.cable.id === id)!;
+        const far = end && labelOf(cable[end]);
+        findings.push({
+            check: "wire-route",
+            severity: "error",
+            parts: [id],
+            message: far
+                ? `${labelOf(id)} has no path near ${far}.`
+                : `${labelOf(id)} has no path all the way from ${labelOf(cable.from)} to ${labelOf(cable.to)}.`,
+            fix: far
+                ? `End a path within 6 in of it, on what it moves with.`
+                : "Join the paths near its two ends.",
+            inFile: "Change wirePaths, or name what it goes through in its through"
+        });
+    }
     for (const { cable, stretch } of parts.filter(isCable)) {
         if (stretch) continue;
         const own = labelOf(cable.id);

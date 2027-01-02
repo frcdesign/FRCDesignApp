@@ -191,7 +191,7 @@
                 "Drivetrain/Back Left Module"
             ],
             "why": "The braces are bolted together before the swerve modules and the funnel go on",
-            "state": "a329a616"
+            "state": "6ec8ce9b"
         },
         {
             "check": "tool-access",
@@ -200,7 +200,16 @@
                 "Drivetrain/Back Right Module"
             ],
             "why": "The braces are bolted together before the swerve modules and the funnel go on",
-            "state": "d46ca511"
+            "state": "1932b41b"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Funnel/Leg Foot Nuts#1",
+                "Elevator/Braces/Left Brace Left Foot Gusset"
+            ],
+            "why": "The legs are bolted into their feet as the funnel is built, before it goes on the robot",
+            "state": "d9de9af6"
         }
     ]
 }

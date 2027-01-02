@@ -125,10 +125,22 @@
         "Floor To L4": {
             "piece": "Arm/Claw/Coral",
             "steps": [
-                { "pose": "Deployed", "at": "Intake.floor" },
-                { "pose": "Deployed", "at": "Intake.under" },
-                { "pose": "Deployed", "at": "Intake.between" },
-                { "pose": "Deployed", "at": "Intake/Roller Frame/Coral" },
+                {
+                    "pose": "Deployed",
+                    "at": "Intake.floor"
+                },
+                {
+                    "pose": "Deployed",
+                    "at": "Intake.under"
+                },
+                {
+                    "pose": "Deployed",
+                    "at": "Intake.between"
+                },
+                {
+                    "pose": "Deployed",
+                    "at": "Intake/Roller Frame/Coral"
+                },
                 {
                     "pose": "Arm Ready",
                     "at": "Intake/Roller Frame/Coral"
@@ -137,12 +149,24 @@
                     "pose": "Intake Back",
                     "at": "Intake/Roller Frame/Coral"
                 },
-                { "pose": "Handoff", "at": "Intake/Roller Frame/Coral" },
+                {
+                    "pose": "Handoff",
+                    "at": "Intake/Roller Frame/Coral"
+                },
                 "Handoff",
                 "Score L4",
-                { "pose": "Score L4", "at": "Reef/Left L4 Pipe.tipping" },
-                { "pose": "Score L4", "at": "Reef/Left L4 Pipe.dropping" },
-                { "pose": "Score L4", "at": "Reef/Left L4 Pipe.scored" }
+                {
+                    "pose": "Score L4",
+                    "at": "Reef/Left L4 Pipe.tipping"
+                },
+                {
+                    "pose": "Score L4",
+                    "at": "Reef/Left L4 Pipe.dropping"
+                },
+                {
+                    "pose": "Score L4",
+                    "at": "Reef/Left L4 Pipe.scored"
+                }
             ]
         }
     },
@@ -181,64 +205,31 @@
             "wire": "power",
             "gauge": 12,
             "from": "Drivetrain/Electronics/Power Distribution Hub.channel19",
-            "to": "Drivetrain/Back Left Module.drivePower",
-            "through": [
-                "Elevator/Stages/Base Stage/Bottom Rail.wires#1",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires.back#1",
-                "Drivetrain/Electronics/Belly Pan.back#1",
-                "Drivetrain/Electronics/Belly Pan.back#2",
-                "Drivetrain/Electronics/Belly Pan.pair#4",
-                "Drivetrain/Electronics/Belly Pan.pair#6",
-                "Drivetrain/Electronics/Belly Pan.edge#5"
-            ]
+            "to": "Drivetrain/Back Left Module.drivePower"
         },
         "Back Left Steer Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Drivetrain/Electronics/Power Distribution Hub.channel18",
-            "to": "Drivetrain/Back Left Module.steerPower",
-            "through": [
-                "Elevator/Stages/Base Stage/Bottom Rail.wires#1",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires.back#1",
-                "Drivetrain/Electronics/Belly Pan.back#1",
-                "Drivetrain/Electronics/Belly Pan.back#2",
-                "Drivetrain/Electronics/Belly Pan.pair#4",
-                "Drivetrain/Electronics/Belly Pan.pair#6",
-                "Drivetrain/Electronics/Belly Pan.edge#7"
-            ]
+            "to": "Drivetrain/Back Left Module.steerPower"
         },
         "Back Right Drive Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Drivetrain/Electronics/Power Distribution Hub.channel17",
-            "to": "Drivetrain/Back Right Module.drivePower",
-            "through": [
-                "Elevator/Stages/Base Stage/Bottom Rail.wires#2",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires.back#2",
-                "Drivetrain/Electronics/Belly Pan.pair#5",
-                "Drivetrain/Electronics/Belly Pan.pair#7",
-                "Drivetrain/Electronics/Belly Pan.edge#6"
-            ]
+            "to": "Drivetrain/Back Right Module.drivePower"
         },
         "Back Right Steer Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Drivetrain/Electronics/Power Distribution Hub.channel16",
-            "to": "Drivetrain/Back Right Module.steerPower",
-            "through": [
-                "Elevator/Stages/Base Stage/Bottom Rail.wires#2",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires.back#2",
-                "Drivetrain/Electronics/Belly Pan.pair#5",
-                "Drivetrain/Electronics/Belly Pan.pair#7",
-                "Drivetrain/Electronics/Belly Pan.edge#8"
-            ]
+            "to": "Drivetrain/Back Right Module.steerPower"
         },
         "Elevator Left Motor Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Drivetrain/Electronics/Power Distribution Hub.channel13",
             "to": "Elevator/Stages/Base Stage/Left Motor Power.joint",
-            "through": ["Drivetrain/Electronics/Belly Pan.edge#9"],
             "joint": "powerpole"
         },
         "Elevator Right Motor Power": {
@@ -246,50 +237,25 @@
             "gauge": 12,
             "from": "Drivetrain/Electronics/Power Distribution Hub.channel6",
             "to": "Elevator/Stages/Base Stage/Right Motor Power.joint",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.harness#1",
-                "Drivetrain/Electronics/Belly Pan.harness#2",
-                "Drivetrain/Electronics/Belly Pan.pair#2",
-                "Drivetrain/Electronics/Belly Pan.single#9",
-                "Drivetrain/Electronics/Belly Pan.single#7",
-                "Drivetrain/Electronics/Belly Pan.single#8"
-            ],
             "joint": "powerpole"
         },
         "Intake Pivot Power": {
             "wire": "power",
             "gauge": 12,
             "from": "Drivetrain/Electronics/Power Distribution Hub.channel2",
-            "to": "Intake/Pivot Gearbox/Pivot Motor.power",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.harness#1",
-                "Drivetrain/Electronics/Belly Pan.harness#2"
-            ]
+            "to": "Intake/Pivot Gearbox/Pivot Motor.power"
         },
         "Breaker Hub Lead": {
             "wire": "battery",
             "gauge": 4,
             "conductor": "positive",
             "from": "Drivetrain/Electronics/Breaker Hub Lug.wire",
-            "to": "Drivetrain/Electronics/Power Distribution Hub.batteryPositive",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.pair#11",
-                "Elevator/Stages/Base Stage/Bottom Rail.leads.back#1",
-                "Elevator/Stages/Base Stage/Bottom Rail.leads#1",
-                "Drivetrain/Electronics/Belly Pan.pair#10"
-            ]
+            "to": "Drivetrain/Electronics/Power Distribution Hub.batteryPositive"
         },
         "Drivetrain CAN 1": {
             "wire": "can",
             "from": "Drivetrain/Electronics/SystemCore.can0",
-            "to": "Drivetrain/Front Left Module.steerCan",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.pair#3",
-                "Drivetrain/Electronics/Belly Pan.pair#2",
-                "Drivetrain/Electronics/Belly Pan.harness#2",
-                "Drivetrain/Electronics/Belly Pan.pair#8",
-                "Drivetrain/Electronics/Belly Pan.edge#3"
-            ]
+            "to": "Drivetrain/Front Left Module.steerCan"
         },
         "Drivetrain CAN 2": {
             "wire": "can",
@@ -299,14 +265,7 @@
         "Drivetrain CAN 3": {
             "wire": "can",
             "from": "Drivetrain/Front Left Module.driveCan",
-            "to": "Drivetrain/Front Right Module.driveCan",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.edge#1",
-                "Drivetrain/Electronics/Belly Pan.harness#2",
-                "Drivetrain/Electronics/Belly Pan.harness#1",
-                "Drivetrain/Electronics/Belly Pan.pair#1",
-                "Drivetrain/Electronics/Belly Pan.edge#2"
-            ]
+            "to": "Drivetrain/Front Right Module.driveCan"
         },
         "Drivetrain CAN 4": {
             "wire": "can",
@@ -316,20 +275,7 @@
         "Drivetrain CAN 5": {
             "wire": "can",
             "from": "Drivetrain/Front Right Module.steerCan",
-            "to": "Drivetrain/Back Right Module.steerCan",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.edge#4",
-                "Drivetrain/Electronics/Belly Pan.pair#1",
-                "Drivetrain/Electronics/Belly Pan.single#5",
-                "Drivetrain/Electronics/Belly Pan.single#4",
-                "Drivetrain/Electronics/Belly Pan.single#6",
-                "Drivetrain/Electronics/Belly Pan.edge#9",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires#2",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires.back#2",
-                "Drivetrain/Electronics/Belly Pan.pair#5",
-                "Drivetrain/Electronics/Belly Pan.pair#7",
-                "Drivetrain/Electronics/Belly Pan.edge#8"
-            ]
+            "to": "Drivetrain/Back Right Module.steerCan"
         },
         "Drivetrain CAN 6": {
             "wire": "can",
@@ -339,17 +285,7 @@
         "Drivetrain CAN 7": {
             "wire": "can",
             "from": "Drivetrain/Back Right Module.driveCan",
-            "to": "Drivetrain/Back Left Module.driveCan",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.edge#6",
-                "Drivetrain/Electronics/Belly Pan.pair#7",
-                "Drivetrain/Electronics/Belly Pan.pair#5",
-                "Drivetrain/Electronics/Belly Pan.back#1",
-                "Drivetrain/Electronics/Belly Pan.back#2",
-                "Drivetrain/Electronics/Belly Pan.pair#4",
-                "Drivetrain/Electronics/Belly Pan.pair#6",
-                "Drivetrain/Electronics/Belly Pan.edge#5"
-            ]
+            "to": "Drivetrain/Back Left Module.driveCan"
         },
         "Drivetrain CAN 8": {
             "wire": "can",
@@ -359,47 +295,23 @@
         "Drivetrain CAN 9": {
             "wire": "can",
             "from": "Drivetrain/Back Left Module.steerCan",
-            "to": "Drivetrain/Electronics/Pigeon.wires",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.edge#7",
-                "Drivetrain/Electronics/Belly Pan.pair#6",
-                "Drivetrain/Electronics/Belly Pan.pair#4",
-                "Drivetrain/Electronics/Belly Pan.back#2",
-                "Drivetrain/Electronics/Belly Pan.back#1",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires.back#1",
-                "Elevator/Stages/Base Stage/Bottom Rail.wires#1",
-                "Drivetrain/Electronics/Belly Pan.single#3"
-            ]
+            "to": "Drivetrain/Electronics/Pigeon.wires"
         },
         "Drivetrain CAN 10": {
             "wire": "can",
             "from": "Drivetrain/Electronics/Pigeon.wires",
-            "to": "Drivetrain/Electronics/Power Distribution Hub.can",
-            "through": ["Drivetrain/Electronics/Belly Pan.single#1"]
+            "to": "Drivetrain/Electronics/Power Distribution Hub.can"
         },
         "Elevator CAN 1": {
             "wire": "can",
             "from": "Drivetrain/Electronics/SystemCore.can1",
             "to": "Elevator/Stages/Base Stage/Left Motor CAN.joint",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.pair#3",
-                "Drivetrain/Electronics/Belly Pan.pair#2",
-                "Drivetrain/Electronics/Belly Pan.harness#2",
-                "Drivetrain/Electronics/Belly Pan.harness#1",
-                "Drivetrain/Electronics/Belly Pan.single#5",
-                "Drivetrain/Electronics/Belly Pan.single#4"
-            ],
             "joint": "molex-sl"
         },
         "Intake CAN 1": {
             "wire": "can",
             "from": "Drivetrain/Electronics/SystemCore.can2",
-            "to": "Intake/Pivot Gearbox/Pivot Motor.can",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.pair#3",
-                "Drivetrain/Electronics/Belly Pan.pair#2",
-                "Drivetrain/Electronics/Belly Pan.harness#2"
-            ]
+            "to": "Intake/Pivot Gearbox/Pivot Motor.can"
         },
         "Hub Negative Lead": {
             "wire": "battery",
@@ -408,16 +320,7 @@
             "joint": "sb120",
             "beside": true,
             "from": "Drivetrain/Electronics/Power Distribution Hub.batteryNegative",
-            "to": "Drivetrain/Electronics/Breaker Battery Lead.joint",
-            "through": [
-                "Drivetrain/Electronics/Belly Pan.pair#10",
-                "Elevator/Stages/Base Stage/Bottom Rail.leads#1",
-                "Elevator/Stages/Base Stage/Bottom Rail.leads.back#1",
-                "Drivetrain/Electronics/Belly Pan.pair#11",
-                "Drivetrain/Electronics/Belly Pan.lead#2",
-                "Drivetrain/Electronics/Belly Pan.lead#1",
-                "Drivetrain/Electronics/Connector Shelf.negative"
-            ]
+            "to": "Drivetrain/Electronics/Breaker Battery Lead.joint"
         }
     },
     "accept": [
@@ -439,5 +342,46 @@
             "why": "It goes on before the gearbox",
             "state": "4717e0cb"
         }
-    ]
+    ],
+    "wirePaths": {
+        "hubRear": {
+            "on": "Drivetrain/Electronics/Belly Pan",
+            "at": [
+                [11.3, -2.4],
+                [10.6, -1.0],
+                [4.6, -1.0],
+                "Elevator/Stages/Base Stage/Bottom Rail.wires#2",
+                [3.9, 3.0],
+                [5.4, 4.2],
+                [6.9, 5.45],
+                [8.2, 5.45]
+            ]
+        },
+        "rearLeft": {
+            "on": "Drivetrain/Electronics/Belly Pan",
+            "at": [
+                "Elevator/Stages/Base Stage/Bottom Rail.wires#1",
+                [2.2, 3.1],
+                [1.0, 3.25],
+                [-4.4, 3.25],
+                [-6.9, 5.45],
+                [-8.2, 5.45]
+            ]
+        },
+        "battery": {
+            "on": "Drivetrain/Electronics/Belly Pan",
+            "at": [
+                "Drivetrain/Electronics/Connector Shelf.negative",
+                "Drivetrain/Electronics/Belly Pan.lead#1",
+                "Drivetrain/Electronics/Belly Pan.lead#2",
+                [4.6, 5.5],
+                [2.8, 4.35],
+                [-0.4, 4.3],
+                [-1.5, 3.4],
+                "Elevator/Stages/Base Stage/Bottom Rail.leads#1",
+                [-1.5, -2.6]
+            ],
+            "for": ["battery"]
+        }
+    }
 }

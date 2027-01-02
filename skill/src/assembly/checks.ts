@@ -720,7 +720,7 @@ function settleCables(
                 severity: "error",
                 parts: [one.part.id, world.part.id],
                 message: `${labelOf(one.part.id)} runs through ${labelOf(world.part.id)}.`,
-                fix: "Move its ties so that it goes around, or through a hole.",
+                fix: "Move its path or its ties so that it goes around, or through a hole.",
                 atMm: inside
             });
         }

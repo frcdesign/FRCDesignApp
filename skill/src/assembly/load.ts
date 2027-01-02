@@ -48,6 +48,14 @@ import {
 } from "./frames.ts";
 import { type Geometry, geometryOf } from "./geometry.ts";
 import { cableParts, isLoop } from "./cables.ts";
+import {
+    hasWirePaths,
+    widenTies,
+    type Wired,
+    type WirePaths,
+    wirePathsOf,
+    withWirePaths
+} from "./wire-paths.ts";
 import { energyChainParts, isPiece } from "./energy-chains.ts";
 import {
     framesOf,
@@ -206,6 +214,8 @@ export interface Part {
     id: string;
     entry: Entry;
     model: Model;
+    /** Its model's key without the zip ties that wire paths put in it. */
+    keyAsWritten?: string;
 }
 
 export interface Assembly {
@@ -246,6 +256,8 @@ export interface Assembly {
     positionIn: (pose: string) => Position;
     /** Each place a part's connector is, as `Part.connector`. */
     connectorAt: (reference: string) => Held[];
+    /** How its wires' paths came out, where it has any. */
+    wirePaths?: WirePaths;
     /** With the game pieces it holds, where they're left out of this. */
     whole?: Assembly;
     /** Where each of `assemblies` is in a pose. */
@@ -347,13 +359,35 @@ export class Loader {
     }
 
     load(path: string): Assembly {
+        const bare = this.assemble(path);
+        if (!hasWirePaths(bare)) return bare;
+        const { wired, ...wirePaths } = wirePathsOf(
+            bare,
+            bare.heldBy,
+            this.operations
+        );
+        const drawn = this.assemble(path, wired);
+        const isWider = widenTies(wired, drawn);
+        const made = isWider ? this.assemble(path, wired) : drawn;
+        const written = new Map(bare.parts.map((part) => [part.id, part]));
+        for (const part of made.parts) {
+            part.keyAsWritten = written.get(part.id)?.model.key;
+        }
+        return { ...made, wirePaths };
+    }
+
+    /** With `wired`, what its wire paths add is in it. Without, if it has any, its wires are left out. */
+    private assemble(
+        path: string,
+        wired?: ReadonlyMap<string, Wired>
+    ): Assembly & { heldBy: Parameters<typeof wirePathsOf>[1] } {
         const start = resolve(path);
         const entries = new Map<string, Entry>();
         const settings = readSettings(dirname(start));
         const paths = settings.path
             ? [settings.path, ...settings.scripts.map(({ file }) => file)]
             : [];
-        const file = this.read(start, "", entries, paths, []);
+        const file = this.read(start, "", entries, paths, [], wired);
         const poses = [
             "start",
             ...Object.keys(file.poses ?? {}).filter((name) => name !== "start")
@@ -435,33 +469,39 @@ export class Loader {
                 `${apart.id}'s connectors are ${length(apart.gap, file.units)} apart at the start`
             );
         }
-        const cables = cableParts(
-            { file, assemblies },
-            heldBy,
-            [
-                mechanism.start,
-                ...poses
-                    .filter((pose) => pose !== "start")
-                    .map((pose) => mechanism.moveTo(movedIn(file, pose)))
-                    .concat(
-                        movers.flatMap(({ id, range }) =>
-                            (range ?? []).map((end) =>
-                                mechanism.moveTo({ [id]: end })
-                            )
-                        )
-                    )
-                    .flatMap(({ position, isThere }) =>
-                        isThere ? [position] : []
-                    )
-            ],
-            [...new Set(links.map((link) => link.chain))].map((chain) => ({
-                ...chain,
-                link: links.find((link) => link.chain === chain)!.model
-            })),
-            this.operations,
-            (key, make) => this.kept(key, make),
-            this.isDrawn
-        );
+        const isBare = !wired && hasWirePaths({ file, assemblies });
+        const cables = isBare
+            ? []
+            : cableParts(
+                  { file, assemblies },
+                  heldBy,
+                  [
+                      mechanism.start,
+                      ...poses
+                          .filter((pose) => pose !== "start")
+                          .map((pose) => mechanism.moveTo(movedIn(file, pose)))
+                          .concat(
+                              movers.flatMap(({ id, range }) =>
+                                  (range ?? []).map((end) =>
+                                      mechanism.moveTo({ [id]: end })
+                                  )
+                              )
+                          )
+                          .flatMap(({ position, isThere }) =>
+                              isThere ? [position] : []
+                          )
+                  ],
+                  [...new Set(links.map((link) => link.chain))].map(
+                      (chain) => ({
+                          ...chain,
+                          link: links.find((link) => link.chain === chain)!
+                              .model
+                      })
+                  ),
+                  this.operations,
+                  (key, make) => this.kept(key, make),
+                  this.isDrawn
+              );
         for (const { part, place } of cables) {
             parts.push(part);
             places.push(place);
@@ -582,6 +622,7 @@ export class Loader {
             places,
             positionIn,
             connectorAt,
+            heldBy,
             placedAssemblies: (pose) =>
                 assemblies.map(
                     ({ id }) => framesOf(held.get(id)![0], positionIn(pose))[0]
@@ -603,14 +644,17 @@ export class Loader {
         folder: string,
         entries: Map<string, Entry>,
         paths: string[],
-        inside: readonly string[]
+        inside: readonly string[],
+        wired?: ReadonlyMap<string, Wired>
     ): AssemblyFile {
         if (inside.includes(path)) {
             throw new PartsError(
                 `An assembly is in itself: ${[...inside, path].join(" > ")}`
             );
         }
-        const file = parseAssembly(readText(path), path);
+        const written = parseAssembly(readText(path), path);
+        const added = wired?.get(folder);
+        const file = added ? withWirePaths(written, added) : written;
         if (!paths.includes(path)) paths.push(path);
         for (const [name, written] of Object.entries(file.parts)) {
             const id = folder + name;
@@ -643,10 +687,14 @@ export class Loader {
             entries.set(id, made);
             if ("assembly" in entry) {
                 const innerPath = resolve(dirname(path), entry.assembly);
-                const inner = this.read(innerPath, `${id}/`, entries, paths, [
-                    ...inside,
-                    path
-                ]);
+                const inner = this.read(
+                    innerPath,
+                    `${id}/`,
+                    entries,
+                    paths,
+                    [...inside, path],
+                    wired
+                );
                 made.assembly = {
                     name: inner.name,
                     path: innerPath,

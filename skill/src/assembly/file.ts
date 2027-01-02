@@ -21,6 +21,7 @@ export type EnergyChain = NonNullable<AssemblyFile["energyChains"]>[string];
 /** An energy chain as a part of its own, which goes where its ends are. */
 export type EnergyChainEntry = EnergyChain & z.infer<z.ZodObject<typeof place>>;
 export type Cable = NonNullable<AssemblyFile["cables"]>[string];
+export type WirePath = NonNullable<AssemblyFile["wirePaths"]>[string];
 /** A routed wire as a part of its own, which goes where its route takes it. */
 export type CableEntry = Cable & z.infer<z.ZodObject<typeof place>>;
 
@@ -935,9 +936,40 @@ const cable = z.strictObject({
     slack: positive.optional(),
     /** It runs into the joint it plugs into from that wire's own side, as another contact of one connector: a battery's two leads into its SB120. */
     beside: z.literal(true).optional(),
-    /** The zip ties it goes through, in order, as connectors: it lies on each one's Z side, along its X either way. */
+    /**
+     * The zip ties it goes through, in order, as connectors: it lies on each one's Z side, along its X either way. Without,
+     * it finds its way along `wirePaths`, or goes straight there where there are none. Empty, it goes straight.
+     */
     through: z.array(z.string()).optional()
 });
+
+/** Where wires run together. Its zip ties, and which wires go along it, are worked out. */
+const wirePath = z
+    .strictObject({
+        /** The plate or tube its points are on, which its zip ties go through. */
+        on: z.string().optional(),
+        /** Which side of a tube. */
+        face: z.enum(["+y", "-y", "+z", "-z"]).optional(),
+        /** Whether its wires are under the plate, rather than on top. */
+        under: z.boolean().optional(),
+        /**
+         * Where it goes, in order: points on that, as its holes are, and the names of what's already there to go through: a
+         * hole, a zip tie or an energy chain. One that ends on another joins it.
+         */
+        at: z.array(z.union([point2, z.string()])).min(2),
+        /** The only wires it's for, which then go along no other. */
+        for: z
+            .array(z.enum(["power", "battery", "can", "ethernet"]))
+            .min(1)
+            .optional()
+    })
+    .refine(
+        ({ on, at }) => on || at.every((each) => typeof each === "string"),
+        {
+            message:
+                "a wire path with points needs the plate or tube they're on"
+        }
+    );
 
 const linkage = z.strictObject({
     /** Two connectors that share an axis, such as those of a four bar's last pivot. */
@@ -1032,6 +1064,8 @@ const assemblyFile = z.strictObject({
     wires: z.array(z.array(z.string()).min(2)).optional(),
     /** Each wire drawn where it runs. Its ends are wired to each other, as `wires` are. */
     cables: z.record(name, cable).optional(),
+    /** Where wires run, for each in `cables` with no `through` to follow. */
+    wirePaths: z.record(word, wirePath).optional(),
     /** Findings to leave out, each with why. */
     accept: z
         .array(

@@ -229,6 +229,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   through each tie from where it comes from and goes. In a tie through two holes it leans
   only as far as they leave room. Only holes, ties on walls, and ties
   beside moving parts keep the way they're given.
+- **What a wire path adds is worked out each time it's read, and never written down.** A person draws where wires run
+  together, in `wirePaths`. Their ties, how wide those are and which way each wire goes follow (`wire-paths.ts`), so plugging
+  a motor in elsewhere moves its wire. Ties named by hand and a wire's own `through` win over that. A finding
+  someone accepted doesn't ask again because these ties moved.
 - **A wire is cut where it goes from one moving part to another.** Each stretch is
   routed once, at the start, and moves with what it's tied to. Between two it's a
   loop of one length, the longest it needs in any pose or at any limit, drawn as a
