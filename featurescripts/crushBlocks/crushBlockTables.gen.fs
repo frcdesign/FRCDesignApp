@@ -37,6 +37,16 @@ export enum CrushBlockWall
     CUSTOM
 }
 
+export enum CrushBlockSlot
+{
+    annotation { "Name" : "None" }
+    NONE,
+    annotation { "Name" : "Through height" }
+    HEIGHT,
+    annotation { "Name" : "Through width" }
+    WIDTH
+}
+
 export enum CrushBlockMaterial
 {
     annotation { "Name" : "PLA" }

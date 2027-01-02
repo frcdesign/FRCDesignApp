@@ -33,9 +33,9 @@ const BLOCK_MATERIALS = {
 // Box tube's holes: how far apart they are along it and across it, and a close #10 one
 const HOLE_PITCH = 0.5 * inch;
 const HOLE_DIAMETER = 0.196 * inch;
-// The holes through the sides come to this point at the top, so they print without support
+// The holes that lie flat as it prints come to this point at the top, so they print without support
 const TEARDROP_ANGLE = 89 * degree;
-// How far from the axis of a hole it crosses each part of a side hole stops
+// How far from the axis of a hole it crosses each part of a crossing hole stops
 const CROSSING_GAP = 0.005 * inch;
 // MAXTube's hollow corners' arcs, each centered on the middle of its 1 in square
 const MAXTUBE_ARC_RADIUS = 0.4375 * inch;
@@ -59,6 +59,9 @@ export const crushBlock = defineFeature(function(context is Context, id is Id, d
 
         annotation { "Name" : "First hole", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "From the block's end to its first hole." }
         isLength(definition.firstHole, FIRST_HOLE_BOUNDS);
+
+        annotation { "Name" : "Slot", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "Opens the first holes to the block's end, to slide onto a screw in the tube." }
+        definition.slot is CrushBlockSlot;
 
         annotation { "Name" : "Clearance", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "How much narrower than the tube's inside it is." }
         isLength(definition.clearance, CLEARANCE_BOUNDS);
@@ -167,7 +170,10 @@ function skMaxTubeInside(sketch is Sketch, tube is map, gap is ValueWithUnits)
     skLineSegment(sketch, "wall0", { "start" : previous, "end" : first });
 }
 
-/** Cuts the tube's holes both ways across it, every half inch, but those that would break through an end. */
+/**
+ * Cuts the tube's holes both ways across it, every half inch, but those that would break through an end. With a slot, the
+ * first holes one way are open to the block's end, and it prints with those upright.
+ */
 function cutHoles(context is Context, id is Id, body is Query, definition is map, tube is map)
 {
     const radius = (HOLE_DIAMETER + definition.clearance) / 2;
@@ -183,52 +189,79 @@ function cutHoles(context is Context, id is Id, body is Query, definition is map
     {
         return;
     }
-    const top = newSketchOnPlane(context, id + "top", { "sketchPlane" : plane(-tube.height * Y_DIRECTION, Y_DIRECTION, X_DIRECTION) });
-    const side = newSketchOnPlane(context, id + "side", { "sketchPlane" : plane(-tube.width * X_DIRECTION, X_DIRECTION, Y_DIRECTION) });
+    const hasSlot = definition.slot != CrushBlockSlot.NONE;
+    const isAcross = definition.slot == CrushBlockSlot.WIDTH;
+    // Upright holes go through along the first of these, and flat ones along the second
+    const axes = isAcross ? [X_DIRECTION, Y_DIRECTION] : [Y_DIRECTION, X_DIRECTION];
+    const sizes = isAcross ? [tube.width, tube.height] : [tube.height, tube.width];
+    // Which way along Z each sketch's Y is
+    const up = isAcross ? 1 : -1;
+    const upright = newSketchOnPlane(context, id + "upright", { "sketchPlane" : plane(-sizes[0] * axes[0], axes[0], axes[1]) });
+    const flat = newSketchOnPlane(context, id + "flat", { "sketchPlane" : plane(-sizes[1] * axes[1], axes[1], axes[0]) });
     for (var i, z in stations)
     {
-        for (var j, x in holeRows(tube.width))
+        for (var j, across in holeRows(sizes[1]))
         {
-            skCircle(top, "hole" ~ i ~ "_" ~ j, { "center" : vector(x, -z), "radius" : radius });
+            const center = vector(across, up * z);
+            if (hasSlot && i == 0)
+            {
+                skSlot(upright, "slot" ~ j, center, radius, -up * (z + radius));
+            }
+            else
+            {
+                skCircle(upright, "hole" ~ i ~ "_" ~ j, { "center" : center, "radius" : radius });
+            }
         }
-        for (var j, y in holeRows(tube.height))
+        for (var j, across in holeRows(sizes[0]))
         {
-            skTeardrop(side, "hole" ~ i ~ "_" ~ j, vector(y, z), radius);
+            skTeardrop(flat, "hole" ~ i ~ "_" ~ j, vector(across, -up * z), radius);
         }
     }
-    skSolve(top);
-    skSolve(side);
-    opExtrude(context, id + "topExtrude", {
-                "entities" : qSketchRegion(id + "top"),
-                "direction" : Y_DIRECTION,
+    skSolve(upright);
+    skSolve(flat);
+    opExtrude(context, id + "uprightExtrude", {
+                "entities" : qSketchRegion(id + "upright"),
+                "direction" : axes[0],
                 "endBound" : BoundingType.BLIND,
-                "endDepth" : 2 * tube.height
+                "endDepth" : 2 * sizes[0]
             });
-    subtract(context, id + "topCut", body, qCreatedBy(id + "topExtrude", EntityType.BODY));
+    subtract(context, id + "uprightCut", body, qCreatedBy(id + "uprightExtrude", EntityType.BODY));
 
-    // Side holes stop inside each hole they cross: brepkit, which `fs render` builds with, can't cross two of one size
-    const stops = concatenateArrays([[-tube.width], holeRows(tube.width), [tube.width]]);
+    // Flat holes stop inside each hole they cross: brepkit, which `fs render` builds with, can't cross two of one size
+    const stops = concatenateArrays([[-sizes[1]], holeRows(sizes[1]), [sizes[1]]]);
     var tools = [];
     for (var i = 0; i < size(stops) - 1; i += 1)
     {
-        const toolId = id + ("side" ~ i);
+        const toolId = id + ("flat" ~ i);
         opExtrude(context, toolId, {
-                    "entities" : qSketchRegion(id + "side"),
-                    "direction" : X_DIRECTION,
+                    "entities" : qSketchRegion(id + "flat"),
+                    "direction" : axes[1],
                     "startBound" : BoundingType.BLIND,
-                    "startDepth" : -(stops[i] + CROSSING_GAP + tube.width),
+                    "startDepth" : -(stops[i] + CROSSING_GAP + sizes[1]),
                     "endBound" : BoundingType.BLIND,
-                    "endDepth" : stops[i + 1] - CROSSING_GAP + tube.width
+                    "endDepth" : stops[i + 1] - CROSSING_GAP + sizes[1]
                 });
         tools = append(tools, qCreatedBy(toolId, EntityType.BODY));
     }
-    subtract(context, id + "sideCut", body, qUnion(tools));
+    subtract(context, id + "flatCut", body, qUnion(tools));
 }
 
 /** Where the holes across a side `width` wide are from its middle. */
 function holeRows(width is ValueWithUnits) returns array
 {
     return width > 1.5 * inch ? [-HOLE_PITCH, 0 * meter, HOLE_PITCH] : [0 * meter];
+}
+
+/** A half circle whose sides run `reach` along the sketch's Y, to be open there. */
+function skSlot(sketch is Sketch, name is string, center is Vector, radius is ValueWithUnits, reach is ValueWithUnits)
+{
+    const side = vector(radius, 0 * meter);
+    const out = vector(0 * meter, reach);
+    const bottom = vector(0 * meter, reach > 0 * meter ? -radius : radius);
+    skArc(sketch, name ~ "arc", { "start" : center - side, "mid" : center + bottom, "end" : center + side });
+    skLineSegment(sketch, name ~ "right", { "start" : center + side, "end" : center + side + out });
+    skLineSegment(sketch, name ~ "end", { "start" : center + side + out, "end" : center - side + out });
+    skLineSegment(sketch, name ~ "left", { "start" : center - side + out, "end" : center - side });
 }
 
 /** A circle which comes to a point along the sketch's X. */

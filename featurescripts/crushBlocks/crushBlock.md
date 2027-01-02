@@ -25,8 +25,14 @@ A block runs from the origin up along Z, its tube's 2 in side along X, with a `m
 
 It's the tube's inside less Clearance, which is taken off the whole width and height, and added to the holes. Its holes
 are the usual grid's: #10, every 1/2 in from First hole, one across a 1 in side and three across a 2 in one, both ways
-through. One that would break through an end is left out. Those along X come to a point at the top, to print without
-support with the block on its side.
+through. One that would break through an end is left out. It prints on its side, with the holes one way upright. The
+others come to a point at the top, to print without support.
+
+**Slot** is for a block in the middle of a tube. It opens the first holes one way to the end at the origin. With one
+screw through the tube, the block slides in with that end first until it catches on the screw, and its other holes line
+up with the tube's. Slots both ways would leave nothing between the walls beside that screw, so it's one way or the
+other: Through height for a screw along Y, through a 2 x 1 in tube's wide sides, and Through width for one along X. The
+slots print upright, so Through width turns the points to the holes along Y.
 
 MAXTube with hollow corners isn't a rectangle inside. Its Classic profiles and its 2 x 2 are from REV's STEP files
 (`frameTables.ts`'s `REV_MAXTUBE` profiles): an arc past each corner, and a channel along the middle of the walls that
@@ -36,7 +42,7 @@ A block is named for its material and tube, `PLA Crush Block, 2 x 1 in (Custom)`
 
 ## Issues found
 
-- Where two holes cross, the one along X stops 0.005 in short of the other's axis on each side, inside it. brepkit, which
+- Where two holes cross, the one that isn't upright stops 0.005 in short of the other's axis on each side, inside it. brepkit, which
   `fs render` builds with, can't cross two cylinders of one size.
 - Left out: FRCDesignLib's engraved wall, which is a sketch's text, and its chamfers and infill.
 

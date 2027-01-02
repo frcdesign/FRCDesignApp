@@ -19,6 +19,8 @@ Dialog
     Length
     First hole
         "From the block's end to its first hole."
+    Slot: None | Through height | Through width
+        "Opens the first holes to the block's end, to slide onto a screw in the tube."
     Clearance
         "How much narrower than the tube's inside it is."
     Material: PLA | PETG | ABS | Onyx | Acetal | Aluminum

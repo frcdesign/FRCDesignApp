@@ -51,6 +51,13 @@ export const CrushBlockWall = new Enum("CrushBlockWall", [...Object.keys(WALLS),
     CUSTOM: "Custom"
 });
 
+/** Which way through the tube the screw goes that the block slides onto. */
+export const CrushBlockSlot = new Enum("CrushBlockSlot", ["NONE", "HEIGHT", "WIDTH"], {
+    NONE: "None",
+    HEIGHT: "Through height",
+    WIDTH: "Through width"
+});
+
 export const CrushBlockMaterial = new Enum("CrushBlockMaterial", ["PLA", "PETG", "ABS", "ONYX", "ACETAL", "ALUMINUM"], {
     PLA: "PLA",
     PETG: "PETG",
@@ -95,6 +102,7 @@ export const STUDIOS: Record<string, ConfiguredStudio> = {
             inches("wallThickness", "Wall thickness", 0.125, 0.01, 0.45, PLAIN_TUBES.map((tube) => ({ tube, wall: "CUSTOM" }))),
             inches("length", "Length", 1, 0.1, 48),
             inches("firstHole", "First hole", 0.5, 0, 48),
+            list("slot", "Slot", CrushBlockSlot),
             inches("clearance", "Clearance", 0.005, 0, 0.1),
             list("material", "Material", CrushBlockMaterial),
             new Input({ id: "color", name: "Color", parameter: "color", kind: "text", default: colorText(standardColor("PRINTED_GREEN")) })
@@ -151,6 +159,7 @@ const byKey = (doc: string, constant: string, values: Enum, texts: Record<string
 export const CONTENTS = [
     CrushBlockTube,
     CrushBlockWall,
+    CrushBlockSlot,
     CrushBlockMaterial,
     byKey(
         "Each tube's outside, and MAXTube's inside from its center, with half the width of the channels between its corners.",
