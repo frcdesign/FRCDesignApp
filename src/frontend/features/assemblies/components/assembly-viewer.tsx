@@ -226,7 +226,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const [chosenView, setChosenView] = useState(place.view);
     // A saved file can lose what it shows
     const only = views.find((each) => each === chosenView);
-    const [movement, setMovement] = useState<string>();
+    /** Which movement or network of the view is shown, or its first. */
+    const [pickedInView, setPickedInView] = useState<string>();
     const [isHighlighted, setIsHighlighted] = useLocalStorage({
         key: "assembly-viewer-highlight",
         defaultValue: true,
@@ -238,9 +239,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                 scene,
                 only,
                 (name) => colors[name][FILLED_SHADE],
-                movement
+                pickedInView
             ),
-        [scene, only, colors, movement]
+        [scene, only, colors, pickedInView]
     );
     const [hidden, setHidden] = useState<ReadonlySet<string>>(() =>
         focus ? hiddenBut(scene, focus.shown) : NONE
@@ -752,15 +753,15 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         setLook({ parts: new Set([id]) });
     };
     const zoom = () => setLook({ parts: selected });
-    const openView = (next: ViewId | undefined, nextMovement?: string) => {
+    const openView = (next: ViewId | undefined, nextPicked?: string) => {
         const nextFocus = focusOn(
             scene,
             next,
             (name) => colors[name][FILLED_SHADE],
-            nextMovement
+            nextPicked
         );
         setChosenView(next);
-        setMovement(nextMovement);
+        setPickedInView(nextPicked);
         // One that plays goes on with another movement, but a view opens still
         setIsPlaying(isPlaying && next !== undefined && next === chosenView);
         setDraggedTo(undefined);
@@ -1152,6 +1153,11 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                             pickWheel(part);
                                             showDrawing();
                                         }}
+                                        selected={selected}
+                                        onNetwork={(network) =>
+                                            openView("connections", network)
+                                        }
+                                        onPick={select}
                                     />
                                 </Tabs.Panel>
                             )}

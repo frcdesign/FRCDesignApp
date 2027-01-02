@@ -103,6 +103,7 @@ export const CHECK_IDS = [
     "upright-electronics",
     "signal-light",
     "wire-room",
+    "wire-route",
     "wiring",
     "wrong-way"
 ] as const;

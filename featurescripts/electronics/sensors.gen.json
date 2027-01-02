@@ -514,6 +514,10 @@
     {
       "id": "ANDERSON",
       "name": "Anderson Power"
+    },
+    {
+      "id": "FERRULES_DIRECT",
+      "name": "Ferrules Direct"
     }
   ],
   "electronics": [

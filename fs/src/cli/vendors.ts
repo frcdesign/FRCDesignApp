@@ -27,6 +27,7 @@ export const VENDORS = {
     ADAFRUIT: { id: "ADAFRUIT", name: "Adafruit", company: "Adafruit Industries" },
     GRAPPLE: { id: "GRAPPLE", name: "Grapple Robotics", company: "Grapple Robotics" },
     PWF: { id: "PWF", name: "Playing With Fusion", company: "Playing With Fusion" },
+    FERRULES_DIRECT: { id: "FERRULES_DIRECT", name: "Ferrules Direct", company: "Ferrules Direct" },
     CZH_LABS: { id: "CZH_LABS", name: "CZH-LABS", company: "CZH-LABS" },
     REDUX: { id: "REDUX", name: "Redux", company: "Redux Robotics" },
     LIMELIGHT: { id: "LIMELIGHT", name: "Limelight", company: "Limelight Vision" },

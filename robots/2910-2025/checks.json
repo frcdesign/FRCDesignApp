@@ -1,13 +1,13 @@
 {
     "loose-part": 204,
     "tool-access": 63,
-    "hole-size": 42,
-    "screw-length": 28,
+    "hole-size": 41,
+    "screw-length": 27,
     "screw-hold": 13,
     "chain-run": 12,
     "lookalike": 9,
-    "wire-room": 8,
     "print-bore": 7,
+    "wire-room": 6,
     "gear-spacing": 5,
     "uneven-pair": 5,
     "wrong-way": 4,
@@ -15,11 +15,11 @@
     "bearing-retention": 3,
     "loose-nut": 2,
     "single-screw": 2,
-    "hard-stop": 1,
     "thread": 1,
     "shaft-slide": 1,
     "discontinued": 1,
     "battery": 1,
     "arm-encoder": 1,
-    "arm-drive": 1
+    "arm-drive": 1,
+    "hard-stop": 1
 }

@@ -53,6 +53,10 @@ export const blockMotor = defineFeature(function(context is Context, id is Id, d
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
                 });
+        for (var lead in motorLeads(BLOCK_MOTORS[definition.motor]))
+        {
+            opMateConnector(context, id + lead.id, { "coordSystem" : coordSystem(lead.at, Z_DIRECTION, lead.out), "owner" : body });
+        }
         setMotorProperties(context, body, BLOCK_MOTORS[definition.motor], definition.powerpoleBoard);
     });
 

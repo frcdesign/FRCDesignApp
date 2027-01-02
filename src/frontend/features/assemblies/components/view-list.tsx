@@ -1,6 +1,7 @@
 import { Accordion, Checkbox, Text } from "@mantine/core";
 import {
     GearSixIcon,
+    GraphIcon,
     type Icon,
     PathIcon,
     PlayCircleIcon,
@@ -12,7 +13,9 @@ import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Moved } from "../assembly-stage";
+import type { Network } from "../connections";
 import type { Focus } from "../focus";
+import { ConnectionsDiagram } from "./connections-diagram";
 import { CordList } from "./cord-list";
 import { MovementList } from "./movement-list";
 import { SequenceList } from "./sequence-list";
@@ -24,7 +27,8 @@ const ICONS: Record<DrawnView, Icon> = {
     running: PlayCircleIcon,
     mechanisms: GearSixIcon,
     rigging: SpiralIcon,
-    sequences: PathIcon
+    sequences: PathIcon,
+    connections: GraphIcon
 };
 
 interface ViewListProps {
@@ -42,12 +46,16 @@ interface ViewListProps {
     onWheel: (part: string) => void;
     /** Goes to one of a sequence's poses. */
     onPose: (at: Moved) => void;
+    selected: ReadonlySet<string>;
+    onNetwork: (network: Network) => void;
+    onPick: (parts: string[]) => void;
 }
 
 /** Ways to look at only some of a robot. The open one is what's drawn, and closing it draws everything. */
 export function ViewList(props: ViewListProps): ReactNode {
     const { scene, views, view, focus, onView, onMovement, onWheel } = props;
     const { isHighlighted, onHighlight, onPose } = props;
+    const { selected, onNetwork, onPick } = props;
     return (
         <>
             <Checkbox
@@ -106,6 +114,15 @@ export function ViewList(props: ViewListProps): ReactNode {
                                         onPick={onWheel}
                                     />
                                 )}
+                                {each === "connections" &&
+                                    focus?.connections && (
+                                        <ConnectionsDiagram
+                                            view={focus.connections}
+                                            selected={selected}
+                                            onNetwork={onNetwork}
+                                            onPick={onPick}
+                                        />
+                                    )}
                             </Accordion.Panel>
                         </Accordion.Item>
                     );
@@ -125,5 +142,7 @@ function viewName(view: DrawnView): string {
             return m.assemblyViewerRigging();
         case "sequences":
             return m.assemblyViewerSequences();
+        case "connections":
+            return m.assemblyViewerConnections();
     }
 }

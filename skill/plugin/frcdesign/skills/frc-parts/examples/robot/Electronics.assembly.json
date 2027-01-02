@@ -10,18 +10,40 @@
             "material": "aluminum",
             "corner": 0.25,
             "outline": [
-                [14, 5.35],
-                [6.75, 5.35],
-                [6.75, 14],
-                [-6.75, 14],
-                [-6.75, 5.35],
-                [-14, 5.35],
-                [-14, -6.75],
-                [-5.35, -6.75],
-                [-5.35, -14],
-                [5.35, -14],
-                [5.35, -6.75],
-                [14, -6.75]
+                [14, 7.45],
+                [12.55, 6.45],
+                [11.65, 6.1],
+                [11.0, 6.3],
+                [9.2, 7.25],
+                [8.8, 8.05],
+                [7.5, 12.95],
+                [7.5, 14],
+                [-7.5, 14],
+                [-7.5, 12.95],
+                [-8.8, 8.05],
+                [-9.2, 7.25],
+                [-11.0, 6.3],
+                [-11.65, 6.1],
+                [-12.55, 6.45],
+                [-14, 7.45],
+                [-14, -7.5],
+                [-12.95, -7.5],
+                [-8.05, -8.8],
+                [-7.25, -9.2],
+                [-6.3, -11.0],
+                [-5.95, -11.3],
+                [-5.95, -12.1],
+                [-6.45, -12.55],
+                [-7.45, -14],
+                [7.45, -14],
+                [6.45, -12.55],
+                [5.95, -12.1],
+                [5.95, -11.3],
+                [6.3, -11.0],
+                [7.25, -9.2],
+                [8.05, -8.8],
+                [12.95, -7.5],
+                [14, -7.5]
             ],
             "holes": {
                 "mounts": {
@@ -39,17 +61,17 @@
                 },
                 "breaker": {
                     "at": [
-                        [4.675, 9.215],
-                        [5.725, 6.985]
+                        [7.205, 8.524],
+                        [8.255, 6.294]
                     ],
                     "diameter": 0.266
                 },
                 "tray": {
                     "at": [
-                        [-5.1, 6.6],
-                        [-5.1, 10.6],
-                        [3.07, 6.6],
-                        [3.07, 10.6]
+                        [-5.2, 6.6],
+                        [-5.2, 10.6],
+                        [2.97, 6.6],
+                        [2.97, 10.6]
                     ],
                     "diameter": 0.201
                 },
@@ -73,8 +95,8 @@
                 },
                 "imu": {
                     "at": [
-                        [-0.57, -0.43000000000000005],
-                        [0.57, -1.5699999999999998]
+                        [-0.57, -0.43],
+                        [0.57, -1.57]
                     ],
                     "diameter": 0.125
                 },
@@ -106,6 +128,87 @@
                         [5, 1.5]
                     ],
                     "diameter": 0.19
+                },
+                "connector": {
+                    "at": [
+                        [5.87, 10.4],
+                        [7.57, 10.4],
+                        [5.87, 7.6]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "ties": {
+                "harness": {
+                    "at": [
+                        [1.2, -7.1, 180],
+                        [-2.0, -7.1, 180]
+                    ],
+                    "across": 1.05,
+                    "diameter": 0.19
+                },
+                "pair": {
+                    "at": [
+                        [3.35, -8.0, -40],
+                        [-6.5, -5.9, 180],
+                        [-8.4, -3.5, 90],
+                        [-5.5, 4.0, 120],
+                        [5.4, 4.2, 50],
+                        [-6.95, 5.35, 180],
+                        [6.95, 5.35, 0],
+                        [-3.35, -7.75, 220],
+                        [-8.75, -0.85, 180],
+                        [-1.5, -2.5, -90],
+                        [2.6, 4.3, 180]
+                    ],
+                    "across": 0.75,
+                    "diameter": 0.19
+                },
+                "edge": {
+                    "at": [
+                        [-4.64, -10.7, 200],
+                        [4.64, -10.7, -20],
+                        [-5.43, -8.7, 200],
+                        [5.43, -8.7, -20],
+                        [-10.87, 5.1, 110],
+                        [10.87, 5.1, 70],
+                        [-8.7, 5.43, 112],
+                        [8.7, 5.43, 68],
+                        [9.0, -1.0, 0]
+                    ],
+                    "across": 0.55,
+                    "diameter": 0.19
+                },
+                "single": {
+                    "at": [
+                        [1.0, -2.6, 180],
+                        [-1.6, -3.26, 180],
+                        [1.3, -1.2, 90],
+                        [11.0, -3.0, -90],
+                        [11.2, -6.8, 90],
+                        [11.0, -1.2, 90],
+                        [-11.75, -6.95, 180],
+                        [-12.4, -5.5, 90],
+                        [-8.8, -6.95, 180]
+                    ],
+                    "across": 0.45,
+                    "diameter": 0.19
+                },
+                "back": {
+                    "at": [
+                        [1.2, 3.2, 180],
+                        [-4.4, 3.2, 180]
+                    ],
+                    "across": 0.75,
+                    "diameter": 0.19
+                },
+                "lead": {
+                    "at": [
+                        [7.0, 9.476, 180],
+                        [4.6, 7.4, -90]
+                    ],
+                    "across": 0.45,
+                    "diameter": 0.19
                 }
             },
             "cutouts": [
@@ -120,19 +223,19 @@
                 },
                 {
                     "outline": [
-                        [-1.58, 5.29],
-                        [-0.42, 5.29],
-                        [-0.42, 5.51],
-                        [-1.58, 5.51]
+                        [-1.68, 5.29],
+                        [-0.52, 5.29],
+                        [-0.52, 5.51],
+                        [-1.68, 5.51]
                     ],
                     "corner": 0.1
                 },
                 {
                     "outline": [
-                        [-1.58, 12.49],
-                        [-0.42, 12.49],
-                        [-0.42, 12.71],
-                        [-1.58, 12.71]
+                        [-1.68, 12.49],
+                        [-0.52, 12.49],
+                        [-0.52, 12.71],
+                        [-1.68, 12.71]
                     ],
                     "corner": 0.1
                 },
@@ -154,22 +257,14 @@
                     ],
                     "corner": 0.125
                 }
-            ],
-            "lighten": {
-                "pattern": "squares",
-                "wall": 0.4,
-                "tab": 0.2,
-                "rib": 0.4,
-                "spacing": 2.25,
-                "corner": 0.125
-            }
+            ]
         },
         "Battery Tray": {
             "shape": "plate",
             "thickness": 0.75,
             "material": "PETG",
             "corner": 0.25,
-            "at": [0, 0, 0.09],
+            "at": [-0.1, 0, 0.09],
             "outline": [
                 [-4.7, 5.04],
                 [2.67, 5.04],
@@ -236,7 +331,7 @@
         },
         "Battery": {
             "partNumber": "ES17-12",
-            "at": [-4.3, 9, 1.6],
+            "at": [-4.4, 9, 1.6],
             "zAxis": [1, 0, 0],
             "xAxis": [0, -1, 0]
         },
@@ -247,7 +342,7 @@
             "length": 1,
             "material": "webbing",
             "massLb": 0.1,
-            "at": [-1.5, 9, 1.5425],
+            "at": [-1.6, 9, 1.5425],
             "xAxis": [1, 0, 0],
             "buy": {
                 "name": "1 in Wide Buckle Battery Strap",
@@ -259,7 +354,7 @@
         },
         "Main Breaker": {
             "partNumber": "am-0282a",
-            "at": [5.2, 8.1, 0.09],
+            "at": [7.73, 7.409, 0.09],
             "connectors": {
                 "mounts": {
                     "at": [
@@ -299,7 +394,8 @@
                         [0.57, -0.57, 0.37]
                     ]
                 }
-            }
+            },
+            "turn": 180
         },
         "Pigeon Screws": {
             "part": "fasteners/screw",
@@ -324,7 +420,7 @@
         "Power Distribution Hub": {
             "partNumber": "REV-11-1850",
             "at": [5.9, -3.95, 0.09],
-            "turn": 90,
+            "turn": 270,
             "connectors": {
                 "mounts": {
                     "at": [
@@ -395,6 +491,122 @@
             "partNumber": "WCP-1538",
             "at": [-5, -3.8, 0.09],
             "fixedTo": ["Belly Pan"]
+        },
+        "Connector Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 2.3,
+            "material": "aluminum",
+            "on": "Belly Pan.connector"
+        },
+        "Connector Shelf Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_3"
+            },
+            "on": "Belly Pan.connector.back"
+        },
+        "Connector Shelf Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Connector Shelf.standoffs"
+        },
+        "SB120 Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Connector Shelf.sb120",
+            "at": [0, 0, 0.825]
+        },
+        "SB120 Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Connector Shelf.sb120.back"
+        },
+        "Connector Shelf": {
+            "shape": "plate",
+            "thickness": 0.19,
+            "material": "aluminum",
+            "corner": 0.2,
+            "at": [5.47, 9.0, 2.39],
+            "outline": [
+                [0.1, -1.7],
+                [0.75, -1.7],
+                [1.0, -1.0],
+                [2.4, -1.0],
+                [2.4, 1.7],
+                [0.1, 1.7]
+            ],
+            "holes": {
+                "standoffs": {
+                    "at": [
+                        [0.4, 1.4],
+                        [2.1, 1.4],
+                        [0.4, -1.4]
+                    ],
+                    "diameter": 0.201
+                },
+                "sb120": {
+                    "at": [
+                        [0.973, 0],
+                        [1.723, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "ties": {
+                "positive": {
+                    "at": [[2.18, -0.476, 0]],
+                    "across": 0.45,
+                    "diameter": 0.19
+                },
+                "negative": {
+                    "at": [[2.18, 0.476, 0]],
+                    "across": 0.45,
+                    "diameter": 0.19
+                }
+            }
+        },
+        "Battery Positive Lug": {
+            "part": "electronics/lbf410",
+            "on": "Battery.positive",
+            "turn": 70,
+            "at": [0, 0, 0]
+        },
+        "Battery Negative Lug": {
+            "part": "electronics/lbf410",
+            "on": "Battery.negative",
+            "turn": 110,
+            "at": [0, 0, 0]
+        },
+        "Breaker Battery Lug": {
+            "part": "electronics/lbf414",
+            "on": "Main Breaker.stud1",
+            "turn": 0
+        },
+        "Breaker Hub Lug": {
+            "part": "electronics/lb414",
+            "on": "Main Breaker.stud2",
+            "turn": 180
         }
     },
     "folders": {
@@ -413,5 +625,87 @@
         ["Power Distribution Hub", "SystemCore"],
         ["Power Distribution Hub", "Robot Radio"],
         ["Power Distribution Hub", "Pigeon"]
+    ],
+    "cables": {
+        "Controller Power": {
+            "wire": "power",
+            "gauge": 18,
+            "from": "Power Distribution Hub.channel5",
+            "to": "SystemCore.power",
+            "through": [
+                "Belly Pan.harness#1",
+                "Belly Pan.harness#2",
+                "Belly Pan.pair#2"
+            ]
+        },
+        "Radio Power": {
+            "wire": "power",
+            "gauge": 18,
+            "from": "Power Distribution Hub.channel22",
+            "to": "Robot Radio.power",
+            "through": ["Belly Pan.single#1", "Belly Pan.single#2"]
+        },
+        "Pigeon Power": {
+            "wire": "power",
+            "gauge": 22,
+            "from": "Power Distribution Hub.channel21",
+            "to": "Pigeon.wires",
+            "through": ["Belly Pan.single#1"]
+        },
+        "Ethernet": {
+            "wire": "ethernet",
+            "from": "SystemCore.ethernet",
+            "to": "Robot Radio.ethernet3"
+        },
+        "Breaker Battery Lead": {
+            "wire": "battery",
+            "gauge": 4,
+            "conductor": "positive",
+            "joint": "sb120",
+            "slack": 2.18,
+            "from": "Breaker Battery Lug.wire",
+            "through": ["Connector Shelf.positive"]
+        },
+        "Battery Positive Lead": {
+            "wire": "battery",
+            "gauge": 4,
+            "conductor": "positive",
+            "joint": "sb120",
+            "from": "Battery Positive Lug.wire",
+            "to": "Breaker Battery Lead.joint"
+        },
+        "Battery Negative Lead": {
+            "wire": "battery",
+            "gauge": 4,
+            "conductor": "negative",
+            "joint": "sb120",
+            "beside": true,
+            "from": "Battery Negative Lug.wire",
+            "to": "Battery Positive Lead.joint"
+        }
+    },
+    "accept": [
+        {
+            "check": "overlap",
+            "parts": ["Battery", "Battery Positive Lug"],
+            "why": "The lug's tongue is estimated, and its corner just touches the terminal's molding",
+            "state": "6677fbe7"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Battery", "Battery Negative Lug"],
+            "why": "The lug's tongue is estimated, and its corner just touches the terminal's molding",
+            "state": "e687c1ef"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Breaker Nuts#1",
+                "SB120 Nuts#2",
+                "Connector Shelf",
+                "Breaker Battery Lead SB120"
+            ],
+            "why": "The breaker is bolted down before the shelf goes over its corner. Three nuts take the shelf off again"
+        }
     ]
 }
