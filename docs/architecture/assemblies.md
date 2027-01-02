@@ -143,6 +143,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Sizes are numbers with names, not a model that solves itself.** There are no constraints or history: formulas and mounting are
   enough to change a mechanism's size, and a student can read both. What no longer fits after is for the checks to say, and a person to
   decide.
+- **A shaft is spaced by its gears in a direction someone chose.** Only the distance follows the teeth, or a belt's length: two
+  distances at most, since a third would need a solver, and then one change could move anything.
 - **A hole is asked for, never cut by what goes through it.** A plate says which holes it matches, so it can be read by itself, and
   taking a screw out never closes one.
 - **An assembly takes a size, and is never given one.** Set from outside, one file would be several shapes, and comments, names and

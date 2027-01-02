@@ -1,4 +1,11 @@
-import { cpSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import {
+    cpSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { beforeAll, expect, it } from "vitest";
@@ -68,6 +75,21 @@ it("makes the example elevator taller with one number", () => {
         rmSync(folder, { recursive: true });
     }
 }, 240_000);
+
+it("moves the example gearbox's shafts for another gear", () => {
+    const folder = mkdtempSync(join(tmpdir(), "gearbox-"));
+    try {
+        const path = join(folder, "Pivot Gearbox.assembly.json");
+        cpSync(join(EXAMPLES, "robot", basename(path)), path);
+        const text = readFileSync(path, "utf8");
+        // The first gear, on its own line before the 18 tooth pinion
+        writeFileSync(path, text.replace("T54_ALUMINUM", "T50_ALUMINUM"));
+        const { findings, guidance } = check(loader.load(path));
+        expect([...findings, ...guidance]).toEqual([]);
+    } finally {
+        rmSync(folder, { recursive: true });
+    }
+}, 120_000);
 
 it("knows how hard the example arm's motor works", () => {
     const { moves } = drives(
