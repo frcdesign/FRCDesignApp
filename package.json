@@ -2,6 +2,7 @@
     "name": "frc-design-app",
     "private": true,
     "version": "0.0.0",
+    "license": "AGPL-3.0-only",
     "type": "module",
     "lint-staged": {
         "**/*.{ts,tsx,js,jsx,json,css,md}": [
