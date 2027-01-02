@@ -14,6 +14,7 @@ import {
 } from "../../../../skill/src/assembly/read-article.ts";
 import type { Db } from "../../db/client";
 import { handledError } from "../../lib/api-error";
+import { commentableChecks } from "./checks";
 import type { ArticleChange, ArticleChangeOut } from "./articles-contract";
 import type { Commented, Writer } from "./comments";
 import { ARTICLES_ID } from "./contract";
@@ -62,6 +63,7 @@ export async function commentedArticles(db: Db): Promise<Commented> {
         manifest: {
             documents: [
                 ...commentableIn(FRONT_PAGE, { sections: [] }),
+                ...commentableChecks(),
                 ...Object.entries(await listLiveArticles(db)).flatMap(
                     ([topic, article]) =>
                         article ? commentableIn(topic, article) : []

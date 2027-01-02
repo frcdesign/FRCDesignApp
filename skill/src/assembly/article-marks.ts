@@ -90,11 +90,11 @@ export function markOn<T extends Pick<PlacedMark, "target">>(
     return undefined;
 }
 
-export function reviewArticle(
-    article: Article,
+export function reviewPieces(
+    pieces: Pieces,
     marks: PlacedMark[]
 ): ReviewedPiece[] {
-    return Object.entries(piecesOf(article)).map(([id, now]) => {
+    return Object.entries(pieces).map(([id, now]) => {
         const found = markOn(id, marks);
         if (!found) return { id };
         const { mark, target, seen } = found;

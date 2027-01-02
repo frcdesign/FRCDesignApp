@@ -33,16 +33,17 @@ export function withMotors(
     const mm = MM_IN[units];
     const added: NonNullable<Plate["holes"]> = {};
     const screwsAt = new Map<string, string[]>();
-    for (const [name, { motor, at, bore, screws, turn = 0 }] of Object.entries(
-        motors
-    )) {
+    for (const [
+        name,
+        { motor, at, bore, screws, turn = 0, offset = 0 }
+    ] of Object.entries(motors)) {
         for (const each of [name, screwsOf(name)]) {
             if (!Object.hasOwn(holes, each)) continue;
             throw new PartsError(`${each} is both a hole and a motor's`);
         }
         const face = faceOf(motor);
         const centers = (typeof at[0] === "number" ? [at] : at) as Point[];
-        const reach = face.radius / mm;
+        const reach = face.radius / mm + offset;
         const chosen = screws.map((angle) =>
             turned(screwAt(face, motor, angle), turn)
         );

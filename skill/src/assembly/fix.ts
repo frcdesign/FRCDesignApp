@@ -184,7 +184,11 @@ export function changed(text: string, edits: readonly FieldEdit[]): string {
             applyEdits(
                 left,
                 modify(left, at, to, {
-                    formattingOptions: { insertSpaces: true, tabSize }
+                    // Taking a field out would lay out all that's beside it again
+                    formattingOptions:
+                        to === undefined
+                            ? undefined
+                            : { insertSpaces: true, tabSize }
                 })
             ),
         text

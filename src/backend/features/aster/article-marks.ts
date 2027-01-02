@@ -1,4 +1,4 @@
-/** Aster's own articles, marked green, yellow or red by the wiki's admins. */
+/** Aster's own articles and checks, marked green, yellow or red by the wiki's admins. */
 import { and, eq, ne, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import {
@@ -6,11 +6,12 @@ import {
     type Mark,
     markOn,
     MARKS,
+    type Pieces,
     type PlacedMark,
     piecesOf,
     piecesUnder,
     type ReviewedPiece,
-    reviewArticle,
+    reviewPieces,
     WHOLE_ARTICLE
 } from "../../../../skill/src/assembly/article-marks.ts";
 import type {
@@ -27,7 +28,12 @@ import type {
     SeenArticleIn,
     SinceMarkedOut
 } from "./articles-contract";
+import { CHECK_PIECES, getUnchangedChecks } from "./checks";
+import { CHECKS_TOPIC } from "./checks-contract";
 import { articleMarks } from "./schema";
+
+/** What's marked: one of Aster's own articles, or all of its checks. */
+export type MarkedTopic = ArticleId | typeof CHECKS_TOPIC;
 
 const {
     topic: topicColumn,
@@ -46,21 +52,42 @@ export async function reviewArticles(
         listLiveArticles(db),
         db.select().from(articleMarks)
     ]);
-    return Object.fromEntries(
-        Object.entries(live).flatMap(([topic, article]) =>
-            article
-                ? [
-                      [
-                          topic,
-                          reviewArticle(
-                              article,
-                              marks.filter((each) => each.topic === topic)
-                          )
-                      ]
-                  ]
-                : []
+    const all: [string, Pieces][] = [
+        [CHECKS_TOPIC, CHECK_PIECES],
+        ...Object.entries(live).flatMap(
+            ([topic, article]): [string, Pieces][] =>
+                article ? [[topic, piecesOf(article)]] : []
         )
+    ];
+    return Object.fromEntries(
+        all.map(([topic, pieces]) => [
+            topic,
+            reviewPieces(
+                pieces,
+                marks.filter((each) => each.topic === topic)
+            )
+        ])
     );
+}
+
+/** What's marked of it, as long as it's still the version someone read. */
+async function getUnchangedPieces(
+    db: Db,
+    topic: MarkedTopic,
+    version: number
+): Promise<Pieces> {
+    return topic === CHECKS_TOPIC
+        ? getUnchangedChecks(version)
+        : piecesOf(await getUnchangedArticle(db, topic, version));
+}
+
+async function getLivePieces(
+    db: Db,
+    topic: MarkedTopic
+): Promise<Pieces | undefined> {
+    if (topic === CHECKS_TOPIC) return CHECK_PIECES;
+    const article = (await listLiveArticles(db))[topic];
+    return article && piecesOf(article);
 }
 
 export async function listGreenPieces(
@@ -84,20 +111,17 @@ export async function listGreenPieces(
     );
 }
 
-/** Marks some of an article as it was read, or takes its mark away. */
+/** Marks some of an article, or a check, as it was read, or takes its mark away. */
 export async function markArticle(
     db: Db,
-    topic: ArticleId,
+    topic: MarkedTopic,
     { version, target, mark }: MarkArticleIn,
     userId: string
 ): Promise<ReviewedPiece[]> {
-    const article = await getUnchangedArticle(db, topic, version);
-    const seen = piecesUnder(target, piecesOf(article));
+    const pieces = await getUnchangedPieces(db, topic, version);
+    const seen = piecesUnder(target, pieces);
     if (!Object.keys(seen).length) {
-        throw handledError(
-            "That isn't in the article.",
-            HttpStatus.BAD_REQUEST
-        );
+        throw handledError("That isn't there to mark.", HttpStatus.BAD_REQUEST);
     }
     const isIt = and(eq(topicColumn, topic), eq(targetColumn, target));
     if (mark === null) {
@@ -132,24 +156,24 @@ export async function markArticle(
                 })
         ]);
     }
-    return reviewArticle(article, await getMarks(db, topic));
+    return reviewPieces(pieces, await getMarks(db, topic));
 }
 
 /** Keeps a piece's mark, on what it says now. What else the mark covers is left as it was seen. */
 export async function keepMark(
     db: Db,
-    topic: ArticleId,
+    topic: MarkedTopic,
     { version, piece }: SeenArticleIn
 ): Promise<ReviewedPiece[]> {
-    const article = await getUnchangedArticle(db, topic, version);
-    const now = piecesOf(article)[piece];
+    const pieces = await getUnchangedPieces(db, topic, version);
+    const now = pieces[piece];
     const marked = markOn(piece, await getMarks(db, topic));
     if (!now || !marked) throw notMarkedError();
     await db
         .update(articleMarks)
         .set({ seen: { ...marked.seen, [piece]: now } })
         .where(and(eq(topicColumn, topic), eq(targetColumn, marked.target)));
-    return reviewArticle(article, await getMarks(db, topic));
+    return reviewPieces(pieces, await getMarks(db, topic));
 }
 
 function notMarkedError() {
@@ -164,30 +188,31 @@ function isInSection(section: string) {
 
 export async function getSinceMarked(
     db: Db,
-    topic: ArticleId,
+    topic: MarkedTopic,
     piece: string
 ): Promise<SinceMarkedOut> {
-    const article = (await listLiveArticles(db))[topic];
-    const after = article && piecesOf(article)[piece];
+    const after = (await getLivePieces(db, topic))?.[piece] as
+        | object
+        | undefined;
     const marked = markOn(piece, await getMarks(db, topic));
     if (!after || !marked) throw notMarkedError();
     return { before: marked.seen[piece] as object | undefined, after };
 }
 
-/** What an agent goes by, beside an article. Undefined while nothing in it is marked. */
+/** What an agent goes by, beside an article or the checks. Undefined while nothing there is marked. */
 export async function describeMarks(
     db: Db,
-    topic: ArticleId,
-    article: Article
+    topic: MarkedTopic,
+    all: Pieces
 ): Promise<({ about: string } & Partial<Record<Mark, string[]>>) | undefined> {
-    const pieces = reviewArticle(article, await getMarks(db, topic));
+    const pieces = reviewPieces(all, await getMarks(db, topic));
     if (!pieces.some(({ mark }) => mark)) return undefined;
     const marked = MARKS.map((mark): [Mark, string[]] => [
         mark,
         pieces.flatMap((each) => (each.mark === mark ? [each.id] : []))
     ]);
     return {
-        about: `An admin marked these, each a section's words or section/card. ${GREEN_RULE} Yellow needs small changes, and red needs reworking.`,
+        about: `An admin marked these, each ${topic === CHECKS_TOPIC ? "a check or a guide" : "a section's words or section/card"}. ${GREEN_RULE} Yellow needs small changes, and red needs reworking.`,
         ...Object.fromEntries(marked)
     };
 }

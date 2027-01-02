@@ -1494,7 +1494,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Lower Arm Plate": {
       "shape": "plate",
@@ -2929,7 +2930,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Right Arm Channel": {
       "step": "step/Gripper Right Channel (OPR25-P518).step",
@@ -5149,7 +5151,8 @@
             0.125
           ]
         }
-      }
+      },
+      "corner": 0
     },
     "Right Bushing Plate": {
       "shape": "plate",
@@ -5395,7 +5398,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Bushing Plate": {
       "shape": "plate",
@@ -5641,7 +5645,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Right Pivot Bushing": {
       "part": "bushings/bushing",
@@ -7021,7 +7026,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Lower Gripper Plate": {
       "shape": "plate",
@@ -8359,7 +8365,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Gripper Standoff 1": {
       "part": "spacers/standoff",

@@ -20,6 +20,7 @@ import {
 } from "react";
 import {
     type Article,
+    type ArticleSection,
     INTRO_ID
 } from "../../../../../skill/src/assembly/articles.ts";
 import {
@@ -55,7 +56,9 @@ const NO_PARTS: never[] = [];
 
 interface ArticleCommentsProps {
     /** What names each section that's commented on. */
-    article: Pick<Article, "title" | "sections">;
+    article: Pick<Article, "title"> & {
+        sections: Pick<ArticleSection, "id" | "title">[];
+    };
     commenting: Commenting;
 }
 

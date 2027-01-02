@@ -183,6 +183,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "plate-rib": "plates#ribs",
     "plate-round": "plates#outline",
     "plate-size": "plates#outline",
+    "plate-tube": "plates#outline",
     "print-bore": "prints#shafts",
     "print-gearbox": "prints#what",
     "print-teeth": "prints#shafts",

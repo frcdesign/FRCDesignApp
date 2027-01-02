@@ -1598,7 +1598,8 @@
         0,
         1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Outer Upright": {
       "shape": "plate",
@@ -3044,7 +3045,8 @@
         0,
         0,
         1
-      ]
+      ],
+      "corner": 0
     },
     "Right Inner Upright": {
       "shape": "plate",
@@ -4823,7 +4825,8 @@
         0,
         -1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Right Outer Upright": {
       "shape": "plate",
@@ -6181,7 +6184,8 @@
         0,
         0,
         -1
-      ]
+      ],
+      "corner": 0
     },
     "Left Upright Standoff 1": {
       "part": "spacers/standoff",
@@ -7493,7 +7497,8 @@
         0,
         -1,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Gearbox Standoff 1": {
       "part": "spacers/standoff",

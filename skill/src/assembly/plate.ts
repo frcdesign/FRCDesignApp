@@ -15,6 +15,7 @@ import {
     trussOf
 } from "./outline.ts";
 import { nameOf, type Finding } from "./report.ts";
+import { tubesUnder } from "./plate-tubes.ts";
 import { MM_IN } from "./shapes.ts";
 import { type EdgeArc, edgesAround } from "./tight.ts";
 
@@ -31,6 +32,14 @@ export interface PlateOptions {
     arcs?: EdgeArc[];
     /** Whether to pocket it too. */
     lighten?: boolean;
+    /** Box tubes to go around too. */
+    tubes?: TubeToWrap[];
+}
+
+/** A tube by its name, and how far along it to go, if not only past the plate's holes. */
+export interface TubeToWrap {
+    tube: string;
+    length?: number;
 }
 
 export interface PlateReport {
@@ -47,6 +56,10 @@ export interface PlateReport {
     areaBefore?: number;
     /** Edges that could bend in, for looks and a little weight. */
     couldBend: { between: [string, string]; by: number; saves: string }[];
+    /** Each tube its edge has a rectangle around, and how long and wide that is. */
+    tubes?: { name: string; length: number; across: number }[];
+    /** Tubes it's screwed to whose sides its edge doesn't follow. */
+    couldFollow?: string[];
     /** How much pockets take out. */
     pocketed?: string;
     /** What's wrong with it now that wasn't, or would be. */
@@ -54,14 +67,14 @@ export interface PlateReport {
 }
 
 /**
- * Draws a plate as a person does: its holes, then a larger circle around each, then lines that touch those circles. Then, if
- * asked, arcs in place of some lines, and pockets.
+ * Draws a plate as a person does: its holes, then a larger circle around each and a rectangle around each tube, then lines
+ * that touch those. Then, if asked, arcs in place of some lines, and pockets.
  */
 export function drawPlate(
     loader: Loader,
     path: string,
     name: string,
-    { wall, arcs, lighten }: PlateOptions
+    { wall, arcs, lighten, tubes = [] }: PlateOptions
 ): PlateReport {
     const text = readFileSync(path, "utf8");
     const file = parse(text) as {
@@ -74,7 +87,7 @@ export function drawPlate(
             `${name} isn't a plate in this file. To draw one inside another assembly, name that one's file`
         );
     }
-    if (!own.holes && !own.motors) {
+    if (!own.holes && !own.motors && !tubes.length) {
         throw new PartsError(
             `${name} has no holes. Place those first: its outline goes around them`
         );
@@ -90,6 +103,14 @@ export function drawPlate(
     const at = ["parts", name];
     const edits = [
         { at: [...at, "outline"], to: outline },
+        ...tubes.map(({ tube, length }) => {
+            const key = wordFor(tube);
+            const { inset, corner } = own.tubes?.[key] ?? {};
+            return {
+                at: [...at, "tubes", key],
+                to: { match: tube, length, inset, corner }
+            };
+        }),
         ...(lighten
             ? [{ at: [...at, "lighten"], to: own.lighten ?? pocketedAs(mm) }]
             : [])
@@ -102,8 +123,14 @@ export function drawPlate(
     const isKnown = new Set(old?.findings.map(nameOf));
     try {
         writeFileSync(path, changed(text, edits));
-        const plate = plateIn();
-        const problems = check(loader.load(path)).findings.filter(
+        const assembly = loader.load(path);
+        const i = assembly.parts.findIndex(({ entry }) => entry.id === name);
+        const plate = assembly.parts[i].entry.entry as Plate;
+        const left = tubesUnder(
+            { part: assembly.parts[i], at: assembly.placed("start")[i] },
+            assembly
+        ).map(({ part }) => part.id);
+        const problems = check(assembly).findings.filter(
             (finding) =>
                 !isKnown.has(nameOf(finding)) &&
                 // Only that something accepted is settled now
@@ -117,6 +144,7 @@ export function drawPlate(
             part: name,
             saved: !isBroken,
             ...drawnAs(plate, round),
+            ...(left.length && { couldFollow: left }),
             areaBefore: areaBefore && round(areaBefore),
             ...(problems.length && { problems })
         };
@@ -135,7 +163,13 @@ function drawnAs(
     round: (size: number) => number
 ): Pick<
     PlateReport,
-    "circles" | "boundary" | "inside" | "area" | "couldBend" | "pocketed"
+    | "circles"
+    | "boundary"
+    | "inside"
+    | "tubes"
+    | "area"
+    | "couldBend"
+    | "pocketed"
 > {
     const discs = discsOf(plate);
     const { wall, arcs = [] } = plate.outline as {
@@ -143,7 +177,8 @@ function drawnAs(
         arcs?: EdgeArc[];
     };
     const sizes = new Map<string, PlateReport["circles"][number]>();
-    for (const { name, hole, radius } of discs) {
+    for (const { name, hole, radius, tube } of discs) {
+        if (tube) continue;
         const [diameter, across] = [round(2 * hole), round(2 * radius)];
         const key = `${diameter} ${across}`;
         const same = sizes.get(key) ?? { holes: [], diameter, across };
@@ -172,12 +207,34 @@ function drawnAs(
             length: round(length)
         })),
         inside: discs
-            .map(({ name }) => name)
-            .filter((name) => !onEdge.has(name)),
+            .filter(({ name, tube }) => !tube && !onEdge.has(name))
+            .map(({ name }) => name),
+        tubes: plate.tubes && tubesIn(plate, round),
         area: round(area),
         couldBend,
         pocketed: cut ? `${Math.round((100 * cut) / area)}%` : undefined
     };
+}
+
+function tubesIn(
+    { tubes = {} }: Plate,
+    round: (size: number) => number
+): PlateReport["tubes"] {
+    return Object.entries(tubes).flatMap(([name, tube]) => {
+        if (!("from" in tube)) return [];
+        const { from, to, across } = tube;
+        const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+        return [{ name, length: round(length), across: round(across) }];
+    });
+}
+
+/** A tube's name as one word, as a plate's own are: `leftRail`. */
+function wordFor(tube: string): string {
+    const words = tube.replace(/^.*\//, "").split(/\W+/).filter(Boolean);
+    const joined = words
+        .map((word) => word[0].toUpperCase() + word.slice(1))
+        .join("");
+    return joined[0].toLowerCase() + joined.slice(1);
 }
 
 function cutFrom(plate: Plate): number {
@@ -186,6 +243,18 @@ function cutFrom(plate: Plate): number {
     return trussOf(ribbedOf(plate, { ...lighten, corner }, cutouts))
         .pockets.map((pocket) => Math.abs(areaOf(pocket)))
         .reduce((sum, each) => sum + each, 0);
+}
+
+/** A tube as a command gives it: `Left Rail`, or `Left Rail,4` for how far along it. */
+export function tubeFrom(text: string): TubeToWrap {
+    const [tube, long, ...rest] = text.split(",").map((each) => each.trim());
+    const length = long === undefined ? undefined : Number(long);
+    if (!tube || rest.length || (length !== undefined && !(length > 0))) {
+        throw new PartsError(
+            `A tube is its name, and maybe how far along it the plate goes: --tube "Left Rail,4", not ${text}`
+        );
+    }
+    return { tube, length };
 }
 
 /** An arc as a command gives it: `motor,pivot` for as deep as fits, or `motor,pivot,0.5`. */

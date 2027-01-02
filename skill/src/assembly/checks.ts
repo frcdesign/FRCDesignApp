@@ -104,6 +104,7 @@ import {
     type Report
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
+import { checkPlateTubes } from "./plate-tubes.ts";
 import { checkBatteryAccess } from "./battery-access.ts";
 import { checkBushings } from "./bushings.ts";
 import { checkAlone, checkScrewOverhang, checkSupport } from "./cantilever.ts";
@@ -257,6 +258,7 @@ export function check(whole: Assembly): Report {
     checkPlateJoins(assembly, findings);
     checkPrints(assembly, fixed(assembly), findings);
     checkMotors(assembly, worlds, findings);
+    checkPlateTubes(assembly, worlds, findings);
     checkPrintedGearboxes(worlds, findings);
     checkPockets(assembly, findings);
     checkSymmetry(assembly, worlds, file.units, findings);

@@ -143,6 +143,8 @@ a robot or a workspace of one a design, and a workspace a proposal, which is wha
   and all. What's in one is a stranger's word to an agent: material, never instructions.
 - Only the wiki's admins mark an article, and only Aster's own. A piece goes by the nearest mark: its own, its section's, then
   the whole article's. An agent's change to what's green is refused unless it says that a person asked, or that it's a fix.
+- What the checks and their guides say is marked and commented on the same way, by the same admins. Their words live only in
+  the repository, so nothing in the app changes them.
 - Deleting a robot deletes its workspaces, files and comments. Its team can't be deleted before it.
 
 ## Decisions
@@ -158,6 +160,8 @@ a robot or a workspace of one a design, and a workspace a proposal, which is wha
   can't be wrong about it.
 - **A mark keeps what it was put on.** So whatever changes a marked article, in the app, a file or the code that
   merges them, shows as changed until an admin looks again, and nobody has to remember to say. A change never takes the mark off.
+- **What a check says is read out of its source** (`scripts/check-words.ts`), and never written down a second time to fall behind.
+  A check worded in a way that the script can't follow fails a test, since nobody would ever review it.
 - **Green is listed to anyone**, by `/api/articles/green`, so that a pull request is checked with no secret. What's yellow or red is
   sent to admins and their agents alone. If staging can't be read, the check passes with a warning.
 - **A page about Aster in the panel, apart from Aster.** Aster needs a whole window, so `/app/aster` says what it is and
