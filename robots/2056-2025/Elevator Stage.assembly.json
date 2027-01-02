@@ -286,7 +286,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Back Gusset": {
       "shape": "plate",
@@ -435,7 +436,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Left Upper Idler": {
       "shape": "pulley",
@@ -798,7 +800,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Right Back Gusset": {
       "shape": "plate",
@@ -947,7 +950,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Right Upper Idler": {
       "shape": "pulley",

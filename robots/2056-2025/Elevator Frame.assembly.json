@@ -2492,7 +2492,8 @@
         1,
         0,
         0
-      ]
+      ],
+      "corner": 0
     },
     "Game Piece Camera Bracket": {
       "step": "step/Game Piece Camera Bracket (OPR25-P345).step",

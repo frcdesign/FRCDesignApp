@@ -72,7 +72,7 @@ import { fix } from "./assembly/fix.ts";
 import { holeFits } from "./assembly/hole-fits.ts";
 import { hang } from "./assembly/hang.ts";
 import { importStep } from "./assembly/import-step.ts";
-import { arcFrom, drawPlate } from "./assembly/plate.ts";
+import { arcFrom, drawPlate, tubeFrom } from "./assembly/plate.ts";
 import { type KeptParts, Loader } from "./assembly/load.ts";
 import { swapFor, swaps } from "./assembly/swaps.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
@@ -107,7 +107,7 @@ const USAGE = `Usage:
   parts assembly check <file> [--on PART,PART] [--all]
   parts assembly fix <file> [--all]
   parts assembly sizes <file> [--set NAME=VALUE]
-  parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
+  parts assembly plate <file> <part> [--wall 0.25] [--tube TUBE[,LENGTH]]... [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
   parts assembly sweep <file>
@@ -621,6 +621,7 @@ export async function command(
                 if (!only) throw new PartsError(USAGE);
                 return drawPlate(loader, resolve(path), only, {
                     wall: sizeIfGiven(values.wall),
+                    tubes: values.tube?.map(tubeFrom),
                     arcs: values.arc?.map(arcFrom),
                     lighten: values.lighten
                 });
@@ -891,6 +892,7 @@ function parse(argv: readonly string[]) {
                 option: { type: "string", multiple: true },
                 wall: { type: "string" },
                 arc: { type: "string", multiple: true },
+                tube: { type: "string", multiple: true },
                 with: { type: "string", multiple: true },
                 lighten: { type: "boolean", default: false },
                 note: { type: "string" },

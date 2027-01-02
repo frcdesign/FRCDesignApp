@@ -1148,7 +1148,8 @@
         0,
         -0.53789,
         -0.84302
-      ]
+      ],
+      "corner": 0
     },
     "Left Inner Pivot Plate": {
       "shape": "plate",
@@ -1598,7 +1599,8 @@
         0,
         0.99949,
         -0.03202
-      ]
+      ],
+      "corner": 0
     },
     "Left Hard Stop Plate": {
       "shape": "plate",
@@ -2296,7 +2298,8 @@
         0,
         0.99949,
         -0.03202
-      ]
+      ],
+      "corner": 0
     },
     "Left 44t Sprocket": {
       "shape": "plate",
@@ -3787,7 +3790,8 @@
             0.055
           ]
         }
-      }
+      },
+      "corner": 0
     },
     "Left Pivot Standoff 1": {
       "part": "spacers/standoff",
@@ -4256,7 +4260,8 @@
         0,
         -0.73994,
         -0.67267
-      ]
+      ],
+      "corner": 0
     },
     "Left Floating Plate Bearing": {
       "partNumber": "WCP-0783",
@@ -5299,7 +5304,8 @@
         0,
         -0.53789,
         -0.84302
-      ]
+      ],
+      "corner": 0
     },
     "Right Inner Pivot Plate": {
       "shape": "plate",
@@ -5749,7 +5755,8 @@
         0,
         0.99949,
         -0.03202
-      ]
+      ],
+      "corner": 0
     },
     "Right Hard Stop Plate": {
       "shape": "plate",
@@ -6447,7 +6454,8 @@
         0,
         0.99949,
         -0.03202
-      ]
+      ],
+      "corner": 0
     },
     "Right 44t Sprocket": {
       "shape": "plate",
@@ -7938,7 +7946,8 @@
             0.055
           ]
         }
-      }
+      },
+      "corner": 0
     },
     "Right Pivot Standoff 1": {
       "part": "spacers/standoff",
@@ -8407,7 +8416,8 @@
         0,
         -0.73994,
         -0.67267
-      ]
+      ],
+      "corner": 0
     },
     "Right Floating Plate Bearing": {
       "partNumber": "WCP-0783",
@@ -10342,7 +10352,8 @@
         0,
         -0.17485,
         -0.98459
-      ]
+      ],
+      "corner": 0
     },
     "Belt Guard Standoff 1": {
       "part": "spacers/standoff",

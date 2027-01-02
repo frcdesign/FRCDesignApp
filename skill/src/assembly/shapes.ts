@@ -4,6 +4,7 @@ import { PartsError } from "../library.ts";
 import type { PartEntry, Units } from "./file.ts";
 import { add, type Frame, frame, type Vec3, WORLD, scale } from "./frames.ts";
 import {
+    rounded,
     areaOf,
     dogEarsOf,
     edgeOf,
@@ -630,7 +631,18 @@ function makePlate(
     const height = thickness * mm;
     const scaled = (points: readonly Point[]) =>
         points.map(([x, y]): Point => [x * mm, y * mm]);
-    const round = corner && corner * mm;
+    const loopOf = (
+        what: string,
+        points: readonly Point[],
+        corner: number | number[] = 0
+    ) => {
+        if (!Array.isArray(corner)) {
+            return polygon(what, scaled(points), corner * mm);
+        }
+        const round = rounded(points, corner);
+        if (round) return polygon(what, scaled(round));
+        throw new PartsError(`${what}: its corners are too round to fit`);
+    };
     const connectors: MadeShape["connectors"] = new Map();
     const taps: MadeShape["taps"] = [];
     const sinks: number[] = [];
@@ -638,10 +650,10 @@ function makePlate(
     /** Those that go past its outline or have dog ears, which are cut from its solid. */
     const notches: RegionLoop[] = [];
     cutouts.forEach((cutout, i) => {
-        const loop = polygon(
+        const loop = loopOf(
             `${id}'s cutout ${i + 1}`,
-            scaled(cutout.outline),
-            cutout.corner && cutout.corner * mm
+            cutout.outline,
+            cutout.corner
         );
         const ears = dogEarsOf(cutout, outline).map((at) =>
             circle([at[0] * mm, at[1] * mm], cutout.dogEars! * mm)
@@ -673,7 +685,7 @@ function makePlate(
             }
         }
     }
-    const outer = polygon(id, scaled(outline), round);
+    const outer = loopOf(id, outline, corner);
     const inside = loops.map(clockwise);
     const below: Frame = { ...WORLD, origin: [0, 0, -1] };
     const posts: number[] = [];

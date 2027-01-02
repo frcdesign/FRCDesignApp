@@ -853,7 +853,8 @@
         0,
         0,
         0.687
-      ]
+      ],
+      "corner": 0
     },
     "Base Plate Stiffener": {
       "step": "step/Base Plate Stiffener (OPR25-P008).step",

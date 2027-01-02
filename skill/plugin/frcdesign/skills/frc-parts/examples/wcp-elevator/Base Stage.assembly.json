@@ -1444,6 +1444,54 @@
             "parts": ["Right Upright", "Right Foot"],
             "why": "The belt comes up through there, and gussets hold it",
             "state": "f6160409"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Front Gearbox Plate", "Left Foot"],
+            "why": "Its edge runs straight on between both feet, and comes close to their sides",
+            "state": "5ca5fabe"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Front Gearbox Plate", "Left Upright"],
+            "why": "The first stage's bearing blocks come down beside it, and need the room",
+            "state": "d0ce52c0"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Front Gearbox Plate", "Right Foot"],
+            "why": "Its edge runs straight on between both feet, and comes close to their sides",
+            "state": "b1ab545f"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Front Gearbox Plate", "Right Upright"],
+            "why": "The first stage's bearing blocks come down beside it, and need the room",
+            "state": "7a59be24"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Back Gearbox Plate", "Left Foot"],
+            "why": "Its edge runs straight on between both feet, and comes close to their sides",
+            "state": "45f95661"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Back Gearbox Plate", "Left Upright"],
+            "why": "The first stage's bearing blocks come down beside it, and need the room",
+            "state": "b73aad81"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Back Gearbox Plate", "Right Foot"],
+            "why": "Its edge runs straight on between both feet, and comes close to their sides",
+            "state": "3d723b06"
+        },
+        {
+            "check": "plate-tube",
+            "parts": ["Back Gearbox Plate", "Right Upright"],
+            "why": "The first stage's bearing blocks come down beside it, and need the room",
+            "state": "f78a0f36"
         }
     ]
 }

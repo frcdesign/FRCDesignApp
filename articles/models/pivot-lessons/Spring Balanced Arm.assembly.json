@@ -449,9 +449,10 @@
             "thickness": 0.125,
             "material": "aluminum",
             "corner": 0.25,
-            "outline": {
-                "wall": 0.3,
-                "links": [["base"], ["base#2", "rear#1", "rear#2"]]
+            "outline": { "wall": 0.3 },
+            "tubes": {
+                "baseRail": { "match": "Base Rail" },
+                "rearRail": { "match": "Rear Rail" }
             },
             "holes": {
                 "base": {
@@ -479,9 +480,10 @@
             "thickness": 0.125,
             "material": "aluminum",
             "corner": 0.25,
-            "outline": {
-                "wall": 0.3,
-                "links": [["base"], ["base#2", "rear#1", "rear#2"]]
+            "outline": { "wall": 0.3 },
+            "tubes": {
+                "baseRail": { "match": "Base Rail" },
+                "rearRail": { "match": "Rear Rail" }
             },
             "holes": {
                 "base": {

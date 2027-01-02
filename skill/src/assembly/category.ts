@@ -1,9 +1,8 @@
+import { FILAMENTS } from "./corners.ts";
 import { guessedCategory } from "./guessed.ts";
 import { isGamePiece, type Part } from "./load.ts";
 import type { PartCategory } from "./scene.ts";
 
-/** What teams only ever print. Nylon and polycarbonate come as sheets too. */
-const FILAMENTS = ["abs", "asa", "onyx", "petg", "pla", "tpu"];
 /** The vendor of a library part the team makes itself. */
 const OWN = "Custom";
 
