@@ -73,8 +73,7 @@ const packages = new Set(
     )
 );
 const notices = [
-    ["FRCDesignApp", join(root, "LICENSE")],
-    ["FRCDesignApp's FeatureScript tooling", join(root, "fs/LICENSE")],
+    ["FRCDesignApp", join(root, "NOTICE.md")],
     [
         "Onshape's FeatureScript standard library",
         join(root, "fs/std/LICENSE.txt")
@@ -94,7 +93,7 @@ for (const [name, path] of notices) {
         : text;
     appendFileSync(
         join(plugin, "NOTICE.md"),
-        `\n## ${name}\n\n\`\`\`\n${license}\n\`\`\`\n`
+        `\n## ${name}\n\n\`\`\`\`\n${license}\n\`\`\`\`\n`
     );
 }
 
