@@ -110,6 +110,7 @@ import {
 import type { CommentReply, Unread } from "../assemblies/comments";
 import { useAccessData } from "../auth/access-level";
 import { withSafeLinks } from "./safe-links";
+import type { UploadedRobot } from "./uploaded-robot";
 import {
     applyVersionPush,
     keptQuery,
@@ -187,7 +188,7 @@ function useReadAgain(): () => Promise<void> {
 }
 
 /** Has a robot read again as it is now, and not as the browser kept it. */
-async function readDesignAgain(
+export async function readDesignAgain(
     client: QueryClient,
     designId: string
 ): Promise<void> {
@@ -337,6 +338,60 @@ export function useSceneQuery(
         ...FILE_QUERY,
         structuralSharing: false
     });
+}
+
+/** The server doesn't have these, so one let go of can't be read again. */
+const BUILT_KEPT_MS = 60 * 60 * 1000;
+
+/** Puts a robot built in this tab where its queries look, by the hashes that name its files, and answers with its report. */
+export async function keepBuilt(
+    client: QueryClient,
+    designId: string,
+    { manifest, files }: UploadedRobot
+): Promise<Report> {
+    const unzipped = (hash: string) =>
+        new Response(
+            new Response(files.get(hash)).body!.pipeThrough(
+                new DecompressionStream("gzip")
+            )
+        );
+    const keep = async <Value>(
+        key: unknown[],
+        read: () => Promise<Value>
+    ): Promise<Value> => {
+        return client.fetchQuery({
+            queryKey: [DESIGNS_KEY, designId, ...key],
+            queryFn: read,
+            staleTime: Infinity,
+            gcTime: BUILT_KEPT_MS,
+            structuralSharing: false
+        });
+    };
+    await Promise.all(
+        (manifest.packs ?? []).map((pack) =>
+            keep(["pack", pack], async () =>
+                unpackMeshes(await unzipped(pack).arrayBuffer())
+            )
+        )
+    );
+    const [report] = await Promise.all(
+        manifest.documents.map(async (document) => {
+            await keep(
+                ["scene", document.file, document.scene],
+                async (): Promise<ShownDocument> => {
+                    const scene = (await unzipped(
+                        document.scene
+                    ).json()) as AssemblyScene;
+                    return { document, scene: withSafeLinks(scene) };
+                }
+            );
+            return keep(
+                ["report", document.report],
+                () => unzipped(document.report).json() as Promise<Report>
+            );
+        })
+    );
+    return report;
 }
 
 /** Of a component that articles name. */

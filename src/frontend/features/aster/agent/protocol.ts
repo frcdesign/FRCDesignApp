@@ -16,10 +16,19 @@ export interface BaseVersion {
     })[];
 }
 
+/** The robot with some of its sizes changed, for a person to look at before any of it is saved. */
+export interface ResizeRequest {
+    kind: "resize";
+    /** The version whose sizes they are. */
+    base: number;
+    /** What each is now, by its id in the scene. */
+    sizes: Record<string, number>;
+}
+
 /** What `agent-worker.ts` is asked, one at a time. */
 export interface WorkRequest {
     robotId: string;
-    request: JobRequest;
+    request: JobRequest | ResizeRequest;
     /** For what's done to a version's files. */
     base?: BaseVersion;
     libraryUrl: string;

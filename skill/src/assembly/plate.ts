@@ -3,7 +3,7 @@ import { parse } from "jsonc-parser";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
 import type { PartEntry } from "./file.ts";
-import { changed, nameOf } from "./fix.ts";
+import { changed } from "./fix.ts";
 import type { Loader } from "./load.ts";
 import {
     areaOf,
@@ -14,7 +14,7 @@ import {
     ribbedOf,
     trussOf
 } from "./outline.ts";
-import type { Finding } from "./report.ts";
+import { nameOf, type Finding } from "./report.ts";
 import { tubesUnder } from "./plate-tubes.ts";
 import { MM_IN } from "./shapes.ts";
 import { type EdgeArc, edgesAround } from "./tight.ts";

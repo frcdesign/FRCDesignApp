@@ -82,6 +82,7 @@ import {
     pathsTo,
     rowsWithin
 } from "../instance-tree";
+import type { SizeEditing } from "../size-editing";
 import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import { useCommentDraft } from "../use-comment-draft";
@@ -164,6 +165,8 @@ interface AssemblyViewerProps {
     isChecked?: boolean;
     /** Where the app is, for links to its articles. @default this page's */
     appUrl?: string;
+    /** How to try other sizes, for who can. */
+    sizeEditing?: SizeEditing;
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
 }
@@ -215,7 +218,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { appUrl, isChecked = true, pointedOut, posed } = props;
-    const { place = NOWHERE, onPlace, history } = props;
+    const { place = NOWHERE, onPlace, history, sizeEditing } = props;
     const { colors, primaryColor } = useMantineTheme();
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
@@ -1264,6 +1267,18 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                         isHighlighted={isHighlighted}
                                         onHighlight={setIsHighlighted}
                                         onView={showView}
+                                        sizeEditing={
+                                            sizeEditing && {
+                                                ...sizeEditing,
+                                                onTry: (size, value) => {
+                                                    sizeEditing.onTry(
+                                                        size,
+                                                        value
+                                                    );
+                                                    showDrawing();
+                                                }
+                                            }
+                                        }
                                         onMovement={(view, id) => {
                                             openView(view, id);
                                             showDrawing();

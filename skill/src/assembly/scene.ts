@@ -170,6 +170,8 @@ export interface SceneSize {
     /** Only one that's worked out from others: `height - 4`. */
     formula?: string;
     why?: string;
+    /** What it goes up by. */
+    step?: number;
     /** The entries and assemblies it sizes or places. */
     sets: string[];
 }

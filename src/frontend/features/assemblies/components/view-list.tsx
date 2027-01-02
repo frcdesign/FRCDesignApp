@@ -19,6 +19,7 @@ import { m } from "../../../paraglide/messages";
 import type { Moved } from "../assembly-stage";
 import type { Network } from "../connections";
 import type { Focus } from "../focus";
+import type { SizeEditing } from "../size-editing";
 import { CordList } from "./cord-list";
 import { ElectricalList } from "./electrical-list";
 import { MovementList } from "./movement-list";
@@ -50,6 +51,8 @@ interface ViewListProps {
     /** One movement, sequence or size of the open view, by its id. */
     onMovement: (view: DrawnView, movement: string) => void;
     onWheel: (part: string) => void;
+    /** Absent for who can't change its sizes. */
+    sizeEditing?: SizeEditing;
     /** Goes to one of a sequence's poses. */
     onPose: (at: Moved) => void;
     selected: ReadonlySet<string>;
@@ -62,7 +65,7 @@ interface ViewListProps {
 /** Ways to look at only some of a robot. The open one is what's drawn, and closing it draws everything. */
 export function ViewList(props: ViewListProps): ReactNode {
     const { scene, views, view, focus, onView, onMovement, onWheel } = props;
-    const { isHighlighted, onHighlight, onPose } = props;
+    const { isHighlighted, onHighlight, onPose, sizeEditing } = props;
     const { selected, onNetwork, onPick, onDraw } = props;
     return (
         <>
@@ -119,6 +122,7 @@ export function ViewList(props: ViewListProps): ReactNode {
                                 {each === "sizes" && focus?.sizing && (
                                     <SizeList
                                         {...focus.sizing}
+                                        editing={sizeEditing}
                                         onPick={(id) => onMovement(each, id)}
                                     />
                                 )}

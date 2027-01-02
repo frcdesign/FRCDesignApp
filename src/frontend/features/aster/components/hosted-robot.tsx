@@ -27,6 +27,8 @@ import { HistoryList } from "./history-list";
 import { ProposalNotice } from "./proposal-notice";
 import { RobotAbout } from "./robot-about";
 import { openShare } from "../open-modals";
+import { useSizeEdits } from "../use-size-edits";
+import { SizePreviewNotice } from "./size-preview-notice";
 import {
     type ShownDocument,
     usePackQueries,
@@ -252,10 +254,22 @@ interface PublishedRobotProps {
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
     const { design, link, assembly, parts, pose, place, onPlace } = props;
     const { onOpen, notice, onCompare, earlier } = props;
-    const { id, documents, version, proposal } = design;
+    const { id, version, proposal } = design;
     // Only its team is told a version
     const isTeams = version !== undefined;
     const proposalsQuery = useProposalsQuery(id, isTeams && !proposal);
+    const savedQuery = useSceneQuery(
+        id,
+        link,
+        isTeams ? design.documents[0] : undefined
+    );
+    const savedReportQuery = useReportQuery(id, link, design.documents[0]);
+    const sizes = useSizeEdits(design, {
+        scene: savedQuery.data?.scene,
+        report: savedReportQuery.data
+    });
+    const documents =
+        sizes.tried?.built?.manifest.documents ?? design.documents;
     const asked =
         documents.find((document) => document.file === assembly) ??
         documents[0];
@@ -317,6 +331,7 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             onOpen={onOpen}
             isChecked={!(design.isExample && design.record)}
             comments={comments}
+            sizeEditing={sizes.editing}
             versions={
                 onCompare && version !== undefined && version > 1
                     ? { version, onCompare }
@@ -348,6 +363,8 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
                             </CalloutButton>
                         }
                     />
+                ) : sizes.isBuilding || sizes.tried ? (
+                    <SizePreviewNotice edits={sizes} />
                 ) : (
                     notice
                 )

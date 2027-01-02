@@ -241,7 +241,11 @@ async function requirePublisher(c: AppContext): Promise<Publisher> {
     if (job !== undefined) return requireJobPublisher(c, job);
     const key = bearerOf(c);
     const robot = c.req.query("robot");
-    if (key && robot !== undefined) return requireAgentPublisher(c, key, robot);
+    if (robot !== undefined) {
+        return key
+            ? requireAgentPublisher(c, key, robot)
+            : requirePersonPublisher(c, robot);
+    }
     const design =
         key &&
         (await getDb(c.env.DB)
@@ -266,6 +270,16 @@ async function requireAgentPublisher(
     const agent = await findAgent(getDb(c.env.DB), key);
     if (!agent) throw agentSignInError();
     return requireManager(c, agent.userId, robot);
+}
+
+/** Someone signed in, who saves a change they made in the viewer. */
+async function requirePersonPublisher(
+    c: AppContext,
+    robot: string
+): Promise<Publisher> {
+    await requireIdentified(c);
+    const publisher = await requireManager(c, await c.var.getUserId(), robot);
+    return { ...publisher, by: "team" };
 }
 
 /** A tab, signed in as whoever's agent asked for a publish, while it works on that. */

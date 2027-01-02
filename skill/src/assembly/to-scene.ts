@@ -219,7 +219,7 @@ function sceneSizesOf(
     fileOf: (path: string) => string
 ): SceneSize[] | undefined {
     const sizes = sizesIn(assembly).map(({ size, sets }): SceneSize => {
-        const { path, name, value, unit, formula, why } = size;
+        const { path, name, value, unit, formula, why, step } = size;
         // How far something goes doesn't change what it is or where
         const shaped = sets.filter(
             ({ isPart, field }) => isPart && field[0] !== "moves"
@@ -231,6 +231,7 @@ function sceneSizesOf(
             unit,
             formula,
             why,
+            step,
             sets: [...new Set(shaped.map(({ id }) => id))]
         };
     });

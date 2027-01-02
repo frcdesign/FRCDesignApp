@@ -1664,6 +1664,7 @@
     "assemblyViewerLiftHelp": "The inside stage goes up first. Real elevators usually need magnets to hold the others down.",
     "assemblyViewerSequences": "Sequences",
     "assemblyViewerSizes": "Sizes",
+    "assemblyViewerSizeTry": "Try it",
     "assemblyViewerSizesHelp": "Pick a size to highlight the parts it sets.",
     "assemblyViewerSequencesHelp": "Press play, or pick a pose to go to it.",
     "assemblyViewerGhosts": "Ghosts",
@@ -2190,6 +2191,48 @@
     "asterVersionViewing": "You're viewing {name}.",
     "asterVersionBack": "Back to current",
     "asterRetry": "Retry",
+    "asterSizesAsk": "Leave for AI",
+    "asterSizesAskFailed": "The comment wasn't saved.",
+    "asterSizesAsked": "Left as a comment.",
+    "asterSizesBuildFailed": "The robot couldn't be built with that size.",
+    "asterSizesBuilding": "Building the robot with the new size. The first time can take a few minutes.",
+    "asterSizesChange": "{name}: {from} to {to}",
+    "asterSizesComment": "Change this, and whatever has to change with it:\n{changes}",
+    "asterSizesCommentProblems": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "It causes {formatted} new problem:",
+                "countPlural=other": "It causes {formatted} new problems:"
+            }
+        }
+    ],
+    "asterSizesDiscard": "Discard",
+    "asterSizesPreview": "This size isn't saved yet. It causes no new problems.",
+    "asterSizesPreviewProblems": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "This size isn't saved yet. It causes {formatted} new problem.",
+                "countPlural=other": "This size isn't saved yet. It causes {formatted} new problems."
+            }
+        }
+    ],
+    "asterSizesSave": "Save",
+    "asterSizesSaveFailed": "The new size wasn't saved.",
+    "asterSizesSaved": "Saved as a new version.",
+    "asterSizesUnbuilt": "It can't be built at that size. {reason}.",
+    "asterSizesCommentUnbuilt": "It can't be built like that:",
     "asterAiChecking": "AI is checking a change",
     "asterAiPublishing": "AI is publishing a change",
     "asterAiChanged": "AI changed this robot",

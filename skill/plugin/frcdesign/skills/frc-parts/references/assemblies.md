@@ -181,7 +181,9 @@ on it say how. Then the person changes one number to try another, and can see wh
   asked about again where its parts changed.
 - `fix`, `shafts` and the other commands never write over a formula. `fix` lists what it left as `workedOut`.
 
-People see them in the viewer, under Views, as Sizes: picking one highlights what it sets.
+People see them in the viewer, under Views, as Sizes: picking one highlights what it sets. On a robot in Aster its team can try another
+value there, see the problems that causes, and save it or leave it for you as a comment. Then do all that the size can't: make the
+change, fix the problems it lists, and check.
 
 ## Parts
 
