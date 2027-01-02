@@ -152,6 +152,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   breaks. Then a person saves it as it is, or leaves it for an AI to finish.
 - **A shaft is spaced by its gears in a direction someone chose.** Only the distance follows the teeth, or a belt's length: two
   distances at most, since a third would need a solver, and then one change could move anything.
+- **A length reaches one part that's already placed.** It's worked out once, from where the robot starts, so nothing that holds the other
+  part can depend on it. A bought part is the longest sold that goes in, and what's left is for a person to deal with.
 - **A screw picks its length from what's sold, by what it goes through in its own file.** A screw is the same length wherever its file is
   used, so one into another mechanism has its length written. Why none fits is a problem for a person, never a made-up length.
 - **A hole is asked for, never cut by what goes through it.** A plate says which holes it matches, so it can be read by itself, and

@@ -154,6 +154,7 @@ beforeAll(async () => {
             "gears",
             "motors",
             "pulleys",
+            "spacers",
             "rollerHardware",
             "sensors",
             "shaftHardware",
@@ -5478,6 +5479,93 @@ describe("screws that pick their own length", () => {
         expect(setSize(loader, path, "thick=0.5").newLengths).toEqual([
             "Screws: 0.75 in -> 1 in"
         ]);
+    });
+});
+
+describe("lengths that reach another part", () => {
+    const to = (reference: string, plus?: number) => ({
+        to: reference,
+        ...(plus && { plus })
+    });
+    const { m } = plate().holes;
+    /** Two plates this far apart, and what's between them. */
+    const apart = (room: number, between: object) =>
+        load({
+            Left: plate(),
+            Between: between,
+            Right: plate({ holes: { far: m }, at: [0, 0, 0.25 + room] })
+        });
+    const spanOf = (assembly: Assembly) => {
+        const { bounds } = assembly.parts.find(({ id }) =>
+            id.startsWith("Between")
+        )!.model.geometry;
+        return Math.max(...bounds[1].map((v, i) => v - bounds[0][i])) / 25.4;
+    };
+    const rod = (length: object) => ({
+        shape: "shaft",
+        profile: "round",
+        across: 0.5,
+        material: "aluminum",
+        on: "Left.m#1",
+        length
+    });
+    const standoff = (length: object) => ({
+        part: "spacers/spacer",
+        on: "Left.m#1",
+        length
+    });
+
+    it("are cut to the room, and more where asked", () => {
+        for (const room of [2, 3.3]) {
+            const fit = apart(room, rod(to("Right.far#1.back")));
+            expect(spanOf(fit)).toBeCloseTo(room, 4);
+            const past = apart(room, rod(to("Right.far#1", 0.5)));
+            expect(spanOf(past)).toBeCloseTo(room + 0.75, 4);
+        }
+        const tube = {
+            shape: "tube",
+            stock: "WCP-1025",
+            on: "Left.m#1",
+            zAxis: [1, 0, 0],
+            xAxis: [0, 0, 1],
+            length: to("Right.far#1.back")
+        };
+        expect(spanOf(apart(8, tube))).toBeCloseTo(8, 4);
+    });
+
+    it("are ones that are sold, and say so where none is that long", () => {
+        const spacer = (room: number) =>
+            apart(room, standoff(to("Right.far#1.back")));
+        const lengthIn = (assembly: Assembly) =>
+            assembly.parts.find(({ id }) => id === "Between")!.model.choices!
+                .length;
+        const unsold = (assembly: Assembly) =>
+            check(assembly).findings.filter(
+                (finding) => finding.check === "sold-length"
+            );
+        expect(lengthIn(spacer(1))).toBe("IN_1");
+        expect(unsold(spacer(1))).toEqual([]);
+        const short = spacer(0.97);
+        expect(lengthIn(short)).toBe("IN_0_9375");
+        expect(unsold(short)).toMatchObject([
+            {
+                parts: ["Between"],
+                fix: expect.stringContaining("1 in") as string
+            }
+        ]);
+    });
+
+    it("need somewhere ahead of them, the same from each of their places", () => {
+        const at = (length: object, over: object = {}) =>
+            apart(2, { ...rod(length), ...over });
+        expect(() => at(to("Left.m#1.back"))).toThrow("behind");
+        expect(() => at(to("Between.end"))).toThrow("in a circle");
+        expect(() => at(to("Right.far#1.back"), { by: "end" })).toThrow(
+            "behind"
+        );
+        expect(() =>
+            at(to("Right.far#1.back"), { on: ["Left.m#1", "Left.m#1.back"] })
+        ).toThrow("different length");
     });
 });
 
