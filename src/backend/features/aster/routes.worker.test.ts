@@ -1,3 +1,4 @@
+import type { ChecksOut } from "./checks-contract";
 import type { ReviewedPiece } from "../../../../skill/src/assembly/article-marks.ts";
 import type { Article } from "../../../../skill/src/assembly/articles.ts";
 import type {
@@ -2667,6 +2668,68 @@ describe("an example", () => {
         const cleared = await mark("*", null, now);
         expect(on(cleared, "intro")).toEqual({ id: "intro" });
         expect(on(cleared, "tension")?.mark).toBe("yellow");
+    });
+
+    it("has checks an admin marks and comments on, with all that each says", async () => {
+        const admin = createTestApp({
+            userId: "owner",
+            accessLevel: AccessLevel.ADMIN
+        });
+        const user = createTestApp({
+            userId: "outsider",
+            accessLevel: AccessLevel.USER
+        });
+        const path = "/api/articles/checks";
+        expect((await user.request(path, {}, env)).status).toBe(403);
+        const { version, checks }: ChecksOut = await (
+            await admin.request(path, {}, env)
+        ).json();
+        // One whose words can't be read would never be reviewed
+        const unread = checks.filter(
+            ({ findings }) =>
+                !findings.length ||
+                findings.some(
+                    ({ severity, message }) =>
+                        !["error", "warning", "consideration"].includes(
+                            severity
+                        ) || /^(\[[^\]]*\])?$/.test(message)
+                )
+        );
+        expect(unread.map(({ id }) => id)).toEqual([]);
+        expect(checks.find(({ id }) => id === "single-screw")).toMatchObject({
+            findings: [{ severity: "warning", fix: "Add a second screw." }]
+        });
+
+        const mark = (app: typeof admin, at: number) =>
+            app.request(
+                `${path}/mark`,
+                jsonRequest("PUT", {
+                    version: at,
+                    target: "single-screw",
+                    mark: "red"
+                }),
+                env
+            );
+        expect((await mark(user, version)).status).toBe(403);
+        expect((await mark(admin, version + 1)).status).toBe(409);
+        const marked: ReviewedPiece[] = await (
+            await mark(admin, version)
+        ).json();
+        expect(marked.filter((each) => each.mark)).toMatchObject([
+            { id: "single-screw", mark: "red" }
+        ]);
+
+        const commented = await admin.request(
+            "/api/designs/articles/comments",
+            jsonRequest("POST", {
+                file: "checks#guide:plates",
+                text: "Too long",
+                type: "note",
+                parts: []
+            }),
+            env
+        );
+        expect(commented.ok).toBe(true);
     });
 
     it("serves only the files it names", async () => {

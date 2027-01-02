@@ -77,14 +77,8 @@
                     ],
                     "diameter": 0.201
                 },
-                "output": {
-                    "at": [-11.9606, 5.2605],
-                    "diameter": 1.125
-                },
-                "middle": {
-                    "at": [-11.4, 3.55],
-                    "diameter": 1.125
-                },
+                "output": { "match": "Output Shaft.start", "diameter": 1.125 },
+                "middle": { "match": "Middle Shaft.start", "diameter": 1.125 },
                 "standoffs": {
                     "at": [
                         [-12.58, 2.35],
@@ -99,13 +93,7 @@
                     ],
                     "diameter": 0.201
                 },
-                "encoder": {
-                    "at": [
-                        [-11.6029, 6.1943],
-                        [-12.3184, 4.3266]
-                    ],
-                    "diameter": 0.201
-                }
+                "encoder": { "match": "Pivot Encoder.ears", "diameter": 0.201 }
             },
             "motors": {
                 "motor": {
@@ -254,9 +242,9 @@
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_5"
+                "finish": "BLACK"
             },
+            "length": "fit",
             "on": "Motor Plate.motorScrews"
         },
         "Shaft Bearings": {
@@ -278,9 +266,9 @@
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_625"
+                "finish": "BLACK"
             },
+            "length": "fit",
             "on": [
                 "Motor Plate.pivotRetention.back",
                 "Outer Plate.pivotRetention"
@@ -306,7 +294,10 @@
             "bore": 0.201,
             "boreDepth": 0.75,
             "tap": "1/4-20",
-            "at": [-11.4, 3.55, 0]
+            "spaced": {
+                "pairs": [["First Gear", "Motor Pinion"]],
+                "toward": 172
+            }
         },
         "Middle Spacer": {
             "shape": "shaft",
@@ -326,7 +317,10 @@
             "bore": 0.201,
             "boreDepth": 0.75,
             "tap": "1/4-20",
-            "at": [-11.9606, 5.2605, 0]
+            "spaced": {
+                "pairs": [["Second Gear", "Second Pinion"]],
+                "toward": 108.15
+            }
         },
         "Output Spacer": {
             "shape": "shaft",
@@ -371,9 +365,9 @@
                 "vendor": "GENERIC",
                 "size": "QUARTER_20",
                 "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_5"
+                "finish": "BLACK"
             },
+            "length": "fit",
             "on": "Shaft Washers.top"
         },
         "Motor Pinion": {
@@ -499,9 +493,9 @@
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_75"
+                "finish": "BLACK"
             },
+            "length": "fit",
             "on": ["Motor Plate.jack.back", "Outer Plate.jack"]
         },
         "Jack Screws": {
@@ -540,7 +534,8 @@
         },
         "Pivot Encoder": {
             "partNumber": "REV-11-1271",
-            "at": [-11.9606, 5.2605, 2.5],
+            "on": "Output Shaft",
+            "at": [0, 0, 2.5],
             "xAxis": [0.866, 0.5, 0],
             "measures": {
                 "part": "Pivot Shaft",
@@ -561,9 +556,9 @@
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_75"
+                "finish": "BLACK"
             },
+            "length": "fit",
             "on": "Pivot Encoder.ears"
         },
         "Encoder Nuts": {

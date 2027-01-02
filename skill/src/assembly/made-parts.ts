@@ -1267,8 +1267,13 @@ function loopOf(
     return { inside, outside, isShallow };
 }
 
+/** Whether it's made as a tube. */
+export function isTube({ entry: { entry } }: Part): boolean {
+    return "shape" in entry && entry.shape === "tube";
+}
+
 /** Where a part is along a tube, if it's in it, and whether its lip stops it going further in. */
-function spanIn(
+export function spanIn(
     tube: World,
     world: World
 ): { from: number; to: number; hasLip: boolean } | undefined {
@@ -1384,12 +1389,7 @@ export function checkCrushBlocks(
         fastened.flatMap(({ screw, nuts }) => [screw, ...nuts])
     );
     const tubes = new Set(
-        fastened.flatMap(({ held }) =>
-            held.filter(({ part: { entry } }) => {
-                const own = entry.entry;
-                return "shape" in own && own.shape === "tube";
-            })
-        )
+        fastened.flatMap(({ held }) => held.filter(({ part }) => isTube(part)))
     );
     for (const tube of tubes) {
         const [low, high] = tube.part.model.geometry.bounds;

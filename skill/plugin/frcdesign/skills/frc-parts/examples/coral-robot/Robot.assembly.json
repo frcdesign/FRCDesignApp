@@ -172,7 +172,7 @@
                 "Funnel/Left Leg Foot Block"
             ],
             "why": "The braces are bolted together before the swerve modules and the funnel go on",
-            "state": "a79e40a8"
+            "state": "d792ef28"
         },
         {
             "check": "tool-access",
@@ -182,7 +182,7 @@
                 "Funnel/Right Leg Foot Block"
             ],
             "why": "The braces are bolted together before the swerve modules and the funnel go on",
-            "state": "9af7c03f"
+            "state": "b8ea84eb"
         },
         {
             "check": "tool-access",

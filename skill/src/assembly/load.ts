@@ -92,8 +92,10 @@ import {
     MM_IN,
     blankOf
 } from "./shapes.ts";
+import { fitted, lengthsOf, threadDepthOf, withLength } from "./screw-fit.ts";
 import { readable } from "./step-file.ts";
-import { length } from "./world.ts";
+import { type Circle, type Named, placeAt, spacingOf } from "./spaced.ts";
+import { length, PARALLEL, type World, worldOf } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
 
@@ -220,6 +222,8 @@ export interface Part {
     model: Model;
     /** Its model's key without the zip ties that wire paths put in it. */
     keyAsWritten?: string;
+    /** Why no length sold fits it, for a screw that picks its own. */
+    unfit?: string;
 }
 
 export interface Assembly {
@@ -411,7 +415,11 @@ export class Loader {
             );
         }
         const made: Part[] = [];
-        const { held, joints, movers, heldBy } = placements(file, entries);
+        const { held, joints, movers, heldBy } = placements(
+            file,
+            entries,
+            this.operations
+        );
         for (const entry of entries.values()) {
             if (entry.model === undefined) continue;
             const { model } = entry;
@@ -429,6 +437,7 @@ export class Loader {
         const ownPlaces = [...entries.values()].flatMap((entry) =>
             entry.model ? held.get(entry.id)! : []
         );
+        this.fitScrews(made, ownPlaces, settings);
         const heldOf = new Map(made.map((part, i) => [part, ownPlaces[i]]));
         const runs = runParts(
             { file, assemblies, parts: made },
@@ -638,6 +647,59 @@ export class Loader {
         };
     }
 
+    /** Gives each screw that picks its own length the one for where it is. Each copy gets its own. */
+    private fitScrews(
+        parts: Part[],
+        places: readonly Held[],
+        settings: Settings
+    ): void {
+        const worlds = new Map<string, World[]>();
+        /** Only what's in its own file, so that it's the same length wherever that file is used. */
+        const worldsIn = (folder: string) => {
+            const found =
+                worlds.get(folder) ??
+                parts.flatMap((part, i) =>
+                    part.id.startsWith(folder)
+                        ? [worldOf(part, places[i].at)]
+                        : []
+                );
+            worlds.set(folder, found);
+            return found;
+        };
+        const fits = parts.flatMap((part, i) => {
+            const { entry, folder, units } = part.entry;
+            if (!("length" in entry) || "shape" in entry) return [];
+            const { length: asked, choices } = entry;
+            const { fastener, thread, part: name } = part.model;
+            if (fastener !== "screw" || !thread || !name || choices?.length) {
+                throw new PartsError(
+                    `${part.id}: length is for a screw from the library, without a length in its choices`
+                );
+            }
+            const wanted =
+                typeof asked === "object"
+                    ? asked.threads * MM_IN[units]
+                    : threadDepthOf(settings);
+            const inside = worldsIn(folder);
+            const screw = inside.find((world) => world.part === part)!;
+            const { library } = this;
+            const { option, why } = fitted(
+                screw,
+                inside,
+                lengthsOf(library, name, { ...choices }),
+                { radius: acrossThread(thread) / 2, wanted, units }
+            );
+            const model = option
+                ? this.libraryPart(part.entry.id, {
+                      ...entry,
+                      choices: withLength(library, name, { ...choices }, option)
+                  })
+                : part.model;
+            return [{ i, part: { ...part, model, unfit: why } }];
+        });
+        for (const { i, part } of fits) parts[i] = part;
+    }
+
     /** A library part, or nothing where its choices don't make one. */
     modelOf(entry: LibraryEntry): Model | undefined {
         try {
@@ -819,7 +881,15 @@ export class Loader {
                 ? undefined
                 : explained(id, () => byPartNumber(library, entry.partNumber!));
         const part = entry.part ?? fromNumber!.part;
-        const choices = { ...fromNumber?.choices, ...entry.choices };
+        const given = { ...fromNumber?.choices, ...entry.choices };
+        // Until it's in place, the shortest there is
+        const [shortest] =
+            entry.length && !given.length
+                ? lengthsOf(library, part, given)
+                : [];
+        const choices = shortest
+            ? withLength(library, part, given, shortest.option)
+            : given;
         const key = JSON.stringify([part, sortedEntries(choices)]);
         const known = this.asChosen.get(key);
         if (known) return known;
@@ -1168,6 +1238,7 @@ const NOWHERE = {
     xAxis: undefined,
     turn: undefined,
     flip: undefined,
+    spaced: undefined,
     moves: undefined,
     fixedTo: undefined,
     measures: undefined,
@@ -1436,7 +1507,11 @@ function checkFixed(entries: Map<string, Entry>): void {
 }
 
 /** Where each entry's parts are at the start, and what moves them. */
-function placements(file: AssemblyFile, entries: Map<string, Entry>) {
+function placements(
+    file: AssemblyFile,
+    entries: Map<string, Entry>,
+    operations: Operations
+) {
     const found = new Map<string, Held[]>();
     const joints: MotionJoint[] = [];
     const movers = moversIn(file, entries);
@@ -1454,7 +1529,15 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
         finding.push(id);
         const { entry, folder, units, model, connectors } = entries.get(id)!;
         const mm = MM_IN[units];
-        const { on, at = [0, 0, 0], zAxis, xAxis, turn = 0, moves } = entry;
+        const {
+            on,
+            at = [0, 0, 0],
+            zAxis,
+            xAxis,
+            turn = 0,
+            moves,
+            spaced
+        } = entry;
         const base = folder ? heldOf(folder.slice(0, -1)) : [{ at: WORLD }];
         const targets =
             on === undefined
@@ -1468,6 +1551,15 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
             zAxis || xAxis
                 ? frame(origin, zAxis ?? [0, 0, 1], xAxis)
                 : { ...WORLD, origin };
+        if (spaced) {
+            if (targets.length > 1 || at[0] || at[1]) {
+                throw new PartsError(
+                    `${id} is spaced from others, so it goes in one place, and only the last number of its at can move it`
+                );
+            }
+            const own = within(targets[0].at, local);
+            local = within(local, spacedFrom(id, folder, spaced, own));
+        }
         if (turn) local = within(local, turnedAbout("z", turn));
         const onto: Held[] = targets.map(({ joint, at }) => {
             if (!moves) return { joint, at };
@@ -1490,6 +1582,55 @@ function placements(file: AssemblyFile, entries: Map<string, Entry>) {
         found.set(id, held);
         return held;
     };
+
+    /** How far to move a part from where it is, for what's on it to turn with others. */
+    const spacedFrom = (
+        id: string,
+        folder: string,
+        { pairs, toward }: NonNullable<PartEntry["spaced"]>,
+        from: Frame
+    ): Frame =>
+        explained(id, () => {
+            const inside = folder
+                ? entries.get(folder.slice(0, -1))!.assembly!.file
+                : file;
+            const named = (name: string): Named => {
+                const entry = entries.get(
+                    folder + name.replace(/\.[^.]+$/, "")
+                );
+                const { model } = entry ?? {};
+                const [around] =
+                    entry && model
+                        ? aroundNamed(
+                              { parts: [{ id: entry.id, entry, model }] },
+                              folder + name
+                          )
+                        : [];
+                if (around) return { name, around };
+                throw new PartsError(
+                    `it's spaced by ${name}, which isn't here`
+                );
+            };
+            const back = inverse(from);
+            const circles = pairs.map(([own, other]): Circle => {
+                const to = named(other);
+                const [{ at }] = heldOf(to.around.part.entry.id);
+                const { origin, z } = within(
+                    back,
+                    middleOfPulley(to.around, at)
+                );
+                if (Math.abs(z[2]) < PARALLEL) {
+                    throw new PartsError(
+                        `${other} turns about another way than it does`
+                    );
+                }
+                return {
+                    center: [origin[0], origin[1]],
+                    radius: spacingOf(operations, inside, named(own), to)
+                };
+            });
+            return { ...WORLD, origin: [...placeAt(circles, toward), 0] };
+        });
 
     /** What a reference to a part's connector is to. */
     const heldBy = (

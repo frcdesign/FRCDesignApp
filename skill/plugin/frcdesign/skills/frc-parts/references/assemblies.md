@@ -177,8 +177,8 @@ on it say how. Then the person changes one number to try another, and can see wh
 - **Mount parts on connectors before you reach for a formula**: what's `on` a part follows it with none. Count holes from a tube's end
   with a minus, as `Left Upright.right1#-1` for its last, and they stay at that end as it gets longer.
 - `assembly sizes <file>` lists them, with what each `sets`. `--set uprightLength=42.5` changes it and answers with `newProblems`. Go
-  through those with the person: a screw may need another length, and a taller robot may tip. What was accepted is asked about again
-  where its parts changed.
+  through those with the person: a taller robot may tip. `newLengths` lists the screws to buy in another length. What was accepted is
+  asked about again where its parts changed.
 - `fix`, `shafts` and the other commands never write over a formula. `fix` lists what it left as `workedOut`.
 
 People see them in the viewer, under Views, as Sizes: picking one highlights what it sets.
@@ -327,6 +327,7 @@ Mount parts on each other's connectors, not on worked-out positions: then moving
 - `at`, `turn` (around Z) and `flip` move it from there, along that connector's axes. `zAxis` and `xAxis` point it another
   way.
 - `by`: which of its own connectors to mount it by.
+- `spaced`: for a shaft, how far it is from another from the teeth on both, so that changing a gear moves it. See below.
 
 Connectors point out of the material:
 
@@ -373,6 +374,20 @@ sprocket is keyed to, since that's also how `check` follows a motor to what it m
 
 `reduction` on a gearbox, such as a planetary, is how many times its motor turns for each turn of its output: `"reduction": 12`.
 The library's don't say, since it depends on the stages in it. Without one, nothing past the gearbox can be worked out.
+
+### Spacing shafts by their gears
+
+`"Middle Shaft": { "spaced": { "pairs": [["First Gear", "Motor Pinion"]], "toward": 172 }, … }` puts the shaft as far from the motor as
+those two gears need. Each pair is the one on this shaft, then the one it turns with. `toward` is which way it goes from that one, in
+degrees around from X: it's a choice of layout, so settle it with the person. `at` only moves it along its axis, as `[0, 0, 0.5]`.
+
+- With two pairs, it's as far as each needs from both, such as a middle shaft between a motor and an output that stay put. There are
+  two such places, and `toward` picks the side.
+- For a belt or chain, name the two pulleys or sprockets, and give the run in `runs` its `teeth` or links: that's what decides it. One with
+  a `tensioner` needs no exact spacing, so place its shafts with `at`.
+- Have the plates' bearing holes match the shafts, and the bearings go on the plates:
+  `"middle": { "match": "Middle Shaft.start", "diameter": 1.125 }`. Then a gear's teeth are the only thing to change for another ratio.
+- Run `check` after. It says what no longer fits, such as a bigger gear that reaches the next shaft.
 
 ### Posing on the field
 
@@ -641,6 +656,9 @@ top folder:
 Ask the person before you add to it: it says what their shop can do, not what the design needs. A team that has said how it builds in Aster
 has the answer already: `team` gives it as `settings`.
 
+`"threadDepthIn": 0.75` makes every screw that [picks its own length](#screws-that-pick-their-own-length) go that deep into threads,
+for a team that wants other than 0.5 in.
+
 `"prefer": "WCP"` or `"REV"` there says whose parts they mostly build with. `find` then lists that vendor's first. Start from
 them, since they fit together, and use anyone else's where it does the job better.
 
@@ -737,7 +755,7 @@ whoever writes its code needs to know. It takes a few minutes for a whole robot,
 - `aboutAsFast`: the range within a tenth of that, or `fastEnough` with `--seconds 0.5`, for one that takes at most that long.
 - `ratios`: rows from too little gearing to too much, to show the trade-off.
 - `swaps`: single gears and sprockets, sold with the same bore, that bring it into the range. Moving to one changes how far apart
-  its shafts go: `gearing` says by how much.
+  its shafts go: a `spaced` one follows, and for others `gearing` says by how much.
 
 Before a gearbox is drawn, name a motor: `--motor KRAKEN_X60 --count 2`. It answers with `stages` of sold gears too. A lift's ratio
 is how far it goes for each turn of its motor. `--amps 40` is the limit the robot's code sets, or 80 without.
@@ -812,10 +830,26 @@ would cause an error. `--size "#10-32"` and `--head socket` choose another screw
 
 Holes in line are only found in the file you name, so use the one that has every part of the joint.
 
+#### Screws that pick their own length
+
+`--hold` gives a screw `"length": "fit"`, beside its `choices` and in place of a `length` there. It's then the one sold that fits what
+the screw goes through, and changes with it, such as when a plate gets thicker:
+
+- Into a nut, it's the shortest that reaches through it.
+- Into threads, it's 0.5 in deep, or all the way through a thinner tapped plate, and it never touches what's past them.
+- Write `"length": { "threads": 0.75 }` for one that needs more: into a shaft beside polycarbonate, where Loctite would crack it, use
+  0.75 or 1 in.
+- It looks only at parts in its own file, so it's the same wherever that file is used. Write the length of one that goes into another
+  mechanism by hand.
+
+`screw-length` says why where none fits. Give a screw a `length` in its `choices` where the person wants that one.
+
 ### Plugs in tubes
 
 `assembly plugs <file>` lists `open` ends: those of a tube that meet another part, with nothing in them. First ask the person
-whether the joint needs one. A plate on each side of it holds as well, and a printed block is cheaper and lighter.
+whether the joint needs one. A plate on each side of it holds as well, and a printed block is cheaper and lighter. Draw such a
+block 0.02 in smaller than the tube's inside both ways, with 1/4 in holes for #10 screws. One that's small still works, but one
+that's too big, or with a hole too small, has to be printed again. The tube's own holes put the screws in place.
 `assembly plugs <file> "Cross Tube"` lists each vendor's plug that fits, and how many holes its end has.
 
 Once they've chosen, `--vendor WCP` puts that one in each end that meets something, or only in `--end start` or `--end end`. It

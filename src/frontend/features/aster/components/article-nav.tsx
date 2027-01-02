@@ -1,6 +1,6 @@
 import { Box, NavLink, Stack, Text, TextInput } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { ListChecksIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { Link, useParams } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
@@ -28,7 +28,7 @@ export function ArticleNav(): ReactNode {
 function ArticleGroups(): ReactNode {
     const { topic: open } = useParams({ strict: false });
     const reviews = useReviews();
-    return useArticleGroups().map(({ name, articles }) => (
+    const groups = useArticleGroups().map(({ name, articles }) => (
         <div key={name}>
             <Text size="xs" c={StatusColor.DIMMED} fw={FontWeight.SEMI_BOLD}>
                 {name}
@@ -57,6 +57,21 @@ function ArticleGroups(): ReactNode {
             })}
         </div>
     ));
+    return (
+        <>
+            {reviews && (
+                <NavLink
+                    label={m.asterChecks()}
+                    leftSection={<ListChecksIcon />}
+                    rightSection={<ReviewState pieces={reviews.checks} />}
+                    renderRoot={(others) => (
+                        <Link to="/aster/articles/checks" {...others} />
+                    )}
+                />
+            )}
+            {groups}
+        </>
+    );
 }
 
 interface ArticleSearchProps {

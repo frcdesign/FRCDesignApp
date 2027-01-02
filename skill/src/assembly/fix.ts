@@ -13,7 +13,7 @@ import { options } from "../options.ts";
 import { check } from "./checks.ts";
 import type { Assembly, Loader } from "./load.ts";
 import type { Change, Finding, Report } from "./report.ts";
-import { MM_IN } from "./shapes.ts";
+import { millimeters } from "./sold-length.ts";
 import { formulasIn } from "./sizes.ts";
 
 interface Edit {
@@ -257,13 +257,4 @@ function lengthFor(
         .filter(({ size }) => size >= now + longerMm - 1e-6)
         .sort((a, b) => a.size - b.size);
     return best && best.option !== length ? best.option : undefined;
-}
-
-/** How long an option such as `IN_0_625` or `MM_12` is. */
-export function millimeters(option: string): number | undefined {
-    const [, unit, whole, part] =
-        /^(IN|MM)_(\d+)(?:_(\d+))?$/.exec(option) ?? [];
-    if (!unit) return undefined;
-    const value = Number(`${whole}.${part ?? 0}`);
-    return value * (unit === "IN" ? MM_IN.in : 1);
 }

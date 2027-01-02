@@ -46,7 +46,12 @@ import {
 } from "./energy-chains.ts";
 import { type CablePart, checkCables, isCable } from "./cables.ts";
 import { checkElectronics, checkWireRoom, isBattery } from "./electronics.ts";
-import { isMockup, isSpringStrip, modificationOf } from "./category.ts";
+import {
+    categoryOf,
+    isMockup,
+    isSpringStrip,
+    modificationOf
+} from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import {
     type Assembly,
@@ -72,7 +77,9 @@ import {
     checkPockets,
     checkPrintedGearboxes,
     checkPrints,
-    checkTubeEnds
+    checkTubeEnds,
+    isTube,
+    spanIn
 } from "./made-parts.ts";
 import {
     checkCollars,
@@ -884,6 +891,15 @@ function checkFasteners(
                         )
                     )
             );
+            // The tube's own holes place the screw, so a print in it is better too loose than printed again
+            const isCrushBlock =
+                categoryOf(part) === "print" &&
+                reached.some(
+                    (each) =>
+                        isTube(each.world.part) &&
+                        each.hole.radius * 2 <= widest * LOOSE_HOLE &&
+                        spanIn(each.world, world) !== undefined
+                );
             // The chamfer or counterbore at a threaded hole's end isn't threaded
             const isMouth = world.holes.some((other) => {
                 const beside = besideAxis(other, origin, axis);
@@ -992,7 +1008,8 @@ function checkFasteners(
                 !isSleeved &&
                 !isOnBearings(part) &&
                 part.model.fastener === undefined &&
-                part.model.part === undefined
+                part.model.part === undefined &&
+                !isCrushBlock
             ) {
                 report(
                     "hole-size",
@@ -1068,7 +1085,15 @@ function checkFasteners(
             isCaught = true;
         }
 
-        if (!isCaught) {
+        if (screw.part.unfit) {
+            report(
+                "screw-length",
+                "error",
+                [],
+                "has no length that fits.",
+                screw.part.unfit
+            );
+        } else if (!isCaught) {
             report(
                 "screw-hold",
                 "error",

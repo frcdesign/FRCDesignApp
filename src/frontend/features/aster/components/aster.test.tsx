@@ -104,7 +104,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     useNavigate: () => mocks.navigate,
     useCanGoBack: () => true,
     useRouter: () => ({ history: { back: mocks.back } }),
-    useLocation: () => ({}),
+    useLocation: () => ({ pathname: "/aster" }),
     useParams: mocks.useParams,
     useSearch: () => ({})
 }));
@@ -130,6 +130,7 @@ const {
 } = await import("../queries");
 const { readerVersionsKey } = await import("../../../lib/reader-versions");
 const { ArticlePage } = await import("./article-page");
+const { ChecksPage } = await import("./checks-page");
 const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
 const { agentsQueryKey } = await import("../../agents/queries");
@@ -327,6 +328,7 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     expect(items.map(({ textContent }) => textContent)).toEqual([
         "About this robot",
         "Share",
+        "Wiki",
         expect.stringMatching(/^(Light|Dark) mode$/),
         "Team",
         "Leave feedback",
@@ -335,7 +337,7 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     vi.mocked(window.matchMedia).mockRestore();
 });
 
-it("goes from a library robot to its writeup, which links its CAD", async () => {
+it("goes from a library robot to the wiki, or its writeup, which links its CAD", async () => {
     mocks.useParams.mockReturnValue({ designId: "2910-2025" });
     const queryClient = client();
     queryClient.setQueryData<DesignOut>(
@@ -350,6 +352,9 @@ it("goes from a library robot to its writeup, which links its CAD", async () => 
     );
     const { unmount } = renderWithProviders(<AsterNavbar />, queryClient);
     expect(screen.queryByText("About this robot")).toBeNull();
+    expect(screen.getByText("Wiki").closest("a")!.getAttribute("href")).toBe(
+        ARTICLES_URL
+    );
     await userEvent.click(screen.getByRole("button", { name: "Writeup" }));
     expect(mocks.navigate).toHaveBeenCalledWith({
         to: "/aster/articles/$topic",
@@ -698,9 +703,6 @@ it("shows the examples to somebody signed out, and asks them to sign in for the 
     screen.getByText("Robot a");
     screen.getByText("Sign in to see your team's robots");
     screen.getByRole("button", { name: "Sign in" });
-    expect(screen.getByText("Wiki").closest("a")!.getAttribute("href")).toBe(
-        ARTICLES_URL
-    );
     expect(screen.queryByText("New robot")).toBeNull();
 });
 
@@ -2013,6 +2015,58 @@ describe("articles", () => {
         });
         await waitFor(() => button("Yellow"));
         expect(screen.queryByText("1 to review")).toBeNull();
+    });
+
+    it("have the checks reviewed beside them, with those no article explains", async () => {
+        const words = (message: string) => ({
+            findings: [{ severity: "warning" as const, message }],
+            limits: []
+        });
+        mocks.apiGet.mockImplementation((path) =>
+            path === "/articles/reviews"
+                ? Promise.resolve({
+                      reviews: {
+                          checks: [
+                              { id: "single-screw" },
+                              { id: "plate-rib", mark: "green", isOwn: true }
+                          ]
+                      }
+                  })
+                : new Promise(() => undefined)
+        );
+        mocks.apiPut.mockResolvedValue([
+            { id: "single-screw", mark: "red", isOwn: true },
+            { id: "plate-rib", mark: "green", isOwn: true }
+        ]);
+        renderWithProviders(
+            <ChecksPage
+                version={7}
+                checks={[
+                    {
+                        id: "plate-rib",
+                        article: "plates#ribs",
+                        ...words("One rib holds a hole in [part].")
+                    },
+                    { id: "single-screw", ...words("[part] can turn.") }
+                ]}
+                guides={[]}
+            />,
+            client(true, AccessLevel.ADMIN)
+        );
+        await screen.findByText("1 to review");
+        expect(screen.getByText("Plate rib")).toBeTruthy();
+        await userEvent.click(screen.getByText("No wiki section (1)"));
+        expect(screen.queryByText("Plate rib")).toBeNull();
+
+        // One that's marked stays until something else is picked
+        await userEvent.click(screen.getByText("To review"));
+        await userEvent.click(screen.getByRole("button", { name: "Mark" }));
+        await userEvent.click(await screen.findByText("Needs reworking"));
+        expect(mocks.apiPut).toHaveBeenCalledWith("/articles/checks/mark", {
+            body: { version: 7, target: "single-screw", mark: "red" }
+        });
+        await screen.findByRole("button", { name: "Red" });
+        expect(screen.getByText("Single screw")).toBeTruthy();
     });
 
     it("say beside the marks that one wasn't saved, or that none were read", async () => {

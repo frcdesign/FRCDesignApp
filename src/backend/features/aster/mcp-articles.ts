@@ -1,6 +1,7 @@
 /** What an agent reads, adds and changes of articles. */
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
+import { piecesOf } from "../../../../skill/src/assembly/article-marks.ts";
 import { articlePath } from "../../../../skill/src/assembly/articles.ts";
 import {
     isArticleId,
@@ -21,6 +22,8 @@ import {
 import { describeMarks, requireGreenUntouched } from "./article-marks";
 import { getUnchangedArticle, readContent } from "./articles";
 import { MAX_ARTICLE_LENGTH } from "./articles-contract";
+import { CHECK_PIECES, CHECKS } from "./checks";
+import { CHECKS_TOPIC } from "./checks-contract";
 import { ARTICLES_ID, MAX_VERSION_NOTE_LENGTH } from "./contract";
 import { canCommentOnExamples } from "./examples";
 import { requireChangeableArticle } from "./guards";
@@ -38,7 +41,7 @@ const textOf = (article: object) => JSON.stringify(article, null, 4);
 export const ARTICLE_TOOLS = {
     read_article: mcpTool({
         description:
-            "An article from Aster's wiki, on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. Some are on one team's robot: how it's laid out, and what they learned. Your person's teams' own are here too. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
+            "An article from Aster's wiki, on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. Some are on one team's robot: how it's laid out, and what they learned. Your person's teams' own are here too. A check's `article` names the one it's about, before the #. Without a topic, lists them. For an admin's agent, `checks` is what every check and guide says.",
         input: z.object({
             topic: topic.optional(),
             isForEditing: z
@@ -51,6 +54,18 @@ export const ARTICLE_TOOLS = {
             const { origin } = new URL(c.req.url);
             const { all: articles } = await listReadableArticles(c);
             if (!topic) return listArticles(origin, articles);
+            if (topic === CHECKS_TOPIC && (await canCommentOnExamples(c))) {
+                return {
+                    about: "These are written in the repository, in skill/src/assembly and skill/checks/ours, so publish_article can't change them. What a check only knows once it has looked is in brackets.",
+                    checks: CHECKS.checks,
+                    guides: CHECKS.guides,
+                    marks: await describeMarks(
+                        getDb(c.env.DB),
+                        topic,
+                        CHECK_PIECES
+                    )
+                };
+            }
             const article = articles[topic];
             if (!article) {
                 throw handledError(
@@ -60,7 +75,11 @@ export const ARTICLE_TOOLS = {
             }
             const marks =
                 isArticleId(topic) && (await canCommentOnExamples(c))
-                    ? await describeMarks(getDb(c.env.DB), topic, article)
+                    ? await describeMarks(
+                          getDb(c.env.DB),
+                          topic,
+                          piecesOf(article)
+                      )
                     : undefined;
             if (!isForEditing) {
                 return { ...readArticle(topic, origin, article), marks };

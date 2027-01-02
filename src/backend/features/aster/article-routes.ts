@@ -23,6 +23,7 @@ import {
     getSinceMarked,
     keepMark,
     listGreenPieces,
+    type MarkedTopic,
     markArticle,
     reviewArticles
 } from "./article-marks";
@@ -48,6 +49,8 @@ import {
     type SeenArticleIn,
     type UndoArticleIn
 } from "./articles-contract";
+import { CHECKS } from "./checks";
+import { CHECKS_TOPIC, type ChecksOut } from "./checks-contract";
 import { ARTICLES_ID } from "./contract";
 import { deletePictures, type Writer } from "./comments";
 import { canCommentOnExamples } from "./examples";
@@ -214,8 +217,20 @@ asterArticleRoutes.get("/articles/green", async (c) =>
     } satisfies GreenPiecesOut)
 );
 
-/** Aster's own alone are marked, by whoever may change them. */
-async function requireMarkable(c: AppContext, topic: string) {
+async function requireWikiAdmin(c: AppContext) {
+    if (await canCommentOnExamples(c)) return;
+    throw forbiddenError("Only admins can review articles.");
+}
+
+/** Aster's own alone are marked, by whoever may change them, and so are its checks. */
+async function requireMarkable(
+    c: AppContext,
+    topic: string
+): Promise<MarkedTopic> {
+    if (topic === CHECKS_TOPIC) {
+        await requireWikiAdmin(c);
+        return topic;
+    }
     await requireChangeableArticle(c, topic);
     if (!isArticleId(topic)) {
         throw forbiddenError("Only Aster's own articles are marked.");
@@ -228,12 +243,20 @@ asterArticleRoutes.get(
     readerCache,
     requireViewerMiddleware,
     async (c) => {
-        if (!(await canCommentOnExamples(c))) {
-            throw forbiddenError("Only admins can review articles.");
-        }
+        await requireWikiAdmin(c);
         return c.json({
             reviews: await reviewArticles(getDb(c.env.DB))
         } satisfies ArticleReviewsOut);
+    }
+);
+
+asterArticleRoutes.get(
+    `/articles/${CHECKS_TOPIC}`,
+    readerCache,
+    requireViewerMiddleware,
+    async (c) => {
+        await requireWikiAdmin(c);
+        return c.json(CHECKS satisfies ChecksOut);
     }
 );
 

@@ -1369,6 +1369,158 @@ describe("holes that match another part's", () => {
     });
 });
 
+describe("parts spaced by their gears", () => {
+    const gear = (teeth: number, rest: object = {}) => ({
+        shape: "gear",
+        teeth,
+        pitch: 20,
+        thickness: 0.5,
+        bore: { profile: "round", across: 0.5 },
+        ...rest
+    });
+    const shaft = (rest: object = {}) => ({
+        shape: "shaft",
+        profile: "round",
+        across: 0.5,
+        length: 2,
+        material: "aluminum",
+        ...rest
+    });
+    const spaced = (toward: number, ...pairs: [string, string][]) => ({
+        at: [0, 0, 0.5],
+        spaced: { pairs, toward }
+    });
+    const originOf = (assembly: Assembly, id: string) => {
+        const index = assembly.parts.findIndex((part) => part.id === id);
+        const { origin } = assembly.placed("start")[index];
+        return origin.map((value) => value / 25.4);
+    };
+    const near = (...point: number[]) =>
+        point.map((value) => expect.closeTo(value, 4) as number);
+
+    it("go as far apart as their teeth need, and take what's on them along", () => {
+        const driven = (teeth: number) =>
+            originOf(
+                load({
+                    Motor: shaft({ at: [1, 2, 0] }),
+                    Pinion: gear(12, { on: "Motor" }),
+                    Shaft: shaft(spaced(90, ["Gear", "Pinion"])),
+                    Gear: gear(teeth, { on: "Shaft" }),
+                    Plate: {
+                        shape: "plate",
+                        material: "aluminum",
+                        thickness: 0.25,
+                        outline: { wall: 0.25 },
+                        holes: {
+                            shaft: { match: "Shaft.start", diameter: 1.125 }
+                        }
+                    },
+                    Bearing: {
+                        shape: "cylinder",
+                        diameter: 1.125,
+                        length: 0.25,
+                        on: "Plate.shaft"
+                    }
+                }),
+                "Bearing"
+            );
+        expect(driven(54)).toEqual(near(1, 3.65, 0.25));
+        expect(driven(60)).toEqual(near(1, 3.8, 0.25));
+    });
+
+    it("reach two at once, on the side they're asked to", () => {
+        const middle = (toward: number) =>
+            originOf(
+                load({
+                    Motor: shaft(),
+                    Output: shaft({ at: [3, 0, 0] }),
+                    Pinion: gear(20, { on: "Motor" }),
+                    "Output Gear": gear(60, { on: "Output" }),
+                    Shaft: shaft(
+                        spaced(
+                            toward,
+                            ["Idler", "Pinion"],
+                            ["Idler", "Output Gear"]
+                        )
+                    ),
+                    Idler: gear(40, { on: "Shaft" })
+                }),
+                "Shaft"
+            );
+        // 1.5 in from one and 2.5 in from the other
+        const [x, y] = [(9 + 2.25 - 6.25) / 6, Math.sqrt(2.25 - (5 / 6) ** 2)];
+        expect(middle(80)).toEqual(near(x, y, 0.5));
+        expect(middle(-100)).toEqual(near(x, -y, 0.5));
+    });
+
+    it("go as far apart as a belt is long", () => {
+        const pulley = (on: string) => ({
+            shape: "pulley",
+            belt: "5mm HTD",
+            beltWidth: 0.354,
+            teeth: 24,
+            material: "PLA",
+            on
+        });
+        const apart = (rest: object) => {
+            const assembly = load(
+                {
+                    Motor: shaft(),
+                    Shaft: shaft(spaced(0, ["Driven", "Driving"])),
+                    Driving: pulley("Motor"),
+                    Driven: pulley("Shaft")
+                },
+                {
+                    runs: {
+                        Belt: {
+                            type: "belt",
+                            around: ["Driving", "Driven"],
+                            ...rest
+                        }
+                    }
+                }
+            );
+            return originOf(assembly, "Shaft")[0];
+        };
+        // Half of what isn't on the pulleys, as they're the same size
+        expect(apart({ teeth: 70 })).toBeCloseTo((((70 - 24) / 2) * 5) / 25.4);
+        expect(() => apart({})).toThrow(/Belt needs its teeth/);
+        expect(() => apart({ teeth: 20 })).toThrow(/too short/);
+    });
+
+    it("say why they can't be", () => {
+        const made = (rest: object, output: object = { at: [9, 0, 0] }) =>
+            load({
+                Motor: shaft(),
+                Output: shaft(output),
+                Pinion: gear(20, { on: "Motor" }),
+                "Output Gear": gear(60, { on: "Output" }),
+                "Fine Gear": gear(20, { on: "Output", pitch: 32 }),
+                Idler: gear(40, { on: "Shaft" }),
+                Shaft: shaft(rest)
+            });
+        const pair: [string, string] = ["Idler", "Pinion"];
+        expect(() => made(spaced(0, pair, ["Idler", "Output Gear"]))).toThrow(
+            /Shaft: they're too far apart/
+        );
+        expect(() => made(spaced(0, ["Idler", "Fine Gear"]))).toThrow(
+            /can't mesh: one is 20 DP and the other 32 DP/
+        );
+        expect(() => made(spaced(0, ["Idler", "Motor"]))).toThrow(
+            /aren't two gears/
+        );
+        expect(() => made({ ...spaced(0, pair), at: [1, 0, 0] })).toThrow(
+            /only the last number of its at/
+        );
+        expect(() => made(spaced(0, ["Idler", "Gone"]))).toThrow(
+            /Gone, which isn't here/
+        );
+        expect(() => made(spaced(0, ["Pinion", "Idler"]))).toThrow(
+            /in a circle/
+        );
+    });
+});
+
 describe("sizes", () => {
     const tube = {
         shape: "tube",
@@ -2432,6 +2584,25 @@ describe("considering how it's made and put together", () => {
         expect(messages(blocked(0, 0.9, { at: 0.5 }))).toEqual([
             "Block can fall into Tube."
         ]);
+    });
+
+    it("takes a wide hole in a printed block, which the tube's own holes line up", () => {
+        const { Block, ...parts } = blocked(0, 0.9, { at: 0.5, lip: true });
+        const wide = { m: { at: [0.5, 0], diameter: 0.25 } };
+        expect(found({ ...parts, Block: { ...Block, holes: wide } })).toEqual(
+            []
+        );
+        const wideTube = {
+            ...parts.Tube,
+            holes: { m: { ...wide.m, face: "+z" } }
+        };
+        expect(
+            found({
+                ...parts,
+                Tube: wideTube,
+                Block: { ...Block, holes: wide }
+            })
+        ).toContain("hole-size Screw Block");
     });
 
     it("leaves a printed block alone that a slot catches on a screw, anywhere in a tube", () => {
@@ -5025,6 +5196,89 @@ describe("laying out gears, belts and chains", () => {
     });
 });
 
+/** A screw that picks its own length. */
+const fitting = (on: string, length: unknown = "fit") => {
+    const { part, choices } = screw("IN_1", on);
+    const others = Object.entries(choices).filter(
+        ([input]) => input !== "length"
+    );
+    return { part, choices: Object.fromEntries(others), length, on };
+};
+
+describe("screws that pick their own length", () => {
+    const lengthIn = (parts: object, id = "Screws#1") => {
+        const { choices } = partNamed(load(parts), id).model;
+        return choices?.length;
+    };
+    const partNamed = (assembly: Assembly, id: string) =>
+        assembly.parts.find((part) => part.id === id)!;
+    const tapped = (thickness: number) => ({
+        ...plate({ thickness }),
+        holes: { m: { ...plate().holes.m, diameter: 0.159, tap: "#10-32" } }
+    });
+    const Screws = fitting("Top.m");
+
+    it("reach through a nut, and change with the plates", () => {
+        expect(lengthIn({ ...JOINT, Screws })).toBe("IN_0_75");
+        const Bottom = plate({ thickness: 0.5 });
+        expect(lengthIn({ ...JOINT, Bottom, Screws })).toBe("IN_1");
+    });
+
+    it("go 1/2 in into threads, as deep as asked, or through a thin plate", () => {
+        const { Top } = JOINT;
+        const into = (thickness: number, length?: unknown) =>
+            lengthIn({
+                Bottom: tapped(thickness),
+                Top,
+                Screws: fitting("Top.m", length)
+            });
+        expect(into(2)).toBe("IN_0_75");
+        expect(into(2, { threads: 1 })).toBe("IN_1_25");
+        expect(into(0.25)).toBe("IN_0_5");
+    });
+
+    it("say why where none fits, without guessing one", () => {
+        const { findings } = check(load({ Top: plate(), Screws }));
+        expect(
+            findings.filter(({ parts }) => parts[0] === "Screws")
+        ).toMatchObject([
+            {
+                check: "screw-length",
+                severity: "error",
+                fix: "Nothing in its own assembly holds it, so it needs a length written for it."
+            }
+        ]);
+    });
+
+    it("take no length in their choices too", () => {
+        const both = { ...JOINT.Screws, length: "fit" };
+        expect(() => load({ ...JOINT, Screws: both })).toThrow(
+            "without a length in its choices"
+        );
+    });
+
+    it("are listed when a size changes which one to buy", () => {
+        const { m } = plate().holes;
+        const path = save(
+            "fit.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Test",
+                units: "in",
+                sizes: { thick: 0.25 },
+                parts: {
+                    ...JOINT,
+                    Bottom: { ...plate(), holes: { m }, thickness: "=thick" },
+                    Screws
+                }
+            })
+        );
+        expect(setSize(loader, path, "thick=0.5").newLengths).toEqual([
+            "Screws: 0.75 in -> 1 in"
+        ]);
+    });
+});
+
 describe("bolting parts together", () => {
     const { Bottom, Top } = JOINT;
     const file = (parts: object) =>
@@ -5061,7 +5315,7 @@ describe("bolting parts together", () => {
         ]);
         expect(saved).toBe(true);
         expect(added).toEqual({
-            "Top M Screws": JOINT.Screws,
+            "Top M Screws": fitting("Top.m"),
             "Top M Nuts": JOINT.Nuts
         });
         const { findings } = check(
