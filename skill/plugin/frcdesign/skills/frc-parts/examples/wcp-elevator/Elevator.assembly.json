@@ -49,7 +49,7 @@
                 "Base Stage/Left Top Belt Block.belt",
                 "Second Stage/Left Bottom Belt Block.belt",
                 "Second Stage/Left Top Belt Block.belt",
-                "Carriage/Left Belt Guide Front Bearing.belt",
+                "Carriage/Left Belt Guide Sleeve.belt",
                 "Carriage/Left Upper Toothed Clamp.entry",
                 "Carriage/Left Upper Toothed Clamp.end"
             ],
@@ -96,7 +96,7 @@
                 "Base Stage/Right Top Belt Block.belt",
                 "Second Stage/Right Bottom Belt Block.belt",
                 "Second Stage/Right Top Belt Block.belt",
-                "Carriage/Right Belt Guide Front Bearing.belt",
+                "Carriage/Right Belt Guide Sleeve.belt",
                 "Carriage/Right Upper Toothed Clamp.entry",
                 "Carriage/Right Upper Toothed Clamp.end"
             ],
