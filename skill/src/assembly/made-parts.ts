@@ -63,6 +63,8 @@ const MORE_BLOCK = 51;
 const FARTHEST_SCREW = 153;
 /** How far apart to look along a tube for what's in the way of a longer block, in millimeters. */
 const CLEAR_STEP = 2.5;
+/** How far apart to look along a block for where a slot ends, in millimeters. */
+const SLOT_STEP = 1;
 /** How near a tube's outside a block comes to have a lip, in millimeters. */
 const AT_LIP = 0.05;
 /** How far into a tube a block is still easy to put, in millimeters: 1/2 in. Assumed. */
@@ -1291,17 +1293,37 @@ function spanIn(
     return { from: from[0], to: to[0], hasLip };
 }
 
-/** How far along a tube a screw goes through both its walls, squeezing them together. */
-function squeezeAt(tube: World, { screw, tip }: Fastened): number | undefined {
+/** Where in a tube a screw goes through both its walls, squeezing them together. */
+function squeezeAt(tube: World, { screw, tip }: Fastened): Point3 | undefined {
     const [low, high] = tube.part.model.geometry.bounds;
     const into = inverse(tube.at);
     const head = pointFrom(into, screw.at.origin);
     const end = pointFrom(into, add(screw.at.origin, scale(screw.at.z, -tip)));
-    const isThrough = [1, 2].some((axis) => {
+    const through = [1, 2].find((axis) => {
         const [least, most] = [head[axis], end[axis]].sort((a, b) => a - b);
         return least < low[axis] + AT_LIP && most > high[axis] - AT_LIP;
     });
-    return isThrough ? (head[0] + end[0]) / 2 : undefined;
+    if (through === undefined) return undefined;
+    const spot = scale(add(head, end), 0.5);
+    spot[through] = (low[through] + high[through]) / 2;
+    return spot;
+}
+
+/** Whether a block has a slot from a screw to one end of it, so that it slides along the tube until it catches there. */
+function isSlotted(
+    tube: World,
+    block: World,
+    spot: Point3,
+    end: number
+): boolean {
+    const steps = Math.ceil(Math.abs(end - spot[0]) / SLOT_STEP);
+    return Array.from({ length: steps }, (_, i) => (i + 0.5) / steps).every(
+        (share) => {
+            const along = spot[0] + (end - spot[0]) * share;
+            const at = pointFrom(tube.at, [along, spot[1], spot[2]]);
+            return !holds(block.placed, at);
+        }
+    );
 }
 
 /** Whether there's nothing in a tube from one place along it to another, but for its screws. */
@@ -1351,7 +1373,7 @@ function isClear(
 
 /**
  * Printed blocks in a tube that are longer than its screws need, that stop just short of more of them, that are too far
- * in to put there, or that can fall further in.
+ * in to put there, or that can fall further in. One with a slot that catches on a screw is neither of the last two.
  */
 export function checkCrushBlocks(
     worlds: readonly World[],
@@ -1373,7 +1395,12 @@ export function checkCrushBlocks(
         const [low, high] = tube.part.model.geometry.bounds;
         const wall = tube.part.model.wallMm ?? 0;
         const inside = new Map<World, ReturnType<typeof spanIn>>();
-        const squeezes: { screw: World; at: number; isBacked: boolean }[] = [];
+        const squeezes: {
+            screw: World;
+            at: number;
+            spot: Point3;
+            isBacked: boolean;
+        }[] = [];
         for (const each of fastened) {
             if (!each.held.includes(tube)) continue;
             for (const other of each.held) {
@@ -1381,10 +1408,10 @@ export function checkCrushBlocks(
                     inside.set(other, spanIn(tube, other));
                 }
             }
-            const at = squeezeAt(tube, each);
-            if (at === undefined) continue;
+            const spot = squeezeAt(tube, each);
+            if (!spot) continue;
             const isBacked = each.held.some((other) => inside.get(other));
-            squeezes.push({ screw: each.screw, at, isBacked });
+            squeezes.push({ screw: each.screw, at: spot[0], spot, isBacked });
         }
         const others = (block: World) =>
             worlds.filter(
@@ -1425,10 +1452,14 @@ export function checkCrushBlocks(
                     fix
                 });
             };
+            const backed = squeezes.filter(({ at }) => at >= from && at <= to);
+            const isCaughtGoing = (end: number) =>
+                backed.some(({ spot }) => isSlotted(tube, block, spot, end));
             if (Math.min(from - low[0], high[0] - to) > DEEPEST_BLOCK) {
+                if (isCaughtGoing(from) || isCaughtGoing(to)) continue;
                 ask(
                     `${own} is in the middle of ${rail}, where it's hard to put.`,
-                    "Consider leaving it out. A screw straight through is fine, or its head can go through a bigger hole in the near wall to clamp the far one."
+                    "Consider a slot from its first screw hole to its end, so it slides in until it catches on a screw that's already through the tube. Or leave it out: a screw straight through is fine, or its head can go through a bigger hole in the near wall to clamp the far one."
                 );
                 continue;
             }
@@ -1436,7 +1467,6 @@ export function checkCrushBlocks(
             /** How far past the block's inner end a place is. */
             const past = (along: number) =>
                 isAtStart ? along - to : from - along;
-            const backed = squeezes.filter(({ at }) => at >= from && at <= to);
             const spare = Math.min(...backed.map(({ at }) => -past(at)));
             const inner = isAtStart ? to : from;
             const depth = isAtStart ? to - low[0] : high[0] - from;
@@ -1468,7 +1498,7 @@ export function checkCrushBlocks(
                 );
             }
             const end = isAtStart ? low[0] - PAST_END : high[0] + PAST_END;
-            if (!hasLip && !isClosedAt(end)) {
+            if (!hasLip && !isClosedAt(end) && !isCaughtGoing(inner)) {
                 ask(
                     `${own} can fall into ${rail}.`,
                     "Consider a lip on it as wide as the tube, so it stops at the end with its holes lined up."
