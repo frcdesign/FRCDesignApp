@@ -2431,6 +2431,43 @@ describe("considering how it's made and put together", () => {
         ]);
     });
 
+    it("leaves a printed block alone that a slot catches on a screw, anywhere in a tube", () => {
+        /** One screw in a slot that ends at `slot`, and another in a hole. */
+        const slotted = (from: number, to: number, slot: number) => {
+            const [inSlot, inHole] = [from + 0.5, from + 1];
+            const { Tube, Block, ...parts } = blocked(from, to, { at: inHole });
+            const bolts = {
+                ...Tube.holes.m,
+                at: [[inSlot, 0], Tube.holes.m.at]
+            };
+            const closed = inSlot + (slot < inSlot ? 0.1 : -0.1);
+            return found({
+                ...parts,
+                Tube: { ...Tube, holes: { m: bolts } },
+                Block: {
+                    ...Block,
+                    cutouts: [
+                        {
+                            outline: [
+                                [closed, -0.1],
+                                [slot, -0.1],
+                                [slot, 0.1],
+                                [closed, 0.1]
+                            ],
+                            corner: 0.099
+                        }
+                    ]
+                }
+            });
+        };
+        expect(slotted(2.2, 3.6, 2)).toEqual([]);
+        // One that stops short of the end goes onto nothing
+        const asked = ["crush-block Block Tube"];
+        expect(slotted(2.2, 3.6, 2.4)).toEqual(asked);
+        // Near the tube's end, only one open to the inside stops it going further
+        expect(slotted(0, 1.4, -0.2)).toEqual(asked);
+    });
+
     it("asks for a block to reach screws just past it, where nothing's in the way", () => {
         const { Tube, ...parts } = blocked(0, 0.9, { at: 0.5, lip: true });
         const more = (at: number[], rest: object = {}) =>

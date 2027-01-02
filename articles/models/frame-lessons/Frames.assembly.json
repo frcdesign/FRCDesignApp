@@ -31,6 +31,14 @@
         "Rivets Pulled": {
             "assembly": "Rivets Pulled.assembly.json",
             "at": [72, 0, 0]
+        },
+        "Block On One Screw": {
+            "assembly": "Block On One Screw.assembly.json",
+            "at": [84, 0, 0]
+        },
+        "Slotted Block In Place": {
+            "assembly": "Slotted Block In Place.assembly.json",
+            "at": [96, 0, 0]
         }
     }
 }

@@ -1,5 +1,5 @@
 {
-    "version": 9,
+    "version": 10,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "picture": {
@@ -377,7 +377,7 @@
             "text": [
                 "A bolt through both walls squeezes them together, and a thin wall caves in before the bolt is tight. Then the joint is loose, and the dent is a weak spot. A crush block fills the tube there, so there's something solid to tighten against.",
                 "Most joints don't need one. A bolt that only has to stay in place can be tightened until snug.",
-                "Give a block a lip as wide as the tube, so that the block can't slide in and the holes stay lined up. Print the block so that the bolts squeeze the layers together, with plenty of walls."
+                "Give a block at the tube's end a lip as wide as the tube, so that the block can't slide in and the holes stay lined up. Print the block so that the bolts squeeze the layers together, with plenty of walls."
             ],
             "ways": [
                 {
@@ -402,7 +402,7 @@
                     "title": "A printed crush block",
                     "text": "A solid print inside the tube, where something heavy bolts on.",
                     "goodFor": "Cheap and light",
-                    "costs": "Has to go in from the end, so one far down the tube is hard to place",
+                    "costs": "Has to go in from the end, so one far down the tube is hard to line up",
                     "examples": [
                         {
                             "title": "Crush blocks under the elevator",
@@ -447,6 +447,44 @@
                                     "Drivetrain/Right 2x1 Frame Tube"
                                 ]
                             }
+                        }
+                    ]
+                },
+                {
+                    "title": "A crush block with slots",
+                    "text": "A printed block whose first holes are open to the end. This is a more advanced way to put a block in the middle of a tube. Put one screw through the tube, stand the tube up, and drop the block in with the slots down. The block stops on the screw, with the other holes lined up.",
+                    "goodFor": "Works anywhere along the tube, and needs nothing to hold the block while the other screws go in",
+                    "costs": "Has to go in before anything else blocks the tube, and the slots leave less of the block around the first screw",
+                    "examples": [
+                        {
+                            "title": "Dropping the block in",
+                            "text": "Only the first screw is in. Play it to see the block slide down the tube until the slot lands on the screw.",
+                            "model": {
+                                "robot": "frame-lessons",
+                                "file": "Block On One Screw.assembly.json",
+                                "parts": ["Crush Block"]
+                            },
+                            "around": ["First Screw", "First Nut"],
+                            "faint": ["Tube"],
+                            "moves": "Crush Block",
+                            "from": [0.55, -1, 0.45]
+                        },
+                        {
+                            "title": "The rest of the screws",
+                            "text": "The other screws go straight through the block. Then tighten all of them.",
+                            "model": {
+                                "robot": "frame-lessons",
+                                "file": "Slotted Block In Place.assembly.json",
+                                "parts": ["Crush Block"]
+                            },
+                            "around": [
+                                "First Screw",
+                                "First Nut",
+                                "Other Screws",
+                                "Other Nuts"
+                            ],
+                            "faint": ["Tube"],
+                            "from": [0.55, -1, 0.45]
                         }
                     ]
                 },
