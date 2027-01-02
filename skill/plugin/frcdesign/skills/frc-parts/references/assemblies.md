@@ -19,6 +19,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly check <file>`            | The problems found, screws between each pair of parts, mass, and size in each pose                          |
 | `assembly fix <file>`              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check                           |
 | `assembly sizes <file>`            | Its named sizes, and what each sets. `--set height=42` changes one. See [Sizes](#sizes)                     |
+| `assembly wiring <file>`           | What's on each plate that wires run on, and where each wire comes to it, to draw `wirePaths` by             |
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too                         |
 | `assembly gearing <file>`          | Each pair of gears, belt and chain, its ratio, and the spacings that suit it                                |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
@@ -519,23 +520,35 @@ trying it with the real piece and a wheel on a board. A roller drawn as a `cylin
   pulls harder as it stretches has `lbPerIn` or `nPerMm` instead, with its `restLength`. Without `pushes`, it pulls its ends
   together. Draw what it looks like in `parts`, or leave that out. For a gas spring that has to turn as it's pushed, add a
   `linkages` entry too.
-- `wires`: each list is parts wired one to the next, for wires that aren't routed yet. The viewer's **Connections** view draws
-  these dashed beside the routed `cables`, so go over who's wired to whom there with the person before routing any.
+- `wires`: each list is parts wired one to the next, for wires that aren't routed yet. The viewer's **Electrical** view draws
+  these dashed beside the routed `cables`, in each network's diagram, so go over who's wired to whom there with the person
+  before routing any.
 - `wirePaths`: where wires run together, by name. Draw a few, and each wire finds its own way along them:
   `{ "front": { "on": "Belly Pan", "at": [[-8, 5], [-8, -3], [6, -3], "Bottom Rail.wires#1", [6, 4]] } }`. `at` is points on the
-  plate or tube it's `on`, and the names of what to go through: a hole, a zip tie made by hand or an energy chain. A hole
+  plate or tube it's `on`, which can be an imported one, and the names of what to go through: a hole, a zip tie made by hand
+  or an energy chain. A hole
   through both walls of a tube needs naming once. A path of names alone needs no `on`. On a tube, give its `face`, and on a
   plate, `"under": true` puts the wires below it. `"for": ["battery"]` keeps a path for those wires, which then use no other.
   Zip ties go in by themselves every few inches, named `front1`, `front2` and so on, as wide as what's in them, and clear of
   holes, edges and corners. Don't write them, or copy them into `ties`. Plug a motor in somewhere else, and its wire takes
-  another way and the ties follow.
+  another way and the ties follow. An imported plate isn't drilled: its zip ties go around the nearest rib of its pockets, or
+  only around the wires where there's none.
   A path that ends on another joins it, and so do two that go through the same hole. They go on from one part to the next, and
   over a joint, where both name what's there on each side. Keep them off devices, screws and other holes, run one past each
   device within 6 in, and give the thickest wires wide corners: about 2 in for a battery lead. A check says which wire no path
   reaches, and where one has to loop or hasn't the room to bend. Then move the path, rather than listing that wire's ties.
-  Where the wires run is the person's to choose. Before drawing, show them 2 or 3 ways, such as one trunk down the middle, or
-  a loop around the edge: a trunk is shorter, a loop is easier to reach and leaves the middle free. Say which you'd pick and why.
-  The example robot has them: [`examples/robot/Electronics.assembly.json`](../examples/robot/Electronics.assembly.json).
+  **Take the first pass yourself, while you design**, as soon as the electronics have a place, so that there's room left for
+  the wires. Where they run is then the person's to change:
+    1. Give every wire its `cables` entry, with no `through`. `assembly wiring <file>` then lists, for each plate, what's in the
+       way, the holes made for wires, and where each wire comes to it, in the numbers `at` takes.
+    2. Group the wires that go the same way, and draw one path for each group: a trunk past the most of them, then short
+       branches that end on it. Two or three paths a side are plenty. Run `check`, and fix what it finds.
+    3. Say why they run there, and name another way with what it costs, such as one trunk down the middle, or a loop around the
+       edge: a trunk is shorter, a loop is easier to reach and leaves the middle free.
+    4. Have the person look at it in the **Electrical** view. They can draw a path there, or redraw one of yours, and send it as
+       a comment. Put its `path` in `wirePaths`, in place of the one it names if it names one, then run `check` again.
+       The example robot has them, and in Aster's library, 2910's 2025 robot has its real ones, drawn from photos of its belly pan:
+       [`examples/robot/Electronics.assembly.json`](../examples/robot/Electronics.assembly.json).
 - `cables`: each wire that's routed and drawn, by name: `{ "wire": "power", "gauge": 12, "from": "Hub.channel4",
 "to": "Motor.power" }`. `wire` is `power`, `battery`, `can` or
   `ethernet`, and `gauge` its AWG where it has a choice. `"conductor": "positive"` or `"negative"` makes it one wire of a
@@ -543,7 +556,8 @@ trying it with the real piece and a wheel on a board. A roller drawn as a `cylin
   `wirePaths`. To choose each step for one wire instead, list them in order, such as `"through": ["Pan.ties#2",
   "Rail.wires.back#1", "Rail.wires#1"]`: a zip tie, which it runs straight through along X, or a hole, which it runs through
   along Z. For a hole through both walls of a tube, name both its sides there, the one it goes in first. `"through": []` sends
-  it straight to its end, for two devices side by side. Motors and the library's
+  it straight to its end, for two devices side by side. `"through": ["...", "Pan.plugs#2"]` has it find its own way to the
+  first thing named, for a wire whose end is out of every path's reach. Motors and the library's
   electronics have connectors for each wire: `power` and `can` on a Kraken, `drivePower`, `driveCan`, `steerPower` and
   `steerCan` on a swerve module, `channel0` to `channel23` and `can` on a PDH, `power`, `can0` to `can4` and `ethernet` on a
   SystemCore, and `power` and `ethernet1` to `ethernet4` on a radio.

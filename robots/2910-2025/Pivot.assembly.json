@@ -1149,29 +1149,7 @@
         -9,
         0,
         0
-      ],
-      "connectors": {
-        "wireTie": {
-          "at": [
-            5.57,
-            10.5,
-            8.2
-          ],
-          "zAxis": [
-            0.0,
-            -0.0995,
-            0.995
-          ],
-          "xAxis": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "hole": {
-            "diameter": 1.2
-          }
-        }
-      }
+      ]
     },
     "Right Inner Swing Plate": {
       "step": "step/31-01-10.step",
@@ -2403,7 +2381,51 @@
         -9,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "wireHigh": {
+          "at": [
+            5.0,
+            4.75,
+            9.229
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -0.7771,
+            -0.6293
+          ],
+          "tie": {
+            "across": 2.0,
+            "thickness": 1.0
+          }
+        },
+        "wireLow": {
+          "at": [
+            5.0,
+            2.186,
+            7.153
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -0.7771,
+            -0.6293
+          ],
+          "tie": {
+            "across": 2.0,
+            "thickness": 1.0
+          }
+        }
+      }
     },
     "Motor Plate Spacer 9": {
       "step": "step/31-01-18.step",

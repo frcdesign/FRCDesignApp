@@ -114,6 +114,7 @@ import {
 import { ropePath } from "./rope-path.ts";
 import { Fitter } from "./fit.ts";
 import { wiringOf } from "./wiring.ts";
+import { wiringReport } from "./wiring-report.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
@@ -10704,6 +10705,98 @@ describe("a wire path", () => {
         const through = throughOf(assembly, "One")!;
         expect(through.slice(-2)).toEqual(["Post.tie", "Carriage.tie"]);
         expect(assembly.parts.some(isLoop)).toBe(true);
+    });
+
+    it("goes along an imported plate too, with its ties around the ribs", () => {
+        const hole = (x: number, y: number) => [
+            `x${x}y${y}`,
+            { at: [x, y], diameter: 1.5 }
+        ];
+        // What's left between each two is half an inch wide
+        const holes = [5, 9, 13].flatMap((x) => [hole(x, 1), hole(x, 3)]);
+        saveStep("Pan.step", pan({ holes: Object.fromEntries(holes) }));
+        const assembly = load(
+            { ...parts, Pan: { step: "Pan.step" } },
+            {
+                cables: { One: cables.One },
+                wirePaths: { trunk: wirePaths.trunk }
+            }
+        );
+        expect(problems(assembly)).toEqual([]);
+        const made = assembly.file.parts.Pan.connectors!;
+        const through = throughOf(assembly, "One")!;
+        expect(through).toEqual(Object.keys(made).map((tie) => `Pan.${tie}`));
+        const around = Object.values(made).filter(({ tie }) => tie);
+        expect(around.length).toBeGreaterThan(2);
+        for (const { at } of around) {
+            const [x, y] = at as number[];
+            expect(y).toBe(2);
+            expect(
+                Math.min(...[5, 9, 13].map((rib) => Math.abs(x - rib)))
+            ).toBeLessThan(0.75);
+        }
+
+        const { boards, paths, ties, unreached } = wiringOf(assembly)!;
+        expect(boards).toMatchObject([{ part: "Pan", isUsed: true }]);
+        expect(paths).toMatchObject([
+            { id: "trunk", part: "Pan", wires: ["One"] }
+        ]);
+        expect(ties!.map(({ id }) => id)).toEqual(through);
+        expect(unreached).toEqual([]);
+        const report = wiringReport(assembly);
+        expect(report.on).toMatchObject([
+            {
+                part: "Pan",
+                is: "plate",
+                to: [20, 12],
+                inTheWay: [
+                    { part: "Hub", from: [0.5, 1.5], to: [1.5, 2.5] },
+                    { part: "Left" },
+                    { part: "Right" }
+                ],
+                wires: [
+                    { wire: "One", at: [1.5, 2], by: "Hub", goesTo: "Left" },
+                    { wire: "One", at: [18.5, 2], by: "Left", goesTo: "Hub" }
+                ]
+            }
+        ]);
+        expect(() => wiringReport(assembly, ["Hub"])).toThrow(
+            "Hub isn't a plate or a tube"
+        );
+    });
+
+    it("takes a wire up to what it names after its own way", () => {
+        const assembly = load(
+            {
+                ...parts,
+                Pan: pan({
+                    ties: {
+                        last: { at: [[17, 4, 0]], across: 0.5, diameter: 0.19 }
+                    }
+                })
+            },
+            {
+                cables: {
+                    One: power("Hub", "Left", { through: ["...", "Pan.last"] })
+                },
+                wirePaths: { trunk: wirePaths.trunk }
+            }
+        );
+        const through = throughOf(assembly, "One")!;
+        expect(through[0]).toBe("Pan.trunk1");
+        expect(through.at(-1)).toBe("Pan.last");
+        expect(through).not.toContain("...");
+    });
+
+    it("says which wires no path takes all the way", () => {
+        const assembly = load(
+            { ...parts, Left: device([19, 11], [-1, 0]) },
+            {
+                cables: { One: cables.One },
+                wirePaths: { trunk: wirePaths.trunk }
+            }
+        );
+        expect(wiringReport(assembly).noPathReaches).toEqual(["One"]);
     });
 
     it("has to be on something that can be drilled, if it has points", () => {

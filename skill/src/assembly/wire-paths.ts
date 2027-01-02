@@ -5,15 +5,18 @@
 import { PartsError } from "../library.ts";
 import { contactOf, isCable, widthOf, wirePlaces } from "./cables.ts";
 import { isLink } from "./energy-chains.ts";
-import type {
-    AssemblyFile,
-    Cable,
-    PartEntry,
-    Units,
-    WirePath
+import {
+    type AssemblyFile,
+    type Cable,
+    FINDS_WAY,
+    type PartEntry,
+    type Units,
+    type WirePath
 } from "./file.ts";
+import { type FlatSide, flatSideOf, type Rib } from "./flat-side.ts";
 import {
     add,
+    cross,
     directionFrom,
     dot,
     type Frame,
@@ -35,17 +38,22 @@ type Point = [number, number];
 type Joint = number | undefined;
 type On = Extract<PartEntry, { shape: "plate" | "tube" }>;
 type Ties = NonNullable<On["ties"]>;
+type Connectors = NonNullable<PartEntry["connectors"]>;
 
 /** What its paths add to one file: zip ties by what they're on, and where each wire goes. */
 export interface Wired {
     ties: Map<string, Ties>;
+    /** Its zip ties on what it doesn't drill: around a rib, or only around its wires. */
+    bands: Map<string, Connectors>;
     through: Map<string, string[]>;
 }
 
 /** A path as it came out. */
 export interface WirePathPlace {
     id: string;
-    /** In the robot's axes, in millimeters. */
+    /** What its line is on, where it's drawn on something, and which side. */
+    on?: { part: string } & Pick<WirePath, "face" | "under">;
+    /** In the axes of what it's on, or the robot's, in millimeters. */
     line: Vec3[];
     /** What's through it, in order. */
     places: string[];
@@ -73,6 +81,8 @@ const SPAN_FOR_BEND = 2.2;
 const TO_JOIN = 0.8 * INCH;
 const TO_HOLE = 1.7 * INCH;
 const TO_END = 0.15 * INCH;
+/** From a tie to something higher, for how much higher that is. */
+const PER_CLIMB = 2.2;
 /** What a path's corners are rounded to, or as much as there's room for. */
 const CORNER = 1.2 * INCH;
 const CORNER_PIECES = 8;
@@ -98,6 +108,9 @@ const MOVES = [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1].map(
     (each) => each * INCH
 );
 const CLEAR = 2.5;
+/** How far along its path a tie is moved to a rib, and how far each time. */
+const TO_RIB = 1.4 * INCH;
+const RIB_STEP = 1.5;
 /** From the middle of a tie's hole to the plate's edge. */
 const EDGE = 0.25 * INCH;
 
@@ -122,7 +135,9 @@ const TRIES = 8;
 
 interface Surface {
     part: Part;
-    entry: On;
+    /** None for an imported part, which isn't drilled. */
+    entry?: On;
+    flat?: FlatSide;
     joint: Joint;
     /** The part's own axes. */
     at: Frame;
@@ -165,6 +180,8 @@ interface Stop extends Omit<Place, "name"> {
     along: number;
     /** Which of the path's spots it is, where it's one. */
     spot?: number;
+    /** What a tie that isn't through holes goes around. */
+    rib?: Rib;
     next: { to: Stop; by: number }[];
 }
 
@@ -201,10 +218,24 @@ interface WireEnd {
     joint: Joint;
 }
 
+/** Whether a wire goes on by itself to the first thing it's through. */
+function findsWay({ through }: Cable): boolean {
+    return through?.[0] === FINDS_WAY;
+}
+
+/** What a wire is through by name. */
+function namedThrough(cable: Cable): string[] {
+    const { through = [] } = cable;
+    return findsWay(cable) ? through.slice(1) : through;
+}
+
 export function hasWirePaths(
     assembly: Pick<Assembly, "file" | "assemblies">
 ): boolean {
-    return eachFile(assembly).some(({ file }) => file.wirePaths);
+    return eachFile(assembly).some(
+        ({ file }) =>
+            file.wirePaths ?? Object.values(file.cables ?? {}).some(findsWay)
+    );
 }
 
 /**
@@ -230,13 +261,14 @@ export function wirePathsOf(
     );
     const wires = files.flatMap(({ file, folder }) =>
         Object.entries(file.cables ?? {}).flatMap(([name, cable]) =>
-            cable.through ||
-            !cable.to ||
-            !laid.some(({ stops, surface }) =>
-                [surface?.part.id, ...stops.map(({ name }) => name)].some(
-                    (name) => name?.startsWith(folder)
-                )
-            )
+            !findsWay(cable) &&
+            (cable.through ||
+                !cable.to ||
+                !laid.some(({ stops, surface }) =>
+                    [surface?.part.id, ...stops.map(({ name }) => name)].some(
+                        (name) => name?.startsWith(folder)
+                    )
+                ))
                 ? []
                 : [wireIn(assembly, places, operations, folder, name, cable)]
         )
@@ -251,7 +283,7 @@ export function wirePathsOf(
     const loads = new Map<string, Wire[]>();
     for (const { file, folder } of files) {
         for (const cable of Object.values(file.cables ?? {})) {
-            for (const name of cable.through ?? []) {
+            for (const name of namedThrough(cable)) {
                 const load = loads.get(folder + name) ?? [];
                 loads.set(folder + name, [...load, wireOf(cable, operations)]);
             }
@@ -261,6 +293,7 @@ export function wirePathsOf(
     const wiredIn = (folder: string) => {
         const found = wired.get(folder) ?? {
             ties: new Map<string, Ties>(),
+            bands: new Map<string, Connectors>(),
             through: new Map<string, string[]>()
         };
         wired.set(folder, found);
@@ -289,7 +322,17 @@ export function wirePathsOf(
             room,
             operations
         );
+        const named = namedThrough(wire.cable);
+        const setThrough = (names: readonly string[]) =>
+            wiredIn(wire.folder).through.set(
+                wire.id.slice(wire.folder.length),
+                names
+                    .map((name) => name.slice(wire.folder.length))
+                    .filter((name) => !named.includes(name))
+                    .concat(named)
+            );
         if (!way) {
+            if (named.length) setThrough([]);
             unreached.push({
                 id: wire.id,
                 end: (["from", "to"] as const).find(
@@ -302,10 +345,7 @@ export function wirePathsOf(
             continue;
         }
         const names = [...new Set(way.map(({ name }) => name!))];
-        wiredIn(wire.folder).through.set(
-            wire.id.slice(wire.folder.length),
-            names.map((name) => name.slice(wire.folder.length))
-        );
+        setThrough(names);
         for (const stop of way) stop.path.wires.add(wire.id);
         for (const name of names) {
             loads.set(name, [...(loads.get(name) ?? []), wire.wire]);
@@ -317,7 +357,16 @@ export function wirePathsOf(
         const load = stop.kind === "tie" && loads.get(stop.name!);
         if (!load) continue;
         const { surface } = stop.path;
-        const { part, key, face, under } = surface!;
+        const { part, key, face, under, flat } = surface!;
+        if (flat) {
+            const { bands } = wiredIn(part.entry.folder);
+            const name = part.entry.id.slice(part.entry.folder.length);
+            bands.set(name, {
+                ...bands.get(name),
+                [stop.name!.slice(part.entry.id.length + 1)]: bandAt(stop, flat)
+            });
+            continue;
+        }
         const across = Math.max(bundled(load) + SPARE, LEAST_ACROSS);
         const taken = drilled.get(key) ?? holesOn(surface!);
         const { at, angle, holes } = clearPlace(stop, across, taken, room);
@@ -349,8 +398,13 @@ export function wirePathsOf(
         unreached,
         paths: laid.map(({ id, surface, line, stops, wires }) => ({
             id,
+            on: surface && {
+                part: surface.part.id,
+                face: surface.face,
+                under: surface.under
+            },
             line: surface
-                ? line.map((point) => pointOn(surface, point))
+                ? line.map((point) => ownPointOn(surface, point))
                 : stops.map(({ at }) => at),
             places: [
                 ...new Set(
@@ -367,9 +421,16 @@ export function wirePathsOf(
 /** A file with what its paths add to it. */
 export function withWirePaths(
     file: AssemblyFile,
-    { ties, through }: Wired
+    { ties, bands, through }: Wired
 ): AssemblyFile {
     const parts = { ...file.parts };
+    for (const [name, added] of bands) {
+        const entry = parts[name];
+        parts[name] = {
+            ...entry,
+            connectors: { ...entry.connectors, ...added }
+        };
+    }
     for (const [name, added] of ties) {
         const entry = parts[name] as On;
         parts[name] = { ...entry, ties: { ...entry.ties, ...added } } as On;
@@ -425,6 +486,24 @@ function wireIn(
     const into = cable.to?.endsWith(".joint") && cable.to.slice(0, -6);
     const wire = wireOf(cable, operations);
     const from = at(id, folder, cable, cable.from);
+    if (findsWay(cable)) {
+        const [next, after] = namedThrough(cable);
+        const held = places.oneAt(id, folder, next);
+        const { origin, x, z } = places.frameOf(held);
+        const isHole = places.openingOf(folder + next) !== undefined;
+        const run = isHole ? z : x;
+        const then =
+            after && places.frameOf(places.oneAt(id, folder, after)).origin;
+        const isBack = then && dot(run, sub(then, origin)) < 0;
+        const to = {
+            at: isHole
+                ? origin
+                : add(origin, scale(z, wire.conductor / 2 + GAP)),
+            along: isBack ? run : scale(run, -1),
+            joint: held.joint
+        };
+        return { id, folder, cable, wire, from, to };
+    }
     if (!into) {
         return {
             id,
@@ -449,7 +528,8 @@ function wireIn(
         );
     }
     const leaves = at(folder + into, inner, other, other.from);
-    const last = other.through?.at(-1);
+    const through = namedThrough(other);
+    const last = through.at(-1);
     let joint = {
         at: leaves.at,
         way: leaves.along,
@@ -461,11 +541,14 @@ function wireIn(
         const tie = places.frameOf(held);
         const isHole = places.openingOf(inner + last) !== undefined;
         const run = isHole ? tie.z : tie.x;
-        const before = other.through?.at(-2);
+        const before = through.at(-2);
         const came = before
             ? places.frameOf(places.oneAt(folder + into, inner, before)).origin
             : leaves.at;
-        const sign = Math.sign(dot(run, sub(tie.origin, came))) || 1;
+        const isOnly = findsWay(other) && !before;
+        const sign = isOnly
+            ? 1
+            : Math.sign(dot(run, sub(tie.origin, came))) || 1;
         joint = {
             at: isHole
                 ? tie.origin
@@ -506,25 +589,34 @@ function surfaceOf(
     const i = parts.findIndex((each) => each.id === folder + on);
     const part = parts.at(i);
     const entry = i < 0 ? undefined : part!.entry.entry;
-    if (
-        !entry ||
-        !("shape" in entry) ||
-        (entry.shape !== "plate" && entry.shape !== "tube")
-    ) {
+    const isDrilled =
+        entry &&
+        "shape" in entry &&
+        (entry.shape === "plate" || entry.shape === "tube");
+    const flat = isDrilled
+        ? undefined
+        : entry && flatSideOf(part!.model.geometry.mesh, under);
+    if (!isDrilled && !flat) {
         throw new PartsError(
             `${id} is on ${on}, which isn't ${i < 0 ? "a part" : "a plate or a tube"}`
         );
     }
     const own = {
         part: part!,
-        entry,
         joint: (places[i] as Held).joint,
         at: placed("start")[i]
     };
+    if (flat) {
+        const { origin, out, u, v, thickness } = flat;
+        const key = `${part!.id}${under ? " under" : ""}`;
+        return { ...own, flat, key, under, origin, out, u, v, thickness };
+    }
+    if (!isDrilled) return undefined;
     if (entry.shape === "plate") {
         const top = entry.thickness * MM_IN[part!.entry.units];
         return {
             ...own,
+            entry,
             key: `${part!.id}${under ? " under" : ""}`,
             under,
             origin: [0, 0, under ? 0 : top],
@@ -541,6 +633,7 @@ function surfaceOf(
     const out: Vec3 = isUp ? [0, 0, sign] : [0, sign, 0];
     return {
         ...own,
+        entry,
         key: `${part!.id} ${face}`,
         face,
         origin: scale(out, half),
@@ -550,9 +643,12 @@ function surfaceOf(
     };
 }
 
-function pointOn(surface: Surface, [x, y]: Point): Vec3 {
-    const { at, origin, u, v } = surface;
-    return pointFrom(at, add(origin, add(scale(u, x), scale(v, y))));
+function ownPointOn({ origin, u, v }: Surface, [x, y]: Point): Vec3 {
+    return add(origin, add(scale(u, x), scale(v, y)));
+}
+
+function pointOn(surface: Surface, point: Point): Vec3 {
+    return pointFrom(surface.at, ownPointOn(surface, point));
 }
 
 /** Where a point is over what a path is on, and how far off it. */
@@ -850,17 +946,20 @@ function tieDown(path: LaidPath, wires: readonly Routed[]): void {
     const marks = path.stops.toSorted((a, b) => a.along - b.along);
     const ends: Mark[] = [
         { along: 0, room: TO_END },
-        ...marks.map(({ along, kind, opening, at, spot }) => ({
-            along,
-            spot,
-            room:
-                kind === "join"
-                    ? TO_JOIN
-                    : opening
-                      ? Math.max(least, TO_HOLE)
-                      : least,
-            isHigh: kind === "place" && over(surface, at).high > LOW
-        })),
+        ...marks.map(({ along, kind, opening, at, spot }) => {
+            const { high } = over(surface, at);
+            const room = Math.max(
+                least,
+                opening ? TO_HOLE : 0,
+                surface.flat ? PER_CLIMB * high : 0
+            );
+            return {
+                along,
+                spot,
+                room: kind === "join" ? TO_JOIN : room,
+                isHigh: kind === "place" && high > LOW
+            };
+        }),
         { along: long, room: TO_END }
     ];
     const found: number[] = [];
@@ -891,13 +990,77 @@ function tieDown(path: LaidPath, wires: readonly Routed[]): void {
             }
         }
     });
-    found.forEach((along, i) =>
+    const ties = surface.flat
+        ? onRibs(path, surface.flat, found, ends)
+        : found.map((along) => ({ along, rib: undefined }));
+    ties.forEach(({ along, rib }, i) =>
         path.stops.push({
             ...stopOn(path, along, "tie"),
+            ...(rib && { at: pointOn(surface, rib.at), rib }),
             name: `${surface.part.id}.${name}${i + 1}`
         })
     );
     linkUp(path);
+}
+
+/** Moves ties to the nearest ribs along their path. One with none near it only holds its wires together. */
+function onRibs(
+    path: LaidPath,
+    flat: FlatSide,
+    found: readonly number[],
+    marks: readonly Mark[]
+): { along: number; rib?: Rib }[] {
+    const long = path.far.at(-1)!;
+    /** Whether it has come nearer something than it may. */
+    const isNear = (to: number, from: number) =>
+        marks.some(({ along, room }) => {
+            const by = Math.abs(to - along);
+            return by < room && by < Math.abs(from - along);
+        });
+    const moved = found
+        .toSorted((a, b) => a - b)
+        .map((along) => {
+            for (let by = 0; by <= TO_RIB; by += RIB_STEP) {
+                for (const to of by ? [along - by, along + by] : [along]) {
+                    if (to < 0 || to > long || isNear(to, along)) continue;
+                    const { at, angle } = alongPath(path, to);
+                    const rib = flat.ribAt(at, angle);
+                    if (rib) return { along: to, rib };
+                }
+            }
+            return { along };
+        });
+    return moved.filter(
+        ({ along }, i) => !i || along - moved[i - 1].along > TO_JOIN
+    );
+}
+
+/** A tie's connector on a part that isn't drilled, in its file's units. */
+function bandAt(
+    { path, along, rib }: Stop,
+    { thickness, out, u, v, origin }: FlatSide
+): Connectors[string] {
+    const { part } = path.surface!;
+    const mm = MM_IN[part.entry.units];
+    const { at, angle } = alongPath(path, along);
+    const inFile = (point: Vec3) =>
+        point.map((value) => Number((value / mm).toFixed(3)) + 0) as Vec3;
+    const axis = (way: Vec3) =>
+        way.map((value) => Number(value.toFixed(6)) + 0) as Vec3;
+    const [x, y] = rib?.at ?? at;
+    const isTurnedOver = dot(cross(u, v), out) < 0;
+    return {
+        at: inFile(add(origin, add(scale(u, x), scale(v, y)))),
+        zAxis: axis(out),
+        xAxis: axis(add(scale(u, Math.cos(angle)), scale(v, Math.sin(angle)))),
+        ...(rib && {
+            tie: {
+                across: Number((rib.across / mm).toFixed(3)),
+                thickness: Number((thickness / mm).toFixed(3)),
+                turn: isTurnedOver ? -rib.turn : rib.turn
+            }
+        })
+    };
 }
 
 function linkUp(path: LaidPath): void {
@@ -916,7 +1079,12 @@ function checkOwnNames(laid: readonly LaidPath[]): void {
             if (kind !== "tie") continue;
             const own = name!.slice(surface!.part.entry.id.length + 1);
             const other = seen.get(name!);
-            if (other || surface!.entry.ties?.[own]) {
+            const { entry, part } = surface!;
+            if (
+                other ||
+                entry?.ties?.[own] ||
+                part.entry.entry.connectors?.[own]
+            ) {
                 throw new PartsError(
                     `${id} ties wires down at ${name}, which ${other ?? "a zip tie"} already has. Name that path something else`
                 );
@@ -952,11 +1120,11 @@ function bundled(load: readonly Wire[]): number {
 function holesOn(surface: Surface): Hole[] {
     const { part, entry } = surface;
     const mm = MM_IN[part.entry.units];
-    const holes = entry.holes as
+    const holes = entry?.holes as
         | Record<string, { diameter: number }>
         | undefined;
     return [...part.model.connectors].flatMap(([name, frames]) => {
-        if (entry.ties?.[name]) return [];
+        if (entry?.ties?.[name]) return [];
         const [word] = name.split(".");
         const diameter = (holes?.[word]?.diameter ?? SCREW) * mm;
         return frames.flatMap(({ origin }) => {
@@ -1022,7 +1190,7 @@ function clearPlace(
 
 /** Whether a tie's hole has plate around it, as far as its file says: inside its corners, and out of what's cut out of it. */
 function isOn({ part, entry }: Surface, at: Point): boolean {
-    if (entry.shape !== "plate") return true;
+    if (entry?.shape !== "plate") return true;
     const mm = MM_IN[part.entry.units];
     const point: Point = [at[0] / mm, at[1] / mm];
     const isIn = (corners: readonly Point[]) =>
@@ -1107,8 +1275,8 @@ const hopOf = (from?: Stop, to?: Stop) =>
     JSON.stringify([from, to].map((stop) => stop && [stop.name, stop.at]));
 
 /**
- * Those of a wire's first and last hops, on its own between a path and its ends, that it has no room to bend in, or that
- * go through something. Only routing it can tell. Along its paths it goes as they're drawn.
+ * Those of a wire's hops that it has no room to bend in, or that go through something: its first and last, on its own
+ * between a path and its ends, and those into holes. Only routing it can tell. Between ties it goes as its path is drawn.
  */
 function badHops(
     { wire, from, to }: Routed,
@@ -1135,11 +1303,23 @@ function badHops(
                   { a: poseOf(last), b: end, hop: hopOf(last.stop) }
               ]
             : [{ a: from, b: end, hop: hopOf() }];
+    const intoHoles = way.slice(1).flatMap((to, i) => {
+        const from = way[i];
+        const isHole = Boolean(from.stop.opening || to.stop.opening);
+        if (!isHole || from.stop.joint !== to.stop.joint) return [];
+        const { problems } = operations.wireRoute(
+            poseOf(from),
+            [],
+            poseOf(to),
+            wire.bend
+        );
+        return problems.length ? [hopOf(from.stop, to.stop)] : [];
+    });
     const isInside = (point: Vec3, joint: Joint) =>
         norm(sub(point, from.at)) > BY_END &&
         norm(sub(point, to.at)) > BY_END &&
         room.around(joint, point) < wire.conductor * INSIDE;
-    return hops.flatMap(({ a, b, hop }) => {
+    const alone = hops.flatMap(({ a, b, hop }) => {
         const { legs, problems } = operations.wireRoute(a, [], b, wire.bend);
         const joint = a === from ? from.joint : to.joint;
         const isBad =
@@ -1147,6 +1327,7 @@ function badHops(
             sampled(legs[0]).some((point) => isInside(point, joint));
         return isBad ? [hop] : [];
     });
+    return [...alone, ...intoHoles];
 }
 
 /** Points along a line. */

@@ -259,6 +259,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **A rope is many copies of one short piece**, each placed and stretched along X (`rope-path.ts`), so the viewer can draw it
   again as it moves with no geometry kernel. Its pieces share its id. Frames can therefore have an X that isn't a unit long. A
   STEP file can't stretch a part, so an export builds the rope whole.
+- **A path someone draws in the viewer is a comment, and changes nothing by itself.** It's sent as `wirePaths` has one, for
+  an agent or a person to put in the file, so the file stays the only place a robot is from. An imported plate takes paths
+  too, and is never drilled for them: its ties go around its ribs.
 - **The connections diagram is worked out from the wires**, and never drawn or kept apart from them, so it can't disagree
   with the robot. `wires` says what's planned and `cables` what's routed, so a wire is planned first and routed later in the
   same file, and the diagram shows which is which. Two wires that meet in a joint are one there.

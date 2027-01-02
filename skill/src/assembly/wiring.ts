@@ -5,6 +5,7 @@ import type { Vec3 } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { eachFile, partsNamed } from "./names.ts";
 import type { SceneLink, SceneTerminal, SceneWiring } from "./scene.ts";
+import { isDriven, wireLayoutOf } from "./wire-layout.ts";
 import { near, type World, worldOf } from "./world.ts";
 
 /** How close two halves of a connector are once they're together, in millimeters. */
@@ -62,10 +63,12 @@ export function wiringOf(assembly: Assembly): SceneWiring | undefined {
         mated: matedIn(assembly, devices),
         roles: Object.fromEntries(
             devices.flatMap((part) => {
-                const role = roleOf(part);
+                const role =
+                    roleOf(part) ?? (isDriven(part) ? "motor" : undefined);
                 return role ? [[part.id, role]] : [];
             })
-        )
+        ),
+        ...wireLayoutOf(assembly, devices)
     };
 }
 

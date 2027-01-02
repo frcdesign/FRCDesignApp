@@ -51,6 +51,7 @@ import { nearPart } from "./assembly/near.ts";
 import { plugs } from "./assembly/plugs.ts";
 import { query } from "./assembly/query.ts";
 import { listSizes, setSize } from "./assembly/sizing.ts";
+import { wiringReport } from "./assembly/wiring-report.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -117,6 +118,7 @@ const USAGE = `Usage:
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
   parts assembly plugs <file> [tube] [--vendor WCP] [--end start|end]
   parts assembly energy-chains <file> [--on PART,PART]
+  parts assembly wiring <file> [--on PART,PART]
   parts assembly hang <file> --pose NAME --hook PART.HOOK --on PART.RUNG [--reach PART.HOOK --to PART.RUNG --by PART,PART] [--weight PART.PLACE]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
@@ -240,6 +242,7 @@ const MEASURING = [
     "plugs",
     "gearing",
     "energy-chains",
+    "wiring",
     "bom",
     "near",
     "query",
@@ -674,6 +677,8 @@ export async function command(
                 }
                 case "sizes":
                     return listSizes(assembly);
+                case "wiring":
+                    return wiringReport(assembly, values.on?.split(","));
                 case "drives":
                     return drives(assembly);
                 case "ratio":

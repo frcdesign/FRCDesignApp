@@ -959,6 +959,9 @@ const energyChain = z
         "an energy chain has either a partNumber from `stock energy chain`, or its own pitch, bend and size"
     );
 
+/** What starts a wire's `through` where its paths take it up to what's next. */
+export const FINDS_WAY = "...";
+
 const cable = z.strictObject({
     /** What it is, which sets its size, colors and how tight it bends. */
     wire: z.enum(["power", "battery", "can", "ethernet"]),
@@ -980,15 +983,26 @@ const cable = z.strictObject({
     beside: z.literal(true).optional(),
     /**
      * The zip ties it goes through, in order, as connectors: it lies on each one's Z side, along its X either way. Without,
-     * it finds its way along `wirePaths`, or goes straight there where there are none. Empty, it goes straight.
+     * it finds its way along `wirePaths`, or goes straight there where there are none. Empty, it goes straight. After a
+     * first `...`, it finds its way to the next by itself, and goes through that toward the one after, or along its X.
      */
-    through: z.array(z.string()).optional()
+    through: z
+        .array(z.string())
+        .refine(
+            (names) => names.slice(1).every((name) => name !== FINDS_WAY),
+            "a wire finds its way along wirePaths only up to the first thing it's through"
+        )
+        .refine(
+            ([first, next]) => first !== FINDS_WAY || next !== undefined,
+            "name what the wire goes to after ..."
+        )
+        .optional()
 });
 
 /** Where wires run together. Its zip ties, and which wires go along it, are worked out. */
 const wirePath = z
     .strictObject({
-        /** The plate or tube its points are on, which its zip ties go through. */
+        /** The plate or tube its points are on, which its zip ties go through, or around the ribs of where it's imported. */
         on: z.string().optional(),
         /** Which side of a tube. */
         face: z.enum(["+y", "-y", "+z", "-z"]).optional(),

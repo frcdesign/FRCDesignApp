@@ -302,10 +302,11 @@
             "Pivot/Pivot Kraken 2 | Pivot/Pivot Kraken 3": 0.049
         },
         "It goes through the guide's own wire passage, and bends tighter there than it's drawn": {
+            "Arm/Outer Stage/Energy Chain Guide | Climber Can#3": 0,
             "Arm/Outer Stage/Energy Chain Guide | Left Wheel Power#3": 0,
             "Arm/Outer Stage/Energy Chain Guide | Roller Power#3": 0,
             "Arm/Outer Stage/Energy Chain Guide | Right Wheel Power#3": 0,
-            "Arm/Outer Stage/Energy Chain Guide | Sensor Power#3": 0,
+            "Arm/Outer Stage/Energy Chain Guide | Wrist Power#3": 0,
             "Arm Can Out#3 | Arm/Outer Stage/Energy Chain Guide": 0
         },
         "It's going into the chain there, through the guide's passage": {
@@ -322,8 +323,8 @@
         "The two motors' leads cross where they're soft enough to lie over each other": {
             "Extension 3 Power | Pivot/Extension Kraken 2": 0.061,
             "Extension 2 Power | Pivot/Extension Kraken 3": 0.107,
-            "Pivot 3 Power | Pivot/Pivot Kraken 2": 0.026,
-            "Pivot 2 Power | Pivot/Pivot Kraken 3": 0.017
+            "Pivot 3 Power | Pivot/Pivot Kraken 2": 0.08,
+            "Pivot 2 Power | Pivot/Pivot Kraken 3": 0.074
         },
         "A wire brushes the string inside the arm, where either gives way": {
             "Arm/Extend String | Wrist Power#2": 0

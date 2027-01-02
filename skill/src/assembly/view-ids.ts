@@ -7,7 +7,7 @@ export const VIEW_IDS = [
     "mechanisms",
     "sequences",
     "running",
-    "connections",
+    "electrical",
     "sizes"
 ] as const;
 
