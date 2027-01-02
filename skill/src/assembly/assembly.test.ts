@@ -2583,6 +2583,25 @@ describe("considering how it's made and put together", () => {
         ]);
     });
 
+    it("takes a wide hole in a printed block, which the tube's own holes line up", () => {
+        const { Block, ...parts } = blocked(0, 0.9, { at: 0.5, lip: true });
+        const wide = { m: { at: [0.5, 0], diameter: 0.25 } };
+        expect(found({ ...parts, Block: { ...Block, holes: wide } })).toEqual(
+            []
+        );
+        const wideTube = {
+            ...parts.Tube,
+            holes: { m: { ...wide.m, face: "+z" } }
+        };
+        expect(
+            found({
+                ...parts,
+                Tube: wideTube,
+                Block: { ...Block, holes: wide }
+            })
+        ).toContain("hole-size Screw Block");
+    });
+
     it("leaves a printed block alone that a slot catches on a screw, anywhere in a tube", () => {
         /** One screw in a slot that ends at `slot`, and another in a hole. */
         const slotted = (from: number, to: number, slot: number) => {

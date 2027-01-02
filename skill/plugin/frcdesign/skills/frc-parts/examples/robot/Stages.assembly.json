@@ -296,7 +296,7 @@
                 "Base Stage/Crossbar"
             ],
             "why": "The chain mount's plate spreads the load, and it only holds an energy chain, so its nuts are just snug",
-            "state": "7c9b347b"
+            "state": "8f9179ef"
         },
         {
             "check": "crush-block",
@@ -307,7 +307,7 @@
                 "Base Stage/Crossbar"
             ],
             "why": "The chain mount's plate spreads the load, and it only holds an energy chain, so its nuts are just snug",
-            "state": "36ad8a45"
+            "state": "8514930b"
         }
     ]
 }
