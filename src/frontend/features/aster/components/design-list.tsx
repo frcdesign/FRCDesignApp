@@ -11,7 +11,6 @@ import {
     Title
 } from "@mantine/core";
 import {
-    BookOpenIcon,
     type Icon,
     PlusIcon,
     RobotIcon,
@@ -40,7 +39,7 @@ import { formatMass } from "../../assemblies/format-mass";
 import { useNeedsIdentity } from "../../auth/access-level";
 import { openCreateTeam } from "../../teams/open-create-team";
 import { useTeamContextQuery } from "../../teams/queries";
-import { ARTICLES_URL, TEAM_SETUP_URL } from "../navigation";
+import { TEAM_SETUP_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
 import { useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
@@ -91,11 +90,6 @@ export function DesignList(props: DesignListProps): ReactNode {
                 <Group justify="space-between">
                     <Title order={3}>{m.asterYours()}</Title>
                     <Group gap="xs">
-                        <PageButton
-                            label={m.asterArticles()}
-                            icon={BookOpenIcon}
-                            to={ARTICLES_URL}
-                        />
                         {!needsSignIn && (
                             <PageButton
                                 label={m.asterSetup()}
