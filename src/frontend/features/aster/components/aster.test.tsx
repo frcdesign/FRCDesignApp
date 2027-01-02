@@ -2354,7 +2354,7 @@ describe("articles", () => {
         });
         renderWithProviders(<ArticlePage topic="plates" article={article} />);
         const drawing = screen.getByText(/^5\. /).parentElement!;
-        await userEvent.click(within(drawing).getByRole("button"));
+        await userEvent.click(within(drawing).getAllByRole("button")[0]);
         expect(within(drawing).queryByText(/^1\. /)).not.toBeNull();
     });
 

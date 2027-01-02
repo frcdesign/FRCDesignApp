@@ -16,14 +16,18 @@ import {
 } from "./power.ts";
 import { MM_IN } from "./shapes.ts";
 import { energyOf, type Spring } from "./springs.ts";
-import { USUAL_AMPS } from "./strength.ts";
+import {
+    EFFICIENCY,
+    type MotorNumbers,
+    timesAlong,
+    type TimedMotor,
+    torqueAt,
+    USUAL_AMPS
+} from "./travel-time.ts";
 import { middleOf } from "./world.ts";
 
-/** How much of what its motors give gets through its gears. Assumed. */
-const EFFICIENCY = 0.8;
-/** How many places along its travel to weigh something that moves at, and how many steps between two to time it by. */
+/** How many places along its travel to weigh something that moves at. */
 const PLACES = 36;
-const STEPS = 6;
 /** Ratios are tried this far apart, each this many times the last. */
 const FINER = 1.03;
 /** As slow as this many times the fastest is about as good. */
@@ -40,16 +44,6 @@ export interface RatioOptions {
     count?: string;
     amps?: string;
     seconds?: string;
-}
-
-type Numbers = Required<
-    Pick<MotorSpec, "stallTorque" | "stallAmps" | "freeRpm">
->;
-
-interface Motor {
-    spec: Numbers;
-    /** Radians it turns for each radian or meter of what it moves, or 1 where nothing's drawn yet. */
-    turns: number;
 }
 
 /** What moving something takes, at even steps along its travel, in SI units. */
@@ -298,7 +292,10 @@ function stagesFor(library: PartLibrary, ratio: number) {
     });
 }
 
-function motorsOf(drives: readonly Drive[], perUnit: number): Motor[] {
+export function motorsOf(
+    drives: readonly Drive[],
+    perUnit: number
+): TimedMotor[] {
     const motors = drives.flatMap(({ spec, turns }) => {
         const numbers = numbersOf(spec);
         return numbers ? [{ spec: numbers, turns: turns * perUnit }] : [];
@@ -307,14 +304,14 @@ function motorsOf(drives: readonly Drive[], perUnit: number): Motor[] {
     return motors.length === drives.length ? motors : [];
 }
 
-function numbersOf(spec: MotorSpec | undefined): Numbers | undefined {
+function numbersOf(spec: MotorSpec | undefined): MotorNumbers | undefined {
     const { stallTorque, stallAmps, freeRpm } = spec ?? {};
     return stallTorque && stallAmps && freeRpm
         ? { stallTorque, stallAmps, freeRpm }
         : undefined;
 }
 
-function motorsNamed(name: string, count = "1"): Motor[] {
+function motorsNamed(name: string, count = "1"): TimedMotor[] {
     const spec = numbersOf(MOTORS[name.toUpperCase()]);
     if (!spec) {
         throw new PartsError(
@@ -402,7 +399,7 @@ function turnedBetween(a: Frame, b: Frame): number {
 /** Ratios to try, from one that can hardly move it to one that takes far too long. */
 function triedFrom(
     { step, loads }: Travel,
-    motors: readonly Motor[],
+    motors: readonly TimedMotor[],
     own: number,
     amps: number
 ): number[] {
@@ -420,16 +417,7 @@ function triedFrom(
     return Array.from({ length: count + 1 }, (_, i) => least * FINER ** i);
 }
 
-/** What a motor gives while it turns this fast, in newton meters, held to its limit. */
-function torqueAt(spec: Numbers, speed: number, amps: number): number {
-    const free = (spec.freeRpm * 2 * Math.PI) / 60;
-    return (
-        spec.stallTorque *
-        Math.max(0, Math.min(amps / spec.stallAmps, 1 - speed / free))
-    );
-}
-
-function ampsToHold({ loads }: Travel, motors: readonly Motor[]): number {
+function ampsToHold({ loads }: Travel, motors: readonly TimedMotor[]): number {
     const most = Math.max(...loads.map(Math.abs));
     const push = motors.reduce(
         (sum, { spec, turns }) => sum + spec.stallTorque * turns,
@@ -443,74 +431,20 @@ function ampsToHold({ loads }: Travel, motors: readonly Motor[]): number {
 /** How long it takes to go all the way and stop, the slower of both ways, or nothing where it can't. */
 export function secondsFor(
     travel: Travel,
-    motors: readonly Motor[],
+    motors: readonly TimedMotor[],
     amps: number
 ): number | undefined {
-    const back = {
-        step: travel.step,
-        loads: travel.loads.map((load) => -load).toReversed(),
-        inertias: travel.inertias.toReversed()
-    };
-    const ways = [travel, back].map((way) => secondsOneWay(way, motors, amps));
-    const [up, down] = ways;
+    const { step: far, loads, inertias } = travel;
+    const there = loads.map((load, i) => ({ far, load, inertia: inertias[i] }));
+    const back = there
+        .map((each) => ({ ...each, load: -each.load }))
+        .toReversed();
+    const [up, down] = [there, back].map((way) =>
+        timesAlong(way, motors, amps)?.at(-1)
+    );
     return up === undefined || down === undefined
         ? undefined
         : Math.max(up, down);
-}
-
-/** As hard as its motors push until it has to brake, by the speed it can have at each place. */
-function secondsOneWay(
-    { step, loads, inertias }: Travel,
-    motors: readonly Motor[],
-    amps: number
-): number | undefined {
-    const push = (speed: number) =>
-        motors.reduce(
-            (sum, { spec, turns }) =>
-                sum + torqueAt(spec, speed * turns, amps) * turns,
-            0
-        ) * EFFICIENCY;
-    const small = step / STEPS;
-    const count = loads.length * STEPS;
-    const at = (list: readonly number[], i: number) =>
-        list[Math.floor(i / STEPS)];
-    const top = Math.min(
-        ...motors.map(
-            ({ spec, turns }) => (spec.freeRpm * 2 * Math.PI) / 60 / turns
-        )
-    );
-    const speeds = [0];
-    for (let i = 0; i < count; i++) {
-        const speed = speeds[i];
-        const over = (next: number) =>
-            next ** 2 -
-            speed ** 2 -
-            (2 * small * (push(next) - at(loads, i))) / at(inertias, i);
-        if (over(0) >= 0) return undefined;
-        // By where each step ends, as one from standing still can go past top speed
-        let [low, high] = [0, top];
-        for (let k = 0; k < 30; k++) {
-            const middle = (low + high) / 2;
-            if (over(middle) > 0) high = middle;
-            else low = middle;
-        }
-        speeds.push(low);
-    }
-    let braking = 0;
-    let seconds = 0;
-    const brake = push(0);
-    for (let i = count - 1; i >= 0; i--) {
-        const lost = (2 * small * (brake + at(loads, i))) / at(inertias, i);
-        const before = Math.min(
-            speeds[i],
-            Math.sqrt(Math.max(0, braking ** 2 + lost))
-        );
-        const after = Math.min(speeds[i + 1], braking);
-        if (before + after <= 0) return undefined;
-        seconds += (2 * small) / (before + after);
-        braking = before;
-    }
-    return seconds;
 }
 
 function positive(name: string, text?: string): number | undefined {

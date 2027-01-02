@@ -68,6 +68,7 @@ import {
 import type { GuidesShown } from "../../assemblies/guides";
 import { liftsIn } from "../../assemblies/lifts";
 import { useMouseControls } from "../../assemblies/use-mouse-controls";
+import { useSpeed } from "../../assemblies/use-speed";
 import {
     useExampleDocumentQuery,
     usePackQueries,
@@ -251,6 +252,7 @@ function Model(props: ModelProps): ReactNode {
     // Everything holds still until then, since models that move as they're scrolled to are hard to follow
     const [hasPlayed, setHasPlayed] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [speed] = useSpeed();
     const [mouse] = useMouseControls();
     const [picked, setPicked] = useState<ReadonlySet<string>>(NONE);
     const [isMenuOnPart, setIsMenuOnPart] = useState(false);
@@ -329,6 +331,7 @@ function Model(props: ModelProps): ReactNode {
         return {
             ...focus.shown,
             playing: hasPlayed ? focus.shown.playing : undefined,
+            speed,
             reaches: isFramedForAll ? focus.shown.playing?.stops : undefined,
             selected: picked,
             hidden: new Set([
@@ -337,7 +340,16 @@ function Model(props: ModelProps): ReactNode {
                 ...putAway
             ])
         };
-    }, [scene, focus, isFramedForAll, hasPlayed, heldHidden, picked, putAway]);
+    }, [
+        scene,
+        focus,
+        isFramedForAll,
+        hasPlayed,
+        speed,
+        heldHidden,
+        picked,
+        putAway
+    ]);
     const tags = useMemo(() => {
         const tints = [...(close.shown.tints ?? [])];
         return close.legend.map(
@@ -475,6 +487,7 @@ function Model(props: ModelProps): ReactNode {
                     <PlayBar
                         ref={playBarRef}
                         stops={playing.stops}
+                        real={playing.real}
                         lifts={lifts}
                         isPlaying={isPlaying}
                         onPlay={(isOn) => {

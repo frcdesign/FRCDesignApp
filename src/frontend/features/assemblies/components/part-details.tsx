@@ -14,7 +14,6 @@ import {
     DotsThreeIcon,
     EyeIcon,
     EyeSlashIcon,
-    PauseIcon,
     PlayIcon,
     SelectionForegroundIcon
 } from "@phosphor-icons/react";
@@ -58,9 +57,8 @@ interface PartDetailsProps {
     onIsolate: () => void;
     /** None where comments can't be kept. */
     onComment?: () => void;
-    /** Whether it's being moved as far as it goes. */
-    isTraveling: boolean;
-    onTravel: (isTraveling: boolean) => void;
+    /** Plays how far a part goes, by its id. */
+    onPlay: (part: string) => void;
     /** Everything else that can be done with them. */
     menuItems: ReactNode;
     onClose: () => void;
@@ -80,7 +78,7 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
                   })
               ]
     );
-    const { isTraveling, onTravel } = props;
+    const { onPlay } = props;
     const names = [...new Set(picked.map(({ entry }) => entry))];
     const [first] = picked;
     const around = assembliesAround(
@@ -195,12 +193,7 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
             )}
             {names.length === 1 && <PartFacts scene={scene} part={first} />}
             {picked.length === 1 && (
-                <PartMotion
-                    scene={scene}
-                    part={first}
-                    isTraveling={isTraveling}
-                    onTravel={onTravel}
-                />
+                <PartMotion scene={scene} part={first} onPlay={onPlay} />
             )}
         </ViewerWindow>
     );
@@ -242,19 +235,17 @@ function PartFacts(props: PartFactsProps): ReactNode {
 interface PartMotionProps {
     scene: AssemblyScene;
     part: ScenePart;
-    isTraveling: boolean;
-    onTravel: (isTraveling: boolean) => void;
+    onPlay: (part: string) => void;
 }
 
 /** How fast it turns for its motor, and how far it can go. */
 function PartMotion(props: PartMotionProps): ReactNode {
-    const { scene, part, isTraveling, onTravel } = props;
+    const { scene, part, onPlay } = props;
     const ratio = gearingOf(scene, part);
     const travel = travelOf(scene, part.id);
     if (!ratio && !travel) return undefined;
     const [from, to] = travel?.range ?? [0, 0];
     const far = travel && formatAmount(to - from, travel);
-    const TravelIcon = isTraveling ? PauseIcon : PlayIcon;
     return (
         <Stack gap={2} px="sm" pb="sm" fz="sm">
             {ratio && <Text inherit>{m.assemblyViewerGeared({ ratio })}</Text>}
@@ -265,19 +256,13 @@ function PartMotion(props: PartMotionProps): ReactNode {
                             ? m.assemblyViewerSlides({ distance: far })
                             : m.assemblyViewerTurns({ angle: far })}
                     </Text>
-                    <Tooltip
-                        label={
-                            isTraveling
-                                ? m.assemblyViewerPause()
-                                : m.assemblyViewerPlay()
-                        }
-                    >
+                    <Tooltip label={m.assemblyViewerPlayInViews()}>
                         <ActionIcon
                             variant="subtle"
                             color={StatusColor.NEUTRAL}
-                            onClick={() => onTravel(!isTraveling)}
+                            onClick={() => onPlay(part.id)}
                         >
-                            <TravelIcon size={IconSize.SMALL} />
+                            <PlayIcon size={IconSize.SMALL} />
                         </ActionIcon>
                     </Tooltip>
                 </Group>

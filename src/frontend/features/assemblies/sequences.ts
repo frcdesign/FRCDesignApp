@@ -1,8 +1,9 @@
 import type { SceneSequence } from "../../../../skill/src/assembly/scene.ts";
 import type { Moved, Playing } from "./assembly-stage";
+import { secondsOver } from "./playback";
 
 /** From one step to the next, in seconds: long enough to see what moves. */
-const STEP_SECONDS = 1.75;
+const STEP_SECONDS = 1.25;
 /** What rounding an amount can add. */
 const NEAR = 1e-3;
 
@@ -15,7 +16,7 @@ interface SequencePose {
 export function playSequence({ stops, steps }: SceneSequence): Playing {
     return {
         stops,
-        seconds: STEP_SECONDS * (steps.length - 1),
+        seconds: secondsOver(steps.length - 1, STEP_SECONDS),
         // Nothing unscores, or climbs down the way it went up
         isOneWay: true
     };

@@ -73,7 +73,8 @@ import { focusOnExample, type RestShown, showRest } from "../example-focus";
 import { focusOn, playFocus, tintsOf } from "../focus";
 import { poseIn } from "../sequences";
 import { liftsIn } from "../lifts";
-import { amountsAt, eased, partOf, uneased } from "../playback";
+import { amountsAt, eased, paceOf, partOf, uneased } from "../playback";
+import { realTimeOf } from "../real-time";
 import { playRigging } from "../rigging";
 import { playRunning } from "../running";
 import { DrawingEditor } from "./drawing-editor";
@@ -108,6 +109,7 @@ function show(
             | "shownPose"
             | "parts"
             | "trains"
+            | "drives"
         >
     >,
     team?: Pick<Report, "off" | "guides" | "blockCad">,
@@ -1970,7 +1972,7 @@ describe("a view of some of it", () => {
             { Pivot: 45, "Lift/Stage": 0 },
             { Pivot: 45, "Lift/Stage": 10 }
         ]);
-        expect(played?.seconds).toBe(2.5);
+        expect(played?.seconds).toBe(2);
     });
 
     it("plays slowly enough to follow what spins", () => {
@@ -2473,6 +2475,113 @@ describe("a view of some of it", () => {
             ).toBeCloseTo(0.4);
         });
 
+        describe("in real time", () => {
+            const driveOf = (mover: string, far: number, turns = 200) => ({
+                mover,
+                range: [0, far] as [number, number],
+                motors: [
+                    {
+                        spec: {
+                            stallTorque: 7.09,
+                            stallAmps: 366,
+                            freeRpm: 6000
+                        },
+                        turns
+                    }
+                ],
+                loads: Array.from({ length: 36 }, () => 50),
+                inertias: Array.from({ length: 36 }, () => 5)
+            });
+            const drives = [driveOf("Stage", 10), driveOf("Carriage", 5)];
+            const down = { Stage: 0, Carriage: 0 };
+            const up = { Stage: 10, Carriage: 5 };
+
+            it("goes through its stages without stopping between", () => {
+                const both = realTimeOf({ ...lifted, drives }, [down, up])!;
+                const one = realTimeOf({ ...lifted, drives }, [
+                    down,
+                    { Stage: 10, Carriage: 0 }
+                ])!;
+                const last = both.there.at(-1)!;
+                expect(last.part).toBeCloseTo(1);
+                // 15 in at no more than 3.14 m/s
+                expect(last.seconds).toBeGreaterThan(0.12);
+                expect(last.seconds).toBeLessThan(1);
+                expect(last.seconds).toBeLessThan(
+                    1.5 * one.there.at(-1)!.seconds
+                );
+            });
+
+            it("plays by it, or as usual where it isn't known", () => {
+                const real = realTimeOf({ ...lifted, drives }, [down, up])!;
+                const playing = { stops: [down, up], seconds: 2, real };
+                const pace = paceOf(playing, "real", false);
+                expect(pace.seconds).toBe(real.there.at(-1)!.seconds);
+                for (const share of [0, 0.3, 1]) {
+                    expect(pace.shareAt(pace.partAt(share))).toBeCloseTo(share);
+                }
+                expect(paceOf(playing, 0.5, false).seconds).toBe(4);
+                const unknown = { ...playing, real: "unknown" as const };
+                expect(paceOf(unknown, "real", false).seconds).toBe(2);
+            });
+
+            it("isn't known without all its motors, or where they're geared apart", () => {
+                const known = (some: typeof drives) =>
+                    realTimeOf({ ...lifted, drives: some }, [down, up]);
+                expect(known(drives.slice(1))).toBeUndefined();
+                const [stage, carriage] = drives;
+                const more = [...carriage.motors, ...carriage.motors];
+                expect(
+                    known([stage, { ...carriage, motors: more }])
+                ).toBeUndefined();
+                // Nothing holds it up
+                const loads = stage.loads.map(() => 1e6);
+                expect(known([{ ...stage, loads }, carriage])).toBeUndefined();
+            });
+
+            it("is picked in a phone's view options, where there's room", async () => {
+                holdPhone();
+                show([], undefined, lifted);
+                openView("Mechanisms");
+                fireEvent.click(screen.getByText("Stage"));
+                expect(screen.queryByRole("button", { name: "1×" })).toBeNull();
+                const options = screen.getAllByRole("button").find((button) => {
+                    fireEvent.mouseEnter(button);
+                    const isThis = screen.queryByText("View options") !== null;
+                    fireEvent.mouseLeave(button);
+                    return isThis;
+                })!;
+                fireEvent.click(options);
+                const real = await screen.findByRole<HTMLInputElement>(
+                    "radio",
+                    { name: "Real time" }
+                );
+                // Nothing says what drives this one
+                expect(real.disabled).toBe(true);
+                expect(screen.getByText(/needs to know/)).toBeDefined();
+            });
+
+            it("is a speed to pick where it's known", async () => {
+                show([], undefined, { ...lifted, drives });
+                openView("Mechanisms");
+                fireEvent.click(screen.getByRole("button", { name: "1×" }));
+                fireEvent.click(
+                    await screen.findByRole("menuitemradio", {
+                        name: "Real time"
+                    })
+                );
+                expect(
+                    screen.getByRole("button", { name: /^0\.\d\d s$/ })
+                ).toBeDefined();
+                fireEvent.click(
+                    screen.getByRole("button", { name: "Rigging" })
+                );
+                expect(
+                    screen.getByRole("button", { name: /^0\.\d\d s$/ })
+                ).toBeDefined();
+            });
+        });
+
         it("highlights each stage by itself, and plays them together", () => {
             show([], undefined, lifted);
             openView("Mechanisms");
@@ -2561,6 +2670,44 @@ describe("what a motor turns", () => {
         fireEvent.click(row("Idler"));
         fireEvent.click(row("Arm"));
         expect(screen.getByText("Geared 60:1 from its motor")).toBeDefined();
+    });
+
+    it("plays nothing until a view is open", () => {
+        show([], undefined, geared);
+        expect(screen.queryByRole("slider")).toBeNull();
+        fireEvent.click(row("Idler"));
+        fireEvent.mouseEnter(screen.getByText("Slides 0.60 in"));
+        expect(screen.queryByText("1×")).toBeNull();
+        openView("All motion");
+        expect(screen.getByRole("slider")).toBeDefined();
+    });
+
+    it("plays how far an idler slides in the view of it", () => {
+        const place = {
+            joint: 0,
+            at: { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], origin: [0, 0, 0] }
+        };
+        const parts = geared.parts.map((each) =>
+            each.id === "Idler" ? ({ ...each, place } as typeof each) : each
+        );
+        show([], undefined, { ...geared, parts });
+        fireEvent.click(row("Idler"));
+        const { nextElementSibling } = screen.getByText("Slides 0.60 in");
+        fireEvent.click(nextElementSibling!);
+        expect(screen.getByText(/Pick a movement/)).toBeDefined();
+        expect(screen.getByRole("slider")).toBeDefined();
+        expect(screen.queryByText("Slides 0.60 in")).toBeNull();
+    });
+
+    it("plays no longer than ten seconds, however many poses there are", () => {
+        const { motion } = geared;
+        const poses = Object.fromEntries(
+            Array.from({ length: 30 }, (_, i) => [`Pose ${i}`, { Arm: i }])
+        );
+        const scene = { ...geared, motion: { ...motion, poses } };
+        expect(playRunning(scene as unknown as AssemblyScene)?.seconds).toBe(
+            10
+        );
     });
 
     it("leaves a tensioner where it is as the rest runs", () => {

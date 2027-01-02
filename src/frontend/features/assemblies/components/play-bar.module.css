@@ -8,7 +8,7 @@
     gap: var(--mantine-spacing-xs);
     /* As tall as the buttons beside it */
     height: 2.125rem;
-    padding-inline: 0.25rem var(--mantine-spacing-sm);
+    padding-inline: 0.25rem;
 }
 
 /* On a phone it takes what the buttons leave of their row. */
@@ -16,8 +16,17 @@
     .bar {
         flex-basis: 0;
         min-width: 0;
+        padding-right: var(--mantine-spacing-sm);
         container-type: inline-size;
     }
+}
+
+/* With nowhere to slide to. */
+.short {
+    display: flex;
+    align-items: center;
+    height: 2.125rem;
+    padding-inline: 0.25rem;
 }
 
 .slider {
@@ -29,4 +38,8 @@
     .slider {
         display: none;
     }
+}
+
+.help {
+    padding: 0.25rem var(--mantine-spacing-sm) var(--mantine-spacing-xs);
 }

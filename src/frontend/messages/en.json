@@ -1655,6 +1655,8 @@
     "assemblyViewerViews": "Views",
     "assemblyViewerPlateReview": "Plate review",
     "assemblyViewerPlates": "Plates",
+    "assemblyViewerRunning": "All motion",
+    "assemblyViewerRunningHelp": "Press play to run its motors and go through its poses.",
     "assemblyViewerMechanisms": "Mechanisms",
     "assemblyViewerMechanismsHelp": "Pick a movement to highlight its parts, then press play.",
     "assemblyViewerLiftHelp": "The inside stage goes up first. Real elevators usually need magnets to hold the others down.",
@@ -1663,6 +1665,26 @@
     "assemblyViewerGhosts": "Ghosts",
     "assemblyViewerPlay": "Play",
     "assemblyViewerPause": "Pause",
+    "assemblyViewerPlayInViews": "Play in Views",
+    "assemblyViewerSpeed": "Speed",
+    "assemblyViewerSpeedTimes": "{times}×",
+    "assemblyViewerRealTime": "Real time",
+    "assemblyViewerSeconds": "{seconds} s",
+    "assemblyViewerRealTimeHelp": "{there} s there and {back} s back, estimated from its motors, gearing and weight at {amps} A a motor. Friction makes a real one slower.",
+    "assemblyViewerRealTimeUnweighed": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "Leaves out {count} part with no mass.",
+                "countPlural=other": "Leaves out {count} parts with no mass."
+            }
+        }
+    ],
+    "assemblyViewerRealTimeUnknown": "Real time needs to know its motors, gearing and springs.",
     "assemblyViewerGeared": "Geared {ratio} from its motor",
     "assemblyViewerSlides": "Slides {distance}",
     "assemblyViewerTurns": "Turns {angle}",

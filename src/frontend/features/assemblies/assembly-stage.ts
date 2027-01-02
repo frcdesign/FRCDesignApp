@@ -106,7 +106,8 @@ import {
 } from "./page-renderers";
 import { passGestures } from "./pin-gestures";
 import { liftsIn } from "./lifts";
-import { amountsAt, eased, partOf, uneased } from "./playback";
+import { amountsAt, paceOf, partOf, type Speed } from "./playback";
+import type { RealTime } from "./real-time";
 import { moversOf, RUNNING_SPEED } from "./running";
 import { poseIn } from "./sequences";
 import {
@@ -178,6 +179,8 @@ const HEAVY = 1_500_000;
 const REDRAWING_IN_PAGE_MS = 6;
 /** The most time one frame moves things on by, in seconds. */
 const LONGEST_FRAME = 0.1;
+/** The same for what plays, which is as late as it would really be where frames are slow. */
+const LONGEST_PLAYED = 0.5;
 
 /** How a part is told apart from the rest. */
 export interface Tint {
@@ -221,6 +224,8 @@ export interface Shown {
     tints?: ReadonlyMap<string, Tint>;
     /** What it goes through over and over, in place of staying in its pose. */
     playing?: Playing;
+    /** How fast that is. */
+    speed?: Speed;
     /** Where it could go, for all of that to be fitted before it plays. */
     reaches?: readonly Moved[];
     /** What it goes through in order, whose poses say what's there in place of `pose`. */
@@ -236,6 +241,8 @@ export interface Playing {
     stops: readonly Moved[];
     /** From the first stop to the last. */
     seconds: number;
+    /** How fast it really goes, or that its file doesn't say enough to know. Absent where more than one movement is played. */
+    real?: RealTime | "unknown";
     /** Whether it starts over from the first, rather than coming back the way it went. */
     isOneWay?: boolean;
 }
@@ -1529,8 +1536,10 @@ export class AssemblyStage {
             before = now;
             this.running = requestAnimationFrame(next);
             if (this.isSliding) return;
+            const { speed = 1 } = this.shown ?? {};
+            const times = speed === "real" ? 1 : speed;
             this.turned = this.turned.map(
-                (each) => each + RUNNING_SPEED * seconds
+                (each) => each + RUNNING_SPEED * times * seconds
             );
             // What plays places everything as it goes
             if (!this.shown?.playing) {
@@ -1600,25 +1609,48 @@ export class AssemblyStage {
     }
 
     /** Goes to the nearest of what it plays, then through it all until something else is shown. */
-    private play({ stops, seconds, isOneWay }: Playing): void {
+    private play(playing: Playing): void {
         const { mechanism, lifts } = this;
+        const { stops, isOneWay } = playing;
         cancelAnimationFrame(this.moving);
         const first = partOf(stops, this.moved(), lifts);
-        const begun = uneased(first);
         this.goal = mechanism.moveTo(
             amountsAt(stops, first, lifts),
             this.position
         ).position;
         const go = () => {
-            const start = performance.now();
+            let isBack = false;
+            let speed = this.shown?.speed ?? 1;
+            let pace = paceOf(playing, speed, isBack);
+            let share = pace.shareAt(first);
+            let rest = 0;
+            let before = performance.now();
             const next = () => {
-                const passes =
-                    begun + (performance.now() - start) / 1000 / seconds;
-                const part = passes % 1;
-                const isBack = !isOneWay && Math.floor(passes) % 2 === 1;
+                const now = performance.now();
+                // A tab that was hidden goes on from where it was
+                const passed = Math.min((now - before) / 1000, LONGEST_PLAYED);
+                before = now;
+                const picked = this.shown?.speed ?? 1;
+                if (picked !== speed) {
+                    const part = pace.partAt(share);
+                    speed = picked;
+                    pace = paceOf(playing, speed, isBack);
+                    share = pace.shareAt(part);
+                }
+                if (rest > 0) rest -= passed;
+                else {
+                    if (share === 1) {
+                        share = 0;
+                        isBack = !isOneWay && !isBack;
+                        pace = paceOf(playing, speed, isBack);
+                    }
+                    share = Math.min(1, share + passed / pace.seconds);
+                    if (share === 1) rest = pace.rest;
+                }
+                const part = pace.partAt(share);
                 const amounts = amountsAt(
                     stops,
-                    eased(isBack ? 1 - part : part),
+                    isBack ? 1 - part : part,
                     lifts
                 );
                 this.place(mechanism.moveTo(amounts, this.position).position);

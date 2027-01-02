@@ -3,7 +3,70 @@ import {
     type Lift,
     wayOfLift
 } from "../../../../skill/src/assembly/motion.ts";
-import type { Moved } from "./assembly-stage";
+import type { Moved, Playing } from "./assembly-stage";
+import { isKnown, type Timed } from "./real-time";
+
+/** The longest anything plays for, from its first stop to its last. */
+const MOST_SECONDS = 10;
+/** How long what goes both ways stays at each end as fast as it really goes, to see it stop. */
+const REST_SECONDS = 0.5;
+
+/** Times what it usually takes, or as fast as it really goes. */
+export type Speed = number | "real";
+
+/** How what plays gets from one end to the other. */
+interface Pace {
+    seconds: number;
+    /** How far through its stops it is once some of that has passed, both from 0 to 1. */
+    partAt: (share: number) => number;
+    shareAt: (part: number) => number;
+    /** How long it then stays there. */
+    rest: number;
+}
+
+/** How long to take over some steps, each this long where there are few. */
+export function secondsOver(steps: number, each: number): number {
+    return Math.min(each * steps, MOST_SECONDS);
+}
+
+/** What's played at the speed someone picked, which is the usual one where how fast it really goes isn't known. */
+export function paceOf(
+    { seconds, real }: Playing,
+    speed: Speed,
+    isBack: boolean
+): Pace {
+    if (speed !== "real" || !isKnown(real)) {
+        return {
+            seconds: seconds / (speed === "real" ? 1 : speed),
+            partAt: eased,
+            shareAt: uneased,
+            rest: 0
+        };
+    }
+    const times = isBack ? real.back : real.there;
+    const whole = times[times.length - 1].seconds;
+    return {
+        seconds: whole,
+        partAt: (share) => between(times, "seconds", share * whole, "part"),
+        shareAt: (part) => between(times, "part", part, "seconds") / whole,
+        rest: REST_SECONDS
+    };
+}
+
+/** What one is where the other has got to this, between the nearest two. */
+function between(
+    times: readonly Timed[],
+    from: keyof Timed,
+    value: number,
+    to: keyof Timed
+): number {
+    const next = times.findIndex((each) => each[from] >= value);
+    if (next < 0) return times[times.length - 1][to];
+    if (next === 0) return times[0][to];
+    const [a, b] = [times[next - 1], times[next]];
+    const some = (value - a[from]) / (b[from] - a[from]);
+    return a[to] + (b[to] - a[to]) * some;
+}
 
 /** Slow at both ends, from 0 to 1. */
 export function eased(part: number): number {

@@ -91,8 +91,8 @@ import { PlateDrawing } from "./plate-drawing";
 import { PlateList } from "./plate-list";
 import { DEFAULT_PICKS, type Picks, PickSwitch } from "./pick-switch";
 import { PosePicker } from "./pose-picker";
-import { canRun, playRunning, playTravel } from "../running";
 import { usePlateReview } from "../use-plate-review";
+import { useSpeed } from "../use-speed";
 import { PlayBar, type PlayBarHandle } from "./play-bar";
 import { ViewList } from "./view-list";
 import { type RailLink, ViewerRail } from "./viewer-rail";
@@ -246,8 +246,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         focus ? hiddenBut(scene, focus.shown) : NONE
     );
     const [isPlaying, setIsPlaying] = useState(false);
-    /** The one picked part that's played by itself, until it's let go of. */
-    const [traveling, setTraveling] = useState<string>();
+    const [speed] = useSpeed();
     /** Whether what's hidden is drawn as ghosts. */
     const [hasGhosts, setHasGhosts] = useState(false);
     const [isGhosted, setIsGhosted] = useState(
@@ -390,20 +389,19 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const sequence = focus?.sequence;
     const moved = scene.motion && (draggedTo ?? sequence?.stops[0]);
-    const running = useMemo(() => playRunning(scene), [scene]);
     const lifts = useMemo(() => liftsIn(scene), [scene]);
     const amountsNow = useMemo(
         () => moved ?? scene.motion?.poses[pose] ?? {},
         [moved, scene, pose]
     );
     /** What there is to play, whether or not it is. */
-    const playback = useMemo(() => {
-        if (traveling) return playTravel(scene, traveling, amountsNow);
-        return focus ? playFocus(scene, focus, amountsNow) : running;
-    }, [traveling, focus, running, scene, amountsNow]);
+    const playback = useMemo(
+        () => focus && playFocus(scene, focus, amountsNow),
+        [focus, scene, amountsNow]
+    );
     const playing = isPlaying ? playback : undefined;
-    /** Whether its motors do, rather than one part or what a view shows. */
-    const isRunning = isPlaying && !traveling && (!focus || !!sequence);
+    /** Whether its motors do, rather than one movement. */
+    const isRunning = isPlaying && Boolean(focus?.isRunning || focus?.sequence);
     const activeTags = comments?.comments.find(
         ({ id }) => id === activeComment
     )?.tagged;
@@ -451,7 +449,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             sequence,
             isRunning,
             playing,
-            reaches: focus && playback?.stops
+            speed,
+            reaches: playback?.stops
         }),
         [
             pose,
@@ -472,6 +471,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             tints,
             isRunning,
             playing,
+            speed,
             playback
         ]
     );
@@ -491,7 +491,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         leaveSequence();
         setChosenPose(value);
         setDraggedTo(undefined);
-        if (!focus) setIsPlaying(false);
+        // All of its poses play, so there's none to go on from
+        if (!focus?.moving && !focus?.rigging) setIsPlaying(false);
     };
     const select = (ids: Iterable<string>) => {
         const next = new Set(ids);
@@ -502,9 +503,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                 : tags.filter(({ part }) => next.has(part))
         );
         setIsGhosted(false);
-        if (!traveling || next.has(traveling)) return;
-        setTraveling(undefined);
-        setIsPlaying(false);
     };
     const toggle = (ids: string[]) => {
         const others = [...selected].filter((id) => !ids.includes(id));
@@ -594,26 +592,19 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const pins = useMemo(
         () =>
             // They'd be over what the view is about, and chase what's moving
-            (focus || isPlaying ? [] : openOf(comments)).flatMap(
-                (comment, i) => {
-                    const on = comment.parts.find(
-                        (name) => !isGone(parts, name)
-                    );
-                    if (!view.hasComments || !on) return [];
-                    return [
-                        {
-                            key: comment.id,
-                            part: on,
-                            at:
-                                on === comment.parts[0]
-                                    ? comment.pin
-                                    : undefined,
-                            content: i + 1
-                        }
-                    ];
-                }
-            ),
-        [comments, parts, view.hasComments, focus, isPlaying]
+            (focus ? [] : openOf(comments)).flatMap((comment, i) => {
+                const on = comment.parts.find((name) => !isGone(parts, name));
+                if (!view.hasComments || !on) return [];
+                return [
+                    {
+                        key: comment.id,
+                        part: on,
+                        at: on === comment.parts[0] ? comment.pin : undefined,
+                        content: i + 1
+                    }
+                ];
+            }),
+        [comments, parts, view.hasComments, focus]
     );
     const showComment = (comment: PlacedComment | undefined) => {
         setActiveComment(comment?.id);
@@ -628,7 +619,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             leaveSequence();
             setChosenPose(comment.pose);
             setDraggedTo(comment.moved);
-            if (!focus) setIsPlaying(false);
+            if (!focus?.moving && !focus?.rigging) setIsPlaying(false);
         }
         const view = isHere ? comment.view : undefined;
         // What's drawn on a picture is only where it was from there
@@ -772,7 +763,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         setMovement(nextMovement);
         // One that plays goes on with another movement, but a view opens still
         setIsPlaying(isPlaying && next !== undefined && next === chosenView);
-        setTraveling(undefined);
         setDraggedTo(undefined);
         select([]);
         setHidden(nextFocus ? hiddenBut(scene, nextFocus.shown) : NONE);
@@ -858,9 +848,11 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         setMeasuring(false);
         setIsPlaying(true);
     };
-    const travel = (part: string) => {
-        pause();
-        setTraveling(part);
+    /** Plays one part's own movement, where movements are. */
+    const playPart = (part: string) => {
+        setTab("views");
+        openView("mechanisms", part);
+        goTo({ view: "mechanisms", list: undefined });
         play();
     };
     /** Goes on from there, if it was playing. */
@@ -1336,14 +1328,15 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                     wrap="wrap"
                                     className={styles.bar}
                                 >
-                                    {(playback ||
-                                        (!focus && canRun(scene))) && (
+                                    {(playback || focus?.isRunning) && (
                                         <PlayBar
                                             // Another's slider starts from where that is
                                             key={`${only} ${focus?.moving?.movement.id ?? sequence?.name}`}
                                             ref={playBarRef}
                                             at={amountsNow}
                                             stops={playback?.stops}
+                                            real={playback?.real}
+                                            isShort={isNarrow}
                                             lifts={lifts}
                                             isPlaying={isPlaying}
                                             onPlay={(isOn) =>
@@ -1451,6 +1444,14 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                   ? measurePicks
                                                   : picks
                                         }
+                                        playing={
+                                            isNarrow
+                                                ? (playback ??
+                                                  (focus?.isRunning
+                                                      ? {}
+                                                      : undefined))
+                                                : undefined
+                                        }
                                         onPicks={
                                             isMeasuring
                                                 ? setMeasurePicks
@@ -1536,14 +1537,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                             isolate(picked.map(({ id }) => id))
                                         }
                                         onComment={comment}
-                                        isTraveling={
-                                            isPlaying && traveling !== undefined
-                                        }
-                                        onTravel={(isTraveling) =>
-                                            isTraveling
-                                                ? travel(picked[0].id)
-                                                : pause()
-                                        }
+                                        onPlay={playPart}
                                         menuItems={
                                             <PartMenuItems
                                                 {...partMenuProps}

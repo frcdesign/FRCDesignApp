@@ -12,8 +12,10 @@ import type {
 } from "../../../../skill/src/assembly/scene.ts";
 import type { Moved, Playing } from "./assembly-stage";
 import { liftsIn } from "./lifts";
+import { secondsOver } from "./playback";
+import { realTimeOf } from "./real-time";
 
-const PLAY_SECONDS = 2.5;
+const PLAY_SECONDS = 2;
 /** The fastest anything turns, in degrees a second, or its spokes seem to flash. */
 const FASTEST_TURN = 540;
 
@@ -148,22 +150,26 @@ export function playMovement(
     { id }: Pick<Movement, "id">,
     amounts: Moved
 ): Playing {
-    const { motion } = scene;
-    const stops = endsOf(scene, id, amounts);
-    return { stops, seconds: secondsFor(motion, new Mechanism(motion), stops) };
+    return playBetween(scene, endsOf(scene, id, amounts));
 }
 
-/** How long to take from one stop to the last. */
-export function secondsFor(
-    { movers }: SceneMotion,
-    mechanism: Mechanism,
-    stops: readonly Moved[]
-): number {
-    const [from, to] = [stops[0], stops[stops.length - 1]].map(
+/** From one stop to another that one movement takes it to. */
+export function playBetween(
+    scene: AssemblyScene & { motion: SceneMotion },
+    stops: [Moved, Moved]
+): Playing {
+    const { motion } = scene;
+    const mechanism = new Mechanism(motion);
+    const [from, to] = stops.map(
         (stop) => mechanism.moveTo(stop).position.amounts
     );
-    const turns = movers.map(({ type }, i) =>
+    const turns = motion.movers.map(({ type }, i) =>
         type === "turn" ? Math.abs(to[i] - from[i]) : 0
     );
-    return Math.max(PLAY_SECONDS, Math.max(...turns) / FASTEST_TURN);
+    const slowly = Math.max(PLAY_SECONDS, Math.max(...turns) / FASTEST_TURN);
+    return {
+        stops,
+        seconds: secondsOver(1, slowly),
+        real: realTimeOf(scene, stops) ?? "unknown"
+    };
 }
