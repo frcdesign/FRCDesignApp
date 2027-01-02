@@ -81,6 +81,7 @@ import {
 import { LIBRARY_ROBOTS } from "./library-robots.ts";
 import { type ArticlePart, CHECK_IDS, type Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
+import { isCable, isLoop } from "./cables.ts";
 import type { AssemblyScene, SceneUpdate } from "./scene.ts";
 import { type PlacedComment, WORKING_MINUTES } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
@@ -114,6 +115,8 @@ import {
 } from "./frames.ts";
 import { ropePath } from "./rope-path.ts";
 import { Fitter } from "./fit.ts";
+import { wiringOf } from "./wiring.ts";
+import { wiringReport } from "./wiring-report.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
@@ -4828,6 +4831,22 @@ describe("getting a tool to a fastener", () => {
         expect([blocked("mechanism"), blocked("bumpers")]).toEqual([1, 0]);
     });
 
+    it("bends a wire out of the way", () => {
+        const end = (x: number, out: number) => ({
+            ...block([x, HOLES[0][1], 1], [1, 1, 1]),
+            connectors: { w: { at: [0, 0, 0.5], zAxis: [out, 0, 0] } }
+        });
+        const Wire = { wire: "power", gauge: 4, from: "A.w", to: "B.w" };
+        const over = load(
+            { ...JOINT, A: end(-3, 1), B: end(7, -1) },
+            { cables: { Wire } }
+        );
+        expect(over.parts.some(isCable)).toBe(true);
+        expect(
+            allOf(over).filter((each) => each.check === "tool-access")
+        ).toEqual([]);
+    });
+
     it("asks about one covered only by another assembly", () => {
         const file = { format: 1, name: "In", units: "in", parts: JOINT };
         save("Inner.assembly.json", JSON.stringify(file));
@@ -7698,6 +7717,44 @@ describe("a robot's electronics", () => {
         ]);
     });
 
+    it("lists what's only planned, but not where a wire is routed", () => {
+        const { Battery, Radio } = core;
+        const at = (y: number, z: number) => ({
+            w: { at: [0, y, 0], zAxis: [0, z, 0] }
+        });
+        const assembly = load(
+            {
+                Battery: { ...Battery, connectors: at(0.6, 1) },
+                Radio: { ...Radio, at: [0, 9, 0], connectors: at(-0.6, -1) },
+                Motor: motor("KRAKEN_X60", 1)
+            },
+            {
+                wires: [["Radio", "Battery", "Motor"]],
+                cables: {
+                    Wire: { wire: "power", from: "Battery.w", to: "Radio.w" }
+                }
+            }
+        );
+        expect(wiringOf(assembly)).toMatchObject({
+            links: [
+                {
+                    wire: "power",
+                    from: { part: "Battery" },
+                    to: { part: "Radio" },
+                    parts: ["Wire"]
+                },
+                {
+                    from: { part: "Battery" },
+                    to: { part: "Motor" },
+                    parts: []
+                }
+            ],
+            mated: [],
+            roles: { Battery: "battery", Radio: "radio" }
+        });
+        expect(wiringOf(load({ Battery }))).toBeUndefined();
+    });
+
     it("has everything designed so far in a mechanism", () => {
         const Motor = motor("NEO", 0);
         const Block = { shape: "box", size: [1, 1, 1], at: [9, 0, 0] };
@@ -7975,16 +8032,17 @@ describe("how electronics are mounted", () => {
     });
 
     it("says where each power wire goes", () => {
-        expect(describeAssembly(load(sound), "start", "Hub")).toMatchObject({
-            parts: [
-                {
-                    terminals: [
-                        { id: "batteryPositive" },
-                        { id: "batteryNegative" }
-                    ]
-                }
-            ]
-        });
+        const [hub] = (
+            describeAssembly(load(sound), "start", "Hub") as {
+                parts: { terminals?: { id: string }[] }[];
+            }
+        ).parts;
+        expect(hub.terminals?.slice(0, 3)).toMatchObject([
+            { id: "batteryPositive" },
+            { id: "batteryNegative" },
+            { id: "can" }
+        ]);
+        expect(hub.terminals?.map(({ id }) => id)).toContain("channel23");
         const wired = {
             ...sound,
             Lug: { ...sound.Pigeon, on: "Hub.batteryPositive" }
@@ -10993,6 +11051,819 @@ describe("a game piece", () => {
         expect(() => posed({ start: { Arm: 1 } })).toThrow(
             "Pose start moves Arm"
         );
+    });
+});
+
+describe("a wire path", () => {
+    const device = (at: number[], out: number[]) => ({
+        shape: "box",
+        size: [1, 1, 1],
+        at: [...at, 0.09],
+        connectors: {
+            w: {
+                at: out.map((each) => each / 2).concat(0.3),
+                zAxis: [...out, 0]
+            }
+        }
+    });
+    const pan = (more: object = {}) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.09,
+        outline: [
+            [0, 0],
+            [20, 0],
+            [20, 12],
+            [0, 12]
+        ],
+        ...more
+    });
+    const power = (from: string, to: string, more: object = {}) => ({
+        wire: "power",
+        gauge: 12,
+        from: `${from}.w`,
+        to: `${to}.w`,
+        ...more
+    });
+    const parts = {
+        Hub: device([1, 2], [1, 0]),
+        Left: device([19, 2], [-1, 0]),
+        Right: device([10, 11], [0, -1]),
+        Pan: pan()
+    };
+    const wirePaths = {
+        trunk: {
+            on: "Pan",
+            at: [
+                [3, 2],
+                [17, 2]
+            ]
+        },
+        branch: {
+            on: "Pan",
+            at: [
+                [8, 2],
+                [10, 4],
+                [10, 9]
+            ]
+        }
+    };
+    const cables = {
+        One: power("Hub", "Left"),
+        Two: power("Hub", "Right")
+    };
+    const throughOf = (assembly: Assembly, wire: string) =>
+        assembly.file.cables![wire].through;
+    const tiesOn = (assembly: Assembly) => {
+        const { Pan } = assembly.file.parts;
+        return "shape" in Pan && Pan.shape === "plate" ? Pan.ties! : {};
+    };
+    const problems = (assembly: Assembly) =>
+        allOf(assembly)
+            .filter(({ check }) => ["wire-route", "overlap"].includes(check))
+            .map(({ message }) => message);
+
+    it("ties its wires down along it, and takes each to where it's plugged in", () => {
+        const assembly = load(parts, { cables, wirePaths });
+        expect(problems(assembly)).toEqual([]);
+        expect(throughOf(assembly, "One")).toEqual(
+            expect.arrayContaining(["Pan.trunk1", "Pan.trunk4"])
+        );
+        const branched = throughOf(assembly, "Two")!;
+        expect(branched[0]).toBe("Pan.trunk1");
+        expect(branched.at(-1)).toMatch(/^Pan\.branch/);
+        const along = Object.entries(tiesOn(assembly))
+            .filter(([name]) => name.startsWith("trunk"))
+            .map(([, { at }]) => at[0][0]);
+        along.slice(1).forEach((x, i) => {
+            expect(x - along[i]).toBeGreaterThan(1);
+            expect(x - along[i]).toBeLessThan(5);
+        });
+        // One wire's ties are narrower than two's
+        const { trunk1, trunk4 } = tiesOn(assembly);
+        expect(trunk1.across).toBeGreaterThan(trunk4.across);
+
+        const swapped = load(parts, {
+            cables: { One: power("Hub", "Right"), Two: power("Hub", "Left") },
+            wirePaths
+        });
+        expect(throughOf(swapped, "One")).toEqual(branched);
+    });
+
+    it("doesn't ask again about what it ties down when its ties move", () => {
+        // Too close, so that there's something to accept
+        const near = {
+            ...parts,
+            Far: { ...device([19.5, 11.8], [-1, 0]), at: [19.5, 11.8, 0.05] }
+        };
+        const overlap = (wires: object) =>
+            allOf(load(near, { cables: wires, wirePaths })).find(
+                ({ check, parts }) =>
+                    check === "overlap" && parts.includes("Pan")
+            )!;
+        const { state } = overlap(cables);
+        expect(state).toBeDefined();
+        expect(overlap({ One: power("Hub", "Right") }).state).toBe(state);
+    });
+
+    it("only has the ties its wires need, where there's room for their holes", () => {
+        const assembly = load(
+            {
+                ...parts,
+                Pan: pan({
+                    holes: { screw: { at: [3.15, 2.2], diameter: 0.25 } }
+                })
+            },
+            { cables: { One: cables.One }, wirePaths }
+        );
+        const ties = tiesOn(assembly);
+        expect(
+            Object.keys(ties).some((name) => name.startsWith("branch"))
+        ).toBe(false);
+        expect(ties.trunk1.at[0][0]).toBeGreaterThan(3.3);
+    });
+
+    it("can be kept for some wires, which then go nowhere else", () => {
+        const assembly = load(parts, {
+            cables: { One: cables.One },
+            wirePaths: {
+                ...wirePaths,
+                trunk: { ...wirePaths.trunk, for: ["battery"] }
+            }
+        });
+        expect(problems(assembly)).toEqual(["One has no path near Hub."]);
+    });
+
+    it("says which end of a wire it doesn't come near", () => {
+        const assembly = load(
+            { ...parts, Left: device([19, 11], [-1, 0]) },
+            { cables, wirePaths: { trunk: wirePaths.trunk } }
+        );
+        expect(problems(assembly)).toEqual([
+            "One has no path near Left.",
+            "Two has no path near Right."
+        ]);
+    });
+
+    it("leaves wires alone that say where they go", () => {
+        const assembly = load(parts, {
+            cables: {
+                One: power("Hub", "Left", { through: [] }),
+                Two: cables.Two
+            },
+            wirePaths
+        });
+        expect(throughOf(assembly, "One")).toEqual([]);
+    });
+
+    it("goes on over a joint, through what's named on each side", () => {
+        const tie = {
+            at: [0, 0, 1],
+            zAxis: [0, 0, 1],
+            tie: { across: 1, thickness: 1 }
+        };
+        const assembly = load(
+            {
+                ...parts,
+                Carriage: {
+                    ...device([19, 8], [-1, 0]),
+                    moves: { type: "slide", axis: "z", range: [0, 6] },
+                    connectors: {
+                        w: { at: [0.5, 0, 0.5], zAxis: [1, 0, 0] },
+                        tie
+                    }
+                },
+                Post: {
+                    shape: "box",
+                    size: [1, 1, 1],
+                    at: [19, 5, 0.09],
+                    connectors: { tie }
+                }
+            },
+            {
+                poses: { Up: { Carriage: 6 } },
+                cables: { One: power("Hub", "Carriage") },
+                wirePaths: {
+                    trunk: wirePaths.trunk,
+                    lift: {
+                        on: "Pan",
+                        at: [[15, 2], [18, 3], "Post.tie", "Carriage.tie"]
+                    }
+                }
+            }
+        );
+        const through = throughOf(assembly, "One")!;
+        expect(through.slice(-2)).toEqual(["Post.tie", "Carriage.tie"]);
+        expect(assembly.parts.some(isLoop)).toBe(true);
+    });
+
+    it("goes along an imported plate too, with its ties around the ribs", () => {
+        const hole = (x: number, y: number) => [
+            `x${x}y${y}`,
+            { at: [x, y], diameter: 1.5 }
+        ];
+        // What's left between each two is half an inch wide
+        const holes = [5, 9, 13].flatMap((x) => [hole(x, 1), hole(x, 3)]);
+        saveStep("Pan.step", pan({ holes: Object.fromEntries(holes) }));
+        const assembly = load(
+            { ...parts, Pan: { step: "Pan.step" } },
+            {
+                cables: { One: cables.One },
+                wirePaths: { trunk: wirePaths.trunk }
+            }
+        );
+        expect(problems(assembly)).toEqual([]);
+        const made = assembly.file.parts.Pan.connectors!;
+        const through = throughOf(assembly, "One")!;
+        expect(through).toEqual(Object.keys(made).map((tie) => `Pan.${tie}`));
+        const around = Object.values(made).filter(({ tie }) => tie);
+        expect(around.length).toBeGreaterThan(2);
+        for (const { at } of around) {
+            const [x, y] = at as number[];
+            expect(y).toBe(2);
+            expect(
+                Math.min(...[5, 9, 13].map((rib) => Math.abs(x - rib)))
+            ).toBeLessThan(0.75);
+        }
+
+        const { boards, paths, ties, unreached } = wiringOf(assembly)!;
+        expect(boards).toMatchObject([{ part: "Pan", isUsed: true }]);
+        expect(paths).toMatchObject([
+            { id: "trunk", part: "Pan", wires: ["One"] }
+        ]);
+        expect(ties!.map(({ id }) => id)).toEqual(through);
+        expect(unreached).toEqual([]);
+        const report = wiringReport(assembly);
+        expect(report.on).toMatchObject([
+            {
+                part: "Pan",
+                is: "plate",
+                to: [20, 12],
+                inTheWay: [
+                    { part: "Hub", from: [0.5, 1.5], to: [1.5, 2.5] },
+                    { part: "Left" },
+                    { part: "Right" }
+                ],
+                wires: [
+                    { wire: "One", at: [1.5, 2], by: "Hub", goesTo: "Left" },
+                    { wire: "One", at: [18.5, 2], by: "Left", goesTo: "Hub" }
+                ]
+            }
+        ]);
+        expect(() => wiringReport(assembly, ["Hub"])).toThrow(
+            "Hub isn't a plate or a tube"
+        );
+    });
+
+    it("takes a wire up to what it names after its own way", () => {
+        const assembly = load(
+            {
+                ...parts,
+                Pan: pan({
+                    ties: {
+                        last: { at: [[17, 4, 0]], across: 0.5, diameter: 0.19 }
+                    }
+                })
+            },
+            {
+                cables: {
+                    One: power("Hub", "Left", { through: ["...", "Pan.last"] })
+                },
+                wirePaths: { trunk: wirePaths.trunk }
+            }
+        );
+        const through = throughOf(assembly, "One")!;
+        expect(through[0]).toBe("Pan.trunk1");
+        expect(through.at(-1)).toBe("Pan.last");
+        expect(through).not.toContain("...");
+    });
+
+    it("says which wires no path takes all the way", () => {
+        const assembly = load(
+            { ...parts, Left: device([19, 11], [-1, 0]) },
+            {
+                cables: { One: cables.One },
+                wirePaths: { trunk: wirePaths.trunk }
+            }
+        );
+        expect(wiringReport(assembly).noPathReaches).toEqual(["One"]);
+    });
+
+    it("has to be on something that can be drilled, if it has points", () => {
+        const at = wirePaths.trunk.at;
+        expect(() =>
+            load(parts, { cables, wirePaths: { trunk: { at } } })
+        ).toThrow("a wire path with points needs the plate or tube they're on");
+        expect(() =>
+            load(parts, { cables, wirePaths: { trunk: { on: "Hub", at } } })
+        ).toThrow("trunk is on Hub, which isn't a plate or a tube");
+        expect(() =>
+            load(
+                {
+                    ...parts,
+                    Pan: pan({
+                        ties: {
+                            trunk1: {
+                                at: [[5, 5, 0]],
+                                across: 0.5,
+                                diameter: 0.19
+                            }
+                        }
+                    })
+                },
+                { cables, wirePaths }
+            )
+        ).toThrow(
+            "trunk ties wires down at Pan.trunk1, which a zip tie already has"
+        );
+    });
+});
+
+describe("a routed wire", () => {
+    const end = (x: number, out: number) => ({
+        shape: "box",
+        size: [1, 1, 1],
+        at: [x, 2.5, 0.09],
+        connectors: { w: { at: [0.5, 0.5, 0.5], zAxis: [out, 0, 0] } }
+    });
+    const pan = (ties: object, holes: object = {}) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.09,
+        outline: [
+            [0, 0],
+            [20, 0],
+            [20, 6],
+            [0, 6]
+        ],
+        holes,
+        ties: {
+            t: { across: 0.3, diameter: 0.19, ...ties }
+        }
+    });
+    const wired = (ties: object, cable: object = {}) =>
+        load(
+            { Start: end(0.5, 1), End: end(18.5, -1), Pan: pan(ties) },
+            {
+                cables: {
+                    Wire: {
+                        wire: "power",
+                        gauge: 12,
+                        from: "Start.w",
+                        to: "End.w",
+                        through: ["Pan.t"],
+                        ...cable
+                    }
+                }
+            }
+        );
+    const about = (assembly: Assembly) =>
+        allOf(assembly)
+            .filter(({ parts }) => parts.includes("Wire"))
+            .map(({ check, parts, message }) =>
+                [check, ...parts, message].join(" ")
+            );
+
+    it("runs through its zip ties, and is a part of its own", () => {
+        const assembly = wired({ at: [[10, 3, 0]] });
+        const wire = assembly.parts.find(isCable)!;
+        expect(wire.model.name).toMatch(/^12 AWG Power wire, /);
+        expect(wire.cable.length / 25.4).toBeGreaterThan(17);
+        expect(wire.cable.length / 25.4).toBeLessThan(18.5);
+        expect(about(assembly)).toEqual([]);
+    });
+
+    it("says where it has no room to bend", () => {
+        expect(about(wired({ at: [[1.3, 4.5, 90]] }))[0]).toMatch(
+            /^wire-route Wire Wire has (no room to bend|to loop around) between Start and Pan\.$/
+        );
+    });
+
+    it("lies the way it's going in a tie, whichever way the tie was turned", () => {
+        const lineAt = (turn: number) =>
+            wired({ at: [[10, 4, turn]] }).parts.find(isCable)!.cable.length;
+        expect(lineAt(20)).toBeCloseTo(lineAt(0), 1);
+    });
+
+    it("mustn't pass through what it's tied to", () => {
+        expect(about(wired({ at: [[10, 3, 0]], under: true }))).toContain(
+            "overlap Wire Pan Wire runs through Pan."
+        );
+    });
+
+    it("shares a zip tie with another wire, side by side", () => {
+        const bundled = (across: number) =>
+            load(
+                {
+                    Start: end(0.5, 1),
+                    End: end(18.5, -1),
+                    Other: { ...end(0.5, 1), at: [0.5, 4.5, 0.09] },
+                    Far: { ...end(18.5, -1), at: [18.5, 4.5, 0.09] },
+                    Pan: pan({ at: [[10, 3, 0]], across })
+                },
+                {
+                    cables: {
+                        Wire: {
+                            wire: "power",
+                            gauge: 12,
+                            from: "Start.w",
+                            to: "End.w",
+                            through: ["Pan.t"]
+                        },
+                        Second: {
+                            wire: "power",
+                            gauge: 12,
+                            from: "Other.w",
+                            to: "Far.w",
+                            through: ["Pan.t"]
+                        }
+                    }
+                }
+            );
+        const roomy = bundled(0.8);
+        const [first, second] = roomy.parts
+            .filter(isCable)
+            .map(({ cable }) =>
+                cable.line.reduce((a, b) =>
+                    Math.abs(a[0] - 254) < Math.abs(b[0] - 254) ? a : b
+                )
+            );
+        expect(Math.abs(first[1] - second[1]) / 25.4).toBeCloseTo(0.27, 1);
+        expect(
+            allOf(roomy).filter(({ parts }) =>
+                parts.some((part) => part == "Wire" || part == "Second")
+            )
+        ).toEqual([]);
+        expect(
+            allOf(bundled(0.3)).map(({ check, message }) => [check, message])
+        ).toContainEqual([
+            "wire-route",
+            "A zip tie on Pan holds more wires than fit between its holes."
+        ]);
+    });
+
+    describe("between things that move apart", () => {
+        const box = { shape: "box", size: [1, 1, 1], massLb: 1 };
+        const carried = (travel: number, more: object, cable: object) =>
+            load(
+                {
+                    Base: {
+                        ...box,
+                        connectors: {
+                            top: { at: [0, 0, 1] },
+                            w: { at: [0.5, -0.5, 0.5], zAxis: [0, -1, 0] }
+                        }
+                    },
+                    Mast: {
+                        ...box,
+                        moves: { type: "slide", axis: "z" },
+                        at: [4, 0, 0],
+                        connectors: {
+                            top: { at: [0, 0, 1] },
+                            w: { at: [0.5, -0.5, 0.5], zAxis: [0, -1, 0] }
+                        }
+                    }
+                },
+                {
+                    poses: { Out: { Mast: travel } },
+                    cables: {
+                        Wire: {
+                            wire: "can",
+                            from: "Base.w",
+                            to: "Mast.w",
+                            ...cable
+                        }
+                    },
+                    ...more
+                }
+            );
+        const said = (assembly: Assembly) =>
+            allOf(assembly)
+                .filter(({ check }) => check === "wire-route")
+                .map(({ message }) => message);
+
+        it("hangs in a loop that's one length however they move", () => {
+            const assembly = carried(5, {}, {});
+            const loop = assembly.parts
+                .map((part, i) => ({ part, i }))
+                .filter(({ part }) => isLoop(part));
+            expect(loop.length).toBeGreaterThan(8);
+            const lengths = ["start", "Out"].map((pose) => {
+                const placed = assembly.placed(pose);
+                return loop.reduce(
+                    (sum, { i }) => sum + Math.hypot(...placed[i].x),
+                    0
+                );
+            });
+            expect(lengths[1]).toBeCloseTo(lengths[0], 0);
+            expect(said(assembly)).toEqual([]);
+        });
+
+        it("says when it has to stretch far with nothing to carry it", () => {
+            expect(said(carried(12, {}, {}))[0]).toMatch(
+                /^Wire has to stretch [\d.]+ in as the robot moves\.$/
+            );
+        });
+
+        it("goes in an energy chain, if they all fit", () => {
+            const chain = (size: [number, number]) => ({
+                energyChains: {
+                    Chain: {
+                        from: "Base.top",
+                        to: "Mast.top",
+                        links: 24,
+                        pitch: 1,
+                        bend: 2,
+                        size,
+                        massLb: 2
+                    }
+                }
+            });
+            const through = { through: ["Chain"] };
+            expect(said(carried(12, chain([1, 0.5]), through))).not.toContain(
+                "Chain holds more wires than fit."
+            );
+            expect(said(carried(12, chain([0.12, 0.12]), through))).toContain(
+                "Chain holds more wires than fit."
+            );
+        });
+    });
+
+    it("goes through a drilled hole, if it fits", () => {
+        const through = (diameter: number) =>
+            load(
+                {
+                    Start: { ...end(0.5, 1), at: [0.5, 2.5, 0.5] },
+                    End: { ...end(18.5, -1), at: [18.5, 2.5, 0.5] },
+                    Wall: {
+                        shape: "tube",
+                        size: [1, 2],
+                        wall: 0.1,
+                        length: 6,
+                        at: [10, 0, 1],
+                        xAxis: [0, 1, 0],
+                        holes: { w: { face: "-y", at: [[3, 0]], diameter } }
+                    }
+                },
+                {
+                    cables: {
+                        Wire: {
+                            wire: "power",
+                            gauge: 12,
+                            from: "Start.w",
+                            to: "End.w",
+                            through: ["Wall.w.back", "Wall.w"]
+                        }
+                    }
+                }
+            );
+        expect(about(through(0.5))).toEqual([]);
+        expect(about(through(0.2))).toEqual([
+            "wire-route Wire Wire doesn't fit through its hole in Wall."
+        ]);
+    });
+
+    it("goes through an opening and around a rib that are a part's own connectors", () => {
+        const own = (diameter: number) =>
+            load(
+                {
+                    Start: { ...end(0.5, 1), at: [0.5, 2.5, 0.5] },
+                    End: { ...end(18.5, -1), at: [18.5, 2.5, 0.5] },
+                    Wall: {
+                        shape: "tube",
+                        size: [1, 2],
+                        wall: 0.1,
+                        length: 6,
+                        at: [10, 0, 1],
+                        xAxis: [0, 1, 0],
+                        holes: {
+                            w: {
+                                face: "-y",
+                                at: [[3, 0]],
+                                diameter: 0.5
+                            }
+                        },
+                        connectors: {
+                            grommet: {
+                                at: [3, 0, 0],
+                                zAxis: [0, 1, 0],
+                                hole: { diameter }
+                            }
+                        }
+                    },
+                    Rib: {
+                        shape: "tube",
+                        size: [0.25, 0.25],
+                        wall: 0.05,
+                        length: 6,
+                        at: [4, 2.5, 0.125],
+                        connectors: {
+                            tie: {
+                                at: [2, 0, 0.125],
+                                tie: { across: 0.25, thickness: 0.25 }
+                            }
+                        }
+                    }
+                },
+                {
+                    cables: {
+                        Wire: {
+                            wire: "power",
+                            gauge: 12,
+                            from: "Start.w",
+                            to: "End.w",
+                            through: ["Rib.tie", "Wall.grommet"]
+                        }
+                    }
+                }
+            );
+        expect(about(own(0.5))).toEqual([]);
+        expect(about(own(0.2))).toEqual([
+            "wire-route Wire Wire doesn't fit through its hole in Wall."
+        ]);
+    });
+
+    it("ends in a joint that another wire plugs into", () => {
+        const joined = (into: object, kind?: string) =>
+            load(
+                {
+                    Start: end(0.5, 1),
+                    End: end(18.5, -1),
+                    Pan: pan({ at: [[6, 3, 0]] })
+                },
+                {
+                    ...(kind && { kind }),
+                    cables: {
+                        Wire: {
+                            wire: "power",
+                            gauge: 12,
+                            from: "Start.w",
+                            through: ["Pan.t"],
+                            joint: "powerpole",
+                            slack: 3
+                        },
+                        ...(into && {
+                            Rest: {
+                                wire: "power",
+                                gauge: 12,
+                                from: "End.w",
+                                to: "Wire.joint",
+                                joint: "powerpole",
+                                ...into
+                            }
+                        })
+                    }
+                }
+            );
+        const findings = (assembly: Assembly) =>
+            allOf(assembly)
+                .filter(({ parts }) =>
+                    parts.some((part) => part === "Wire" || part === "Rest")
+                )
+                .map(({ check, message }) => `${check} ${message}`);
+        const mated = joined({});
+        const [wire, rest] = mated.parts.filter(isCable);
+        // Into the back of each half, which meet 3 in past the tie
+        expect(wire.cable.line.at(-1)![0]).toBeCloseTo(9 * 25.4 - 20.6, 1);
+        expect(rest.cable.line.at(-1)![0]).toBeCloseTo(9 * 25.4 + 20.6, 1);
+        expect(mated.parts.map(({ id }) => id)).toEqual(
+            expect.arrayContaining([
+                "Wire Anderson Powerpole",
+                "Rest Anderson Powerpole"
+            ])
+        );
+        expect(wire.cable.places).toEqual([
+            "Start",
+            "Pan",
+            "its Anderson Powerpole"
+        ]);
+        expect(findings(mated)).toEqual([]);
+        expect(findings(joined({ gauge: 10 }))).toContain(
+            "wire-route Rest and Wire don't match where they join."
+        );
+        expect(findings(joined(undefined as never, "robot"))).toContain(
+            "wire-route Nothing plugs into Wire's Anderson Powerpole."
+        );
+        expect(findings(joined(undefined as never))).toEqual([]);
+        expect(wiringOf(joined(undefined as never))!.links).toMatchObject([
+            { from: { part: "Start", terminal: "w" }, to: undefined }
+        ]);
+    });
+
+    it("joins both of a battery's leads in one SB120", () => {
+        const lead = (from: string, conductor: string, rest: object) => ({
+            wire: "battery",
+            gauge: 4,
+            conductor,
+            joint: "sb120",
+            from: `${from}.w`,
+            ...rest
+        });
+        const assembly = load(
+            {
+                Start: end(0.5, 1),
+                Beside: { ...end(0.5, 1), at: [0.5, 1, 0.09] },
+                End: end(18.5, -1),
+                Far: { ...end(18.5, -1), at: [18.5, 1, 0.09] },
+                Pan: {
+                    ...pan({ at: [[6, 3, 0]], across: 0.5 }),
+                    fixedTo: ["Start", "End"]
+                }
+            },
+            {
+                cables: {
+                    Wire: lead("Start", "positive", {
+                        through: ["Pan.t"],
+                        slack: 3
+                    }),
+                    Return: lead("Beside", "negative", {
+                        to: "Wire.joint",
+                        beside: true
+                    }),
+                    Rest: lead("End", "positive", { to: "Wire.joint" }),
+                    // Named from a wire that plugs in itself
+                    Back: lead("Far", "negative", {
+                        to: "Rest.joint",
+                        beside: true
+                    })
+                }
+            }
+        );
+        const ends = new Map(
+            assembly.parts
+                .filter(isCable)
+                .map(({ id, cable }) => [id, cable.line.at(-1)!])
+        );
+        const joint = 9 * 25.4;
+        for (const [id, side] of [
+            ["Wire", -1],
+            ["Return", -1],
+            ["Rest", 1],
+            ["Back", 1]
+        ] as const) {
+            expect(ends.get(id)![0], id).toBeCloseTo(joint + side * 52.4, 1);
+        }
+        // Each pole's two wires in line, the poles apart
+        expect(ends.get("Rest")![1]).toBeCloseTo(ends.get("Wire")![1], 1);
+        expect(ends.get("Back")![1]).toBeCloseTo(ends.get("Return")![1], 1);
+        expect(
+            Math.abs(ends.get("Wire")![1] - ends.get("Return")![1])
+        ).toBeCloseTo(24.2, 1);
+        const halves = assembly.parts
+            .map(({ id }) => id)
+            .filter((id) => id.endsWith("SB120"));
+        expect(halves).toEqual(["Wire SB120", "Rest SB120"]);
+        // Each pole is one wire, from one device to the other
+        expect(
+            wiringOf(assembly)!.links.map(({ from, to, conductor, parts }) => [
+                from.part,
+                to?.part,
+                conductor,
+                parts
+            ])
+        ).toEqual([
+            [
+                "Start",
+                "End",
+                "positive",
+                ["Wire", halves[0], "Rest", halves[1]]
+            ],
+            ["Beside", "Far", "negative", ["Return", "Back"]]
+        ]);
+        expect(
+            allOf(assembly).filter(
+                ({ check, parts }) =>
+                    check === "loose-part" &&
+                    parts.some((part) => halves.includes(part))
+            )
+        ).toEqual([]);
+    });
+
+    it("is tied to a tube's face", () => {
+        const assembly = load({
+            Rail: {
+                shape: "tube",
+                size: [1, 2],
+                wall: 0.1,
+                length: 6,
+                ties: {
+                    t: {
+                        face: "+y",
+                        at: [[3, 0, 90]],
+                        across: 0.3,
+                        diameter: 0.19
+                    }
+                }
+            }
+        });
+        const rail = assembly.parts[0];
+        const [tie] = rail.model.connectors.get("t")!;
+        expect(tie.origin.map((each) => each / 25.4)).toEqual([
+            expect.closeTo(3, 5),
+            expect.closeTo(0.5, 5),
+            expect.closeTo(0, 5)
+        ]);
+        expect(rail.model.connectors.get("tHoles")).toHaveLength(2);
     });
 });
 

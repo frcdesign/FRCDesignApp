@@ -27,6 +27,10 @@ export type SequenceEntry = NonNullable<AssemblyFile["sequences"]>[string];
 export type EnergyChain = NonNullable<AssemblyFile["energyChains"]>[string];
 /** An energy chain as a part of its own, which goes where its ends are. */
 export type EnergyChainEntry = EnergyChain & z.infer<z.ZodObject<typeof place>>;
+export type Cable = NonNullable<AssemblyFile["cables"]>[string];
+export type WirePath = NonNullable<AssemblyFile["wirePaths"]>[string];
+/** A routed wire as a part of its own, which goes where its route takes it. */
+export type CableEntry = Cable & z.infer<z.ZodObject<typeof place>>;
 
 const positive = z.number().positive();
 const point2 = z.tuple([z.number(), z.number()]);
@@ -100,7 +104,19 @@ const connectors = z
             /** More than one makes a pattern, as holes do. */
             at: z.union([point3, z.array(point3).min(1)]),
             zAxis: point3.default([0, 0, 1]),
-            xAxis: point3.optional()
+            xAxis: point3.optional(),
+            /** The rib or tube a zip tie here goes around: how wide and thick it is, and how far it's turned from the wires. */
+            tie: z
+                .strictObject({
+                    across: positive,
+                    thickness: positive,
+                    turn: z.number().gt(-90).lt(90).optional()
+                })
+                .optional(),
+            /** The opening wires go through here, such as a grommet's, along its Z. */
+            hole: z.strictObject({ diameter: positive }).optional(),
+            /** Where the wires of a pair of its terminals come together, such as `drivePower`, to go on along its Z. */
+            joins: z.string().optional()
         })
     )
     .optional();
@@ -432,6 +448,27 @@ const plate = z.strictObject({
         )
         .optional(),
     /**
+     * Zip ties' pairs of holes, each tie a connector by the name: between its holes, on the plate's face its wires are
+     * on, with its Z out of that face and its X along the wire. Lightening leaves a tab around each hole, so a tie has something to hold on to.
+     */
+    ties: z
+        .record(
+            word,
+            z.strictObject({
+                /** Each tie's middle, and which way its wire runs, in degrees from X: `[x, y, degrees]`. */
+                at: z
+                    .array(z.tuple([z.number(), z.number(), z.number()]))
+                    .min(1),
+                /** How wide what it holds is, between its holes. */
+                across: positive,
+                /** Its holes'. */
+                diameter: positive,
+                /** Whether its wires are under the plate, rather than on top. */
+                under: z.boolean().optional()
+            })
+        )
+        .optional(),
+    /**
      * Box tubes it's flat against. An outline drawn around its holes goes around a rectangle as wide as each tube too, whose
      * corners are `<name>#1` and `#2` at one end, and `#3` and `#4` at the other.
      */
@@ -552,6 +589,21 @@ const tube = z
                     corner: z.number().nonnegative().optional(),
                     /** Through both walls, or only its face's. */
                     through: z.boolean().default(false)
+                })
+            )
+            .optional(),
+        /** Zip ties' pairs of holes through one face, each tie a connector by the name, as a plate's. */
+        ties: z
+            .record(
+                word,
+                z.strictObject({
+                    face: z.enum(["+y", "-y", "+z", "-z"]),
+                    /** Each tie's middle along it and across its face, and which way its wire runs, in degrees from X: `[along, across, degrees]`. */
+                    at: z
+                        .array(z.tuple([z.number(), z.number(), z.number()]))
+                        .min(1),
+                    across: positive,
+                    diameter: positive
                 })
             )
             .optional()
@@ -993,6 +1045,74 @@ const energyChain = z
         "an energy chain has either a partNumber from `stock energy chain`, or its own pitch, bend and size"
     );
 
+/** What starts a wire's `through` where its paths take it up to what's next. */
+export const FINDS_WAY = "...";
+
+const cable = z.strictObject({
+    /** What it is, which sets its size, colors and how tight it bends. */
+    wire: z.enum(["power", "battery", "can", "ethernet"]),
+    /** In AWG. Each wire but Ethernet has its own: 12 for power, 6 for the battery's, 22 for CAN. */
+    gauge: z.int().optional(),
+    /** One wire of a pair, such as a battery lead: red for positive, black for negative. Without, both. */
+    conductor: z.enum(["positive", "negative"]).optional(),
+    /**
+     * The connectors it leaves and reaches, as `Part.connector`: it runs out along the first's Z, and in against the last's.
+     * Without `to`, it ends in its `joint`, `slack` past its last tie. Another file's cable plugs into that as `Name.joint`.
+     */
+    from: z.string(),
+    to: z.string().optional(),
+    /** The connector at its `to` end, where two files' wires join: both halves must be the same. */
+    joint: z.enum(["powerpole", "molex-sl", "ethernet", "sb120"]).optional(),
+    /** How far past its last tie its joint is. Without, 2 in. */
+    slack: positive.optional(),
+    /** It runs into the joint it plugs into from that wire's own side, as another contact of one connector: a battery's two leads into its SB120. */
+    beside: z.literal(true).optional(),
+    /**
+     * The zip ties it goes through, in order, as connectors: it lies on each one's Z side, along its X either way. Without,
+     * it finds its way along `wirePaths`, or goes straight there where there are none. Empty, it goes straight. After a
+     * first `...`, it finds its way to the next by itself, and goes through that toward the one after, or along its X.
+     */
+    through: z
+        .array(z.string())
+        .refine(
+            (names) => names.slice(1).every((name) => name !== FINDS_WAY),
+            "a wire finds its way along wirePaths only up to the first thing it's through"
+        )
+        .refine(
+            ([first, next]) => first !== FINDS_WAY || next !== undefined,
+            "name what the wire goes to after ..."
+        )
+        .optional()
+});
+
+/** Where wires run together. Its zip ties, and which wires go along it, are worked out. */
+const wirePath = z
+    .strictObject({
+        /** The plate or tube its points are on, which its zip ties go through, or around the ribs of where it's imported. */
+        on: z.string().optional(),
+        /** Which side of a tube. */
+        face: z.enum(["+y", "-y", "+z", "-z"]).optional(),
+        /** Whether its wires are under the plate, rather than on top. */
+        under: z.boolean().optional(),
+        /**
+         * Where it goes, in order: points on that, as its holes are, and the names of what's already there to go through: a
+         * hole, a zip tie or an energy chain. One that ends on another joins it.
+         */
+        at: z.array(z.union([point2, z.string()])).min(2),
+        /** The only wires it's for, which then go along no other. */
+        for: z
+            .array(z.enum(["power", "battery", "can", "ethernet"]))
+            .min(1)
+            .optional()
+    })
+    .refine(
+        ({ on, at }) => on || at.every((each) => typeof each === "string"),
+        {
+            message:
+                "a wire path with points needs the plate or tube they're on"
+        }
+    );
+
 const linkage = z.strictObject({
     /** Two connectors that share an axis, such as those of a four bar's last pivot. */
     joins: z.tuple([z.string(), z.string()]),
@@ -1086,6 +1206,10 @@ const assemblyFile = z.strictObject({
     springs: z.record(name, spring).optional(),
     /** What's wired to what: each list is parts wired one to the next. */
     wires: z.array(z.array(z.string()).min(2)).optional(),
+    /** Each wire drawn where it runs. Its ends are wired to each other, as `wires` are. */
+    cables: z.record(name, cable).optional(),
+    /** Where wires run, for each in `cables` with no `through` to follow. */
+    wirePaths: z.record(word, wirePath).optional(),
     /** Findings to leave out, each with why. */
     accept: z
         .array(

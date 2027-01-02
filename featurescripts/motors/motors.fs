@@ -36,6 +36,7 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
                 });
+        markMotorLeads(context, id, body, motor, "");
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
         setMotorProperties(context, body, LIBRARY_MOTORS[definition.motor], motorMass(definition.motor, definition.wiring));
     });

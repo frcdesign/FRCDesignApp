@@ -2145,7 +2145,28 @@ describe("proposals", () => {
             text: "Thicker",
             parts: ["Arm/Plate#2", "Base"],
             pin: [0, 0, 1],
-            tagged: [{ part: "Arm/Plate#2", kind: "face", at: [0, 0, 1] }]
+            tagged: [
+                { part: "Arm/Plate#2", kind: "face", at: [0, 0, 1] },
+                {
+                    part: "Arm/Plate#2",
+                    kind: "tie",
+                    at: [0, 0, 1],
+                    name: "Arm/Plate#2.trunk1"
+                },
+                {
+                    part: "Arm/Plate#2",
+                    kind: "path",
+                    at: [0, 0, 1],
+                    name: "Arm/trunk",
+                    path: {
+                        units: "in",
+                        at: [
+                            [0, 1],
+                            [2, 1]
+                        ]
+                    }
+                }
+            ]
         });
         const seen = async () => {
             const [{ file, parts, pin }] = await commentsFor("member", robot);
@@ -2166,7 +2187,11 @@ describe("proposals", () => {
         const now = { ...was, parts: ["Lift/Rib#2", "Base"] };
         expect(await seen()).toEqual(now);
         const [{ tagged }] = await commentsFor("member", robot);
-        expect(tagged?.[0].part).toBe("Lift/Rib#2");
+        expect(tagged).toMatchObject([
+            { part: "Lift/Rib#2" },
+            { part: "Lift/Rib#2", name: "Lift/Rib#2.trunk1" },
+            { part: "Lift/Rib#2", name: "Lift/trunk" }
+        ]);
 
         // What only an agent could tell goes back too
         const links = `agent/robots/${robot}/comment-links`;

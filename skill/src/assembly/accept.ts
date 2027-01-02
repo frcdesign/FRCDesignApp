@@ -92,9 +92,9 @@ function stateOf({ parts, placed }: Assembly, ids: readonly string[]): string {
     const entries = new Set(
         parts.filter(({ id }) => ids.includes(id)).map(({ entry }) => entry.id)
     );
-    const named = parts.flatMap(({ entry, model }, i) =>
+    const named = parts.flatMap(({ entry, model, keyAsWritten }, i) =>
         entries.has(entry.id)
-            ? [{ entry: entry.id, key: model.key, at: frames[i] }]
+            ? [{ key: keyAsWritten ?? model.key, at: frames[i] }]
             : []
     );
     const [first] = named;

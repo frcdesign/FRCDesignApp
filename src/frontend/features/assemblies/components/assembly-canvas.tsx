@@ -34,6 +34,7 @@ import {
     type StageActions
 } from "../assembly-stage";
 import type { Screenshot } from "../drawing";
+import type { Stroke } from "../strokes";
 import type { GuidesShown } from "../guides";
 import { HoverContext, useHover } from "../hovering";
 import { useDetail } from "../use-detail";
@@ -68,6 +69,8 @@ interface AssemblyCanvasProps extends Omit<StageActions, "onHover"> {
     ruler?: readonly Vec3[];
     /** What to mark of its parts. */
     tags?: readonly TaggedGeometry[];
+    /** What's drawn over its parts. */
+    strokes?: readonly Stroke[];
     /** What to keep over parts, by a key. */
     pins: (Pin & { key: string; content: ReactNode; color?: string })[];
     onPin?: (key: string) => void;
@@ -78,11 +81,13 @@ interface AssemblyCanvasProps extends Omit<StageActions, "onHover"> {
     ref: Ref<CanvasHandle>;
 }
 
+const NO_STROKES: readonly Stroke[] = [];
+
 /** The assembly in 3D, with its view cube. */
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
     const { onPick, onDoubleTap, onMenu, onMove, onMeasure, onTag } = props;
-    const { onPlaced } = props;
+    const { onPlaced, onDraw, onStroke, strokes } = props;
     const { ruler, tags, pins, onPin, onPinMenu, isInPage, ref } = props;
     const [detail] = useDetail();
     const { colors } = useMantineTheme();
@@ -95,7 +100,9 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         onMove,
         onMeasure,
         onTag,
-        onPlaced
+        onPlaced,
+        onDraw,
+        onStroke
     });
     const stageRef = useRef<AssemblyStage | undefined>(undefined);
     const readoutRef = useRef<HTMLDivElement>(null);
@@ -114,7 +121,9 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             onMove,
             onMeasure,
             onTag,
-            onPlaced
+            onPlaced,
+            onDraw,
+            onStroke
         };
     });
 
@@ -160,7 +169,10 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     underRef.current = new Set([id]);
                     hovering?.enter(underRef.current);
                 },
-                onPlaced: (moved) => actionsRef.current.onPlaced?.(moved)
+                onPlaced: (moved) => actionsRef.current.onPlaced?.(moved),
+                onDraw: (side, points) =>
+                    actionsRef.current.onDraw?.(side, points),
+                onStroke: (key) => actionsRef.current.onStroke?.(key)
             },
             isInPage
         );
@@ -204,6 +216,10 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     useEffect(
         () => stageRef.current?.showTags(tags ?? []),
         [tags, scene, colors, isDark]
+    );
+    useEffect(
+        () => stageRef.current?.showStrokes(strokes ?? NO_STROKES),
+        [strokes, scene, colors, isDark]
     );
     useEffect(() => {
         stageRef.current?.setPins(

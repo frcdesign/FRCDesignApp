@@ -84,6 +84,15 @@ export interface ChainPath {
     link: number;
 }
 
+/** How a wire hangs between two things that move apart, in millimeters. */
+export interface LoopPath {
+    pieces: number;
+    /** What its corners are rounded to, or as much as there's room for. */
+    bend: number;
+    /** What it always is, however near its ends come. */
+    length: number;
+}
+
 /** How a constant force spring's strip comes off its coil, in millimeters. */
 export interface StripPath {
     /** From the coil's middle to the strip's. */
@@ -96,7 +105,7 @@ export interface StripPath {
 
 /**
  * Where a part goes: along with a joint, as a run around its first two pulleys, as a spring's strip from its coil to its
- * end, as each link of an energy chain, or as each piece of a rope around its wheels.
+ * end, as each link of an energy chain, as each piece of a rope around its wheels, or as each of a wire's loop.
  */
 export type Place =
     | Held
@@ -105,6 +114,8 @@ export type Place =
     /** Its two ends, then any rounds it goes back over. */
     | { chain: readonly Held[]; path: ChainPath }
     | { rope: Held[]; path: RopePath }
+    /** Its two ends, each with Z the way the wire goes there and X across it. */
+    | { loop: [Held, Held]; path: LoopPath }
     /** A game piece, in its own place until one of the sequences it's taken along is played. */
     | { own: Held; paths: PiecePath[] };
 
@@ -512,12 +523,14 @@ function heldIn(place: Place): Held[] {
     if ("strip" in place) return [place.strip[1], place.strip[0]];
     if ("rope" in place) return place.rope;
     if ("paths" in place) return [place.own];
+    if ("loop" in place) return [place.loop[1], place.loop[0]];
     return "run" in place ? place.run : [place];
 }
 
 /** How many pieces are at a place that's drawn as many of one shape. */
 export function piecesIn(place: Place): number | undefined {
     if ("chain" in place) return place.path.links;
+    if ("loop" in place) return place.path.pieces;
     return "rope" in place ? piecesOf(place.path) : undefined;
 }
 
@@ -536,6 +549,10 @@ export function framesOf(place: Place, position: Position): Frame[] {
         return linksAlong(from, to, place.path, ...rounds);
     }
     if ("rope" in place) return ropeAlong(place.rope.map(whereIs), place.path);
+    if ("loop" in place) {
+        const [from, to] = place.loop.map(whereIs);
+        return loopAlong(from, to, place.path);
+    }
     if ("strip" in place) {
         const { radius, drawn, past } = place.path;
         const [coil, end] = place.strip.map(whereIs);
@@ -849,6 +866,110 @@ export function linksAlong(
             y: side,
             z: cross(x, side)
         };
+    });
+}
+
+/** How much of a loop's pieces each of its three straights gets; its two bends share the rest. */
+const STRAIGHT_SHARE = 1 / 8;
+
+/** In millimeters. */
+const LEAST_REACH = 0.01;
+
+/** Points along a loop that goes `out` straight out of each end, with a straight between and its corners rounded. */
+export function loopLine(
+    from: Frame,
+    to: Frame,
+    out: number,
+    { pieces, bend }: Pick<LoopPath, "pieces" | "bend">
+): Vec3[] {
+    const [a, d] = [from.origin, to.origin];
+    const reach = Math.max(out, LEAST_REACH);
+    const b = add(a, scale(from.z, reach));
+    const c = sub(d, scale(to.z, reach));
+    const between = norm(sub(c, b));
+    const middle = between > 1e-6 ? scale(sub(c, b), 1 / between) : from.z;
+    // Some of each straight is left, so that no piece has no length
+    const room = Math.max(Math.min(reach, between / 2) * 0.98, LEAST_REACH / 2);
+    const first = roundedCorner(b, from.z, middle, bend, room);
+    const second = roundedCorner(c, middle, to.z, bend, room);
+    const straight = Math.round(pieces * STRAIGHT_SHARE);
+    const round = (pieces - 3 * straight) / 2;
+    const alongTo = (p: Vec3, q: Vec3) =>
+        spread(straight, (t) => add(scale(p, 1 - t), scale(q, t)));
+    return [
+        a,
+        ...alongTo(a, first(0)),
+        ...spread(Math.ceil(round), first),
+        ...alongTo(first(1), second(0)),
+        ...spread(Math.floor(round), second),
+        ...alongTo(second(1), d)
+    ];
+}
+
+/** Points at even steps after the start of something `at` goes along from 0 to 1. */
+function spread(count: number, at: (t: number) => Vec3): Vec3[] {
+    return Array.from({ length: count }, (_, i) => at((i + 1) / count));
+}
+
+/** The arc that takes a line going `into` a corner to going `out` of it, using no more than `room` of either. */
+export function roundedCorner(
+    corner: Vec3,
+    into: Vec3,
+    out: Vec3,
+    bend: number,
+    room: number
+): (t: number) => Vec3 {
+    const turn = Math.acos(Math.max(-1, Math.min(1, dot(into, out))));
+    const inward = sub(out, scale(into, dot(into, out)));
+    const size = norm(inward);
+    // Straight on or straight back
+    if (size < 1e-6) {
+        return (t) =>
+            add(corner, scale(t < 0.5 ? into : out, room * (2 * t - 1)));
+    }
+    const side = scale(inward, 1 / size);
+    const half = Math.tan(turn / 2);
+    const radius = Math.min(bend, room / half);
+    const start = sub(corner, scale(into, radius * half));
+    return (t) =>
+        add(
+            start,
+            add(
+                scale(into, radius * Math.sin(turn * t)),
+                scale(side, radius * (1 - Math.cos(turn * t)))
+            )
+        );
+}
+
+export function lengthOfLine(line: readonly Vec3[]): number {
+    return line.reduce(
+        (sum, point, i) => (i ? sum + norm(sub(point, line[i - 1])) : 0),
+        0
+    );
+}
+
+/** Where a loop runs: as far out from both ends as leaves it as long as it is. */
+export function loopRun(from: Frame, to: Frame, path: LoopPath): Vec3[] {
+    let [least, most] = [0, path.length];
+    for (let i = 0; i < 24; i++) {
+        const reach = (least + most) / 2;
+        const line = loopLine(from, to, reach, path);
+        if (lengthOfLine(line) < path.length) least = reach;
+        else most = reach;
+    }
+    return loopLine(from, to, least, path);
+}
+
+/** Where each piece of a loop starts, X along it and as long as the piece, and Y across it. */
+function loopAlong(from: Frame, to: Frame, path: LoopPath): Frame[] {
+    const line = loopRun(from, to, path);
+    const last = dot(from.x, to.x) < 0 ? scale(to.x, -1) : to.x;
+    return line.slice(1).map((next, i) => {
+        const along = sub(next, line[i]);
+        const t = (i + 0.5) / path.pieces;
+        const across = add(scale(from.x, 1 - t), scale(last, t));
+        const { z, x } = frame(line[i], along, across);
+        return { origin: line[i], x: along, y: x, z: cross(z, x) };
     });
 }
 

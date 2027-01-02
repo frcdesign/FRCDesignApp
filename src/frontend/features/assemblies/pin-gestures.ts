@@ -48,7 +48,7 @@ export function passGestures(
 }
 
 /** The same press for the canvas alone. It joins any other finger, so it's never the first one down. */
-function copyOf(event: PointerEvent): PointerEvent {
+export function copyOf(event: PointerEvent): PointerEvent {
     const { pointerId, pointerType, clientX, clientY } = event;
     const { button, buttons, ctrlKey, metaKey, shiftKey, altKey } = event;
     return new PointerEvent("pointerdown", {

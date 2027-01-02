@@ -60,13 +60,15 @@ export const PROPOSE_CHANGES =
 
 type Shown = Pick<Comment, "type" | "status" | "messages" | "isWorking">;
 
-/** What someone tagged, in millimeters, as connectors are. */
+/** What someone tagged, in millimeters, as connectors are, but for a path they drew, which is as `wirePaths` has one. */
 export function taggedOf({ tagged }: Pick<Comment, "tagged">) {
     const mm = (meters: number) => Number((meters * 1000).toFixed(2));
-    return tagged?.map(({ part, kind, at, normal, radius }) => ({
+    return tagged?.map(({ part, kind, at, normal, radius, name, path }) => ({
         part,
         kind,
-        atMm: at.map(mm),
+        name,
+        path,
+        atMm: path ? undefined : at.map(mm),
         normal: normal?.map((each) => Number(each.toFixed(3))),
         acrossMm: radius && mm(2 * radius)
     }));

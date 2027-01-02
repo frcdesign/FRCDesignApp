@@ -55,6 +55,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it            |
 | `assembly plugs <file> [tube]`     | Tube ends with no plug, and the plugs that fit one                  |
 | `assembly energy-chains <file>`    | Imported solids that are energy chains, and how to make them move   |
+| `assembly wiring <file>`           | What's in the way of wires on each plate, and where each wire ends  |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in       |
 | `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one         |
 | `assembly show <file>`             | A picture of it, and where each part is                             |

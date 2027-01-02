@@ -2,7 +2,17 @@ import type { Piece, RegionLoop } from "../../../fs/src/eval/regions.ts";
 import type { Frame as Plane, Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
 import type { PartEntry, Units } from "./file.ts";
-import { add, type Frame, frame, type Vec3, WORLD, scale } from "./frames.ts";
+import {
+    add,
+    cross,
+    type Frame,
+    frame,
+    scale,
+    sub,
+    unit,
+    type Vec3,
+    WORLD
+} from "./frames.ts";
 import {
     rounded,
     areaOf,
@@ -814,7 +824,8 @@ function makeTube(
         wall = 0,
         length,
         holes = {},
-        windows = []
+        windows = [],
+        ties = {}
     }: Shaped<"tube">,
     units: Units,
     blank?: Blank
@@ -902,6 +913,23 @@ function makeTube(
         const outer = polygon(id, rectangle(along, across), corner);
         const depth = window.through ? deep + 1 : thick * 1.5;
         for (const each of at) drill(each, outer, depth);
+    }
+    // Each zip tie between its pair of holes, its X along its wire
+    for (const name of Object.keys(ties)) {
+        const pairs = connectors.get(`${name}Holes`) ?? [];
+        const between = pairs.flatMap((one, i) => {
+            if (i % 2) return [];
+            const other = pairs[i + 1];
+            const middle = scale(add(one.origin, other.origin), 0.5);
+            return [
+                frame(
+                    middle,
+                    one.z,
+                    unit(cross(sub(other.origin, one.origin), one.z))
+                )
+            ];
+        });
+        connectors.set(name, between);
     }
     const solid = drills.length ? solids.cutAll(whole, drills).solid : whole;
     return { solid, connectors, taps, wall: thick };

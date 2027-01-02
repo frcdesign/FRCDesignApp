@@ -22,6 +22,50 @@
                     ],
                     "diameter": 0.4,
                     "through": false
+                },
+                "wires": {
+                    "face": "-z",
+                    "at": [
+                        [10.6, 0],
+                        [9.4, 0]
+                    ],
+                    "diameter": 0.7
+                },
+                "leads": {
+                    "face": "-z",
+                    "at": [[14.5, 0]],
+                    "diameter": 0.8
+                },
+                "can": {
+                    "face": "+y",
+                    "at": [
+                        [1.6, 0],
+                        [24.4, 0]
+                    ],
+                    "diameter": 0.3
+                }
+            },
+            "ties": {
+                "motorTies": {
+                    "face": "+y",
+                    "at": [
+                        [1.1, -0.75, 90],
+                        [24.9, -0.75, 90]
+                    ],
+                    "across": 0.6,
+                    "diameter": 0.19
+                },
+                "canTie": {
+                    "face": "+y",
+                    "at": [[2.1, -0.75, 90]],
+                    "across": 0.6,
+                    "diameter": 0.19
+                },
+                "jointTie": {
+                    "face": "+y",
+                    "at": [[25.5, -0.75, 90]],
+                    "across": 0.6,
+                    "diameter": 0.19
                 }
             }
         },
@@ -1448,5 +1492,36 @@
             "why": "Its screws go through the frame and belly pan, so they're in the robot",
             "alone": true
         }
-    ]
+    ],
+    "cables": {
+        "Left Motor Power": {
+            "wire": "power",
+            "gauge": 12,
+            "joint": "powerpole",
+            "slack": 1.0,
+            "from": "Left Motor.power",
+            "through": ["Bottom Rail.motorTies#1"]
+        },
+        "Right Motor Power": {
+            "wire": "power",
+            "gauge": 12,
+            "joint": "powerpole",
+            "slack": 1.0,
+            "from": "Right Motor.power",
+            "through": ["Bottom Rail.jointTie"]
+        },
+        "Left Motor CAN": {
+            "wire": "can",
+            "joint": "molex-sl",
+            "slack": 0.6,
+            "from": "Left Motor.can",
+            "through": ["Bottom Rail.canTie"]
+        },
+        "Motor CAN": {
+            "wire": "can",
+            "from": "Right Motor.can",
+            "to": "Left Motor.can",
+            "through": ["Bottom Rail.can#2", "Bottom Rail.can#1"]
+        }
+    }
 }

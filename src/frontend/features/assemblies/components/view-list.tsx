@@ -4,18 +4,24 @@ import {
     type Icon,
     PathIcon,
     PlayCircleIcon,
+    PlugsConnectedIcon,
     RulerIcon,
     SpiralIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
-import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    SceneWirePath
+} from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Moved } from "../assembly-stage";
+import type { Network } from "../connections";
 import type { Focus } from "../focus";
 import type { SizeEditing } from "../size-editing";
 import { CordList } from "./cord-list";
+import { ElectricalList } from "./electrical-list";
 import { MovementList } from "./movement-list";
 import { SequenceList } from "./sequence-list";
 import { SizeList } from "./size-list";
@@ -28,6 +34,7 @@ const ICONS: Record<DrawnView, Icon> = {
     mechanisms: GearSixIcon,
     rigging: SpiralIcon,
     sequences: PathIcon,
+    electrical: PlugsConnectedIcon,
     sizes: RulerIcon
 };
 
@@ -48,12 +55,18 @@ interface ViewListProps {
     sizeEditing?: SizeEditing;
     /** Goes to one of a sequence's poses. */
     onPose: (at: Moved) => void;
+    selected: ReadonlySet<string>;
+    onNetwork: (network: Network | undefined) => void;
+    onPick: (parts: string[]) => void;
+    /** Draws a path for wires. Absent where nobody can comment. */
+    onDraw?: (replaces?: SceneWirePath) => void;
 }
 
 /** Ways to look at only some of a robot. The open one is what's drawn, and closing it draws everything. */
 export function ViewList(props: ViewListProps): ReactNode {
     const { scene, views, view, focus, onView, onMovement, onWheel } = props;
     const { isHighlighted, onHighlight, onPose, sizeEditing } = props;
+    const { selected, onNetwork, onPick, onDraw } = props;
     return (
         <>
             <Checkbox
@@ -119,6 +132,16 @@ export function ViewList(props: ViewListProps): ReactNode {
                                         onPick={onWheel}
                                     />
                                 )}
+                                {each === "electrical" && focus?.electrical && (
+                                    <ElectricalList
+                                        scene={scene}
+                                        view={focus.electrical}
+                                        selected={selected}
+                                        onNetwork={onNetwork}
+                                        onPick={onPick}
+                                        onDraw={onDraw}
+                                    />
+                                )}
                             </Accordion.Panel>
                         </Accordion.Item>
                     );
@@ -138,6 +161,8 @@ function viewName(view: DrawnView): string {
             return m.assemblyViewerRigging();
         case "sequences":
             return m.assemblyViewerSequences();
+        case "electrical":
+            return m.assemblyViewerElectrical();
         case "sizes":
             return m.assemblyViewerSizes();
     }

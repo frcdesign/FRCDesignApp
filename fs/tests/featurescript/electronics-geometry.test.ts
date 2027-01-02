@@ -70,7 +70,15 @@ const MEASURED: Record<string, Measured> = {
         holes: [[-33.98, -8.22], [42.22, -8.22], [-33.98, 17.18], [42.22, 17.18]]
     },
     brainboxesSwitch: { low: [-58.8, -50.5, 0], high: [48.35, 50.5, 26.9], diameter: 4, holes: corners(14.7, 44.5), height: 1 },
-    tpLinkSwitch: { low: [-51.75, -34.75, 0], high: [51.75, 34.75, 22] }
+    tpLinkSwitch: { low: [-51.75, -34.75, 0], high: [51.75, 34.75, 22] },
+    // The Kraken X60's powerpole board in FRCDesignLib, their tongues past where they meet
+    powerpolePair: { low: [-7.96, -3.95, -3.9], high: [7.96, 3.95, 20.6] },
+    molexSl: { low: [-3.7, -2.65, 0], high: [3.7, 2.65, 11.7] },
+    // Ferrules Direct's pages, its barrel 14 mm from its hole
+    lbf410: { low: [-6.4, -6.85, 0], high: [18.55, 6.85, 28.9] },
+    lbf414: { low: [-8.4, -6.85, 0], high: [18.55, 6.85, 28.9] },
+    lb410: { low: [-6.4, -6.85, 0], high: [35.5, 6.85, 9.1] },
+    lb414: { low: [-8.4, -6.85, 0], high: [36.7, 6.85, 9.1] }
 };
 
 testDevices("electronics", CONTROL_DEVICES, MEASURED);

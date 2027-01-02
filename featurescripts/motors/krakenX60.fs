@@ -126,7 +126,7 @@ function buildCover(context is Context, id is Id)
     // Its CAN terminals are in a deeper step than its phases' are
     buildPiece(context, id + "seats", BLACK, [[prism(Z_DIRECTION, CAP_FLOOR - 0.6, CAP_FLOOR + 0.05, [circle([18, 6.5], 6.4), circle([18, -6.5], 6.4)])]], millimeter);
     buildKrakenTerminals(context, id + "terminals", [12.7, 14.25, CAP_FLOOR], [18, 6.5, CAP_FLOOR - 0.6]);
-    buildKrakenRings(context, id + "rings", [12.7, 14.25, CAP_FLOOR], [18, 6.5, CAP_FLOOR - 0.6], 0);
+    buildKrakenRings(context, id + "rings", [12.7, 14.25, CAP_FLOOR], [18, 6.5, CAP_FLOOR - 0.6], 0, X60_RING_ANGLE);
 }
 
 /** The board and its cover over the back of the bump, with its connectors: Powerpoles for power, and Molex SLs for CAN. */

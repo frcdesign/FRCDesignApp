@@ -6,6 +6,16 @@ export const MAX_QUOTE_LENGTH = 1000;
 
 const point = z.tuple([z.number(), z.number(), z.number()]);
 
+const drawnPath = z.strictObject({
+    face: z.enum(["+y", "-y", "+z", "-z"]).optional(),
+    under: z.boolean().optional(),
+    units: z.enum(["in", "mm"]),
+    at: z
+        .array(z.tuple([z.number(), z.number()]))
+        .min(2)
+        .max(200)
+});
+
 export const about = {
     detail: z.enum(PROPOSAL_DETAILS).optional(),
     parts: z.array(z.string()),
@@ -16,8 +26,10 @@ export const about = {
         .array(
             z.strictObject({
                 part: z.string(),
-                kind: z.enum(["edge", "circle", "face"]),
+                kind: z.enum(["edge", "circle", "face", "tie", "path"]),
                 at: point,
+                name: z.string().max(500).optional(),
+                path: drawnPath.optional(),
                 normal: point.optional(),
                 radius: z.number().positive().optional()
             })

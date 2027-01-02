@@ -101,7 +101,58 @@
   "parts": {
     "Electronics Plate": {
       "step": "step/21-01-13.step",
-      "color": "#eaeaea"
+      "color": "#eaeaea",
+      "connectors": {
+        "lineTie": {
+          "at": [
+            4.45,
+            5.6,
+            3.0
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "loadTie": {
+          "at": [
+            4.8,
+            3.65,
+            3.05
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.995,
+            0.0995,
+            0.0
+          ]
+        },
+        "powerPocket": {
+          "at": [
+            11.35,
+            3.35,
+            2.94
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "hole": {
+            "diameter": 0.3
+          }
+        }
+      }
     },
     "Button Head Screw 3": {
       "part": "fasteners/screw",
@@ -138,7 +189,717 @@
     },
     "Belly Pan": {
       "step": "step/21-02-01.step",
-      "color": "#eaeaea"
+      "color": "#eaeaea",
+      "connectors": {
+        "leftTurn": {
+          "at": [
+            -7.65,
+            1.95,
+            2.1
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.8499,
+            0.5269,
+            0.0
+          ]
+        },
+        "leftRear": {
+          "at": [
+            -10.0,
+            -0.45,
+            2.06
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "leftCorridor": {
+          "at": [
+            -9.5,
+            -6.9,
+            1.15
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "rightTurn": {
+          "at": [
+            7.7,
+            1.42,
+            2.06
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            -0.8499,
+            0.5269,
+            0.0
+          ]
+        },
+        "rightRear": {
+          "at": [
+            10.1,
+            -0.3,
+            1.9
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "rightCorridor": {
+          "at": [
+            9.5,
+            -6.9,
+            1.15
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "lineBend": {
+          "at": [
+            3.15,
+            4.09,
+            2.5
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.1483,
+            0.9889,
+            0.0
+          ]
+        },
+        "negativeBend": {
+          "at": [
+            3.12,
+            0.82,
+            2.36
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.7071,
+            0.7071,
+            0.0
+          ]
+        },
+        "radioSide": {
+          "at": [
+            11.4,
+            4.17,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": 45.0
+          }
+        },
+        "pocketEdge": {
+          "at": [
+            10.05,
+            6.4,
+            1.2
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.9285,
+            -0.3714,
+            0.0
+          ]
+        },
+        "pocketRight": {
+          "at": [
+            8.55,
+            6.95,
+            2.2
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            -0.3304,
+            0.9439,
+            0.0
+          ]
+        },
+        "behindSwitch": {
+          "at": [
+            7.5,
+            7.02,
+            1.75
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rioBack": {
+          "at": [
+            -7.0,
+            6.25,
+            2.15
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "radioUp": {
+          "at": [
+            11.7,
+            2.78,
+            2.5
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "radioDown": {
+          "at": [
+            11.65,
+            2.02,
+            2.4
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        "canOuter": {
+          "at": [
+            -11.58,
+            3.3,
+            2.1
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "canRear": {
+          "at": [
+            -9.7,
+            6.33,
+            2.25
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "canFront": {
+          "at": [
+            -11.45,
+            0.4,
+            2.0
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            -0.0995,
+            0.995,
+            0.0
+          ]
+        },
+        "rightFlank": {
+          "at": [
+            3.0,
+            4.785,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": 45.0
+          }
+        },
+        "leftFlank": {
+          "at": [
+            -3.0,
+            4.785,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": -45.0
+          }
+        },
+        "leftFlankBack": {
+          "at": [
+            -3.0,
+            8.6775,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": -45.0
+          }
+        },
+        "rightFlankBack": {
+          "at": [
+            3.0,
+            8.6775,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": 45.0
+          }
+        },
+        "backLeft": {
+          "at": [
+            -0.32,
+            11.9975,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": -45.0
+          }
+        },
+        "backRight": {
+          "at": [
+            0.32,
+            11.9975,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": 45.0
+          }
+        },
+        "leftFlankEnd": {
+          "at": [
+            -3.0,
+            10.785,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": 45.0
+          }
+        },
+        "rightFlankEnd": {
+          "at": [
+            3.0,
+            10.785,
+            0.875
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "tie": {
+            "across": 0.25,
+            "thickness": 0.125,
+            "turn": -45.0
+          }
+        },
+        "leftRise": {
+          "at": [
+            -6.0,
+            4.5,
+            3.3
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rearLeftRise": {
+          "at": [
+            -6.0,
+            8.2,
+            3.4
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rearRightRise": {
+          "at": [
+            6.1,
+            8.2,
+            3.6
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "plateFront": {
+          "at": [
+            9.6,
+            0.38,
+            1.42
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "frontDrop": {
+          "at": [
+            5.34,
+            0.36,
+            4.6
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "armFeed14": {
+          "at": [
+            -3.3,
+            -0.3,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.2607,
+            0.9654
+          ]
+        },
+        "armFeed13": {
+          "at": [
+            -3.3,
+            0.13,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.1772,
+            0.9842
+          ]
+        },
+        "armFeed12": {
+          "at": [
+            -3.3,
+            0.56,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0896,
+            0.996
+          ]
+        },
+        "armFeed9": {
+          "at": [
+            -3.3,
+            1.85,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -0.1772,
+            0.9842
+          ]
+        },
+        "armFeed10": {
+          "at": [
+            -3.3,
+            1.42,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -0.0896,
+            0.996
+          ]
+        },
+        "armFeed11": {
+          "at": [
+            -3.3,
+            0.99,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "canOut": {
+          "at": [
+            -3.3,
+            2.3,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "canBack": {
+          "at": [
+            -3.3,
+            2.75,
+            2.75
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
     },
     "Battery Box": {
       "step": "step/21-01-12.step",
@@ -176,7 +937,81 @@
       "color": "#f5d578"
     },
     "Ethernet Switch": {
-      "step": "step/Part 2.step"
+      "step": "step/Part 2.step",
+      "connectors": {
+        "port1": {
+          "at": [
+            7.06,
+            2.0,
+            1.44
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "port2": {
+          "at": [
+            7.73,
+            2.0,
+            1.44
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "port3": {
+          "at": [
+            8.41,
+            2.0,
+            1.44
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "port4": {
+          "at": [
+            7.49,
+            6.15,
+            1.44
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "port5": {
+          "at": [
+            6.82,
+            6.15,
+            1.44
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "power": {
+          "at": [
+            8.77,
+            6.42,
+            1.35
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
     },
     "RoboRIO Cover": {
       "step": "step/21-05-01.step",
@@ -218,7 +1053,33 @@
         0,
         -1,
         0
-      ]
+      ],
+      "connectors": {
+        "line": {
+          "at": [
+            -0.53,
+            -1.395,
+            0.35
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "load": {
+          "at": [
+            0.85,
+            0.805,
+            0.35
+          ],
+          "zAxis": [
+            0.866,
+            -0.5,
+            0.0
+          ]
+        }
+      }
     },
     "Back Rail": {
       "step": "step/21-01-02.step",
@@ -301,6 +1162,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "zAxis": [
+            0.0,
+            0.9766,
+            -0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Wire Grommet 2": {
@@ -326,6 +1204,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "zAxis": [
+            0.0,
+            -0.9766,
+            0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Left Inner Rail": {
@@ -343,7 +1238,21 @@
         10.25,
         4.50908,
         3.00228
-      ]
+      ],
+      "connectors": {
+        "powerIn": {
+          "at": [
+            -0.85,
+            -0.2291,
+            -0.4523
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
     },
     "Wire Grommet 6": {
       "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
@@ -368,6 +1277,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "zAxis": [
+            0.0,
+            -0.9766,
+            0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Wire Grommet 1": {
@@ -393,6 +1319,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "zAxis": [
+            0.0,
+            0.9766,
+            -0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Right Side Rail": {
@@ -455,6 +1398,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "zAxis": [
+            0.2149,
+            -0.9766,
+            0.0
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Socket Head Screw 3": {
@@ -505,6 +1465,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "zAxis": [
+            0.0,
+            -0.9766,
+            -0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Button Head Screw 2": {
@@ -609,6 +1586,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "zAxis": [
+            -0.2149,
+            0.9766,
+            0.0
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Brake Switch 1": {
@@ -667,6 +1661,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "zAxis": [
+            0.0,
+            -0.9766,
+            -0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Wire Grommet 9": {
@@ -692,6 +1703,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            -0.1,
+            0.0,
+            0.0
+          ],
+          "zAxis": [
+            0.2149,
+            0.9766,
+            0.0
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Battery Connector Pin": {
@@ -800,6 +1828,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "zAxis": [
+            0.0,
+            0.9766,
+            0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Pigeon": {
@@ -887,7 +1932,33 @@
         0.70710678,
         -0.70710678,
         0
-      ]
+      ],
+      "connectors": {
+        "positive": {
+          "at": [
+            -0.3309,
+            0.8463,
+            0.9114
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "negative": {
+          "at": [
+            0.3291,
+            0.8463,
+            0.9114
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
     },
     "Left Side Rail": {
       "step": "step/21-01-03.step",
@@ -921,6 +1992,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "zAxis": [
+            0.0,
+            0.9766,
+            0.2149
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Socket Head Screw 2": {
@@ -971,6 +2059,23 @@
         "vendor": "McMaster-Carr",
         "partNumber": "9600K51",
         "url": "https://www.mcmaster.com/9600K51"
+      },
+      "connectors": {
+        "bore": {
+          "at": [
+            -0.1,
+            0.0,
+            0.0
+          ],
+          "zAxis": [
+            -0.2149,
+            -0.9766,
+            0.0
+          ],
+          "hole": {
+            "diameter": 1.0
+          }
+        }
       }
     },
     "Bumper Mount Screw 6": {
@@ -1039,7 +2144,33 @@
         0,
         1,
         0
-      ]
+      ],
+      "connectors": {
+        "mainPositive": {
+          "at": [
+            -4.3118,
+            -1.44,
+            1.059
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "mainNegative": {
+          "at": [
+            -3.7918,
+            0.65,
+            1.059
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      }
     },
     "Bumper Mount Screw 3": {
       "step": "step/Modified 91920A304 - 1.063-.step",
@@ -1153,7 +2284,33 @@
         0.70710678,
         -0.70710678,
         0
-      ]
+      ],
+      "connectors": {
+        "positive": {
+          "at": [
+            -0.3309,
+            0.8463,
+            0.9112
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "negative": {
+          "at": [
+            0.3291,
+            0.8463,
+            0.9112
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
     },
     "Front Left Swerve": {
       "part": "swerves/mk4i",
@@ -1161,7 +2318,9 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "LOWERING_KIT",
-        "wheelAngle": "45 deg"
+        "wheelAngle": "45 deg",
+        "driveWiring": "RING_TERMINALS",
+        "steerWiring": "RING_TERMINALS"
       },
       "at": [
         -13,
@@ -1177,7 +2336,39 @@
         0,
         -1,
         0
-      ]
+      ],
+      "connectors": {
+        "closeLead": {
+          "at": [
+            -7.9,
+            3.38,
+            -2.0375
+          ],
+          "zAxis": [
+            -0.995,
+            -0.0995,
+            0.0
+          ],
+          "joins": "drivePower"
+        },
+        "drop": {
+          "at": [
+            -5.15,
+            6.25,
+            0.1625
+          ],
+          "zAxis": [
+            -0.7071,
+            -0.7071,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
     },
     "Front Right Swerve": {
       "part": "swerves/mk4i",
@@ -1185,13 +2376,47 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "LOWERING_KIT",
-        "wheelAngle": "45 deg"
+        "wheelAngle": "45 deg",
+        "driveWiring": "RING_TERMINALS",
+        "steerWiring": "RING_TERMINALS"
       },
       "at": [
         13,
         -14,
         3.9375
-      ]
+      ],
+      "connectors": {
+        "closeLead": {
+          "at": [
+            -3.38,
+            7.9,
+            -2.0375
+          ],
+          "zAxis": [
+            0.0995,
+            0.995,
+            0.0
+          ],
+          "joins": "steerPower"
+        },
+        "drop": {
+          "at": [
+            -5.15,
+            6.25,
+            0.1625
+          ],
+          "zAxis": [
+            -0.7071,
+            -0.7071,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
     },
     "Back Left Swerve": {
       "part": "swerves/mk4i",
@@ -1199,7 +2424,9 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "LOWERING_KIT",
-        "wheelAngle": "45 deg"
+        "wheelAngle": "45 deg",
+        "driveWiring": "RING_TERMINALS",
+        "steerWiring": "RING_TERMINALS"
       },
       "at": [
         -13,
@@ -1215,7 +2442,26 @@
         -1,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "drop": {
+          "at": [
+            -5.15,
+            6.25,
+            0.1625
+          ],
+          "zAxis": [
+            -0.7071,
+            -0.7071,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
     },
     "Back Right Swerve": {
       "part": "swerves/mk4i",
@@ -1223,7 +2469,9 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "LOWERING_KIT",
-        "wheelAngle": "45 deg"
+        "wheelAngle": "45 deg",
+        "driveWiring": "RING_TERMINALS",
+        "steerWiring": "RING_TERMINALS"
       },
       "at": [
         13,
@@ -1239,7 +2487,26 @@
         0,
         1,
         0
-      ]
+      ],
+      "connectors": {
+        "drop": {
+          "at": [
+            -5.15,
+            6.25,
+            0.1625
+          ],
+          "zAxis": [
+            -0.7071,
+            -0.7071,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
     },
     "RoboRIO": {
       "part": "electronics/roboRio",
@@ -1247,6 +2514,475 @@
         -8.8,
         3.18,
         1
+      ],
+      "connectors": {
+        "signalLight": {
+          "at": [
+            -2.0,
+            -2.46,
+            1.0
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "CANivore": {
+      "part": "electronics/canivore",
+      "at": [
+        -9.6,
+        2.7,
+        1.83
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "fixedTo": [
+        "RoboRIO"
+      ]
+    }
+  },
+  "cables": {
+    "Front Left Drive Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel20",
+      "to": "Front Left Swerve.closeLead"
+    },
+    "Front Left Steer Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel19",
+      "to": "Front Left Swerve.steerPower"
+    },
+    "Back Left Steer Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel17",
+      "to": "Back Left Swerve.steerPower"
+    },
+    "Back Left Drive Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel16",
+      "to": "Back Left Swerve.drivePower"
+    },
+    "Front Right Steer Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel3",
+      "to": "Front Right Swerve.closeLead"
+    },
+    "Front Right Drive Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel4",
+      "to": "Front Right Swerve.drivePower"
+    },
+    "Back Right Drive Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel6",
+      "to": "Back Right Swerve.drivePower"
+    },
+    "Back Right Steer Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Power Distribution Panel.channel7",
+      "to": "Back Right Swerve.steerPower"
+    },
+    "Battery Positive": {
+      "wire": "power",
+      "gauge": 6,
+      "from": "Battery.positive",
+      "to": "Battery Connector 1.positive",
+      "conductor": "positive",
+      "through": []
+    },
+    "Battery Negative": {
+      "wire": "power",
+      "gauge": 6,
+      "from": "Battery.negative",
+      "to": "Battery Connector 1.negative",
+      "conductor": "negative",
+      "through": []
+    },
+    "Breaker Line": {
+      "wire": "power",
+      "gauge": 6,
+      "from": "Battery Connector 2.positive",
+      "to": "Main Breaker.line",
+      "through": [
+        "Belly Pan.lineBend"
+      ],
+      "conductor": "positive"
+    },
+    "Breaker Load": {
+      "wire": "power",
+      "gauge": 6,
+      "from": "Main Breaker.load",
+      "to": "Power Distribution Panel.mainPositive",
+      "through": [
+        "Electronics Plate.loadTie"
+      ],
+      "conductor": "positive"
+    },
+    "Panel Negative": {
+      "wire": "power",
+      "gauge": 6,
+      "from": "Battery Connector 2.negative",
+      "to": "Power Distribution Panel.mainNegative",
+      "through": [
+        "Belly Pan.negativeBend"
+      ],
+      "conductor": "negative"
+    },
+    "RoboRIO Power": {
+      "wire": "power",
+      "gauge": 18,
+      "from": "Power Distribution Panel.channel18",
+      "to": "RoboRIO.power",
+      "through": [
+        "Wire Grommet 10.bore",
+        "Wire Grommet 9.bore",
+        "Belly Pan.rioBack"
+      ]
+    },
+    "Radio Power": {
+      "wire": "power",
+      "gauge": 18,
+      "from": "Power Distribution Panel.channel5",
+      "to": "Radio.power"
+    },
+    "Switch Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Power Distribution Panel.channel8",
+      "to": "Ethernet Switch.power"
+    },
+    "CANdle Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Ethernet Switch.power",
+      "to": "CANdle.powerIn"
+    },
+    "Left Wheel Power Feed": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Power Distribution Panel.channel14",
+      "through": [
+        "...",
+        "Belly Pan.armFeed14"
+      ],
+      "joint": "powerpole",
+      "slack": 1.0
+    },
+    "Roller Power Feed": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Power Distribution Panel.channel13",
+      "through": [
+        "...",
+        "Belly Pan.armFeed13"
+      ],
+      "joint": "powerpole",
+      "slack": 1.0
+    },
+    "Climber Extension Power Feed": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Power Distribution Panel.channel12",
+      "through": [
+        "...",
+        "Belly Pan.armFeed12"
+      ],
+      "joint": "powerpole",
+      "slack": 1.0
+    },
+    "Wrist Power Feed": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Power Distribution Panel.channel9",
+      "through": [
+        "...",
+        "Belly Pan.backLeft",
+        "Belly Pan.leftFlank",
+        "Belly Pan.armFeed9"
+      ],
+      "joint": "powerpole",
+      "slack": 1.0
+    },
+    "Right Wheel Power Feed": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Power Distribution Panel.channel10",
+      "through": [
+        "...",
+        "Belly Pan.backLeft",
+        "Belly Pan.leftFlank",
+        "Belly Pan.armFeed10"
+      ],
+      "joint": "powerpole",
+      "slack": 1.0
+    },
+    "Climber Power Feed": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Power Distribution Panel.channel11",
+      "through": [
+        "...",
+        "Belly Pan.rightFlankEnd",
+        "Belly Pan.backRight",
+        "Belly Pan.backLeft",
+        "Belly Pan.leftFlank",
+        "Belly Pan.armFeed11"
+      ],
+      "joint": "powerpole",
+      "slack": 1.0
+    }
+  },
+  "wirePaths": {
+    "leftTrunk": {
+      "on": "Belly Pan",
+      "at": [
+        "Belly Pan.leftCorridor",
+        [
+          -10.4,
+          -4.6
+        ],
+        [
+          -10.5,
+          -2.4
+        ],
+        "Belly Pan.leftRear",
+        "Belly Pan.leftTurn",
+        "Wire Grommet 1.bore",
+        "Wire Grommet 2.bore"
+      ]
+    },
+    "leftFront": {
+      "at": [
+        "Front Left Swerve.drop",
+        "Belly Pan.leftCorridor"
+      ]
+    },
+    "leftFar": {
+      "on": "Belly Pan",
+      "at": [
+        "Belly Pan.leftCorridor",
+        [
+          -11.4,
+          -3.6
+        ],
+        "Belly Pan.canFront",
+        "Belly Pan.canOuter",
+        "Belly Pan.canRear",
+        [
+          -8.5,
+          7.7
+        ],
+        "Back Left Swerve.drop"
+      ]
+    },
+    "leftUp": {
+      "at": [
+        "Belly Pan.leftTurn",
+        "Wire Grommet 5.bore",
+        "Wire Grommet 6.bore"
+      ]
+    },
+    "leftBack": {
+      "on": "Belly Pan",
+      "at": [
+        [
+          -8.6,
+          7.9
+        ],
+        [
+          -6.9,
+          7.0
+        ],
+        "Wire Grommet 9.bore",
+        "Wire Grommet 10.bore"
+      ]
+    },
+    "leftBackRise": {
+      "at": [
+        "Belly Pan.rearLeftRise",
+        "Wire Grommet 9.bore",
+        "Wire Grommet 10.bore"
+      ]
+    },
+    "rightTrunk": {
+      "on": "Belly Pan",
+      "at": [
+        "Belly Pan.rightCorridor",
+        [
+          10.5,
+          -4.4
+        ],
+        [
+          10.5,
+          -2.4
+        ],
+        "Belly Pan.rightRear",
+        "Belly Pan.rightTurn",
+        "Wire Grommet 4.bore",
+        "Wire Grommet 3.bore"
+      ]
+    },
+    "rightFront": {
+      "at": [
+        "Front Right Swerve.drop",
+        "Belly Pan.rightCorridor"
+      ]
+    },
+    "rightFar": {
+      "on": "Belly Pan",
+      "at": [
+        "Belly Pan.rightCorridor",
+        [
+          11.4,
+          -3.6
+        ],
+        [
+          11.0,
+          0.6
+        ],
+        [
+          11.4,
+          4.2
+        ],
+        [
+          10.0,
+          6.4
+        ],
+        [
+          8.5,
+          7.7
+        ],
+        "Back Right Swerve.drop"
+      ]
+    },
+    "rightUp": {
+      "at": [
+        "Belly Pan.rightTurn",
+        "Wire Grommet 8.bore",
+        "Wire Grommet 7.bore"
+      ]
+    },
+    "rightBack": {
+      "on": "Belly Pan",
+      "at": [
+        [
+          8.6,
+          7.9
+        ],
+        [
+          6.9,
+          7.0
+        ],
+        "Wire Grommet 12.bore",
+        "Wire Grommet 11.bore"
+      ]
+    },
+    "rightBackRise": {
+      "at": [
+        "Belly Pan.rearRightRise",
+        "Wire Grommet 12.bore",
+        "Wire Grommet 11.bore"
+      ]
+    },
+    "around": {
+      "on": "Belly Pan",
+      "at": [
+        [
+          -3,
+          2.4
+        ],
+        "Belly Pan.leftFlank",
+        "Belly Pan.leftFlankBack",
+        "Belly Pan.leftFlankEnd",
+        "Belly Pan.backLeft",
+        "Belly Pan.backRight",
+        "Belly Pan.rightFlankEnd",
+        "Belly Pan.rightFlankBack",
+        "Belly Pan.rightFlank",
+        [
+          3,
+          2.4
+        ]
+      ]
+    },
+    "across": {
+      "on": "Belly Pan",
+      "at": [
+        [
+          -3,
+          2.4
+        ],
+        [
+          -2.8,
+          1.13
+        ],
+        [
+          2.5,
+          1.34
+        ],
+        [
+          3,
+          2.4
+        ]
+      ]
+    },
+    "in2": {
+      "on": "Belly Pan",
+      "at": [
+        "Wire Grommet 2.bore",
+        [
+          -3,
+          2.6
+        ]
+      ]
+    },
+    "in10": {
+      "on": "Belly Pan",
+      "at": [
+        "Wire Grommet 10.bore",
+        [
+          -3,
+          7.3
+        ]
+      ]
+    },
+    "in3": {
+      "on": "Belly Pan",
+      "at": [
+        "Wire Grommet 3.bore",
+        [
+          3,
+          2.6
+        ]
+      ]
+    },
+    "in11": {
+      "on": "Belly Pan",
+      "at": [
+        "Wire Grommet 11.bore",
+        [
+          3,
+          7.3
+        ]
       ]
     }
   }

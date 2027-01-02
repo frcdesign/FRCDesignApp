@@ -1,6 +1,6 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
-import type { Run } from "./file.ts";
+import type { Cable, Run, WirePath } from "./file.ts";
 import type { Vec3 } from "./frames.ts";
 import type { LoopWheel } from "./loop-path.ts";
 import type { Motion, Place } from "./motion.ts";
@@ -199,6 +199,83 @@ export interface SceneLimits {
     height?: number;
 }
 
+/** Where a wire ends. */
+export interface SceneTerminal {
+    part: string;
+    /** Its connector there. Absent where the file only names the part. */
+    terminal?: string;
+}
+
+/** A wire from one device to another, whole where two meet in a joint. */
+export interface SceneLink {
+    /** Absent, as all but its ends are, where the file only says that the two are wired. */
+    wire?: Cable["wire"];
+    /** In AWG. Absent where it's its kind's own. */
+    gauge?: number;
+    /** Which one of a pair it is. Absent for both. */
+    conductor?: Cable["conductor"];
+    /** The connector it goes through on its way. */
+    joint?: Cable["joint"];
+    from: SceneTerminal;
+    /** Absent where nothing plugs into its joint. */
+    to?: SceneTerminal;
+    /** The ids of what's drawn of it. None where it isn't routed. */
+    parts: string[];
+}
+
+/** What's wired to what. */
+export interface SceneWiring {
+    links: SceneLink[];
+    /** The parts that are two halves of one connector. */
+    mated: [string, string][];
+    /** What each device is for, such as `robot-controller`, by its part's id, where that's known. */
+    roles: Record<string, string>;
+    /** What wires can be run on. Absent, as the rest are, from a robot published before they were worked out. */
+    boards?: SceneBoard[];
+    paths?: SceneWirePath[];
+    ties?: SceneTie[];
+    /** The wires no path takes all the way. */
+    unreached?: string[];
+}
+
+/** A plate or tube to run wires on. */
+export interface SceneBoard {
+    part: string;
+    /** Which way a plate's top faces, in its own axes. Absent for a tube. */
+    top?: Vec3;
+    /** How far along that its two sides are, in meters. */
+    heights?: [number, number];
+    /** Whether wires are on it, or electronics are. */
+    isUsed?: boolean;
+}
+
+/** A path that wires share, as its file has it. */
+export interface SceneWirePath {
+    id: string;
+    /** What it's on. Absent where it only goes through what it names. */
+    part?: string;
+    face?: WirePath["face"];
+    under?: boolean;
+    /** In what it's on's axes, or the robot's, in meters. */
+    line: Vec3[];
+    /** The wires along it, by their names in the file, and the ties and holes they go through there. */
+    wires: string[];
+    places: string[];
+}
+
+/** A zip tie. */
+export interface SceneTie {
+    /** As a wire's `through` has it, with the assemblies it's in. */
+    id: string;
+    part: string;
+    /** In that part's axes, in meters. */
+    at: Vec3;
+    /** The way its wires run, and out from what they lie on. */
+    along: Vec3;
+    out: Vec3;
+    wires: string[];
+}
+
 /** An assembly that can be shown by itself. */
 export interface AssemblyDocument {
     /** Its path from the top assembly's folder. */
@@ -228,6 +305,8 @@ export interface AssemblyScene {
     assemblies: SceneAssembly[];
     /** At any depth. */
     folders: SceneFolder[];
+    /** Absent where nothing is wired, or an older command published it. */
+    wiring?: SceneWiring;
     /** Absent where there are none, or from a robot published before there could be. */
     sizes?: SceneSize[];
     /** Where the file says how far it may reach. */

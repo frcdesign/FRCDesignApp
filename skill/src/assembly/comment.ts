@@ -1,4 +1,5 @@
 /** What people and AIs say about an assembly. A leaf: the viewer reads it too. */
+import type { WirePath } from "./file.ts";
 
 export type Author = "team" | "ai";
 
@@ -49,13 +50,30 @@ export interface CommentView {
     height: number;
 }
 
-/** An edge or a face someone picked out. In its part's own axes and meters, so that it's found again on a changed part. */
+/** A path for wires that someone drew on a plate or a tube, as `wirePaths` has one. */
+export interface DrawnPath {
+    /** Which side of a tube. */
+    face?: WirePath["face"];
+    /** Whether it's under the plate, rather than on top. */
+    under?: boolean;
+    units: "in" | "mm";
+    /** In the part's own axes, as its holes are. */
+    at: [number, number][];
+}
+
+/**
+ * An edge or a face someone picked out, a zip tie, or a path they drew for wires. In its part's own axes and meters, so that
+ * it's found again on a changed part.
+ */
 export interface TaggedGeometry {
     /** The part's id. */
     part: string;
-    kind: "edge" | "circle" | "face";
-    /** A circle's middle, or a point on it. */
+    kind: "edge" | "circle" | "face" | "tie" | "path";
+    /** A circle's or a tie's middle, a path's start, or a point on it. */
     at: [number, number, number];
+    /** What a zip tie is called, as a wire's `through` has it, or the path in the file that this one is in place of. */
+    name?: string;
+    path?: DrawnPath;
     /** Which way a face points where `at` is. */
     normal?: [number, number, number];
     /** A circle's. */

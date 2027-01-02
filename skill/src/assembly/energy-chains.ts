@@ -1,4 +1,5 @@
 import { CHAIN_STOCK } from "./energy-chain-stock.ts";
+import type { CablePart } from "./cables.ts";
 import type { EnergyChain } from "./file.ts";
 import { dot } from "./frames.ts";
 import type { Assembly, Entry, Model, Part } from "./load.ts";
@@ -39,6 +40,8 @@ export interface EnergyChainPlace {
     from: string;
     to: string;
     path: ChainPath;
+    /** How wide and high it is inside its links, in millimeters. */
+    inside: [number, number];
     /** All its links'. */
     massGrams?: number;
 }
@@ -52,9 +55,10 @@ export function isPiece(part: Part): part is Part & { index: number } {
     return "index" in part;
 }
 
-/** Whether it's a piece past the first, which stands for all of them. */
+/** Whether it's a piece past the first, or a later stretch of a wire, where the first stands for all of them. */
 export function isLaterPiece(part: Part): boolean {
-    return isPiece(part) && part.index > 0;
+    if ("stretch" in part) return (part as CablePart).stretch > 0;
+    return isPiece(part) && (part.index > 0 || "loop" in part);
 }
 
 /** A part's mass in grams, with every piece of it. */
@@ -166,6 +170,7 @@ export function energyChainParts(
                     // Its ends are round, about the pins
                     link: pitch + size[1]
                 },
+                inside,
                 massGrams
             };
             return Array.from(

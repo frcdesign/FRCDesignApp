@@ -15,7 +15,7 @@ export const TREAD_GRAY = color(0.31, 0.32, 0.33);
  * @param motors {map} : By name, each's `motor`, `wiring`, `center` ([x, y], in millimeters), `seat`, the height of its mounting
  *      face, and `bump`, the angle its wires leave at.
  * @param place {Transform} : From the module's own origin to where it goes.
- * @returns {map} : Those that aren't none, for `printModuleMotors`.
+ * @returns {map} : Those that aren't none, for `finishModuleMotors`.
  */
 export function buildModuleMotors(context is Context, id is Id, motors is map, place is Transform) returns map
 {
@@ -38,12 +38,13 @@ export function buildModuleMotors(context is Context, id is Id, motors is map, p
     return built;
 }
 
-/** Prints the motors' logos on the module, once it's one body. */
-export function printModuleMotors(context is Context, id is Id, body is Query, motors is map)
+/** Prints the motors' logos on the module, and marks where their wires join them, once it's one body. */
+export function finishModuleMotors(context is Context, id is Id, body is Query, motors is map)
 {
     for (var name, motor in motors)
     {
         printLibraryMotor(context, id + "print" + name, body, motor);
+        markMotorLeads(context, id, body, motor, name);
     }
 }
 

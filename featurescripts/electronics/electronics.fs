@@ -6,6 +6,7 @@ import(path : "core/decals.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
+import(path : "electronics/connectorElectronics.fs", version : "");
 import(path : "electronics/ctreElectronics.fs", version : "");
 import(path : "electronics/limelightElectronics.fs", version : "");
 import(path : "electronics/networkElectronics.fs", version : "");
@@ -135,7 +136,13 @@ const BUILDERS = {
         "buildOrangePiCase" : buildOrangePiCase,
         "buildMitoCandria" : buildMitoCandria,
         "buildBrainboxesSwitch" : buildBrainboxesSwitch,
-        "buildTpLinkSwitch" : buildTpLinkSwitch
+        "buildTpLinkSwitch" : buildTpLinkSwitch,
+        "buildPowerpolePair" : buildPowerpolePair,
+        "buildMolexSl" : buildMolexSl,
+        "buildLug10" : buildLug10,
+        "buildLug14" : buildLug14,
+        "buildStraightLug10" : buildStraightLug10,
+        "buildStraightLug14" : buildStraightLug14
     };
 
 function makeMountingHoles(context is Context, id is Id, body is Query, device is map)

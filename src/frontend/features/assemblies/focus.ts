@@ -12,6 +12,8 @@ import type {
 import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Moved, Playing, Tint } from "./assembly-stage";
+import { hasConnections } from "./connections";
+import { electricalOf, type ElectricalView } from "./electrical";
 import {
     mechanismsOf,
     type Movement,
@@ -47,6 +49,7 @@ export interface Focus {
     middle?: ReadonlySet<string>;
     tints?: ReadonlyMap<string, Tint>;
     rigging?: RiggingView;
+    electrical?: ElectricalView;
     moving?: {
         mechanisms: MovingMechanism[];
         mechanism: MovingMechanism;
@@ -67,15 +70,16 @@ export function viewsOf(scene: AssemblyScene): ViewId[] {
     if (hasRigging(scene)) views.push("rigging");
     if (scene.sizes?.length) views.push("sizes");
     if (platesOf(scene).length > 0) views.push("plates");
+    if (hasConnections(scene)) views.push("electrical");
     return views;
 }
 
-/** What's in a view, by its id. `movement` is the movement, sequence or size picked, or the first. */
+/** What's in a view, by its id. `picked` is the movement, sequence, size or network to show, or the first. */
 export function focusOn(
     scene: AssemblyScene,
     view: ViewId | undefined,
     colorOf: (name: string) => string,
-    movement?: string
+    picked?: string
 ): Focus | undefined {
     switch (view) {
         // Plates are gone through on the whole robot
@@ -92,11 +96,21 @@ export function focusOn(
             return rigging && { ...rigging, rigging };
         }
         case "mechanisms":
-            return focusOnMovement(scene, colorOf, movement);
+            return focusOnMovement(scene, colorOf, picked);
         case "sequences":
-            return focusOnSequence(scene, colorOf, movement);
+            return focusOnSequence(scene, colorOf, picked);
+        case "electrical": {
+            const electrical = electricalOf(scene, colorOf, picked);
+            return (
+                electrical && {
+                    shown: electrical.shown,
+                    tints: electrical.tints,
+                    electrical
+                }
+            );
+        }
         case "sizes":
-            return focusOnSize(scene, colorOf, movement);
+            return focusOnSize(scene, colorOf, picked);
     }
 }
 

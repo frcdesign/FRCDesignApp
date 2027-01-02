@@ -1668,6 +1668,66 @@
     "assemblyViewerSizesHelp": "Pick a size to highlight the parts it sets.",
     "assemblyViewerSequencesHelp": "Press play, or pick a pose to go to it.",
     "assemblyViewerGhosts": "Ghosts",
+    "assemblyViewerElectrical": "Electrical",
+    "electricalAll": "All",
+    "electricalPower": "Power",
+    "electricalMotors": "Motors",
+    "electricalControl": "Control",
+    "electricalSensors": "Sensors",
+    "electricalOther": "Other devices",
+    "electricalPaths": "Wire paths",
+    "electricalWires": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "1 wire",
+                "countPlural=other": "{formatted} wires"
+            }
+        }
+    ],
+    "electricalTies": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural",
+                "local formatted = count: number"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "1 zip tie",
+                "countPlural=other": "{formatted} zip ties"
+            }
+        }
+    ],
+    "electricalUnreached": "No path reaches {wires}",
+    "electricalDraw": "Draw a path",
+    "electricalRedraw": "Redraw",
+    "electricalDrawHelp": "Drag along a plate or tube",
+    "electricalAddPath": "Run wires along this path.",
+    "electricalMovePath": "Move {path} to this route.",
+    "electricalTagTie": "Zip tie on {part}",
+    "electricalTagPath": "Path on {part}",
+    "electricalTagNewPath": "New route for {path}",
+    "connectionsPower": "Power",
+    "connectionsCan": "CAN",
+    "connectionsEthernet": "Ethernet",
+    "connectionsOther": "Other",
+    "connectionsPlannedHelp": "Dashed wires aren't routed yet.",
+    "connectionsPlanned": "Not routed yet",
+    "connectionsOpen": "Not plugged in",
+    "connectionsGauge": "{gauge} AWG",
+    "connectionsGaugeAndJoint": "{gauge} AWG, {joint}",
+    "connectionsEnds": "{from} to {to}",
+    "connectionsThrough": "Through {joint}",
+    "connectionsPowerpole": "Powerpole",
+    "connectionsMolexSl": "Molex SL",
+    "connectionsCoupler": "Ethernet coupler",
+    "connectionsSb120": "SB120",
     "assemblyViewerPlay": "Play",
     "assemblyViewerPause": "Pause",
     "assemblyViewerPlayInViews": "Play in Views",

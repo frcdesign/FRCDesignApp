@@ -44,7 +44,16 @@ export function relinkAbout<T extends About>(
         parts: unique(parts.map(named)),
         ...(drawnOn && { drawnOn: unique(drawnOn.map(named)) }),
         ...(tagged && {
-            tagged: tagged.map((each) => ({ ...each, part: named(each.part) }))
+            tagged: tagged.map(({ part, name, ...each }) => ({
+                ...each,
+                part: named(part),
+                // A tie's starts with its part's, and a path's with its assembly's
+                ...(name && {
+                    name: name.startsWith(`${part}.`)
+                        ? named(part) + name.slice(part.length)
+                        : named(name)
+                })
+            }))
         }),
         ...(moved && {
             moved: Object.fromEntries(

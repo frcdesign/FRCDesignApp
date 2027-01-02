@@ -111,10 +111,11 @@ export const buildMainBreaker = function(context is Context, id is Id)
                 ]], millimeter);
         buildPiece(context, id + "studs", MEDIUM_GRAY, [[
                     eachStud(9, 11.2, at => rectangle([at[0] - 8, at[1] - 7.8], [at[0] + 8, at[1] + 7.8])),
-                    eachStud(11, 12.4, at => circle(at, 12.6)),
-                    eachStud(12.2, 17.2, at => hexagon(at, 10)),
+                    // Their nuts, up by a lug's thickness
+                    eachStud(13.2, 14.6, at => circle(at, 12.6)),
+                    eachStud(14.4, 19.4, at => hexagon(at, 10)),
                     // M6
-                    eachStud(17, 21.2, at => circle(at, 6))
+                    eachStud(10, 21.2, at => circle(at, 6))
                 ], concatenateArrays(mapArray(studs, at => mapArray([18, 19, 20], z => tube([at[0], at[1], z], Z_DIRECTION, 5.2, 7, 0.5))))], millimeter);
         buildPiece(context, id + "trip", RED, [[prism(Z_DIRECTION, 35, 41.5, [slot([9.8, 0], [14.4, 0], 4.3)])]], millimeter);
         // Pulling it out trips the breaker, and pushing it back resets it

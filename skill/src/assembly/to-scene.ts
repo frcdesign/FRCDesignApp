@@ -32,6 +32,7 @@ import { sizesIn } from "./sizing.ts";
 import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
 import { worldOf } from "./world.ts";
+import { wiringOf } from "./wiring.ts";
 
 /** Names files by their path from the top assembly's folder. */
 export function fileNamer(top: string): (path: string) => string {
@@ -131,7 +132,7 @@ export function toScene(
         },
         parts: parts.flatMap((part, i) => {
             // An energy chain or rope is one part to look at
-            if (isLaterPiece(part)) return [];
+            if (isPiece(part) && part.index > 0) return [];
             const { entry } = part;
             const id = isLink(part) ? entry.id : part.id;
             const model = isPiece(part)
@@ -203,6 +204,7 @@ export function toScene(
         sizes: sceneSizesOf(assembly, fileOf),
         startingPose: assembly.file.startingPose,
         shownPose: assembly.file.shownPose,
+        wiring: wiringOf(assembly),
         limits: limitsOf(assembly),
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,

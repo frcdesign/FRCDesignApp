@@ -104,12 +104,13 @@ import {
     makeRenderer,
     takeRenderer
 } from "./page-renderers";
-import { passGestures } from "./pin-gestures";
+import { copyOf, passGestures } from "./pin-gestures";
 import { liftsIn } from "./lifts";
 import { amountsAt, paceOf, partOf, type Speed } from "./playback";
 import type { RealTime } from "./real-time";
 import { moversOf, RUNNING_SPEED } from "./running";
 import { poseIn } from "./sequences";
+import { type Stroke, Strokes } from "./strokes";
 import {
     type Drawn,
     findTagged,
@@ -119,6 +120,7 @@ import {
     isSameGeometry
 } from "./tagged-geometry";
 import { threeColor } from "./three-color";
+import { meets, onSide, type Point, type Side } from "./wire-drawing";
 import {
     CUBE_SIZE,
     type CubeColors,
@@ -142,6 +144,11 @@ const TOUCH_SLOP = 12;
 const DOUBLE_TAP_MS = 300;
 const DOUBLE_TAP_REACH = 30;
 const MARGIN = 1.15;
+/** How close to a stroke takes a click, and how far off a plate's ribs a press still finds it, in pixels. */
+const STROKE_REACH = 8;
+const BESIDE = [0, 10, 20, 32];
+/** Between one point of a line that's being drawn and the next, in pixels. */
+const LINE_STEP = 3;
 /** How close to a handle takes hold of it, in pixels. */
 const HANDLE_REACH = 10;
 const HANDLE_TOUCH_REACH = 22;
@@ -218,6 +225,8 @@ export interface Shown {
     isMeasuring?: boolean;
     /** Whether a click tags the edge or the face under it rather than picks its part. */
     isTagging?: boolean;
+    /** What a drag draws a line on, in place of turning the view. */
+    drawingOn?: DrawingOn;
     /** Those picked for an edge or a face of theirs, which is marked in place of all of it. */
     taggedOn?: ReadonlySet<string>;
     /** Those drawn in one color, unless they're selected. */
@@ -234,6 +243,16 @@ export interface Shown {
     isRunning?: boolean;
     /** What the drawing is centered on, and so turns around, wherever all of it is fitted. The middle of what's fitted, without. */
     centeredOn?: ReadonlySet<string>;
+}
+
+export interface DrawingOn {
+    parts: ReadonlySet<string>;
+    /** The only side there is to draw on, once something is drawn. */
+    side?: Side;
+    /** The side of a part that faces someone who looks from that way, in its own axes, where they pressed it. */
+    sideOf: (part: string, towardEye: Vec3, normal?: Vec3) => Side | undefined;
+    color: string;
+    width: number;
 }
 
 export interface Playing {
@@ -282,6 +301,10 @@ export interface StageActions {
     onMeasure?: (measured: Measured | undefined) => void;
     /** What of a part to tag. */
     onTag?: (tag: TaggedGeometry) => void;
+    /** What was drawn on a part's side in one go: one point, for a click. */
+    onDraw?: (side: Side, points: Point[]) => void;
+    /** A click on a pickable stroke, by its key. */
+    onStroke?: (key: string) => void;
     /** Each time anything is moved, with how far each driver then is, by its id. */
     onPlaced?: (moved: Moved) => void;
 }
@@ -297,6 +320,8 @@ interface Hit {
     body: Object3D;
     /** Which of that's triangles, in `drawnOf`. */
     triangle: number | undefined;
+    /** Which way the face there points, in the body's axes. */
+    normal?: Vector3;
 }
 
 /** An edge or a face of a part, or the wall of a hole in it. */
@@ -322,6 +347,13 @@ interface PlacedPart {
     links?: LoopLinks;
     /** Only an inline tensioner's: the chain it goes along with. */
     along?: PlacedPart;
+}
+
+/** What someone is drawing on a side of a part. */
+interface WireLine {
+    side: Side;
+    points: Point[];
+    press: PointerEvent;
 }
 
 /** What someone is moving, or will be once the pointer goes far enough. */
@@ -440,6 +472,10 @@ export class AssemblyStage {
     private readonly tagEdge: LineMaterial;
     private readonly tagFace: MeshBasicMaterial;
     private readonly outline: Outline;
+    private strokes: readonly Stroke[] = [];
+    private readonly strokeMarks = new Strokes();
+    private line: WireLine | undefined;
+    private readonly lineMark = new Strokes();
     private highlighted: ReadonlySet<string> = new Set();
     /** Where the pointer is, while it's over the drawing and no button is down. */
     private pointer: [number, number] | undefined;
@@ -716,6 +752,7 @@ export class AssemblyStage {
             .forEach(this.dress);
         this.show(this.shown!);
         this.showTags(this.tags);
+        this.showStrokes(this.strokes);
     }
 
     /** Puts each model in its placeholder's place, once its mesh has come. */
@@ -1028,6 +1065,18 @@ export class AssemblyStage {
         this.queue();
     }
 
+    /** Draws lines on parts from now on, each where its part is. */
+    showStrokes(strokes: readonly Stroke[]): void {
+        this.strokes = strokes;
+        this.strokeMarks.show(strokes, this.bodyOf);
+        this.queue();
+    }
+
+    private readonly bodyOf = (id: string | undefined) =>
+        id === undefined
+            ? this.scene
+            : this.parts.find(({ part }) => part.id === id)?.bodies[0];
+
     private clearTags(): void {
         for (const mark of this.tagMarks) {
             clear(mark);
@@ -1282,6 +1331,8 @@ export class AssemblyStage {
         this.handles.dispose();
         this.clearRuler();
         this.clearTags();
+        this.strokeMarks.dispose();
+        this.lineMark.dispose();
         this.tagFace.dispose();
         this.tagEdge.dispose();
         this.hoverFace.dispose();
@@ -1305,6 +1356,7 @@ export class AssemblyStage {
         cancelAnimationFrame(this.moving);
         cancelAnimationFrame(this.running);
         this.letGo();
+        this.strokeMarks.clear();
         this.markHovered(undefined);
         this.pointAt(undefined);
         this.seenAs.forEach((material) => material.dispose());
@@ -1356,6 +1408,7 @@ export class AssemblyStage {
                 child.scale.setScalar(metersPerPixel * RULER_END);
             }
         }
+        this.strokeMarks.scale(metersPerPixel);
         this.handles.place(
             this.position.joints,
             metersPerPixel,
@@ -1697,7 +1750,14 @@ export class AssemblyStage {
             forgetFingers(controls);
         }
         controls.zoomSpeed = 1;
-        controls.enabled = !this.takeHandle(event);
+        // A second finger has them both move the view
+        const held = event.pointerType === "touch" && this.line?.press;
+        if (held) {
+            this.dropLine();
+            controls.enabled = true;
+            this.renderer.domElement.dispatchEvent(copyOf(held));
+        }
+        controls.enabled = !this.startLine(event) && !this.takeHandle(event);
         let action = dragAction(mouse.program, event);
         if (this.isInPage) {
             this.hasWheel = true;
@@ -1742,9 +1802,111 @@ export class AssemblyStage {
         );
     }
 
+    /** Takes hold of the side of a part to draw on, where that's what a press does. */
+    private startLine(event: PointerEvent): boolean {
+        const on = this.shown?.drawingOn;
+        const { domElement } = this.renderer;
+        const isDrawing =
+            on &&
+            event.button === 0 &&
+            event.isPrimary &&
+            event.target === domElement &&
+            !this.cubeView(event);
+        if (!isDrawing) return false;
+        const side = on.side ?? this.sideUnder(event, on);
+        const point = side && this.pointOn(side, event);
+        // A press past everything still turns the view
+        if (!point) return false;
+        this.line = { side, points: [point], press: event };
+        domElement.setPointerCapture(event.pointerId);
+        this.drawLine();
+        return true;
+    }
+
+    /** The side of what's pressed, or of what's right beside that: a plate can be mostly pockets. */
+    private sideUnder(event: PointerEvent, on: DrawingOn): Side | undefined {
+        for (const far of BESIDE) {
+            for (let turn = 0; turn < (far ? 8 : 1); turn++) {
+                const angle = (turn * Math.PI) / 4;
+                const hit = this.hitAt(
+                    event.offsetX + far * Math.cos(angle),
+                    event.offsetY + far * Math.sin(angle),
+                    on.parts
+                );
+                if (!hit) continue;
+                const turned = hit.body
+                    .getWorldQuaternion(new Quaternion())
+                    .invert();
+                const toward = this.direction().applyQuaternion(turned);
+                return on.sideOf(
+                    hit.id,
+                    toward.toArray(),
+                    hit.normal?.toArray()
+                );
+            }
+        }
+        return undefined;
+    }
+
+    /** Where a pointer is on a side, as if it had no holes. */
+    private pointOn(side: Side, event: PointerEvent): Point | undefined {
+        const body = this.bodyOf(side.part);
+        if (!body) return undefined;
+        const { clientWidth, clientHeight } = this.box;
+        this.raycaster.setFromCamera(
+            new Vector2(
+                (event.offsetX / clientWidth) * 2 - 1,
+                1 - (event.offsetY / clientHeight) * 2
+            ),
+            this.camera
+        );
+        body.updateWorldMatrix(true, false);
+        const { origin, direction } = this.raycaster.ray
+            .clone()
+            .applyMatrix4(body.matrixWorld.clone().invert());
+        return meets(side, origin.toArray(), direction.toArray());
+    }
+
+    private extendLine(line: WireLine, event: PointerEvent): void {
+        const point = this.pointOn(line.side, event);
+        if (!point) return;
+        const last = line.points.at(-1)!;
+        const away = Math.hypot(point[0] - last[0], point[1] - last[1]);
+        if (away < LINE_STEP * this.metersPerPixel()) return;
+        line.points.push(point);
+        this.drawLine();
+    }
+
+    private drawLine(): void {
+        const { line, shown } = this;
+        const on = shown?.drawingOn;
+        const strokes =
+            line && on
+                ? [
+                      {
+                          key: "line",
+                          part: line.side.part,
+                          points: line.points.map((point) =>
+                              onSide(line.side, point)
+                          ),
+                          color: on.color,
+                          width: on.width
+                      }
+                  ]
+                : [];
+        this.lineMark.show(strokes, this.bodyOf);
+        this.queue();
+    }
+
+    private dropLine(): void {
+        if (!this.line) return;
+        this.line = undefined;
+        this.drawLine();
+    }
+
     private readonly press = (event: PointerEvent) => {
         // Holding a handle is no press on what's behind it
-        if (this.drag) return;
+        if (this.drag || this.line) return;
         const at = new Vector2(event.offsetX, event.offsetY);
         const isTouch = event.pointerType === "touch";
         const slop = isTouch ? TOUCH_SLOP : CLICK_SLOP;
@@ -1882,6 +2044,7 @@ export class AssemblyStage {
     private readonly letGo = () => {
         const { drag, motion, mechanism } = this;
         this.drag = undefined;
+        this.dropLine();
         this.controls.enabled = true;
         if (this.readout) this.readout.style.visibility = "hidden";
         if (!drag?.isMoving || !motion) return;
@@ -1906,6 +2069,10 @@ export class AssemblyStage {
 
     private readonly hover = (event: PointerEvent) => {
         const { style } = this.renderer.domElement;
+        if (this.line && event.pointerId === this.line.press.pointerId) {
+            this.extendLine(this.line, event);
+            return;
+        }
         if (this.drag && event.isPrimary) {
             this.pull(event);
             if (this.drag.isMoving) style.cursor = "grabbing";
@@ -1913,10 +2080,18 @@ export class AssemblyStage {
         }
         const view = event.buttons ? undefined : this.cubeView(event);
         const canGrab = !event.buttons && !view && this.handleUnder(event);
-        style.cursor = view ? "pointer" : canGrab ? "grab" : "";
+        const isDrawing = this.shown?.drawingOn !== undefined;
+        style.cursor = view
+            ? "pointer"
+            : canGrab
+              ? "grab"
+              : isDrawing
+                ? "crosshair"
+                : "";
         if (this.cube.highlight(view)) this.queue();
         // A finger would leave the last it was on lit
-        const isOver = !view && !canGrab && event.pointerType !== "touch";
+        const isOver =
+            !view && !canGrab && !isDrawing && event.pointerType !== "touch";
         if (!event.buttons) {
             this.pointAt(isOver ? [event.offsetX, event.offsetY] : undefined);
         }
@@ -1973,9 +2148,19 @@ export class AssemblyStage {
             this.fit(true, { from: view.toArray() });
             return;
         }
+        if (this.shown?.drawingOn) return;
         const at = new Vector2(event.offsetX, event.offsetY);
         if (this.shown?.isMeasuring) {
             this.actions.onMeasure?.(this.measuredAt(at.x, at.y));
+            return;
+        }
+        const stroke = this.strokeMarks.near(
+            [at.x, at.y],
+            (point) => this.toPixels(point),
+            this.pressed?.isTouch ? HANDLE_TOUCH_REACH / 2 : STROKE_REACH
+        );
+        if (stroke) {
+            this.actions.onStroke?.(stroke);
             return;
         }
         if (this.shown?.isTagging) {
@@ -2001,6 +2186,18 @@ export class AssemblyStage {
     };
 
     private readonly release = (event: PointerEvent) => {
+        const { line } = this;
+        if (line && event.pointerId === line.press.pointerId) {
+            this.letGo();
+            const isTouch = line.press.pointerType === "touch";
+            const slop = isTouch ? TOUCH_SLOP : CLICK_SLOP;
+            const isClick = line.points.length * LINE_STEP < slop;
+            this.actions.onDraw?.(
+                line.side,
+                isClick ? line.points.slice(0, 1) : line.points
+            );
+            return;
+        }
         if (this.drag && event.isPrimary && event.button === 0) this.letGo();
         if (event.button !== 2) return;
         if (this.isClick(event)) this.openMenu(event);
@@ -2021,7 +2218,7 @@ export class AssemblyStage {
     };
 
     private openMenu(event: MouseEvent): void {
-        if (this.cubeView(event)) return;
+        if (this.cubeView(event) || this.shown?.drawingOn) return;
         const { clientX, clientY } = event;
         this.actions.onMenu(this.hitAt(event.offsetX, event.offsetY)?.id);
         this.box.dispatchEvent(
@@ -2126,7 +2323,11 @@ export class AssemblyStage {
     }
 
     /** The part at a point of the canvas, and where on it in its own axes. */
-    private hitAt(x: number, y: number, only?: string): Hit | undefined {
+    private hitAt(
+        x: number,
+        y: number,
+        only?: string | ReadonlySet<string>
+    ): Hit | undefined {
         const { clientWidth, clientHeight } = this.box;
         this.raycaster.setFromCamera(
             new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2),
@@ -2136,7 +2337,11 @@ export class AssemblyStage {
         const faces = this.parts
             .filter(
                 ({ part, object }) =>
-                    object.visible && (!only || part.id === only)
+                    object.visible &&
+                    (!only ||
+                        (typeof only === "string"
+                            ? part.id === only
+                            : only.has(part.id)))
             )
             .flatMap(({ own }) =>
                 [...own.keys()].filter(
@@ -2153,10 +2358,18 @@ export class AssemblyStage {
         );
         const at = object.parent!.worldToLocal(point.clone()).toArray();
         const body = object.parent!;
+        const normal = hit.face?.normal;
         const before = facesOf(body).indexOf(object as Mesh<BufferGeometry>);
         if (object instanceof SimpleMesh) {
             const triangle = hit.faceIndex ?? undefined;
-            return { id, at: isLink ? undefined : at, point, body, triangle };
+            return {
+                id,
+                at: isLink ? undefined : at,
+                point,
+                body,
+                triangle,
+                normal
+            };
         }
         const triangle =
             before < 0 || typeof hit.faceIndex !== "number"
@@ -2165,7 +2378,14 @@ export class AssemblyStage {
                       .slice(0, before)
                       .reduce((sum, each) => sum + trianglesIn(each), 0) +
                   hit.faceIndex;
-        return { id, at: isLink ? undefined : at, point, body, triangle };
+        return {
+            id,
+            at: isLink ? undefined : at,
+            point,
+            body,
+            triangle,
+            normal
+        };
     }
 }
 
