@@ -194,8 +194,8 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "shaft-strength": "arm-pivot#across",
     "shaft-support": "shafts#support",
     stage: "architecture#check",
-    "sharp-corner": "manufacturing#plates",
-    "small-pocket": "manufacturing#plates",
+    "sharp-corner": "plates#cutting",
+    "small-pocket": "plates#cutting",
     "strip-thread": "frames#threads",
     "tapped-plate": "servicing#joining",
     "tensioner-place": "belts-and-chain#slack",
@@ -203,9 +203,9 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "tool-access": "servicing#reach",
     "tube-length": "frames#joints",
     "tube-plug": "frames#joints",
-    "uneven-pair": "manufacturing#repeat",
-    "uneven-shaft": "manufacturing#repeat",
-    "uneven-sides": "manufacturing#repeat",
+    "uneven-pair": "plates#repeat",
+    "uneven-shaft": "plates#repeat",
+    "uneven-sides": "plates#repeat",
     "wire-room": "servicing#wires",
     "wrong-way": "servicing#wrong-way"
 };

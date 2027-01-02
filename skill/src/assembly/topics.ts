@@ -19,7 +19,6 @@ export const TOPIC_IDS = [
     "gearbox",
     "indexer",
     "intake",
-    "manufacturing",
     "materials",
     "motor-mounting",
     "motors",
