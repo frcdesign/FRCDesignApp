@@ -6,6 +6,7 @@ import {
     PlayBar,
     type PlayBarHandle
 } from "../../assemblies/components/play-bar";
+import { useSpeed } from "../../assemblies/use-speed";
 import { PLATE_DRAWING } from "../plate-drawing.gen";
 import { drawnBy, type PlateStep, stepAt, timesOf } from "../plate-steps";
 import styles from "./plate-drawing.module.css";
@@ -27,6 +28,8 @@ const VIEW = (() => {
 export function PlateDrawing(): ReactNode {
     const [time, setTime] = useState(TIMES.seconds);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [speed] = useSpeed();
+    const times = speed === "real" ? 1 : speed;
     const playBarRef = useRef<PlayBarHandle>(null);
     const timeRef = useRef(time);
     const show = (next: number) => {
@@ -37,7 +40,8 @@ export function PlateDrawing(): ReactNode {
         if (!isPlaying) return;
         let last: number | undefined;
         let frame = requestAnimationFrame(function draw(now) {
-            const passed = last === undefined ? 0 : (now - last) / 1000;
+            const passed =
+                last === undefined ? 0 : (times * (now - last)) / 1000;
             last = now;
             const next = Math.min(TIMES.seconds, timeRef.current + passed);
             timeRef.current = next;
@@ -47,7 +51,7 @@ export function PlateDrawing(): ReactNode {
             else setIsPlaying(false);
         });
         return () => cancelAnimationFrame(frame);
-    }, [isPlaying]);
+    }, [isPlaying, times]);
     return (
         <Box bg={RENDER_BACKGROUND}>
             <Text p="sm" pb={0} fw={FontWeight.SEMI_BOLD}>

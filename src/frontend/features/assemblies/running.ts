@@ -8,11 +8,12 @@ import type {
     SceneTrain
 } from "../../../../skill/src/assembly/scene.ts";
 import type { Moved, Playing } from "./assembly-stage";
+import { secondsOver } from "./playback";
 
 /** How fast the fastest part of a train turns, in turns a second: slow enough to follow. */
 const TURNS_A_SECOND = 1.5;
-/** From one stop to the next. */
-const STOP_SECONDS = 2.5;
+/** From one pose to the next. */
+const POSE_SECONDS = 1.25;
 const WHOLE = 2 * Math.PI;
 /** How many turns of a motor something with no limits is moved by. */
 const UNLIMITED_TURNS = 12;
@@ -34,7 +35,7 @@ export function canRun(scene: AssemblyScene): boolean {
 export function playRunning(scene: AssemblyScene): Playing | undefined {
     const stops = stopsOf(scene);
     if (!scene.trains || stops.length < 2) return undefined;
-    return { stops, seconds: STOP_SECONDS * (stops.length - 1) };
+    return { stops, seconds: secondsOver(stops.length - 1, POSE_SECONDS) };
 }
 
 /** What moves with a part of its own name, such as an idler that slides, and stops somewhere each way. */
@@ -46,24 +47,6 @@ export function travelOf(
     return mover?.range && !mover.follows
         ? { ...mover, range: mover.range }
         : undefined;
-}
-
-/** Moves only that, from one end of how far it goes to the other. */
-export function playTravel(
-    scene: AssemblyScene,
-    part: string,
-    amounts: Moved
-): Playing | undefined {
-    const travel = travelOf(scene, part);
-    return (
-        travel && {
-            stops: travel.range.map((amount) => ({
-                ...amounts,
-                [part]: amount
-            })),
-            seconds: STOP_SECONDS
-        }
-    );
 }
 
 /** How a part is geared from the motor that drives it, such as 50:1 where that turns 50 times for each of its. */

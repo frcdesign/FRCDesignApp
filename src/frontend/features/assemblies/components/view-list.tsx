@@ -1,13 +1,15 @@
-import { Accordion, Checkbox } from "@mantine/core";
+import { Accordion, Checkbox, Text } from "@mantine/core";
 import {
     GearSixIcon,
     type Icon,
     PathIcon,
+    PlayCircleIcon,
     SpiralIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
+import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Moved } from "../assembly-stage";
 import type { Focus } from "../focus";
@@ -19,6 +21,7 @@ import { SequenceList } from "./sequence-list";
 export type DrawnView = Exclude<ViewId, "plates">;
 
 const ICONS: Record<DrawnView, Icon> = {
+    running: PlayCircleIcon,
     mechanisms: GearSixIcon,
     rigging: SpiralIcon,
     sequences: PathIcon
@@ -69,6 +72,16 @@ export function ViewList(props: ViewListProps): ReactNode {
                                 {viewName(each)}
                             </Accordion.Control>
                             <Accordion.Panel>
+                                {each === "running" && (
+                                    <Text
+                                        fz="sm"
+                                        px="sm"
+                                        py="xs"
+                                        c={StatusColor.DIMMED}
+                                    >
+                                        {m.assemblyViewerRunningHelp()}
+                                    </Text>
+                                )}
                                 {each === "mechanisms" && focus?.moving && (
                                     <MovementList
                                         scene={scene}
@@ -104,6 +117,8 @@ export function ViewList(props: ViewListProps): ReactNode {
 
 function viewName(view: DrawnView): string {
     switch (view) {
+        case "running":
+            return m.assemblyViewerRunning();
         case "mechanisms":
             return m.assemblyViewerMechanisms();
         case "rigging":

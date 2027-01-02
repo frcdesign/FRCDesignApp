@@ -17,6 +17,7 @@ import type {
     SceneSequence
 } from "./scene.ts";
 import { piecePaths, touchingOn } from "./piece-path.ts";
+import { sceneDrivesOf } from "./scene-drives.ts";
 import { playedStops, sequenceMover, withSequences } from "./sequences.ts";
 import { MM_IN } from "./shapes.ts";
 import { spinsOf } from "./spins.ts";
@@ -150,6 +151,7 @@ export function toScene(
             };
         }),
         trains,
+        drives: sceneDrivesOf(assembly),
         folders: eachFile(assembly).flatMap(({ file: each, folder }) =>
             Object.entries(each.folders ?? {}).map(([name, inside]) => ({
                 id: folder + name,

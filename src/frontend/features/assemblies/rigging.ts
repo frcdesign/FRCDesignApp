@@ -21,7 +21,7 @@ import type {
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Moved, Playing, Tint } from "./assembly-stage";
-import { endsOf, secondsFor } from "./mechanisms";
+import { endsOf, playBetween } from "./mechanisms";
 
 /** Mantine's names for the colors of what moves as one, in turn. Blue is what's selected everywhere else. */
 const CARRIER_COLORS = ["teal", "violet", "lime", "pink", "cyan", "yellow"];
@@ -178,7 +178,7 @@ export function playRigging(
             mechanism.driversOf(place).map(({ mover }) => mover)
         )
     );
-    let best: { travel: number; stops: Moved[] } | undefined;
+    let best: { travel: number; stops: [Moved, Moved] } | undefined;
     for (const mover of movers) {
         const stops = endsOf(scene, motion.movers[mover].id, amounts);
         const [from, to] = stops.map((stop) =>
@@ -189,12 +189,7 @@ export function playRigging(
         const travel = Math.max(...from.map((gap, i) => Math.abs(gap - to[i])));
         if (travel > (best?.travel ?? LEAST_TRAVEL)) best = { travel, stops };
     }
-    return (
-        best && {
-            stops: best.stops,
-            seconds: secondsFor(motion, mechanism, best.stops)
-        }
-    );
+    return best && playBetween({ ...scene, motion }, best.stops);
 }
 
 /** How far each of a rope's wheels is from the next. */

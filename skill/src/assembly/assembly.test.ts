@@ -46,6 +46,7 @@ import { readStep } from "../../../fs/tests/step-reader.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check, drives, ratios, sweep, uncheckedReport } from "./checks.ts";
 import { secondsFor } from "./ratio.ts";
+import { sceneDrivesOf } from "./scene-drives.ts";
 import { entryName, importStep } from "./import-step.ts";
 import { madeToSize } from "./made-to-size.ts";
 import { snapped } from "./snap.ts";
@@ -5487,6 +5488,23 @@ describe("what drives something", () => {
                 travel.loads.map(() => 5)
             )
         ).toBeUndefined();
+    });
+
+    it("gives the viewer what a mechanism takes to move, only where that's known", () => {
+        const { Arm } = geared("KRAKEN_X60");
+        const light = geared("KRAKEN_X60", { Arm: { ...Arm, massLb: 1 } });
+        const [drive, ...others] = sceneDrivesOf(load(light, { poses }));
+        expect(others).toEqual([]);
+        expect(drive).toMatchObject({
+            mover: "Big",
+            motors: [{ spec: { freeRpm: 6000 }, turns: 5 }]
+        });
+        expect(drive.loads).toHaveLength(drive.inertias.length);
+        // Gears too far apart to mesh turn nothing
+        const apart = motor("KRAKEN_X60", { zAxis: [1, 0, 0], at: [0, 3, 0] });
+        expect(
+            sceneDrivesOf(load({ ...light, Motor: apart }, { poses }))
+        ).toEqual([]);
     });
 
     it("finds a faster gear ratio, and sold gears for it", () => {

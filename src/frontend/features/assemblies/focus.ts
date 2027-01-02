@@ -19,6 +19,7 @@ import {
     playMovement
 } from "./mechanisms";
 import { platesOf } from "./plates";
+import { canRun, playRunning } from "./running";
 import {
     hasRigging,
     lookAlong,
@@ -49,11 +50,14 @@ export interface Focus {
         movement: Movement;
     };
     sequence?: SceneSequence;
+    /** Whether it's all of it, with its motors running. */
+    isRunning?: boolean;
 }
 
 /** The views there's something to see in. */
 export function viewsOf(scene: AssemblyScene): ViewId[] {
     const views: ViewId[] = [];
+    if (canRun(scene)) views.push("running");
     if (mechanismsOf(scene).length > 0) views.push("mechanisms");
     if (scene.sequences?.length) views.push("sequences");
     if (hasRigging(scene)) views.push("rigging");
@@ -73,6 +77,11 @@ export function focusOn(
         case undefined:
         case "plates":
             return undefined;
+        case "running":
+            return {
+                shown: new Set(scene.parts.map(({ id }) => id)),
+                isRunning: true
+            };
         case "rigging": {
             const rigging = riggingOf(scene, colorOf);
             return rigging && { ...rigging, rigging };
@@ -154,9 +163,10 @@ export function tintsOf(
 /** What a view plays, with everything else at these amounts. */
 export function playFocus(
     scene: AssemblyScene,
-    { rigging, moving, sequence }: Focus,
+    { rigging, moving, sequence, isRunning }: Focus,
     amounts: Moved
 ): Playing | undefined {
+    if (isRunning) return playRunning(scene);
     if (sequence) return playSequence(sequence);
     if (rigging) return playRigging(scene, amounts);
     const { motion } = scene;

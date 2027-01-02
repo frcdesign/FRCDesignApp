@@ -29,7 +29,7 @@ export interface PlateTimes {
 }
 
 /** Between steps, to read the next one's name. */
-const PAUSE = 0.8;
+const PAUSE = 0.5;
 
 export function timesOf(drawing: PlateDrawing): PlateTimes {
     const { circles, lines, ribs, pockets } = drawing;
@@ -39,17 +39,17 @@ export function timesOf(drawing: PlateDrawing): PlateTimes {
         at = start + each * (count - 1) + takes + PAUSE;
         return { start, each, takes };
     };
-    const holes = next(circles.length, 0.3, 0.5);
-    const around = next(circles.length, 0.3, 0.5);
-    const outline = next(lines.length, 0.6, 0.6);
+    const holes = next(circles.length, 0.15, 0.5);
+    const around = next(circles.length, 0.15, 0.5);
+    const outline = next(lines.length, 0.4, 0.5);
     at -= PAUSE;
     const filled = next(1, 0, 0.8);
     const steps = {
         holes,
         circles: around,
         outline,
-        ribs: next(ribs.length, 0.5, 0.5),
-        pockets: next(pockets.length, 0.35, 0.5)
+        ribs: next(ribs.length, 0.25, 0.5),
+        pockets: next(pockets.length, 0.15, 0.5)
     };
     return { steps, filled, seconds: at };
 }

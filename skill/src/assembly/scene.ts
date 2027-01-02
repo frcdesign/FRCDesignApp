@@ -4,6 +4,7 @@ import type { Run } from "./file.ts";
 import type { Vec3 } from "./frames.ts";
 import type { LoopWheel } from "./loop-path.ts";
 import type { Motion, Place } from "./motion.ts";
+import type { TimedMotor } from "./travel-time.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 
 /** How a part is got: bought, or how the team makes it. */
@@ -121,6 +122,20 @@ export interface SceneLoop {
     train?: { index: number; links: number };
 }
 
+/** What moving something by itself takes, in SI units: by its angle for a turn, and in meters for a slide. */
+export interface SceneDrive {
+    /** Its id. */
+    mover: string;
+    /** How far it goes, as its amounts are. */
+    range: [number, number];
+    motors: TimedMotor[];
+    /** What holds it back going up its range, and what it takes to speed up, at even steps from one end to the other. */
+    loads: number[];
+    inertias: number[];
+    /** How many parts it carries that nothing says the mass of. */
+    unweighed?: number;
+}
+
 /** What can be moved, and how far each pose moves it, by its id. */
 export interface SceneMotion extends Motion {
     poses: Record<string, Record<string, number>>;
@@ -191,6 +206,8 @@ export interface AssemblyScene {
     sequences?: SceneSequence[];
     /** Absent from a robot published before its gears could turn. */
     trains?: SceneTrain[];
+    /** Those whose motors, gearing and springs are all known. Absent from a robot published before they were worked out. */
+    drives?: SceneDrive[];
     /** The assemblies inside it, at any depth. A part's id starts with those it's in. */
     assemblies: SceneAssembly[];
     /** At any depth. */

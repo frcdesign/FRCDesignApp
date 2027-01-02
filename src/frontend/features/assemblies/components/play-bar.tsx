@@ -4,9 +4,10 @@ import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
 import type { Lift } from "../../../../../skill/src/assembly/motion.ts";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import type { Moved } from "../assembly-stage";
+import type { Moved, Playing } from "../assembly-stage";
 import { amountsAt, partOf } from "../playback";
 import styles from "./play-bar.module.css";
+import { SpeedMenu } from "./speed-menu";
 
 export interface PlayBarHandle {
     /** Follows what's drawn, without anything around it being rendered again. */
@@ -20,6 +21,10 @@ interface PlayBarProps {
     lifts?: readonly Lift[];
     /** Where it is as this is first shown: the first stop, without. */
     at?: Moved;
+    /** How fast that really goes, where one movement is played. */
+    real?: Playing["real"];
+    /** Whether its speed is picked somewhere else, for want of room. */
+    isShort?: boolean;
     isPlaying: boolean;
     onPlay: (isPlaying: boolean) => void;
     onSlide: (moved: Moved) => void;
@@ -30,7 +35,18 @@ interface PlayBarProps {
 
 /** Plays what's shown, stops it, and slides through it. */
 export function PlayBar(props: PlayBarProps): ReactNode {
-    const { stops, lifts, at, isPlaying, onPlay, onSlide, onSlid, ref } = props;
+    const {
+        stops,
+        lifts,
+        at,
+        real,
+        isShort,
+        isPlaying,
+        onPlay,
+        onSlide,
+        onSlid,
+        ref
+    } = props;
     const [part, setPart] = useState(() =>
         stops && at ? partOf(stops, at, lifts) : 0
     );
@@ -48,7 +64,7 @@ export function PlayBar(props: PlayBarProps): ReactNode {
         <Paper
             withBorder
             radius="md"
-            className={stops ? styles.bar : undefined}
+            className={stops ? styles.bar : styles.short}
         >
             <Tooltip
                 label={
@@ -81,6 +97,7 @@ export function PlayBar(props: PlayBarProps): ReactNode {
                     }
                 />
             )}
+            {!isShort && <SpeedMenu real={real} />}
         </Paper>
     );
 }

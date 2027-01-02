@@ -58,6 +58,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   with nothing to show isn't offered.
 - What turns with a motor comes only from `power.ts`, which the checks use too, so what's seen turning is what they count.
   A gear or an idler never moves a pose: what a pose moves turns its gears.
+- Real time is only for one movement whose motors, gearing and springs are all known, by the same sums as `assembly ratio`.
+  Where anything is missing the viewer says so, and never shows a guess.
 - Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
@@ -100,7 +102,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   back closes it.
 - **Views are one of the sidebar's lists.** One rail picks what's listed, so nothing about views is over the robot. The view
   open under Views is what's drawn, and stays drawn in the other lists until it's closed or everything is shown.
-- **A view opens still**, and moves once someone presses play.
+- **A view opens still**, and moves once someone presses play. Nothing plays outside one, so that opening a robot is only
+  looking at it.
+- **Nothing plays for more than ten seconds one way** at its usual speed, however many poses it goes through.
 - **Highlight holds for every view.** It's what's picked out in color. What's faint around it stays so.
 - **What's hidden can be drawn as ghosts**, which nothing picks, measures or fits, so it's still hidden in every other way.
 - **Plate review is for fixing plates**, so it's a list of its own and not a view. It goes through pocketed plates first,

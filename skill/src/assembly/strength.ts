@@ -17,10 +17,9 @@ import type { Drive, Power } from "./power.ts";
 import { type Finding, labelOf } from "./report.ts";
 import { isShaft, shaftSize, turnedBy } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
+import { USUAL_AMPS } from "./travel-time.ts";
 import { besideAxis, type World } from "./world.ts";
 
-/** What a motor's controller is taken to let through, in amps, as nothing says. */
-export const USUAL_AMPS = 80;
 /** Past this much of what bends it for good, something that a hit or a hard stop adds to is close. Assumed. */
 const CLOSE = 0.6;
 /** Winding up this far, in degrees, an arm or roller is felt to give. Assumed. */

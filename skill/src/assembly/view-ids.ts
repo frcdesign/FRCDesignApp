@@ -5,7 +5,8 @@ export const VIEW_IDS = [
     "rigging",
     "plates",
     "mechanisms",
-    "sequences"
+    "sequences",
+    "running"
 ] as const;
 
 export type ViewId = (typeof VIEW_IDS)[number];
