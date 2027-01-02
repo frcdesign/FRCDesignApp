@@ -1813,6 +1813,7 @@ it("turns with one finger after another's lifting was never reported", () => {
 it("puts one list at a time over the drawing on a phone, and goes back to it for what's picked", () => {
     holdPhone();
     const onPlace = vi.fn();
+    const onUse = vi.fn();
     renderWithProviders(
         <AssemblyViewer
             scene={
@@ -1840,6 +1841,7 @@ it("puts one list at a time over the drawing on a phone, and goes back to it for
             documents={[]}
             onOpen={vi.fn()}
             onPlace={onPlace}
+            onUse={onUse}
         />
     );
     expect(screen.queryByRole("heading", { name: "Instances" })).toBeNull();
@@ -1851,6 +1853,11 @@ it("puts one list at a time over the drawing on a phone, and goes back to it for
     expect(onPlace).toHaveBeenLastCalledWith({});
     expect(screen.queryByRole("heading", { name: "Instances" })).toBeNull();
     expect(isPicked("Arm")).toBe(true);
+
+    // The instances are how it opens, so aren't a tool somebody used
+    expect(onUse).not.toHaveBeenCalled();
+    fireEvent.click(rail("Problems"));
+    expect(onUse.mock.calls).toEqual([["problems"]]);
 });
 
 it("has no comments or problems where there can't be, whichever was open before", () => {

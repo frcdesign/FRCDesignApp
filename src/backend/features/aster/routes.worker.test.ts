@@ -38,6 +38,7 @@ import { OnshapeApiError } from "../../lib/onshape/client";
 import { ElementType } from "../../lib/onshape/element-type";
 import * as TranslationEndpoints from "../../lib/onshape/endpoints/translations";
 import { OnshapeTranslationState } from "../../lib/onshape/endpoints/translations";
+import type { AsterUsageOut } from "../analytics/contract";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
 import { deleteStaleTransfers } from "../cad/transfer-routes";
@@ -435,6 +436,81 @@ describe("a robot", () => {
             [EventType.ASTER_OPEN, "member", TEAM],
             [EventType.ASTER_OPEN, "outsider", null]
         ]);
+    });
+
+    it("counts who uses what on the dashboard, and no team's article or robot by name", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        const own = await addOwnArticle("member");
+        const visitor = createTestApp({
+            signedIn: false,
+            isAuthenticated: false
+        });
+        const count = async (
+            app: ReturnType<typeof createTestApp>,
+            path: string,
+            body?: object
+        ) => {
+            const init = jsonRequest("POST", body);
+            return (await app.request(`/api${path}`, init, env)).status;
+        };
+        const member = as("member");
+        for (const path of [
+            `/designs/${id}/opened`,
+            "/articles/elevator/opened",
+            "/articles/elevator/opened",
+            "/articles/elevator/read",
+            `/articles/${own}/opened`
+        ]) {
+            expect(await count(member, path), path).toBe(204);
+        }
+        const used = `/designs/${id}/used`;
+        expect(await count(member, used, { tool: "measure" })).toBe(204);
+        expect(await count(member, used, { tool: "guess" })).toBe(400);
+        expect(await count(visitor, "/articles/elevator/opened")).toBe(204);
+        expect(await count(visitor, "/aster/visited")).toBe(204);
+        // Nobody else's is counted, as it isn't theirs to open
+        expect(await count(visitor, `/articles/${own}/opened`)).toBe(401);
+        expect(await count(as("outsider"), `/articles/${own}/opened`)).toBe(
+            404
+        );
+
+        const response = await visitor.request(
+            "/api/analytics/aster?from=2000-01-01&to=2099-12-31",
+            {},
+            env
+        );
+        const text = await response.text();
+        for (const secret of [id, own, "member", TEAM]) {
+            expect(text).not.toContain(secret);
+        }
+        const usage = JSON.parse(text) as AsterUsageOut;
+        expect(usage).toMatchObject({
+            people: 2,
+            teams: 1,
+            actions: {
+                [EventType.ASTER_OPEN]: { times: 1, people: 1 },
+                [EventType.ASTER_ARTICLE_OPEN]: {
+                    times: 4,
+                    people: 1,
+                    signedOutTimes: 1
+                },
+                [EventType.ASTER_VISIT]: {
+                    times: 1,
+                    people: 0,
+                    signedOutTimes: 1
+                },
+                measure: { times: 1, people: 1 }
+            },
+            teamArticles: { opens: 1, reads: 0, people: 1 },
+            now: { robots: 1, publicRobots: 0, teamArticles: 1 }
+        });
+        expect(usage.articles[0]).toMatchObject({
+            topic: "elevator",
+            opens: 3,
+            reads: 1,
+            people: 1
+        });
     });
 });
 

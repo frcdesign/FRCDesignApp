@@ -7,6 +7,7 @@ import {
     handledError
 } from "../../lib/api-error";
 import type { AppContext, AppContextEnv } from "../../lib/context";
+import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { requireIdentified, requireIdentifiedMiddleware } from "../auth/guards";
 import { isIdentified } from "../auth/request-auth";
 import { getRequiredParam } from "../teams/guards";
@@ -137,6 +138,11 @@ async function hasUser(c: AppContext): Promise<boolean> {
 /** Whose team articles the caller may read; undefined for a visitor. */
 export async function getReaderId(c: AppContext): Promise<string | undefined> {
     return (await hasUser(c)) ? c.var.getUserId() : undefined;
+}
+
+/** Who a use of Aster is counted for: everybody signed out is counted together. */
+export async function getCountedUserId(c: AppContext): Promise<string> {
+    return (await getReaderId(c)) ?? SIGNED_OUT_USER_ID;
 }
 
 /** A team's article, for its members alone. */

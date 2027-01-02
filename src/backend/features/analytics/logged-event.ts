@@ -14,7 +14,13 @@ import type {
     AssemblyRunSummary
 } from "../auto-assembly/run-summary";
 import { CadHost } from "../cad/contract";
-import { EventType, UseTarget, type UseSource } from "./usage";
+import {
+    ASTER_EVENT_TYPES,
+    type AsterEventType,
+    EventType,
+    UseTarget,
+    type UseSource
+} from "./usage";
 import { type LoggedEvent } from "./schema";
 
 /** Who sent a report, downloaded a generated part or opened an example robot, when they weren't signed in. */
@@ -68,6 +74,9 @@ type FeatureAddColumns = Pick<LoggedEvent, "featureType">;
 /** What only an Auto Assembly run, or a check of its picks, fills in. */
 type AssemblyRunColumns = Pick<LoggedEvent, "assemblyRun" | "assemblyCheck">;
 
+/** What only some of Aster's events fill in. */
+type AsterColumns = Pick<LoggedEvent, "asterTool" | "articleTopic">;
+
 /** What only a use fills in. */
 type UseColumns = Omit<
     LoggedEvent,
@@ -77,6 +86,7 @@ type UseColumns = Omit<
     | keyof ElementColumns
     | keyof FeatureAddColumns
     | keyof AssemblyRunColumns
+    | keyof AsterColumns
 >;
 
 /** Spelled out, so a new column fails to compile until someone decides its value here. */
@@ -120,6 +130,20 @@ export const NOT_AN_ASSEMBLY_RUN: AssemblyRunColumns = {
     assemblyRun: null,
     assemblyCheck: null
 };
+
+export const NO_ASTER_DETAIL: AsterColumns = {
+    asterTool: null,
+    articleTopic: null
+};
+
+/** A logged event of Aster's. */
+export type LoggedAsterEvent = LoggedEvent & { type: AsterEventType };
+
+/** Undefined for another kind of event. */
+export function asAsterEvent(event: LoggedEvent): LoggedAsterEvent | undefined {
+    const types: readonly EventType[] = ASTER_EVENT_TYPES;
+    return types.includes(event.type) ? (event as LoggedAsterEvent) : undefined;
+}
 
 /** A logged Auto Assembly run, whose summary a reader can then count on. */
 export type LoggedAssemblyRun = LoggedEvent & {

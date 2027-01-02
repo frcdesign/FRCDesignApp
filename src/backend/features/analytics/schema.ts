@@ -15,7 +15,13 @@ import {
     FeedbackSource,
     FeedbackTopic
 } from "../feedback/contract";
-import { AppFeature, EventType, UseSource, UseTarget } from "./usage";
+import {
+    AppFeature,
+    type AsterAction,
+    EventType,
+    UseSource,
+    UseTarget
+} from "./usage";
 import {
     AssemblyOption,
     AssemblySizing,
@@ -394,6 +400,36 @@ export const dailyFeatureUsers = sqliteTable(
             .on(t.feature, t.day)
             .where(sql`${t.times} is null`)
     ]
+);
+
+/** Who did each thing in Aster on a day, and how often. Everybody signed out shares one row. */
+export const dailyAsterUsers = sqliteTable(
+    "daily_aster_users",
+    {
+        day: text("day").notNull(),
+        action: text("action").notNull().$type<AsterAction>(),
+        userId: text("user_id").notNull(),
+        times: integer("times").notNull().default(0)
+    },
+    // Day first, as the dashboard reads every action over a range.
+    (t) => [primaryKey({ columns: [t.day, t.action, t.userId] })]
+);
+
+/** Who opened each article on a day. Everybody signed out shares one row. */
+export const dailyArticleUsers = sqliteTable(
+    "daily_article_users",
+    {
+        day: text("day").notNull(),
+        /** One of Aster's own, or `TEAM_ARTICLES_TOPIC` for any team's. */
+        topic: text("topic").notNull(),
+        userId: text("user_id").notNull(),
+        opens: integer("opens").notNull().default(0),
+        /** Of `opens`, those that stayed long enough to read some of it. */
+        reads: integer("reads").notNull().default(0),
+        /** Times their AI agent was given it. */
+        agentReads: integer("agent_reads").notNull().default(0)
+    },
+    (t) => [primaryKey({ columns: [t.day, t.topic, t.userId] })]
 );
 
 /** A team's count in each category a day: every use, and each feature `featuresOf` gives. */

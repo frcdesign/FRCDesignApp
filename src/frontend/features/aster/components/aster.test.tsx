@@ -12,6 +12,7 @@ import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications, notifications } from "@mantine/notifications";
 import {
+    renderHook,
     act,
     cleanup,
     fireEvent,
@@ -120,6 +121,7 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
 
 const { teamContextQueryKey } = await import("../../teams/queries");
 const {
+    useCountArticle,
     agentPresenceQueryKey,
     commentsQueryKey,
     designQueryKey,
@@ -1836,6 +1838,28 @@ it("keeps only a published part's links to websites", () => {
 });
 
 describe("articles", () => {
+    it("count as read only after 30 seconds on screen", () => {
+        vi.useFakeTimers();
+        mocks.apiPost.mockResolvedValue(undefined);
+        const isShown = vi.spyOn(document, "visibilityState", "get");
+        const counted = () =>
+            mocks.apiPost.mock.calls.map(([path]) => path as string);
+        try {
+            renderHook(() => useCountArticle("elevator", true));
+            expect(counted()).toEqual(["/articles/elevator/opened"]);
+            isShown.mockReturnValue("hidden");
+            vi.advanceTimersByTime(60_000);
+            isShown.mockReturnValue("visible");
+            vi.advanceTimersByTime(29_000);
+            expect(counted()).toHaveLength(1);
+            vi.advanceTimersByTime(60_000);
+            expect(counted().slice(1)).toEqual(["/articles/elevator/read"]);
+        } finally {
+            isShown.mockRestore();
+            vi.useRealTimers();
+        }
+    });
+
     it("have examples that open the model", () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         renderWithProviders(

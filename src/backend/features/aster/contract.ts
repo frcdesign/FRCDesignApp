@@ -5,6 +5,7 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
+import type { AsterTool } from "../analytics/usage";
 import type { FirstTeam } from "../teams/contract";
 import type { DesignRecord } from "./records-contract";
 
@@ -448,4 +449,9 @@ export interface AgentProposal {
     /** When the team last wrote something no AI has answered, in ISO 8601. */
     askedAt?: string;
     url: string;
+}
+
+/** `POST /api/designs/:designId/used`. */
+export interface UsedToolIn {
+    tool: AsterTool;
 }

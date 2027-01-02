@@ -6,12 +6,11 @@ import { getDb } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import { runInBackground } from "../../lib/background";
 import { CachePolicy, setCache } from "../../lib/cache";
-import { getApp } from "../../lib/context";
+import { type AppContext, getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
-import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackAster } from "../analytics/tracking";
-import { EventType } from "../analytics/usage";
+import { ASTER_TOOLS, EventType } from "../analytics/usage";
 import { requireKnownSignIn } from "../auth/guards";
 import { pushDesignChanged } from "../push/notify";
 import { isIdentified } from "../auth/request-auth";
@@ -22,12 +21,14 @@ import {
     type DesignOut,
     type DesignSettingsIn,
     type DesignsOut,
-    type UploadKeyOut
+    type UploadKeyOut,
+    type UsedToolIn
 } from "./contract";
 import { deletePictures } from "./comments";
 import { listExamples, namedExample, toExampleOut } from "./examples";
 import { deleteAllFiles, deleteStaleFiles, filesId } from "./files";
 import {
+    getCountedUserId,
     requireManagedDesign,
     requireOwnTeam,
     requireDesign,
@@ -141,30 +142,69 @@ asterRoutes.get(
     }
 );
 
+/** The robot of a visit that's counted: its team, and whether it came with the app. Undefined with nothing published. */
+async function findVisited(
+    c: AppContext
+): Promise<{ isExample: boolean; teamId?: string } | undefined> {
+    if (await namedExample(c)) return { isExample: true };
+    const { design } = await requireDesign(c);
+    return design.manifest
+        ? { isExample: false, teamId: design.teamId }
+        : undefined;
+}
+
 /** POST /api/designs/:designId/opened — apart from reading it, which a browser that has kept it does without asking. */
 asterRoutes.post(
     `${designRoute()}/opened`,
     requireViewerOrExampleMiddleware,
     async (c) => {
-        const userId = (await isIdentified(c))
-            ? await c.var.getUserId()
-            : SIGNED_OUT_USER_ID;
-        if (await namedExample(c)) {
-            await trackAster(c, EventType.ASTER_OPEN, userId, undefined);
-        } else {
-            const { design } = await requireDesign(c);
-            if (design.manifest) {
-                await trackAster(
-                    c,
-                    EventType.ASTER_OPEN,
-                    userId,
-                    design.teamId
-                );
-            }
+        const visited = await findVisited(c);
+        if (visited) {
+            await trackAster(
+                c,
+                visited.isExample
+                    ? EventType.ASTER_EXAMPLE_OPEN
+                    : EventType.ASTER_OPEN,
+                await getCountedUserId(c),
+                visited.teamId
+            );
         }
         return c.body(null, HttpStatus.NO_CONTENT);
     }
 );
+
+const usedType: z.ZodType<UsedToolIn> = z.object({ tool: z.enum(ASTER_TOOLS) });
+
+/** POST /api/designs/:designId/used — once for each of the viewer's tools in a visit. */
+asterRoutes.post(
+    `${designRoute()}/used`,
+    requireViewerOrExampleMiddleware,
+    validate("json", usedType),
+    async (c) => {
+        const visited = await findVisited(c);
+        if (visited) {
+            await trackAster(
+                c,
+                EventType.ASTER_TOOL,
+                await getCountedUserId(c),
+                visited.teamId,
+                { tool: c.req.valid("json").tool }
+            );
+        }
+        return c.body(null, HttpStatus.NO_CONTENT);
+    }
+);
+
+/** POST /api/aster/visited — Aster's front page, signed in or not. */
+asterRoutes.post("/aster/visited", async (c) => {
+    await trackAster(
+        c,
+        EventType.ASTER_VISIT,
+        await getCountedUserId(c),
+        undefined
+    );
+    return c.body(null, HttpStatus.NO_CONTENT);
+});
 
 const settingsType: z.ZodType<DesignSettingsIn> = z.object({
     name: nameType.optional(),

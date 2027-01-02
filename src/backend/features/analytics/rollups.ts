@@ -5,6 +5,7 @@ import { toInstanceKeys } from "../configurations/instances";
 import { earliest, increment, latest } from "../../db/updates";
 import {
     type AppFeature,
+    type AsterAction,
     EventType,
     USE_EVENT_TYPES,
     UseSource
@@ -16,12 +17,14 @@ import { VersionJobOutcome } from "../version-manager/contract";
 import { RunPartRole } from "../auto-assembly/contract";
 import { AssemblyOption, RunEnd } from "../auto-assembly/run-summary";
 import {
+    asAsterEvent,
     asAssemblyCheck,
     asAssemblyRun,
     asFeatureAdd,
     asUse,
     asReport,
     asVersionRun,
+    type LoggedAsterEvent,
     type LoggedAssemblyCheck,
     type LoggedAssemblyRun,
     type LoggedFeatureAdd,
@@ -32,6 +35,8 @@ import {
 } from "./logged-event";
 import type { LibraryId } from "../library/library-id";
 import {
+    dailyArticleUsers,
+    dailyAsterUsers,
     dailyConfigurationMetrics,
     dailyInsertableMetrics,
     dailyInsertableUsers,
@@ -111,6 +116,7 @@ export function namesPerson(event: LoggedEvent): boolean {
     if (event.userId === SIGNED_OUT_USER_ID) return false;
     return (
         featuresOf(event).length > 0 ||
+        asAsterEvent(event) !== undefined ||
         event.type === EventType.APP_OPEN ||
         event.type === EventType.ASSEMBLY_CHECK ||
         (isUseEvent(event.type) && event.libraryId !== null)
@@ -152,6 +158,13 @@ function kindWrites(
     // Not activity either: setting up a saved part places nothing.
     if (event.type === EventType.SAVED_SELECTION) {
         return [];
+    }
+    const asterEvent = asAsterEvent(event);
+    if (asterEvent) {
+        return [
+            countAsterAction(db, asterEvent),
+            ...countArticle(db, asterEvent)
+        ];
     }
     // Every other rollup is keyed by library.
     if (event.libraryId === null) {
@@ -196,6 +209,52 @@ function markFeatureUsed(db: Db, event: LoggedEvent, feature: AppFeature) {
             ],
             set: { times: increment(dailyFeatureUsers.times) }
         });
+}
+
+/** Each of the viewer's tools is counted as itself. */
+function countAsterAction(db: Db, event: LoggedAsterEvent) {
+    const metrics = dailyAsterUsers;
+    return db
+        .insert(metrics)
+        .values({
+            day: event.day,
+            action: event.asterTool ?? (event.type as AsterAction),
+            userId: event.userId,
+            times: 1
+        })
+        .onConflictDoUpdate({
+            target: [metrics.day, metrics.action, metrics.userId],
+            set: { times: increment(metrics.times) }
+        });
+}
+
+/** Nothing for an event about no article. */
+function countArticle(db: Db, event: LoggedAsterEvent): BatchItem<"sqlite">[] {
+    if (event.articleTopic === null) return [];
+    const metrics = dailyArticleUsers;
+    const counts = {
+        opens: event.type === EventType.ASTER_ARTICLE_OPEN ? 1 : 0,
+        reads: event.type === EventType.ASTER_ARTICLE_READ ? 1 : 0,
+        agentReads: event.type === EventType.ASTER_AGENT_ARTICLE ? 1 : 0
+    };
+    return [
+        db
+            .insert(metrics)
+            .values({
+                day: event.day,
+                topic: event.articleTopic,
+                userId: event.userId,
+                ...counts
+            })
+            .onConflictDoUpdate({
+                target: [metrics.day, metrics.topic, metrics.userId],
+                set: {
+                    opens: increment(metrics.opens, counts.opens),
+                    reads: increment(metrics.reads, counts.reads),
+                    agentReads: increment(metrics.agentReads, counts.agentReads)
+                }
+            })
+    ];
 }
 
 function countFeatureAdd(db: Db, add: LoggedFeatureAdd) {

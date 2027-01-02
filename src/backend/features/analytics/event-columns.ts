@@ -19,7 +19,7 @@ import type {
     AssemblyRunSummary
 } from "../auto-assembly/run-summary";
 import type { CadHost } from "../cad/contract";
-import { EventType, UseSource } from "./usage";
+import { type AsterTool, EventType, UseSource } from "./usage";
 
 /**
  * An event's columns: what tracking records, and the names the event log's
@@ -92,7 +92,11 @@ export const eventColumns = sqliteTable("events", {
         mode: "json"
     }).$type<AssemblyCheckSummary | null>(),
     // The team the event is credited to (`resolveTeamContext`); null for none, and before schema version 7.
-    teamId: text("team_id")
+    teamId: text("team_id"),
+    // The viewer's tool a visit to a robot used; null for any other event, as is the next, and before schema version 9.
+    asterTool: text("aster_tool").$type<AsterTool>(),
+    // The article opened or read: one of Aster's own, or TEAM_ARTICLES_TOPIC for any team's.
+    articleTopic: text("article_topic")
 });
 
 /** One row of the log: everything the rollups are derived from. */

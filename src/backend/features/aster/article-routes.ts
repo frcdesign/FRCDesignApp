@@ -16,7 +16,7 @@ import { runInBackground } from "../../lib/background";
 import { type AppContext, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
-import { EventType } from "../analytics/usage";
+import { EventType, TEAM_ARTICLES_TOPIC } from "../analytics/usage";
 import { pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
@@ -53,6 +53,7 @@ import { deletePictures, type Writer } from "./comments";
 import { canCommentOnExamples } from "./examples";
 import {
     type ArticleAccess,
+    getCountedUserId,
     getReaderId,
     noArticleError,
     requireArticle,
@@ -295,6 +296,33 @@ asterArticleRoutes.get("/articles/:topic", articleCache, async (c) => {
     const article = await getLiveArticle(getDb(c.env.DB), topic);
     if (!article) throw noArticleError();
     return c.json(article);
+});
+
+/** Counts an article for whoever asks, a team's own without saying which. */
+export async function countArticle(
+    c: AppContext,
+    type:
+        | EventType.ASTER_ARTICLE_OPEN
+        | EventType.ASTER_ARTICLE_READ
+        | EventType.ASTER_AGENT_ARTICLE,
+    topic: string
+): Promise<void> {
+    const { teamId } = await requireArticle(c, topic);
+    await trackAster(c, type, await getCountedUserId(c), teamId, {
+        article: teamId === undefined ? topic : TEAM_ARTICLES_TOPIC
+    });
+}
+
+/** Apart from reading it, which a browser that has kept it does without asking. */
+asterArticleRoutes.post("/articles/:topic/opened", async (c) => {
+    await countArticle(c, EventType.ASTER_ARTICLE_OPEN, topicOf(c));
+    return c.body(null, HttpStatus.NO_CONTENT);
+});
+
+/** Once an opening has been on screen for `ARTICLE_READ_SECONDS`. */
+asterArticleRoutes.post("/articles/:topic/read", async (c) => {
+    await countArticle(c, EventType.ASTER_ARTICLE_READ, topicOf(c));
+    return c.body(null, HttpStatus.NO_CONTENT);
 });
 
 /** One of a team's own. Aster's own change by a comment or a file in the repository. */

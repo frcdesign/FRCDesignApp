@@ -5,6 +5,7 @@ import { insertables, savedParts, users } from "../../db/schema";
 import {
     userStats,
     dailyAppOpens,
+    dailyAsterUsers,
     dailyConfigurationMetrics,
     dailyFeatureUsers,
     dailyFeatureScriptMetrics,
@@ -38,7 +39,9 @@ import { featureScripts } from "../featurescripts/schema";
 import { createApp } from "../../app";
 import { AppFeature, EventType, UseSource, UseTarget } from "./usage";
 import { LibraryId } from "../library/library-id";
+import { SIGNED_OUT_USER_ID } from "./logged-event";
 import {
+    type AsterUsageOut,
     type DailyUsePoint,
     type FeatureReachOut,
     ReachInterval,
@@ -244,6 +247,7 @@ describe("analytics routes", () => {
                 `/api/analytics/parts/library/${TEST_LIBRARY_ID}?${ALL_TIME}`,
                 `/api/analytics/health/library/${TEST_LIBRARY_ID}?v=0`,
                 `/api/analytics/auto-assembly?${ALL_TIME}`,
+                `/api/analytics/aster?${ALL_TIME}`,
                 `/api/analytics/insertable/library/${TEST_LIBRARY_ID}/element/${elementId}?${ALL_TIME}`
             ];
 
@@ -1593,6 +1597,47 @@ describe("analytics routes", () => {
             });
             expect(body.errorPicks).toBe(3);
             expect(body.errorUsers).toBe(2);
+        });
+    });
+
+    describe("GET /analytics/aster", () => {
+        it("has every day since Aster was first used, and counts people across them once", async () => {
+            const days = ["2026-03-01", "2026-03-02", "2026-03-04"];
+            await db.insert(dailyAsterUsers).values([
+                ...days.map((day) => ({
+                    day,
+                    action: EventType.ASTER_OPEN as const,
+                    userId: "user-a",
+                    times: 2
+                })),
+                {
+                    day: days[0],
+                    action: EventType.ASTER_EXAMPLE_OPEN,
+                    userId: SIGNED_OUT_USER_ID,
+                    times: 5
+                }
+            ]);
+            const res = await anonymousGet(
+                "/api/analytics/aster?from=2000-01-01&to=2026-03-04"
+            );
+            const usage: AsterUsageOut = await res.json();
+            expect(usage.people).toBe(1);
+            expect(usage.actions[EventType.ASTER_OPEN]).toEqual({
+                times: 6,
+                people: 1,
+                signedOutTimes: 0
+            });
+            expect(
+                usage.series.map(({ people, robotOpens }) => [
+                    people,
+                    robotOpens
+                ])
+            ).toEqual([
+                [1, 7],
+                [1, 2],
+                [0, 0],
+                [1, 2]
+            ]);
         });
     });
 

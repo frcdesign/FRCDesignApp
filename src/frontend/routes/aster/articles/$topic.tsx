@@ -9,7 +9,10 @@ import {
     PageNotice
 } from "../../../components/app-notice";
 import { ArticlePage } from "../../../features/aster/components/article-page";
-import { useArticleQuery } from "../../../features/aster/queries";
+import {
+    useArticleQuery,
+    useCountArticle
+} from "../../../features/aster/queries";
 import { AppError } from "../../../lib/errors";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -30,6 +33,7 @@ export const Route = createFileRoute("/aster/articles/$topic")({
 function OneArticle(): ReactNode {
     const topic = Route.useParams().topic;
     const { data: article, error } = useArticleQuery(topic);
+    useCountArticle(topic, article !== undefined);
     // One that's gone, or its team's alone now, isn't left showing
     if (error instanceof AppError && error.body.kind === ApiErrorKind.HANDLED) {
         return (
