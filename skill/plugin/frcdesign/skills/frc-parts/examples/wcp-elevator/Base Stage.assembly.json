@@ -132,14 +132,14 @@
             "motors": {
                 "leftMotor": {
                     "motor": "KRAKEN_X60",
-                    "at": [-3.8693, -1.1649],
+                    "at": [-3.8808, -1.0924],
                     "bore": 0.8,
                     "screws": [90, 150, 270],
                     "turn": 0
                 },
                 "rightMotor": {
                     "motor": "KRAKEN_X60",
-                    "at": [3.8693, -1.1649],
+                    "at": [3.8808, -1.0924],
                     "bore": 0.8,
                     "screws": [90, 30, -90],
                     "turn": 0
@@ -264,10 +264,10 @@
                 },
                 "access": {
                     "at": [
-                        [-3.8693, -0.1649],
-                        [-4.7353, -0.6649],
-                        [3.8693, -0.1649],
-                        [4.7353, -0.6649]
+                        [-3.8808, -0.0924],
+                        [-4.7468, -0.5924],
+                        [3.8808, -0.0924],
+                        [4.7468, -0.5924]
                     ],
                     "diameter": 0.4
                 }
@@ -630,7 +630,7 @@
             "choices": {
                 "wiring": "POWERPOLE_BOARD"
             },
-            "at": [-3.8693, -1.25, -1.1649],
+            "at": [-3.8808, -1.25, -1.0924],
             "zAxis": [0, 1, 0],
             "xAxis": [-1, 0, 0]
         },
@@ -681,64 +681,28 @@
             "zAxis": [0, -1, 0],
             "fixedTo": ["Left Drive Shaft"]
         },
-        "Left Gear Shaft Spacer": {
+        "Left Drive Pulley": {
+            "partNumber": "WCP-0994",
+            "at": [-1.8, 0.0295, -0.8],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Left Drive Shaft"],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.0295],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Wide Shaft Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
-                "width": "IN_1_4"
+                "width": "IN_1_8"
             },
-            "at": [-1.8, -0.283, -0.8],
+            "at": [-1.8, 0.53, -0.8],
             "zAxis": [0, 1, 0]
-        },
-        "Left Front Drive Pulley": {
-            "partNumber": "WCP-2043",
-            "at": [-1.8, -0.1268, -0.8],
-            "zAxis": [0, -1, 0],
-            "fixedTo": ["Left Pulley Hub"],
-            "connectors": {
-                "belt": {
-                    "at": [0, 0, -0.1268],
-                    "zAxis": [0, 0, 1],
-                    "xAxis": [1, 0, 0]
-                },
-                "pulleyScrews": {
-                    "at": [
-                        [1.0, 0.0, 0.1563],
-                        [0.5, 0.866, 0.1563],
-                        [-0.5, 0.866, 0.1563],
-                        [-1.0, 0.0, 0.1563],
-                        [-0.5, -0.866, 0.1563],
-                        [0.5, -0.866, 0.1563]
-                    ],
-                    "zAxis": [0.0, 0.0, 1.0],
-                    "xAxis": [1.0, 0.0, 0.0]
-                }
-            }
-        },
-        "Left Back Drive Pulley": {
-            "partNumber": "WCP-2043",
-            "at": [-1.8, 0.1857, -0.8],
-            "zAxis": [0, -1, 0],
-            "fixedTo": ["Left Pulley Hub"]
-        },
-        "Left Pulley Hub": {
-            "partNumber": "WCP-2013",
-            "at": [-1.8, 0.342, -0.8],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "fixedTo": ["Left Drive Shaft"]
-        },
-        "Left Pulley Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_875"
-            },
-            "on": "Left Front Drive Pulley.pulleyScrews"
         },
         "Left Narrow Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -1159,7 +1123,7 @@
             "choices": {
                 "wiring": "POWERPOLE_BOARD"
             },
-            "at": [3.8693, -1.25, -1.1649],
+            "at": [3.8808, -1.25, -1.0924],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -1210,64 +1174,28 @@
             "zAxis": [0, -1, 0],
             "fixedTo": ["Right Drive Shaft"]
         },
-        "Right Gear Shaft Spacer": {
+        "Right Drive Pulley": {
+            "partNumber": "WCP-0994",
+            "at": [1.8, 0.0295, -0.8],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Right Drive Shaft"],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.0295],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Wide Shaft Spacer": {
             "part": "shaftSpacers/spacer",
             "choices": {
                 "vendor": "WCP",
                 "bore": "HEX_1_2",
-                "width": "IN_1_4"
+                "width": "IN_1_8"
             },
-            "at": [1.8, -0.283, -0.8],
+            "at": [1.8, 0.53, -0.8],
             "zAxis": [0, 1, 0]
-        },
-        "Right Front Drive Pulley": {
-            "partNumber": "WCP-2043",
-            "at": [1.8, -0.1268, -0.8],
-            "zAxis": [0, -1, 0],
-            "fixedTo": ["Right Pulley Hub"],
-            "connectors": {
-                "belt": {
-                    "at": [0, 0, -0.1268],
-                    "zAxis": [0, 0, 1],
-                    "xAxis": [1, 0, 0]
-                },
-                "pulleyScrews": {
-                    "at": [
-                        [1.0, 0.0, 0.1563],
-                        [0.5, 0.866, 0.1563],
-                        [-0.5, 0.866, 0.1563],
-                        [-1.0, 0.0, 0.1563],
-                        [-0.5, -0.866, 0.1563],
-                        [0.5, -0.866, 0.1563]
-                    ],
-                    "zAxis": [0.0, 0.0, 1.0],
-                    "xAxis": [1.0, 0.0, 0.0]
-                }
-            }
-        },
-        "Right Back Drive Pulley": {
-            "partNumber": "WCP-2043",
-            "at": [1.8, 0.1857, -0.8],
-            "zAxis": [0, -1, 0],
-            "fixedTo": ["Right Pulley Hub"]
-        },
-        "Right Pulley Hub": {
-            "partNumber": "WCP-2013",
-            "at": [1.8, 0.342, -0.8],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "fixedTo": ["Right Drive Shaft"]
-        },
-        "Right Pulley Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_0_875"
-            },
-            "on": "Right Front Drive Pulley.pulleyScrews"
         },
         "Right Narrow Shaft Spacer": {
             "part": "shaftSpacers/spacer",
@@ -1479,63 +1407,25 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": [
-                "Left Pulley Screws",
-                "Front Gearbox Plate",
-                "Left Drive Gear"
-            ],
-            "why": "They go in before the pulley goes on its shaft"
+            "parts": ["Left Motor Screws#1", "Left Gearbox Idler"],
+            "why": "They come out once the gear's off"
         },
         {
             "check": "tool-access",
-            "parts": ["Left Pulley Screws#3", "Left Drive Gear"],
-            "why": "They go in before the pulley goes on its shaft"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Left Pulley Screws#4",
-                "Front Gearbox Plate",
-                "Left Motor",
-                "Left Drive Gear"
-            ],
-            "why": "They go in before the pulley goes on its shaft"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Pulley Screws#1",
-                "Front Gearbox Plate",
-                "Right Motor",
-                "Right Drive Gear"
-            ],
-            "why": "They go in before the pulley goes on its shaft"
-        },
-        {
-            "check": "tool-access",
-            "parts": ["Right Pulley Screws#2", "Right Drive Gear"],
-            "why": "They go in before the pulley goes on its shaft"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Right Pulley Screws",
-                "Front Gearbox Plate",
-                "Right Drive Gear"
-            ],
-            "why": "They go in before the pulley goes on its shaft"
+            "parts": ["Right Motor Screws#1", "Right Gearbox Idler"],
+            "why": "They come out once the gear's off"
         },
         {
             "check": "plate-dips",
             "parts": ["Front Gearbox Plate"],
             "why": "It dips to clear the first stage, and follows the motors",
-            "state": "d1c2c786"
+            "state": "f672192d"
         },
         {
             "check": "plate-dips",
             "parts": ["Back Gearbox Plate"],
             "why": "It dips to clear the first stage, and follows the motors",
-            "state": "15d83a07"
+            "state": "1185859b"
         },
         {
             "check": "lookalike",
