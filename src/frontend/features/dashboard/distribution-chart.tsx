@@ -63,10 +63,11 @@ export function DistributionChart(props: DistributionChartProps): ReactNode {
                 data.length > MAX_LEVEL_LABELS
                     ? {
                           interval: 0,
-                          fontSize: 11,
-                          angle: -35,
+                          // Mantine's own tick has a transform, which would replace the turn
+                          tick: { fontSize: 11, fill: "currentColor" },
+                          angle: -45,
                           textAnchor: "end",
-                          height: 48
+                          height: 60
                       }
                     : { interval: 0, fontSize: 11 }
             }
