@@ -10,7 +10,16 @@ import {
     type UseQueryResult
 } from "@tanstack/react-query";
 import { HttpStatus } from "http-status-ts";
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import {
+    useCallback,
+    useEffect,
+    useId,
+    useMemo,
+    useRef,
+    useState
+} from "react";
+import { ARTICLE_READ_SECONDS } from "@backend/features/analytics/contract";
+import type { AsterTool } from "@backend/features/analytics/usage";
 import type {
     ArticleChangeOut,
     ArticleChangesOut,
@@ -48,6 +57,7 @@ import {
     type DesignVersionsOut,
     type NewVersionIn,
     type UploadKeyOut,
+    type UsedToolIn,
     type VersionNameIn
 } from "@backend/features/aster/contract";
 import {
@@ -174,6 +184,54 @@ export function useCountOpening(
             console.warn("An opening wasn't counted", error)
         );
     }, [designId, link, isOpen]);
+}
+
+/** Counts each of the viewer's tools the first time a visit uses it. */
+export function useCountTool(
+    designId: string,
+    link: string | undefined
+): (tool: AsterTool) => void {
+    const countedRef = useRef(new Set<AsterTool>());
+    return (tool) => {
+        if (countedRef.current.has(tool)) return;
+        countedRef.current.add(tool);
+        apiPost(`${toDesignPath(designId)}/used`, {
+            query: linkQuery(link),
+            body: { tool } satisfies UsedToolIn
+        }).catch((error: unknown) =>
+            console.warn("A tool's use wasn't counted", error)
+        );
+    };
+}
+
+/** Counts a visit to Aster's front page. */
+export function useCountVisit(): void {
+    useEffect(() => {
+        apiPost("/aster/visited").catch((error: unknown) =>
+            console.warn("A visit wasn't counted", error)
+        );
+    }, []);
+}
+
+/** Counts an article's opening, and its reading once it has been on screen for long enough. */
+export function useCountArticle(topic: string, isOpen: boolean): void {
+    useEffect(() => {
+        if (!isOpen) return;
+        const count = (what: "opened" | "read") =>
+            apiPost(`${toArticlePath(topic)}/${what}`).catch((error: unknown) =>
+                console.warn("An article wasn't counted", error)
+            );
+        void count("opened");
+        let seconds = 0;
+        const timer = setInterval(() => {
+            if (document.visibilityState !== "visible") return;
+            seconds++;
+            if (seconds < ARTICLE_READ_SECONDS) return;
+            clearInterval(timer);
+            void count("read");
+        }, 1000);
+        return () => clearInterval(timer);
+    }, [topic, isOpen]);
 }
 
 /** Has whatever a change made here changed read again. */

@@ -24,6 +24,7 @@ export type DashboardKey =
     | "library"
     | "part"
     | "auto-assembly"
+    | "aster"
     | "reports"
     | "logs";
 
@@ -65,6 +66,13 @@ export const DASHBOARDS: DashboardDefinition[] = [
         key: "auto-assembly",
         label: "Auto Assembly dashboard",
         to: "/dashboard/auto-assembly",
+        needsLibrary: false,
+        hasRange: true
+    },
+    {
+        key: "aster",
+        label: m.dashboardAster(),
+        to: "/dashboard/aster",
         needsLibrary: false,
         hasRange: true
     },
@@ -125,6 +133,7 @@ export const DEFAULT_LIBRARY = LibraryId.FRC_DESIGN_LIB;
 export function toDashboardKey(pathname: string): DashboardKey {
     if (pathname.endsWith("/part")) return "part";
     if (pathname.endsWith("/auto-assembly")) return "auto-assembly";
+    if (pathname.endsWith("/aster")) return "aster";
     if (pathname === REPORTS_URL) return "reports";
     if (pathname === LOGS_URL) return "logs";
     if (pathname.includes("/library/")) return "library";

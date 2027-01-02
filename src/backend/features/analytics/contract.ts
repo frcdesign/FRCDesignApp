@@ -1,7 +1,8 @@
 import { LibraryId } from "../library/library-id";
 import { type Histogram } from "./histogram";
 import type { ElementPath } from "../../lib/onshape/path";
-import { AppFeature, UseSource, UseTarget } from "./usage";
+import type { ArticleId } from "../../../../skill/src/assembly/articles.ts";
+import { AppFeature, type AsterAction, UseSource, UseTarget } from "./usage";
 import type {
     FeedbackCategory,
     FeedbackSource,
@@ -398,3 +399,60 @@ export interface DistributionsOut {
     /** Including those who keep none. */
     savedPerUser: Histogram;
 }
+
+/** How often something was done in Aster, and by how many. */
+export interface AsterActionUsage {
+    times: number;
+    /** Distinct, and only those signed in: nobody else is told apart. */
+    people: number;
+    /** Of `times`. */
+    signedOutTimes: number;
+}
+
+export interface AsterDay {
+    day: string;
+    /** Signed in. Not summable across days. */
+    people: number;
+    /** Examples included. */
+    robotOpens: number;
+    articleOpens: number;
+}
+
+export interface AsterArticleUsage {
+    opens: number;
+    /** Of `opens`, those on screen for {@link ARTICLE_READ_SECONDS}. */
+    reads: number;
+    /** Distinct people signed in who opened it. */
+    people: number;
+    /** Times it was given to somebody's AI agent. */
+    agentReads: number;
+}
+
+/** What's in Aster now, not over the range. */
+export interface AsterNow {
+    /** Published, without workspaces. */
+    robots: number;
+    publicRobots: number;
+    teamArticles: number;
+    /** People with an AI agent connected. */
+    peopleWithAgents: number;
+}
+
+/** `GET /api/analytics/aster`. */
+export interface AsterUsageOut {
+    /** Distinct people signed in. */
+    people: number;
+    /** Distinct teams whose members used it. */
+    teams: number;
+    /** What nobody did is left out. */
+    actions: Partial<Record<AsterAction, AsterActionUsage>>;
+    series: AsterDay[];
+    /** Aster's own, most opened first. */
+    articles: (AsterArticleUsage & { topic: ArticleId; title: string })[];
+    /** Every team's own together. */
+    teamArticles: AsterArticleUsage;
+    now: AsterNow;
+}
+
+/** How long an article is on screen before its opening counts as a read. */
+export const ARTICLE_READ_SECONDS = 30;

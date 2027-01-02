@@ -5,7 +5,7 @@
 Records how the libraries are used — each **use** of a part, an insert into
 Onshape, SOLIDWORKS or Fusion, or a STEP download, and each launch from Onshape —
 how often people report problems, and who uses each of the app's features, and shows it on a public dashboard: totals and trends, per-library health,
-which parts and configuration options are used, and which aren't. It exists so
+which parts and configuration options are used, and which aren't. Aster has a dashboard of its own. It exists so
 the library team can see what to maintain and what to cut.
 
 It records nothing a user sees back about themselves, and reports only
@@ -25,13 +25,16 @@ aggregates.
   run, an Auto Assembly run its four `daily_assembly_*` tables, a check of
   its picks `daily_assembly_check_problems`, and a
   FeatureScript add its two, `daily_featurescript_metrics` and
-  `daily_featurescript_users`. A report writes `daily_report_metrics` alone,
+  `daily_featurescript_users`. An event of Aster's writes `daily_aster_users`, and one about an
+  article `daily_article_users` too. A report writes `daily_report_metrics` alone,
   with a library or without, and a saved configuration nothing else. Every
   other rollup is keyed by library.
 - `featuresOf` is the one place that says which events are a use of which
   feature.
 - Everybody a rollup names has a record in `users`, dated no later than the
   first day it names them.
+- **What's recorded of Aster is that something was done, and by whom, and never what was asked, designed or
+  found.** An article of Aster's own is named, and a team's is only counted as one of any team's.
 - Every nudge toward a feature is in `NUDGES`, added in the change that ships
   it, and its withdrawal where the chart should show one. Every release since tracking began is in `RELEASES`, the
   same way.
@@ -103,6 +106,13 @@ aggregates.
   Fusion, so an insert there is by the add-in's random id
   ([cad.md](./cad.md)). It joins the counts of people but no team's, and
   neither program is ranked between teams.
+- **Whoever reads Aster signed out is counted, and isn't a person.** Its examples and articles need no account,
+  so most readers have none. Their openings share one `signed-out` row a day, which counts toward times and never
+  toward people. Telling them apart would take an id kept in the browser of somebody who never agreed to one.
+- **An article is read once it's been on screen for 30 seconds**, counted by the page while its tab is showing,
+  since an opening alone can't tell a reader from somebody who left at once.
+- **Opening an article is a use of Aster.** Its front page, an article's reading and the viewer's tools aren't:
+  they come with an opening that already counts, or are only looking in.
 - **Uses count parts, not actions.** The headline numbers say how much of the
   library ends up in people's work, so a run that places 120 screws adds 120,
   and grows them as automation places more. A part's counts, its rank and its

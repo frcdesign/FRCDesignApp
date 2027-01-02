@@ -6,6 +6,7 @@ import { getDb, type Db } from "../../db/client";
 import { type LoggedEvent } from "./schema";
 import { logEvents } from "./event-log";
 import {
+    NO_ASTER_DETAIL,
     NO_ELEMENT,
     NOT_A_USE,
     NOT_A_FEATURE_ADD,
@@ -21,6 +22,8 @@ import { namesPerson, rollupWrites } from "./rollups";
 import { libraries, users } from "../../db/schema";
 import type { CadHost } from "../cad/contract";
 import {
+    type AsterEventType,
+    type AsterTool,
     EVENT_SCHEMA_VERSION,
     EventType,
     type USE_EVENT_TYPES,
@@ -217,6 +220,7 @@ function columnsOfUse(
         ...NOT_A_VERSION_RUN,
         ...NOT_A_REPORT,
         ...NOT_A_FEATURE_ADD,
+        ...NO_ASTER_DETAIL,
         ...NOT_AN_ASSEMBLY_RUN,
         ...event.path,
         insertableId: event.insertableId,
@@ -248,6 +252,7 @@ export function trackAppOpen(
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
                 ...NOT_A_FEATURE_ADD,
+                ...NO_ASTER_DETAIL,
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []
@@ -315,6 +320,7 @@ export async function trackVersionRun(
             ...NOT_A_USE,
             ...NOT_A_REPORT,
             ...NOT_A_FEATURE_ADD,
+            ...NO_ASTER_DETAIL,
             ...NOT_AN_ASSEMBLY_RUN,
             versionKind: event.kind,
             versionScope: event.scope,
@@ -349,6 +355,7 @@ export async function trackAssemblyRun(
             ...NOT_A_VERSION_RUN,
             ...NOT_A_REPORT,
             ...NOT_A_FEATURE_ADD,
+            ...NO_ASTER_DETAIL,
             assemblyRun: summary,
             assemblyCheck: null
         },
@@ -378,6 +385,7 @@ export function trackAssemblyCheck(
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
                 ...NOT_A_FEATURE_ADD,
+                ...NO_ASTER_DETAIL,
                 assemblyRun: null,
                 assemblyCheck: summary
             },
@@ -426,6 +434,7 @@ export function trackReport(c: AppContext, event: ReportEvent): Promise<void> {
                 ...element,
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
+                ...NO_ASTER_DETAIL,
                 ...NOT_AN_ASSEMBLY_RUN,
                 featureType: event.featureType ?? null,
                 reportTopic: event.topic,
@@ -467,6 +476,7 @@ export function trackFeatureAdd(
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
+                ...NO_ASTER_DETAIL,
                 ...NOT_AN_ASSEMBLY_RUN,
                 featureType: event.featureType
             },
@@ -504,6 +514,7 @@ export function trackSavedSelection(
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
                 ...NOT_A_FEATURE_ADD,
+                ...NO_ASTER_DETAIL,
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []
@@ -536,6 +547,7 @@ export function trackMassReport(
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
                 ...NOT_A_FEATURE_ADD,
+                ...NO_ASTER_DETAIL,
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []
@@ -561,6 +573,7 @@ export function trackFrcShaperClick(c: AppContext): Promise<void> {
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
                 ...NOT_A_FEATURE_ADD,
+                ...NO_ASTER_DETAIL,
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []
@@ -568,28 +581,23 @@ export function trackFrcShaperClick(c: AppContext): Promise<void> {
     });
 }
 
-/** A hosted robot opened, published or commented on. Its team is credited only for its members, since anyone can open a public one. */
+/** What an event of Aster's is about, where it says. */
+interface AsterDetail {
+    tool?: AsterTool;
+    /** One of Aster's own articles, or `TEAM_ARTICLES_TOPIC`. */
+    article?: string;
+}
+
+/** A use of Aster. A robot's team is credited only for its members, since anyone can open a public one. */
 export function trackAster(
     c: AppContext,
-    type:
-        | EventType.ASTER_OPEN
-        | EventType.ASTER_PUBLISH
-        | EventType.ASTER_IMPORT
-        | EventType.ASTER_COMMENT
-        | EventType.ASTER_VERSION
-        | EventType.ASTER_COMPARE
-        | EventType.ASTER_PROPOSAL
-        | EventType.ASTER_MERGE
-        | EventType.ASTER_RECORD
-        | EventType.ASTER_ARTICLE
-        | EventType.ASTER_MARK
-        | EventType.ASTER_AGENT_CHECK
-        | EventType.ASTER_AGENT_PARTS,
+    type: AsterEventType,
     userId: string,
     /** Absent for an example, and for what's of no one robot. Someone on their own counts for no team. */
-    teamId: string | undefined
+    teamId: string | undefined,
+    detail: AsterDetail = {}
 ): Promise<void> {
-    return runInBackground(c, "record a hosted robot's use", async () => {
+    return runInBackground(c, "record a use of Aster", async () => {
         const isOnTeam =
             teamId !== undefined &&
             (await getMemberships(getDb(c.env.DB), userId)).some(
@@ -604,7 +612,9 @@ export function trackAster(
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
                 ...NOT_A_FEATURE_ADD,
-                ...NOT_AN_ASSEMBLY_RUN
+                ...NOT_AN_ASSEMBLY_RUN,
+                asterTool: detail.tool ?? null,
+                articleTopic: detail.article ?? null
             },
             []
         );
@@ -628,6 +638,7 @@ export function trackTeam(
                 ...NOT_A_VERSION_RUN,
                 ...NOT_A_REPORT,
                 ...NOT_A_FEATURE_ADD,
+                ...NO_ASTER_DETAIL,
                 ...NOT_AN_ASSEMBLY_RUN
             },
             []

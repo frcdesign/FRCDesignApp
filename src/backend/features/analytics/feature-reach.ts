@@ -20,13 +20,20 @@ import {
 } from "./schema";
 import { users } from "../../db/schema";
 import {
+    asAsterEvent,
     asFeatureAdd,
     asReport,
     asUse,
     asVersionRun,
     SIGNED_OUT_USER_ID
 } from "./logged-event";
-import { AppFeature, EventType, UseSource, UseTarget } from "./usage";
+import {
+    AppFeature,
+    type AsterEventType,
+    EventType,
+    UseSource,
+    UseTarget
+} from "./usage";
 import {
     NEW_USER_WEEKS,
     REACH_DAILY_DAYS,
@@ -50,22 +57,9 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     if (event.type === EventType.MASS_REPORT) {
         return [AppFeature.MASS_ANALYSIS];
     }
-    if (
-        event.type === EventType.ASTER_OPEN ||
-        event.type === EventType.ASTER_PUBLISH ||
-        event.type === EventType.ASTER_IMPORT ||
-        event.type === EventType.ASTER_COMMENT ||
-        event.type === EventType.ASTER_VERSION ||
-        event.type === EventType.ASTER_COMPARE ||
-        event.type === EventType.ASTER_PROPOSAL ||
-        event.type === EventType.ASTER_MERGE ||
-        event.type === EventType.ASTER_RECORD ||
-        event.type === EventType.ASTER_ARTICLE ||
-        event.type === EventType.ASTER_MARK ||
-        event.type === EventType.ASTER_AGENT_CHECK ||
-        event.type === EventType.ASTER_AGENT_PARTS
-    ) {
-        return [AppFeature.ASTER];
+    const asterEvent = asAsterEvent(event);
+    if (asterEvent) {
+        return isAsterUse(asterEvent.type) ? [AppFeature.ASTER] : [];
     }
     if (event.type === EventType.FRCSHAPER_CLICK) {
         return [AppFeature.FRCSHAPER];
@@ -90,6 +84,15 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
     const toTarget = targetFeature(use.target);
     if (toTarget) features.push(toTarget);
     return features;
+}
+
+/** What comes with another event that counts, or is only looking in. */
+function isAsterUse(type: AsterEventType): boolean {
+    return (
+        type !== EventType.ASTER_VISIT &&
+        type !== EventType.ASTER_TOOL &&
+        type !== EventType.ASTER_ARTICLE_READ
+    );
 }
 
 function targetFeature(target: UseTarget): AppFeature | undefined {

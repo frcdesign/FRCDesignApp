@@ -4,7 +4,7 @@
  */
 
 /** Bump when the columns' meaning changes. */
-export const EVENT_SCHEMA_VERSION = 8;
+export const EVENT_SCHEMA_VERSION = 9;
 
 /** Rows imported from the legacy app's log; see analytics.md, "Imported history". */
 export const LEGACY_SCHEMA_VERSION = 0;
@@ -32,8 +32,20 @@ export enum EventType {
     ASSEMBLY_RUN = "assembly_run",
     /** An Auto Assembly check of picks that answered problems. Not a use. */
     ASSEMBLY_CHECK = "assembly_check",
-    /** A hosted robot opened; see `features/aster`. Not a use. */
+    /** Aster's front page opened; see `features/aster`. Not a use. */
+    ASTER_VISIT = "aster_visit",
+    /** A hosted robot opened, and before schema version 9 an example. Not a use. */
     ASTER_OPEN = "aster_open",
+    /** One of the robots that come with the app opened. Not a use. */
+    ASTER_EXAMPLE_OPEN = "aster_example_open",
+    /** One of the viewer's tools first used in a visit to a robot. Not a use. */
+    ASTER_TOOL = "aster_tool",
+    /** An article opened. Not a use. */
+    ASTER_ARTICLE_OPEN = "aster_article_open",
+    /** An article on screen for long enough to read some of it, after its opening. Not a use. */
+    ASTER_ARTICLE_READ = "aster_article_read",
+    /** An article given to a person's AI agent. Not a use. */
+    ASTER_AGENT_ARTICLE = "aster_agent_article",
     /** A robot published by the command, for whoever made its key. Not a use. */
     ASTER_PUBLISH = "aster_publish",
     /** A robot first published from another CAD program's export, in place of ASTER_PUBLISH. Not a use. */
@@ -63,6 +75,53 @@ export enum EventType {
     /** Parts, or one's options, looked up in a person's tab for their AI agent, without which. Not a use. */
     ASTER_AGENT_PARTS = "aster_agent_parts"
 }
+
+/** What `trackAster` records, each counted by who did it in `daily_aster_users`. */
+export const ASTER_EVENT_TYPES = [
+    EventType.ASTER_VISIT,
+    EventType.ASTER_OPEN,
+    EventType.ASTER_EXAMPLE_OPEN,
+    EventType.ASTER_TOOL,
+    EventType.ASTER_ARTICLE_OPEN,
+    EventType.ASTER_ARTICLE_READ,
+    EventType.ASTER_PUBLISH,
+    EventType.ASTER_IMPORT,
+    EventType.ASTER_COMMENT,
+    EventType.ASTER_VERSION,
+    EventType.ASTER_COMPARE,
+    EventType.ASTER_PROPOSAL,
+    EventType.ASTER_MERGE,
+    EventType.ASTER_RECORD,
+    EventType.ASTER_ARTICLE,
+    EventType.ASTER_MARK,
+    EventType.ASTER_AGENT_CHECK,
+    EventType.ASTER_AGENT_PARTS,
+    EventType.ASTER_AGENT_ARTICLE
+] as const;
+
+export type AsterEventType = (typeof ASTER_EVENT_TYPES)[number];
+
+/** The robot viewer's lists and tools. Kept in the event log, so one is never renamed. */
+export const ASTER_TOOLS = [
+    "views",
+    "plates",
+    "problems",
+    "guidance",
+    "comments",
+    "history",
+    "play",
+    "measure"
+] as const;
+
+export type AsterTool = (typeof ASTER_TOOLS)[number];
+
+/** What Aster's dashboard counts: each tool apart, in place of `ASTER_TOOL`. */
+export type AsterAction =
+    | Exclude<AsterEventType, EventType.ASTER_TOOL>
+    | AsterTool;
+
+/** What a team's own article is counted under, so no count names one. */
+export const TEAM_ARTICLES_TOPIC = "team";
 
 /** A use is an insert, into Onshape or another CAD program, or a download: each counts toward a part's usage. */
 export const USE_EVENT_TYPES = [
@@ -149,7 +208,7 @@ export enum AppFeature {
     TEAM_FAVORITES = "team_favorites",
     /** A use started from what the team inserted lately. */
     TEAM_RECENTS = "team_recents",
-    /** A hosted robot opened, published or commented on. */
+    /** A hosted robot opened, published or commented on, or an article opened. */
     ASTER = "aster",
     /** A part inserted into SOLIDWORKS. */
     SOLIDWORKS = "solidworks",

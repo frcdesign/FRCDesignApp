@@ -13,9 +13,11 @@ import type { AppContext } from "../../lib/context";
 import { mcpTool } from "../agents/mcp";
 import { getMyTeams } from "../teams/store";
 import { teamLabel } from "../teams/contract";
+import { EventType } from "../analytics/usage";
 import {
     addArticle,
     changeArticle,
+    countArticle,
     listReadableArticles
 } from "./article-routes";
 import { describeMarks, requireGreenUntouched } from "./article-marks";
@@ -63,6 +65,7 @@ export const ARTICLE_TOOLS = {
                     ? await describeMarks(getDb(c.env.DB), topic, article)
                     : undefined;
             if (!isForEditing) {
+                await countArticle(c, EventType.ASTER_AGENT_ARTICLE, topic);
                 return { ...readArticle(topic, origin, article), marks };
             }
             return marks

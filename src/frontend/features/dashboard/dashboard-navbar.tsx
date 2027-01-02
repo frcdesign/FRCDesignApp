@@ -2,7 +2,7 @@ import { Button, Group, Menu, Stack, Tabs } from "@mantine/core";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams, useRouterState } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { LibraryId } from "@backend/features/library/library-id";
 import { getLibraryName } from "../../lib/library";
 import { NAVBAR_ROW_HEIGHT } from "../../lib/style-constants";
@@ -62,6 +62,13 @@ function DashboardTabs({ current }: DashboardTabsProps): ReactNode {
     const params = useParams({ strict: false });
     const libraryId = params.libraryId ?? DEFAULT_LIBRARY;
     const dashboards = useDashboards();
+    const listRef = useRef<HTMLDivElement>(null);
+    // A phone shows one or two at a time
+    useEffect(() => {
+        listRef.current
+            ?.querySelector("[data-active]")
+            ?.scrollIntoView?.({ block: "nearest", inline: "center" });
+    }, [current]);
 
     return (
         <Tabs
@@ -77,7 +84,7 @@ function DashboardTabs({ current }: DashboardTabsProps): ReactNode {
             }}
             styles={TAB_STYLES}
         >
-            <Tabs.List>
+            <Tabs.List ref={listRef}>
                 {dashboards.map((entry) => (
                     <Tabs.Tab key={entry.key} value={entry.key}>
                         {entry.label}

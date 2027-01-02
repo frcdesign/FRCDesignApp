@@ -28,6 +28,7 @@ import {
     RulerIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import type { AsterTool } from "@backend/features/analytics/usage";
 import type {
     CommentView,
     PlacedComment,
@@ -126,6 +127,8 @@ interface AssemblyViewerProps {
     posed?: string;
     /** Once someone goes elsewhere in it. */
     onPlace?: (place: Place) => void;
+    /** Each time one of its lists or tools is used. */
+    onUse?: (tool: AsterTool) => void;
     /** The one that's on its way instead. */
     opening?: string;
     /** The top assembly, then each inside it. */
@@ -192,7 +195,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { appUrl, isChecked = true, pointedOut, posed } = props;
-    const { place = NOWHERE, onPlace, history } = props;
+    const { place = NOWHERE, onPlace, history, onUse } = props;
     const { colors, primaryColor } = useMantineTheme();
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
@@ -263,9 +266,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         place.list ?? (place.view ? sectionOf(place.view) : keptTab)
     );
     const [list, setList] = useState(place.list);
-    const setTab = (next: string) => {
+    const setTab = (next: Section) => {
         setChosenTab(next);
         keepTab(next);
+        if (next !== "instances") onUse?.(next);
         review.close();
     };
     const [activeComment, setActiveComment] = useState<string>();
@@ -848,6 +852,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const play = () => {
         setMeasuring(false);
         setIsPlaying(true);
+        onUse?.("play");
     };
     /** Plays one part's own movement, where movements are. */
     const playPart = (part: string) => {
@@ -863,7 +868,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     };
     const showAll = () => (focus ? showView(undefined) : setHidden(NONE));
     const setMeasuring = (isOn: boolean) => {
-        if (isOn) pause();
+        if (isOn) {
+            pause();
+            onUse?.("measure");
+        }
         setIsMeasuring(isOn);
         setMeasured({ scene, pose, things: NOTHING });
     };

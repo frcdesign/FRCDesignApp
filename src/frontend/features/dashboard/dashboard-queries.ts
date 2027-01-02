@@ -5,6 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { apiGet } from "../../lib/api-client";
 import type {
+    AsterUsageOut,
     AutoAssemblyUsageOut,
     DailyUsePoint,
     FeatureReachOut,
@@ -93,6 +94,17 @@ export function getAutoAssemblyQuery(range: DayRange) {
         placeholderData: keepPreviousData,
         queryFn: () =>
             apiGet("/analytics/auto-assembly", {
+                query: { from: range.from, to: range.to }
+            })
+    });
+}
+
+export function getAsterUsageQuery(range: DayRange) {
+    return queryOptions<AsterUsageOut>({
+        queryKey: ["analytics", "aster", range.from, range.to],
+        placeholderData: keepPreviousData,
+        queryFn: () =>
+            apiGet("/analytics/aster", {
                 query: { from: range.from, to: range.to }
             })
     });

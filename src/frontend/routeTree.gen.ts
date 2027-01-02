@@ -20,6 +20,7 @@ import { Route as AsterIndexRouteImport } from './routes/aster/index'
 import { Route as DashboardReportsRouteImport } from './routes/dashboard/reports'
 import { Route as DashboardLogsRouteImport } from './routes/dashboard/logs'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
+import { Route as DashboardAsterRouteImport } from './routes/dashboard/aster'
 import { Route as AsterTeamRouteImport } from './routes/aster/team'
 import { Route as AsterConnectRouteImport } from './routes/aster/connect'
 import { Route as AsterAllowRouteImport } from './routes/aster/allow'
@@ -107,6 +108,11 @@ const DashboardLogsRoute = DashboardLogsRouteImport.update({
 const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
   id: '/auto-assembly',
   path: '/auto-assembly',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardAsterRoute = DashboardAsterRouteImport.update({
+  id: '/aster',
+  path: '/aster',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
 const AsterTeamRoute = AsterTeamRouteImport.update({
@@ -310,6 +316,7 @@ export interface FileRoutesByFullPath {
   '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
   '/aster/team': typeof AsterTeamRoute
+  '/dashboard/aster': typeof DashboardAsterRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/logs': typeof DashboardLogsRoute
   '/dashboard/reports': typeof DashboardReportsRoute
@@ -352,6 +359,7 @@ export interface FileRoutesByTo {
   '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
   '/aster/team': typeof AsterTeamRoute
+  '/dashboard/aster': typeof DashboardAsterRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/logs': typeof DashboardLogsRoute
   '/dashboard/reports': typeof DashboardReportsRoute
@@ -397,6 +405,7 @@ export interface FileRoutesById {
   '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
   '/aster/team': typeof AsterTeamRoute
+  '/dashboard/aster': typeof DashboardAsterRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/dashboard/logs': typeof DashboardLogsRoute
   '/dashboard/reports': typeof DashboardReportsRoute
@@ -445,6 +454,7 @@ export interface FileRouteTypes {
     | '/aster/allow'
     | '/aster/connect'
     | '/aster/team'
+    | '/dashboard/aster'
     | '/dashboard/auto-assembly'
     | '/dashboard/logs'
     | '/dashboard/reports'
@@ -487,6 +497,7 @@ export interface FileRouteTypes {
     | '/aster/allow'
     | '/aster/connect'
     | '/aster/team'
+    | '/dashboard/aster'
     | '/dashboard/auto-assembly'
     | '/dashboard/logs'
     | '/dashboard/reports'
@@ -531,6 +542,7 @@ export interface FileRouteTypes {
     | '/aster/allow'
     | '/aster/connect'
     | '/aster/team'
+    | '/dashboard/aster'
     | '/dashboard/auto-assembly'
     | '/dashboard/logs'
     | '/dashboard/reports'
@@ -646,6 +658,13 @@ declare module '@tanstack/react-router' {
       path: '/auto-assembly'
       fullPath: '/dashboard/auto-assembly'
       preLoaderRoute: typeof DashboardAutoAssemblyRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/aster': {
+      id: '/dashboard/aster'
+      path: '/aster'
+      fullPath: '/dashboard/aster'
+      preLoaderRoute: typeof DashboardAsterRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/aster/team': {
@@ -991,6 +1010,7 @@ const DashboardLibraryLibraryIdRouteRouteWithChildren =
   )
 
 interface DashboardRouteRouteChildren {
+  DashboardAsterRoute: typeof DashboardAsterRoute
   DashboardAutoAssemblyRoute: typeof DashboardAutoAssemblyRoute
   DashboardLogsRoute: typeof DashboardLogsRoute
   DashboardReportsRoute: typeof DashboardReportsRoute
@@ -1000,6 +1020,7 @@ interface DashboardRouteRouteChildren {
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardAsterRoute: DashboardAsterRoute,
   DashboardAutoAssemblyRoute: DashboardAutoAssemblyRoute,
   DashboardLogsRoute: DashboardLogsRoute,
   DashboardReportsRoute: DashboardReportsRoute,

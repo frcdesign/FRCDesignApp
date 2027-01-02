@@ -14,6 +14,8 @@ import {
 } from "@backend/db/schema";
 import {
     dailyAppOpens,
+    dailyArticleUsers,
+    dailyAsterUsers,
     dailyConfigurationMetrics,
     dailyInsertableMetrics,
     dailyInsertableUsers,
@@ -95,6 +97,8 @@ export async function resetDb(db: Db): Promise<void> {
         db.delete(dailyInsertableUsers),
         db.delete(dailyConfigurationMetrics),
         db.delete(dailyAppOpens),
+        db.delete(dailyArticleUsers),
+        db.delete(dailyAsterUsers),
         db.delete(dailyVersionMetrics),
         db.delete(dailyReportMetrics),
         db.delete(userStats),

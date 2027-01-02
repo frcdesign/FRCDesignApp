@@ -17,7 +17,7 @@ import { toDayKey } from "./day";
 import { type AppContext } from "../../lib/context";
 import { ElementType } from "../../lib/onshape/element-type";
 import { toSelection } from "../configurations/selection";
-import { AppFeature, UseSource } from "./usage";
+import { AppFeature, type AsterEventType, EventType, UseSource } from "./usage";
 import { SIGNED_OUT_USER_ID } from "./logged-event";
 import {
     FeedbackCategory,
@@ -27,6 +27,8 @@ import {
 import { rollupWrites } from "./rollups";
 import {
     dailyAppOpens,
+    dailyArticleUsers,
+    dailyAsterUsers,
     dailyConfigurationMetrics,
     dailyFeatureUsers,
     dailyInsertableMetrics,
@@ -41,6 +43,7 @@ import {
 } from "./schema";
 import {
     trackAppOpen,
+    trackAster,
     trackSavedSelection,
     trackDownload,
     trackFeatureAdd,
@@ -71,6 +74,8 @@ const ROLLUPS = [
     dailyConfigurationMetrics,
     dailyVersionMetrics,
     dailyFeatureUsers,
+    dailyAsterUsers,
+    dailyArticleUsers,
     insertableStats,
     userStats
 ];
@@ -161,6 +166,14 @@ describe("rollupWrites", () => {
                 result: { createdVersions: 1, updatedElements: 5 }
             }
         });
+        const track = (type: AsterEventType, detail: object) =>
+            trackAster(fakeContext(), type, TEST_USER_ID, undefined, detail);
+        await track(EventType.ASTER_TOOL, { tool: "measure" });
+        const article = { article: "elevator" };
+        await track(EventType.ASTER_ARTICLE_OPEN, article);
+        await track(EventType.ASTER_ARTICLE_OPEN, article);
+        await track(EventType.ASTER_ARTICLE_READ, article);
+        await track(EventType.ASTER_AGENT_ARTICLE, article);
         clock.mockRestore();
 
         const live = await readRollups();

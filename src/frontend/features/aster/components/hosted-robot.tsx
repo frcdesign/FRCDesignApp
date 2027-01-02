@@ -30,6 +30,7 @@ import { openShare } from "../open-modals";
 import {
     type ShownDocument,
     usePackQueries,
+    useCountTool,
     useProposalsQuery,
     useReportQuery,
     useSceneQuery,
@@ -280,6 +281,7 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
     }
     const reportQuery = useReportQuery(id, link, shown?.document ?? asked);
     const comments = useHostedComments(design, shown);
+    const countTool = useCountTool(id, link);
 
     if (shown === undefined) {
         return sceneQuery.isError ? (
@@ -315,6 +317,7 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             onPlace={onPlace}
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}
+            onUse={countTool}
             isChecked={!(design.isExample && design.record)}
             comments={comments}
             versions={
