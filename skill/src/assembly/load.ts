@@ -77,9 +77,10 @@ import {
     MM_IN,
     blankOf
 } from "./shapes.ts";
+import { fitted, lengthsOf, threadDepthOf, withLength } from "./screw-fit.ts";
 import { readable } from "./step-file.ts";
 import { type Circle, type Named, placeAt, spacingOf } from "./spaced.ts";
-import { length, PARALLEL } from "./world.ts";
+import { length, PARALLEL, type World, worldOf } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
 
@@ -204,6 +205,8 @@ export interface Part {
     id: string;
     entry: Entry;
     model: Model;
+    /** Why no length sold fits it, for a screw that picks its own. */
+    unfit?: string;
 }
 
 export interface Assembly {
@@ -392,6 +395,7 @@ export class Loader {
         const ownPlaces = [...entries.values()].flatMap((entry) =>
             entry.model ? held.get(entry.id)! : []
         );
+        this.fitScrews(made, ownPlaces, settings);
         const heldOf = new Map(made.map((part, i) => [part, ownPlaces[i]]));
         const runs = runParts(
             { file, assemblies, parts: made },
@@ -526,6 +530,59 @@ export class Loader {
                     ({ id }) => framesOf(held.get(id)![0], positionIn(pose))[0]
                 )
         };
+    }
+
+    /** Gives each screw that picks its own length the one for where it is. Each copy gets its own. */
+    private fitScrews(
+        parts: Part[],
+        places: readonly Held[],
+        settings: Settings
+    ): void {
+        const worlds = new Map<string, World[]>();
+        /** Only what's in its own file, so that it's the same length wherever that file is used. */
+        const worldsIn = (folder: string) => {
+            const found =
+                worlds.get(folder) ??
+                parts.flatMap((part, i) =>
+                    part.id.startsWith(folder)
+                        ? [worldOf(part, places[i].at)]
+                        : []
+                );
+            worlds.set(folder, found);
+            return found;
+        };
+        const fits = parts.flatMap((part, i) => {
+            const { entry, folder, units } = part.entry;
+            if (!("length" in entry) || "shape" in entry) return [];
+            const { length: asked, choices } = entry;
+            const { fastener, thread, part: name } = part.model;
+            if (fastener !== "screw" || !thread || !name || choices?.length) {
+                throw new PartsError(
+                    `${part.id}: length is for a screw from the library, without a length in its choices`
+                );
+            }
+            const wanted =
+                typeof asked === "object"
+                    ? asked.threads * MM_IN[units]
+                    : threadDepthOf(settings);
+            const inside = worldsIn(folder);
+            const screw = inside.find((world) => world.part === part)!;
+            const { library } = this;
+            const { option, why } = fitted(
+                screw,
+                inside,
+                lengthsOf(library, name, { ...choices }),
+                { radius: acrossThread(thread) / 2, wanted, units }
+            );
+            const model = option
+                ? this.libraryPart(part.entry.id, {
+                      ...entry,
+                      choices: withLength(library, name, { ...choices }, option)
+                  })
+                : part.model;
+            return [{ i, part: { ...part, model, unfit: why } }];
+        });
+        for (const { i, part } of fits) parts[i] = part;
     }
 
     /** A library part, or nothing where its choices don't make one. */
@@ -690,7 +747,15 @@ export class Loader {
                 ? undefined
                 : explained(id, () => byPartNumber(library, entry.partNumber!));
         const part = entry.part ?? fromNumber!.part;
-        const choices = { ...fromNumber?.choices, ...entry.choices };
+        const given = { ...fromNumber?.choices, ...entry.choices };
+        // Until it's in place, the shortest there is
+        const [shortest] =
+            entry.length && !given.length
+                ? lengthsOf(library, part, given)
+                : [];
+        const choices = shortest
+            ? withLength(library, part, given, shortest.option)
+            : given;
         const key = JSON.stringify([part, sortedEntries(choices)]);
         const known = this.asChosen.get(key);
         if (known) return known;

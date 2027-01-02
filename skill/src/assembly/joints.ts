@@ -1,47 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { parse } from "jsonc-parser";
-import { findPart, type PartLibrary, PartsError } from "../library.ts";
-import { options } from "../options.ts";
+import { type PartLibrary, PartsError } from "../library.ts";
 import { check } from "./checks.ts";
-import { acrossThread, THREADED } from "./clearance.ts";
+import { acrossThread } from "./clearance.ts";
 import type { PartEntry, Units } from "./file.ts";
-import { changed, millimeters, nameOf } from "./fix.ts";
-import {
-    add,
-    dot,
-    type Frame,
-    norm,
-    scale,
-    sub,
-    type Vec3,
-    within
-} from "./frames.ts";
-import { inNutsPlace, isNutStrip } from "./hardware.ts";
-import { type Assembly, connectorOf, type Loader, type Part } from "./load.ts";
-import { holds } from "./overlap.ts";
+import { changed, nameOf } from "./fix.ts";
+import { add, dot, norm, scale, sub, within } from "./frames.ts";
+import { inNutsPlace } from "./hardware.ts";
+import { type Assembly, connectorOf, type Loader } from "./load.ts";
 import { type Finding, labelOf } from "./report.ts";
-import { MM_IN } from "./shapes.ts";
 import {
-    besideAxis,
-    length,
-    near,
-    PARALLEL,
-    type World,
-    worldOf
-} from "./world.ts";
-
-/** Off a hole's middle by less than this, in millimeters, is on it. */
-const ON_AXIS = 0.3;
-/** Holes wider than this many of the screw aren't for it. */
-const NOT_ITS_HOLE = 1.5;
-/** Parts closer than this, in millimeters, touch. */
-const TOUCHING = 0.3;
-/** How far a screw is followed, in millimeters: the longest sold. */
-const FURTHEST = 254;
-/** How deep threads hold about as well as they can, in screw widths. */
-const DEEP_ENOUGH = 2;
-/** How far a screw stops from what it would hit, in millimeters. */
-const SHORT_OF = 0.5;
+    follow,
+    intoThreads,
+    lengthsOf,
+    NOT_ITS_HOLE,
+    ON_AXIS,
+    type Place,
+    type Seat,
+    SHORT_OF,
+    type Sold,
+    threadDepthOf,
+    throughNut,
+    TOUCHING
+} from "./screw-fit.ts";
+import { MM_IN } from "./shapes.ts";
+import { besideAxis, length, PARALLEL, type World, worldOf } from "./world.ts";
 
 const SCREW = "fasteners/screw";
 const NUT = "fasteners/nut";
@@ -65,38 +48,6 @@ export interface JointOptions {
     head?: string;
     /** In millimeters, where something not in the file yet will be in the way. */
     longest?: number;
-}
-
-/** One part a screw goes through or into, and how far along the screw it starts and ends. */
-interface Layer {
-    world: World;
-    from: number;
-    to: number;
-    isThreaded: boolean;
-}
-
-/** One hole that was named. */
-interface Place {
-    reference: string;
-    at: Frame;
-    part: Part;
-    /** How deep it is, where it goes through. */
-    depth?: number;
-}
-
-/** Where a screw's head would sit: `at` faces out of the material. */
-interface Seat {
-    reference: string;
-    at: Frame;
-    layers: Layer[];
-    /** The next hole in line, where nothing fills the room before it. */
-    next?: { world: World; room: number };
-    /** Solid in the screw's way, and how far along. */
-    stop?: { world: World; at: number };
-    /** Screws and nuts that are there already. */
-    fasteners: World[];
-    /** What's on the face, where the head would go. */
-    under?: World;
 }
 
 interface Choice {
@@ -150,7 +101,10 @@ export function joints(
             `${under.part.id} is on that face of ${holes}, so a screw's head can't go there. Name holes on the outside of the joint. NAME.back is their other side`
         );
     }
-    const sold = lengthsOf(library, screw).filter(({ long }) => long <= most);
+    const wanted = threadDepthOf(assembly.settings);
+    const sold = lengthsOf(library, SCREW, screw).filter(
+        ({ long }) => long <= most
+    );
     const longest = sold.at(-1)?.long ?? 0;
     const nutModel = loader.modelOf(nut);
     if (!nutModel) throw new PartsError(`There's no lock nut for ${thread}`);
@@ -160,7 +114,14 @@ export function joints(
         ...Map.groupBy(followed, (seat) => alike(seat)).values()
     ].map((group) => ({
         seats: group,
-        choices: choicesFor(group[0], { worlds, sold, nutTall, radius, units })
+        choices: choicesFor(group[0], {
+            worlds,
+            sold,
+            nutTall,
+            radius,
+            wanted,
+            units
+        })
     }));
     const report = {
         holes,
@@ -218,7 +179,9 @@ export function joints(
         const [screws, nuts] = freeNames(titleOf(holes), isFree);
         entries[screws] = {
             part: SCREW,
-            choices: { ...screw, length: choice.option },
+            ...(Number.isFinite(most)
+                ? { choices: { ...screw, length: choice.option } }
+                : { choices: screw, length: "fit" }),
             on
         };
         if (hold === "nut") {
@@ -315,96 +278,6 @@ function placesOf(assembly: Assembly, reference: string): Place[] {
     });
 }
 
-/** What a screw this wide goes through from its seat, until there's nothing more or something's in the way. */
-function follow(
-    { reference, at, part, depth }: Place,
-    worlds: readonly World[],
-    radius: number
-): Seat {
-    const axis = scale(at.z, -1);
-    const { origin } = at;
-    const end = add(origin, scale(axis, FURTHEST));
-    const line = {
-        box: [
-            origin.map((v, i) => Math.min(v, end[i]) - 1),
-            origin.map((v, i) => Math.max(v, end[i]) + 1)
-        ] as [Vec3, Vec3]
-    };
-    const seat: Seat = { reference, at, layers: [], fasteners: [] };
-    const found: Layer[] = [];
-    const solid: World[] = [];
-    for (const world of worlds) {
-        const { model } = world.part;
-        const { fastener } = model;
-        if (fastener && fastener !== "washer") {
-            const away = sub(world.at.origin, origin);
-            const isHere =
-                Math.abs(dot(world.at.z, axis)) > PARALLEL &&
-                norm(sub(away, scale(axis, dot(away, axis)))) < ON_AXIS;
-            if (isHere && near(line, world)) seat.fasteners.push(world);
-            continue;
-        }
-        if (!near(line, world)) continue;
-        solid.push(world);
-        for (const hole of world.holes) {
-            const beside = besideAxis(hole, origin, axis);
-            if (!beside || beside.offset > ON_AXIS) continue;
-            const across = hole.radius / radius;
-            if (across < THREADED[0] || across > NOT_ITS_HOLE) continue;
-            if (Math.abs(beside.to) < TOUCHING) seat.under = world;
-            if (beside.to < TOUCHING) continue;
-            const { from, to } = beside;
-            found.push({ world, from, to, isThreaded: across <= THREADED[1] });
-        }
-    }
-    const own = worlds.find((world) => world.part === part);
-    // An open slot or ear has no round hole to find
-    if (own && depth && !found.some(({ world }) => world === own)) {
-        found.push({ world: own, from: 0, to: depth, isThreaded: false });
-    }
-    found.sort((a, b) => a.from - b.from || a.to - b.to);
-    for (const layer of found) {
-        const last = seat.layers.at(-1);
-        const reached = last?.to ?? 0;
-        // A tube's far wall is still the same part's
-        const isPart = seat.layers.some(({ world }) => world === layer.world);
-        if (layer.from > reached + TOUCHING && !isPart) {
-            seat.next = { world: layer.world, room: layer.from - reached };
-            break;
-        }
-        if (layer.to <= reached) continue;
-        const isSame =
-            last?.world === layer.world &&
-            last.isThreaded === layer.isThreaded &&
-            layer.from <= last.to + TOUCHING;
-        if (isSame) last.to = layer.to;
-        else seat.layers.push(layer);
-    }
-    seat.stop = solidPast(seat, solid, axis);
-    return seat;
-}
-
-/** The first solid on a screw's axis, up to a little past what it goes through. */
-function solidPast(
-    { at: { origin }, layers }: Seat,
-    worlds: readonly World[],
-    axis: Vec3
-): Seat["stop"] {
-    const most = (layers.at(-1)?.to ?? 0) + 25;
-    for (let depth = 0.25; depth < most; depth += 0.5) {
-        const point = add(origin, scale(axis, depth));
-        const box: [Vec3, Vec3] = [point, point];
-        const world = worlds.find(
-            (each) => near({ box }, each) && holds(each.placed, point)
-        );
-        if (!world) continue;
-        // It starts where a hole ends, if one does near there
-        const end = layers.find(({ to }) => Math.abs(to - depth) < 0.5);
-        return { world, at: end?.to ?? Math.max(0, depth - 0.25) };
-    }
-    return undefined;
-}
-
 /** The same for holes that one length of screw suits. */
 function alike({ layers, stop }: Seat): string {
     return JSON.stringify([
@@ -425,12 +298,15 @@ function choicesFor(
         sold,
         nutTall,
         radius,
+        wanted,
         units
     }: {
         worlds: readonly World[];
         sold: Sold[];
         nutTall: number;
         radius: number;
+        /** How deep it's wanted in threads, in millimeters. */
+        wanted: number;
         units: Units;
     }
 ): Choice[] {
@@ -440,20 +316,10 @@ function choicesFor(
     const threads = layers.find(({ isThreaded }) => isThreaded);
     if (threads) {
         const depth = Math.min(threads.to, furthest) - threads.from;
-        const wanted = isNutStrip(threads.world)
-            ? depth
-            : Math.min(depth, 2 * radius * DEEP_ENOUGH);
-        const upTo = (most: number) =>
-            sold.filter(
-                ({ long }) =>
-                    long <= most && long - threads.from >= 2 * radius * 0.95
-            );
-        const clear = upTo(furthest - SHORT_OF);
-        // One that only just reaches the end is better than none
-        const able = clear.length ? clear : upTo(furthest + TOUCHING);
-        const best =
-            able.find(({ long }) => long >= threads.from + wanted - 0.05) ??
-            able.at(-1);
+        const best = intoThreads(sold, threads, furthest, {
+            radius,
+            wanted
+        });
         if (!best) return [];
         const engaged = Math.min(best.long, threads.to) - threads.from;
         return [
@@ -473,7 +339,7 @@ function choicesFor(
     const around = [...layers.map(({ world }) => world), ...fasteners];
     if (furthest < last.to + nutTall) return [];
     const close = inNutsPlace(worlds, behind, last.to, radius, around);
-    const best = sold.find(({ long }) => long >= last.to + nutTall);
+    const best = throughNut(sold, last.to + nutTall, radius);
     if (!best) return [];
     return [
         {
@@ -498,26 +364,6 @@ function whyNot({ layers, stop }: Seat, longest: number, units: Units): string {
         return `It takes one longer than ${length(longest, units)}, the longest sold with this head. Try another --head.`;
     }
     return `${labelOf(stop.world.part.id)} is in the way after ${length(stop.at, units)}.`;
-}
-
-interface Sold {
-    option: string;
-    long: number;
-}
-
-/** Every length a screw is sold in, shortest first. */
-function lengthsOf(
-    library: PartLibrary,
-    choices: Record<string, string>
-): Sold[] {
-    const { open } = options(findPart(library, SCREW), choices);
-    const sold = open.find(({ input }) => input === "length")?.options ?? {};
-    return Object.keys(sold)
-        .flatMap((option) => {
-            const long = millimeters(option);
-            return long === undefined ? [] : [{ option, long }];
-        })
-        .sort((a, b) => a.long - b.long);
 }
 
 function sizeNamed(name: string): Size {

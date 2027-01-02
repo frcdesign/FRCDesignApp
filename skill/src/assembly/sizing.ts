@@ -2,9 +2,16 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { PartsError } from "../library.ts";
 import { check } from "./checks.ts";
 import { changed, nameOf } from "./fix.ts";
-import { type Assembly, type Loader, withoutPieces } from "./load.ts";
+import {
+    type Assembly,
+    type Loader,
+    type Part,
+    withoutPieces
+} from "./load.ts";
 import type { Finding } from "./report.ts";
 import { behind, type Size } from "./sizes.ts";
+import { millimeters } from "./sold-length.ts";
+import { length } from "./world.ts";
 
 /** A size, with everything in an assembly that it decides. */
 export interface SizeUse {
@@ -80,6 +87,21 @@ function told(size: Size) {
     };
 }
 
+/** Bought parts that are another length now, as `Mount Screws: 0.75 in -> 1 in`. */
+function newLengths(before: Assembly, after: Assembly): string[] {
+    const lengthOf = ({ model }: Part) => model.choices?.length;
+    const was = new Map(before.parts.map((part) => [part.id, lengthOf(part)]));
+    const changes = after.parts.flatMap((part) => {
+        const [from, to] = [was.get(part.id), lengthOf(part)];
+        if (!from || !to || from === to) return [];
+        const inUnits = (option: string) =>
+            length(millimeters(option) ?? 0, part.entry.units);
+        const id = part.id.replace(/#\d+$/, "");
+        return [`${id}: ${inUnits(from)} -> ${inUnits(to)}`];
+    });
+    return [...new Set(changes)];
+}
+
 /** Changes a size where it's written, given as `height=42`, and says what's wrong since that wasn't before. */
 export function setSize(loader: Loader, path: string, asked: string) {
     const [, name, text] = /^\s*(\w+)\s*=\s*(=?[^=]+)$/.exec(asked) ?? [];
@@ -126,6 +148,8 @@ export function setSize(loader: Loader, path: string, asked: string) {
             ...told(now.size),
             was: size.value,
             changes: namesOf(now.sets),
+            // Parts to buy or cut again
+            newLengths: newLengths(assembly, after),
             // Anything new that's wrong, which a person decides about
             newProblems: problemsIn(after).filter(
                 (finding) => !known.has(nameOf(finding))
