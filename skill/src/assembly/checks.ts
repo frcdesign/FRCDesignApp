@@ -1021,7 +1021,15 @@ function checkFasteners(
             isCaught = true;
         }
 
-        if (!isCaught) {
+        if (screw.part.unfit) {
+            report(
+                "screw-length",
+                "error",
+                [],
+                "has no length that fits.",
+                screw.part.unfit
+            );
+        } else if (!isCaught) {
             report(
                 "screw-hold",
                 "error",

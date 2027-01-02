@@ -16,6 +16,7 @@ const settings = z.strictObject({
     format: z.literal(1),
     allow: z.array(z.enum(PROCESSES)).default([]),
     prefer: z.enum(["WCP", "REV"]).optional(),
+    threadDepthIn: z.number().positive().optional(),
     off: z.record(z.string(), z.string().min(1, "Say why it's off")).default({})
 });
 
@@ -34,6 +35,8 @@ export interface Settings {
     allow: Process[];
     /** Whose parts a team mostly builds with. Searches list theirs first, and leave nobody's out. */
     prefer?: "WCP" | "REV";
+    /** How deep its screws go into threads, in inches, where a screw doesn't say. */
+    threadDepthIn?: number;
     /** Why the team turned off each check it did. */
     off: Record<string, string>;
     scripts: TeamScript[];
