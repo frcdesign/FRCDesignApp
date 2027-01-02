@@ -186,46 +186,13 @@
                 }
             ],
             "holes": {
-                "pivot": {
-                    "at": [-11.75, 7.6],
-                    "diameter": 1.8504
-                },
-                "pivotRetention": {
-                    "at": [
-                        [-12.87, 7.6],
-                        [-10.63, 7.6]
-                    ],
-                    "diameter": 0.201
-                },
-                "output": {
-                    "at": [-11.9606, 5.2605],
-                    "diameter": 1.125
-                },
-                "middle": {
-                    "at": [-11.4, 3.55],
-                    "diameter": 1.125
-                },
-                "standoffs": {
-                    "at": [
-                        [-12.58, 2.35],
-                        [-9.35, 4.75]
-                    ],
-                    "diameter": 0.201
-                },
-                "jack": {
-                    "at": [
-                        [-9.2736, 5.8313],
-                        [-9.2288, 6.3293]
-                    ],
-                    "diameter": 0.201
-                },
-                "encoder": {
-                    "at": [
-                        [-11.6029, 6.1943],
-                        [-12.3184, 4.3266]
-                    ],
-                    "diameter": 0.201
-                }
+                "pivot": { "match": "Motor Plate.pivot" },
+                "pivotRetention": { "match": "Motor Plate.pivotRetention" },
+                "output": { "match": "Motor Plate.output" },
+                "middle": { "match": "Motor Plate.middle" },
+                "standoffs": { "match": "Motor Plate.standoffs" },
+                "jack": { "match": "Motor Plate.jack" },
+                "encoder": { "match": "Motor Plate.encoder" }
             },
             "motors": {
                 "motor": {

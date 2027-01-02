@@ -54,6 +54,37 @@ const hole = {
     tap: z.string().optional()
 };
 
+const matched = {
+    ...hole,
+    at: hole.at.optional(),
+    diameter: hole.diameter.optional(),
+    /** Another part's holes that it has the same ones as, by their connector, such as `Gearbox.mount`. */
+    match: z.union([z.string(), z.array(z.string()).min(1)]).optional()
+};
+
+/** Says where a set of holes is, once. Those that match get their places and size when they're loaded. */
+function placedOnce<
+    T extends {
+        at?: z.infer<typeof hole.at>;
+        diameter?: number;
+        match?: string | string[];
+    }
+>(written: T, context: z.RefinementCtx) {
+    const { at, diameter, match } = written;
+    if (match ? at : !at || diameter === undefined) {
+        context.addIssue({
+            code: "custom",
+            message:
+                "needs at and diameter, or match for the same holes as another part"
+        });
+    }
+    // Accepted findings go by a part's fields in order, so the rest stay as written
+    const placed = match
+        ? { ...written, at: [], diameter: diameter ?? 0 }
+        : written;
+    return placed as T & { at: z.infer<typeof hole.at>; diameter: number };
+}
+
 const outline = z.array(point2).min(3);
 
 const connectors = z
@@ -319,12 +350,14 @@ const plate = z.strictObject({
     holes: z
         .record(
             word,
-            z.strictObject({
-                ...hole,
-                countersink: positive.optional(),
-                /** What an outline drawn around it leaves, instead of the outline's own. */
-                wall: z.number().nonnegative().optional()
-            })
+            z
+                .strictObject({
+                    ...matched,
+                    countersink: positive.optional(),
+                    /** What an outline drawn around it leaves, instead of the outline's own. */
+                    wall: z.number().nonnegative().optional()
+                })
+                .transform(placedOnce)
         )
         .optional(),
     /**
@@ -435,12 +468,14 @@ const tube = z
         holes: z
             .record(
                 word,
-                z.strictObject({
-                    ...hole,
-                    face: z.enum(["+y", "-y", "+z", "-z"]),
-                    /** Through both walls, or only its face's. */
-                    through: z.boolean().default(true)
-                })
+                z
+                    .strictObject({
+                        ...matched,
+                        face: z.enum(["+y", "-y", "+z", "-z"]),
+                        /** Through both walls, or only its face's. */
+                        through: z.boolean().default(true)
+                    })
+                    .transform(placedOnce)
             )
             .optional(),
         /** Rectangles cut in its faces, such as for a belt to come out through. */

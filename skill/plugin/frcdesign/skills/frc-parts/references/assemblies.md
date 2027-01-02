@@ -287,6 +287,16 @@ also has a `face`, `+y`, `-y`, `+z` or `-z`, with `at` as `[x, across]`, and goe
 `false`. `tap` names a tapped hole's thread, such as `#10-32`. A plate's hole can have a `countersink` diameter, and a `wall` of its own,
 such as less around a small screw beside a bearing.
 
+Where two parts bolt together, type the holes in one, and have the other match them: `"gearbox": { "match": "Gearbox.mount" }`, or a
+list of them. They follow when that part moves or changes, and so does an outline drawn around them, with no numbers to keep the same.
+
+- Name the holes as you would to mount on them: `Gearbox/Side Plate.mount` for a part inside an assembly, and `#2` for one of a set.
+- They're as wide as the other's, or a screw's clearance where those are tapped. Give a `diameter` for another width, or with a `tap`.
+- A plate's or tube's holes can match any part's that point the same way. A part can be on one of a plate's holes, such as its
+  `output`, while the plate's others match that part's. They line up as the robot starts, so match parts that move together.
+- Match when the holes are the same because they have to be: two sides of a gearbox, or a plate and what it bolts to. Say which part
+  decides, so the person knows which one to change.
+
 ### Drawing a plate
 
 Draw plates in this order, and show the person each step, since it's how they'd do it in CAD:
