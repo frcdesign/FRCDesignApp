@@ -294,6 +294,8 @@
     "settingsMainApp": "Main app",
     "settingsUsageDashboard": "Usage dashboard",
     "settingsOpenDashboard": "Open dashboard",
+    "settingsSourceCode": "Source code",
+    "settingsOpenGitHub": "Open GitHub",
     "settingsOnshapeAccount": "Onshape account",
     "settingsSignOut": "Sign out",
     "settingsAccessLevel": "Access level",

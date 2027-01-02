@@ -240,3 +240,33 @@ describe("Testing", () => {
         expect(screen.queryByText("Testing")).toBeNull();
     });
 });
+
+describe("the source code link", () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+        vi.restoreAllMocks();
+    });
+
+    it("opens the commit deployed, for someone signed out", async () => {
+        vi.stubEnv("VITE_BUILD_ID", "abc123");
+        const open = vi.spyOn(window, "open").mockReturnValue(null);
+        const user = userEvent.setup();
+        renderSettings({}, AccessLevel.USER, (queryClient) => {
+            for (const libraryId of Object.values(LibraryId)) {
+                queryClient.setQueryData<AccessData>(
+                    accessDataQueryKey(libraryId),
+                    {
+                        maxAccessLevel: AccessLevel.USER,
+                        signedIn: false,
+                        seenHints: []
+                    }
+                );
+            }
+        });
+
+        await user.click(screen.getByRole("button", { name: "Open GitHub" }));
+        expect(open.mock.calls[0][0]).toBe(
+            "https://github.com/frcdesign/FRCDesignApp/tree/abc123"
+        );
+    });
+});

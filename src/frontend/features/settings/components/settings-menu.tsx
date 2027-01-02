@@ -75,6 +75,16 @@ import { RefreshFirstTeamsButton } from "../../teams/components/team-panel";
 /** The usage dashboard, served standalone and needing no sign-in. */
 const DASHBOARD_URL = "/dashboard";
 
+const REPOSITORY_URL = "https://github.com/frcdesign/FRCDesignApp";
+
+/** brepkit's license (AGPL-3.0) has us offer every user the source of the very version they're running. */
+function sourceUrl(): string {
+    const commit = import.meta.env.VITE_BUILD_ID;
+    return commit && commit !== "dev"
+        ? `${REPOSITORY_URL}/tree/${commit}`
+        : REPOSITORY_URL;
+}
+
 /** Capitalizes the first letter of a string and lower cases everything else. */
 function capitalize(value: string) {
     return value[0].toUpperCase() + value.slice(1).toLowerCase();
@@ -154,6 +164,13 @@ function UserSettings(): ReactNode {
                 </RequireSignIn>
             )}
             <AccountSettings />
+            {/* For everyone, signed in or not: see sourceUrl */}
+            <InputRow label={m.settingsSourceCode()}>
+                <OpenUrlButton
+                    text={m.settingsOpenGitHub()}
+                    url={sourceUrl()}
+                />
+            </InputRow>
         </Stack>
     );
 }
